@@ -1,7 +1,7 @@
 // Ruang main bareng lewat server MQTT publik. Isi pesan dienkripsi dengan kunci dari kode ruang; huruf pertama kode menunjuk servernya.
 import { Mqtt } from './mqtt.js';
 const uji = new URLSearchParams(location.search).get('mq');
-const SERVER = uji ? { A: uji } : { A: 'wss://broker.emqx.io:8084/mqtt', B: 'wss://broker.hivemq.com:8884/mqtt', C: 'wss://test.mosquitto.org:8081/mqtt' };
+const SERVER = uji ? { A: uji } : { A: 'wss://broker.emqx.io:8084/mqtt', B: 'wss://broker.hivemq.com:8884/mqtt', C: 'wss://test.mosquitto.org:8081/mqtt', D: 'wss://mqtt.eclipseprojects.io/mqtt', E: 'wss://public:public@public.cloud.shiftr.io/mqtt' };
 export const HURUFSERVER = Object.keys(SERVER);
 const HURUF = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', acak = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) => HURUF[v % HURUF.length]).join('');
 const E = new TextEncoder(), D = new TextDecoder(), hex = (b) => Array.from(new Uint8Array(b), (v) => v.toString(16).padStart(2, '0')).join('');
