@@ -1,0 +1,195 @@
+// Peta: graf jalan, ketinggian tanah, bioma, titik penting, dan pencarian rute.
+// Satuan meter. +x = timur, +z = selatan.
+import { clamp, smooth, lerp, fbm } from '../core/util.js';
+
+export const HALF = 2600;
+export const SEA_Z = 1800; // garis pantai kira-kira
+
+// ---- jenis jalan: hw = setengah lebar, surf = permukaan, lanes = lajur per arah ----
+export const RT = {
+  raya:   { id: 0, hw: 7.2, surf: 'aspal', lanes: 2, speed: 13, flat: 11 },
+  kota:   { id: 1, hw: 4.4, surf: 'aspal', lanes: 1, speed: 10.5, flat: 10 },
+  desa:   { id: 2, hw: 3.4, surf: 'aspal', lanes: 1, speed: 12, flat: 9 },
+  gang:   { id: 3, hw: 2.1, surf: 'beton', lanes: 1, speed: 6, flat: 8 },
+  gravel: { id: 4, hw: 2.4, surf: 'kerikil', lanes: 1, speed: 7, flat: 8 },
+  trail:  { id: 5, hw: 1.0, surf: 'tanah', lanes: 0, speed: 0, flat: 9 },
+};
+
+const N = {}; // simpul
+const E = []; // ruas
+const node = (id, x, z) => { N[id] = { id, x, z, y: 0, edges: [], r: 0 }; };
+const edge = (a, b, type, pts = [], name = '') => { E.push({ i: E.length, a, b, type, t: RT[type], pts, name }); };
+
+const GX = [-480, -240, 0, 240, 480], GZ = [-360, -120, 120, 360];
+const gid = (i, j) => 'k' + i + j;
+GX.forEach((x, i) => GZ.forEach((z, j) => node(gid(i, j), x, z)));
+const HN = ['Jl. Melati', 'Jl. Pasar Baru', 'Jl. Merdeka', 'Jl. Stasiun'], VN = ['Jl. Kenanga', 'Jl. Cempaka', 'Jl. Pahlawan', 'Jl. Anggrek', 'Jl. Dahlia'];
+for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+  if (i < 4) edge(gid(i, j), gid(i + 1, j), j === 2 ? 'raya' : 'kota', [], HN[j]);
+  if (j < 3) edge(gid(i, j), gid(i, j + 1), i === 2 ? 'raya' : 'kota', [], VN[i]);
+}
+// luar kota
+node('gerbangT', 820, 150); node('sukamaju', 1200, 220); node('sawahT', 1560, 40); node('karang', 1880, -160);
+node('timur', 2180, 420); node('pantaiT', 1720, 1560); node('pantaiC', 60, 1640); node('pantaiB', -1640, 1480);
+node('selatan', 40, 900); node('barat', -1080, 60); node('hutanB', -1720, -260); node('kaki', 40, -860); node('kaki2', -80, -1220);
+node('puncak', 260, -2160); node('teh', 1080, -1720); node('teh2', 1620, -1020); node('hutanU', -1240, -1360);
+node('rw1', 560, 640); node('rw2', 860, 560); node('rw3', 860, 330); node('rw4', 640, 840); node('rw5', 1010, 700);
+node('sm1', 1180, 420); node('sm2', 1420, 380); node('sm3', 1400, 180); node('sm4', 1120, 40);
+node('kr1', 1900, 60); node('kr2', 2080, -60); node('kr3', 2060, -260);
+node('nelayan', 520, 1700); node('nelayan2', 860, 1560);
+edge('k42', 'gerbangT', 'raya', [[640, 125]], 'Jl. Raya Timur');
+edge('gerbangT', 'sukamaju', 'desa', [[1010, 215]], 'Jl. Raya Sukamaju');
+edge('sukamaju', 'sm3', 'desa', [[1300, 225]], 'Jl. Raya Sukamaju'); edge('sm3', 'sawahT', 'desa', [[1490, 120]], 'Jl. Sawah Luhur');
+edge('sawahT', 'karang', 'desa', [[1660, -80], [1770, -90]], 'Jl. Karanganyar');
+edge('karang', 'kr1', 'desa', [[1870, -50]], 'Jl. Karanganyar'); edge('kr1', 'timur', 'desa', [[1960, 180], [2120, 270]], 'Jl. Lintas Timur');
+edge('timur', 'pantaiT', 'desa', [[2230, 700], [2090, 960], [2050, 1240], [1900, 1470]], 'Jl. Lintas Timur');
+edge('pantaiT', 'nelayan2', 'desa', [[1480, 1610], [1180, 1520]], 'Jl. Pantai Selatan'); edge('nelayan2', 'pantaiC', 'desa', [[640, 1560], [330, 1630]], 'Jl. Pantai Selatan');
+edge('pantaiC', 'pantaiB', 'desa', [[-280, 1590], [-640, 1650], [-1010, 1560], [-1360, 1590]], 'Jl. Pantai Selatan');
+edge('k23', 'selatan', 'desa', [[10, 600]], 'Jl. Raya Selatan'); edge('selatan', 'pantaiC', 'desa', [[130, 1150], [20, 1400]], 'Jl. Raya Selatan');
+edge('k02', 'barat', 'desa', [[-700, 130], [-900, 40]], 'Jl. Raya Barat'); edge('barat', 'hutanB', 'desa', [[-1300, 90], [-1500, -120]], 'Jl. Hutan Lindung');
+edge('hutanB', 'pantaiB', 'desa', [[-1990, 60], [-1960, 460], [-1760, 800], [-1840, 1160]], 'Jl. Lintas Barat');
+edge('k20', 'kaki', 'desa', [[-20, -560], [60, -710]], 'Jl. Raya Puncak'); edge('kaki', 'kaki2', 'desa', [[-40, -1040]], 'Jl. Raya Puncak');
+edge('kaki2', 'puncak', 'desa', [[-220, -1310], [-420, -1330], [-520, -1420], [-360, -1500], [0, -1450], [300, -1430], [400, -1520], [260, -1610], [-80, -1620], [-360, -1660], [-470, -1760], [-330, -1840], [0, -1800], [280, -1810], [400, -1900], [300, -1990], [120, -2060]], 'Jl. Raya Puncak');
+edge('puncak', 'teh', 'desa', [[440, -2210], [640, -2080], [760, -1900], [930, -1860]], 'Jl. Kebun Teh'); edge('teh', 'teh2', 'desa', [[1230, -1600], [1200, -1420], [1370, -1300], [1560, -1220]], 'Jl. Kebun Teh');
+edge('teh2', 'karang', 'desa', [[1730, -820], [1640, -580], [1820, -400]], 'Jl. Kebun Teh');
+edge('hutanB', 'hutanU', 'gravel', [[-1850, -480], [-1690, -700], [-1780, -940], [-1520, -1080], [-1420, -1280]], 'Jalur Kerikil Rimba');
+edge('hutanU', 'puncak', 'gravel', [[-1130, -1560], [-1220, -1800], [-960, -1960], [-700, -1900], [-540, -2060], [-200, -2130], [60, -2200]], 'Jalur Kerikil Rimba');
+edge('selatan', 'rw4', 'gang', [[230, 960], [450, 900]], 'Kampung Rawa'); edge('rw4', 'rw1', 'gang', [[580, 740]], 'Kampung Rawa'); edge('k43', 'rw1', 'gang', [[500, 500]], 'Kampung Rawa');
+edge('rw1', 'rw2', 'gang', [[700, 620]], 'Kampung Rawa'); edge('rw2', 'rw3', 'gang', [[840, 450]], 'Kampung Rawa'); edge('rw3', 'gerbangT', 'gang', [[850, 240]], 'Kampung Rawa');
+edge('rw4', 'rw5', 'gang', [[820, 820]], 'Kampung Rawa'); edge('rw5', 'rw2', 'gang', [[930, 610]], 'Kampung Rawa'); edge('rw5', 'sm1', 'gang', [[1110, 600]], 'Jalan Usaha Tani');
+edge('sukamaju', 'sm1', 'gang', [[1210, 320]], 'Desa Sukamaju'); edge('sm1', 'sm2', 'gang', [[1300, 430]], 'Desa Sukamaju'); edge('sm2', 'sm3', 'gang', [[1430, 280]], 'Desa Sukamaju');
+edge('sukamaju', 'sm4', 'gang', [[1150, 130]], 'Desa Sukamaju'); edge('sm4', 'sm3', 'gang', [[1260, 50]], 'Desa Sukamaju');
+edge('karang', 'kr3', 'gang', [[1970, -240]], 'Desa Karanganyar'); edge('kr3', 'kr2', 'gang', [[2110, -160]], 'Desa Karanganyar'); edge('kr2', 'kr1', 'gang', [[1990, 20]], 'Desa Karanganyar');
+edge('nelayan', 'nelayan2', 'gang', [[700, 1665]], 'Kampung Nelayan'); edge('nelayan', 'pantaiC', 'gang', [[300, 1710]], 'Kampung Nelayan');
+edge('sm2', 'timur', 'gravel', [[1600, 460], [1780, 380], [1980, 470]], 'Pematang Sawah'); edge('sm4', 'k40', 'gravel', [[960, -120], [760, -260], [600, -340]], 'Jalur Irigasi');
+edge('barat', 'kaki', 'gravel', [[-1020, -240], [-820, -420], [-560, -560], [-260, -700]], 'Jalur Kebun');
+edge('puncak', 'hutanU', 'trail', [[60, -2330], [-240, -2300], [-420, -2240], [-520, -2320], [-760, -2220], [-840, -2080], [-1060, -2140], [-1420, -2060], [-1360, -1860], [-1480, -1660], [-1340, -1540]], 'Trek Rimba');
+edge('hutanU', 'barat', 'trail', [[-1080, -1240], [-1130, -1080], [-960, -960], [-1060, -800], [-1220, -700], [-1120, -560], [-1240, -420], [-1160, -260], [-1200, -90]], 'Trek Pinus');
+edge('pantaiC', 'nelayan2', 'trail', [[180, 1500], [380, 1480], [620, 1440]], 'Setapak Kelapa');
+
+export const nodes = N, edges = E;
+
+// ---- wilayah ----
+const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
+const spot = (x, z, cx, cz, r) => 1 - smooth(r * 0.75, r * 1.1, Math.hypot(x - cx, z - cz));
+export function region(x, z) {
+  const kota = boxf(x, z, -540, 540, -420, 420, 60);
+  const kampung = Math.max(spot(x, z, 1260, 230, 330), spot(x, z, 780, 660, 330), spot(x, z, 1980, -100, 250), spot(x, z, 640, 1630, 260), spot(x, z, -1070, 60, 130), spot(x, z, 40, -900, 150), spot(x, z, -1640, 1440, 170)) * (1 - kota);
+  const gunung = smooth(-950, -1500, z);
+  const teh = spot(x, z, 1180, -1500, 720) * smooth(-800, -950, z);
+  const hutan = Math.max(gunung * (1 - teh), smooth(-900, -1350, x) * smooth(1250, 950, z)) * (1 - kota) * (1 - kampung);
+  const pantai = smooth(1560, 1700, z);
+  return { kota, kampung, gunung, teh, hutan, pantai };
+}
+export const isSawah = (x, z, r = region(x, z)) => (r.kota < 0.05 && r.kampung < 0.15 && r.gunung < 0.1 && r.hutan < 0.1 && r.teh < 0.1 && z < 1480 && fbm(x / 520 + 9, z / 520 - 4, 2) > -0.28);
+
+// tinggi tanah alami (sebelum diratakan jalan)
+export function rawH(x, z) {
+  const kotaF = boxf(x, z, -600, 600, -480, 480, 200);
+  const g = smooth(-900, -2250, z), w = smooth(-1000, -1900, x) * smooth(1300, 700, z);
+  let h = 13 + fbm(x / 620, z / 620, 3) * 10 * (1 - kotaF);
+  h += g * (152 + fbm(x / 430 + 3, z / 430, 4) * 74 + (1 - Math.abs(fbm(x / 260, z / 260 + 8, 3))) * 26);
+  h += w * (34 + fbm(x / 300, z / 300, 4) * 34);
+  h += smooth(900, 1900, x) * smooth(-300, -900, z) * 30;
+  h += (fbm(x / 70, z / 70, 2) * 2.6) * (1 - kotaF) * (0.25 + g + w);
+  // sawah berundak
+  const s = region(x, z);
+  if (s.kota < 0.05 && s.kampung < 0.3 && g < 0.05 && w < 0.3 && z < 1480) { const q = 1.5, k = h / q, f = Math.floor(k); h = lerp(h, (f + smooth(0.72, 1, k - f)) * q, 0.85 * (1 - s.kampung)); }
+  // batas dunia: dinding bukit jauh
+  const ex = Math.max(Math.abs(x) - 2380, -z - 2480); if (ex > 0) h += Math.min(ex, 300) * 0.45 * (z < 1500 ? 1 : 0.1);
+  // pantai & laut
+  const c = SEA_Z + fbm(x / 340, 7, 2) * 46; const t = smooth(c - 190, c + 60, z);
+  h = lerp(h, lerp(3.4, -5, smooth(c - 60, c + 90, z)), t); if (z > c + 60) h -= (z - c - 60) * 0.02;
+  return h;
+}
+
+// ---- bangun kurva jalan ----
+const STEP = 5;
+function crom(p, t) {
+  const n = p.length - 1, f = clamp(t) * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
+  const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(n, i + 2)], o = [0, 0];
+  for (let k = 0; k < 2; k++) o[k] = 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u * u * u);
+  return o;
+}
+for (const n of Object.values(N)) { let s = 0, c = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { s += rawH(n.x + i * 14, n.z + j * 14); c++; } n.y = s / c; }
+export const samples = []; // semua titik jalan {x,z,y,e,s}
+for (const e of E) {
+  const A = N[e.a], B = N[e.b]; A.edges.push(e); B.edges.push(e); A.r = Math.max(A.r, e.t.hw); B.r = Math.max(B.r, e.t.hw);
+  const p = [[A.x, A.z], ...e.pts, [B.x, B.z]], fine = [], M = p.length * 60;
+  for (let i = 0; i <= M; i++) fine.push(crom(p, i / M));
+  let L = 0; const cum = [0]; for (let i = 1; i <= M; i++) { L += Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]); cum.push(L); }
+  const n = Math.max(4, Math.round(L / STEP)); e.len = L; e.n = n; e.ds = L / n;
+  e.x = new Float32Array(n + 1); e.z = new Float32Array(n + 1); e.y = new Float32Array(n + 1); e.tx = new Float32Array(n + 1); e.tz = new Float32Array(n + 1);
+  for (let i = 0, k = 0; i <= n; i++) { const s = i * e.ds; while (k < M - 1 && cum[k + 1] < s) k++; const u = clamp((s - cum[k]) / (cum[k + 1] - cum[k] || 1)); e.x[i] = lerp(fine[k][0], fine[k + 1][0], u); e.z[i] = lerp(fine[k][1], fine[k + 1][1], u); }
+  // ketinggian: haluskan lalu batasi tanjakan
+  let h = Array.from(e.x, (x, i) => rawH(x, e.z[i])); const pass = e.type === 'trail' ? 6 : 34;
+  h[0] = A.y; h[n] = B.y;
+  for (let q = 0; q < pass; q++) { const o = h.slice(); for (let i = 1; i < n; i++) h[i] = (o[i - 1] + o[i] * 2 + o[i + 1]) / 4; }
+  const mg = (e.type === 'trail' ? 0.2 : e.type === 'gravel' ? 0.12 : 0.1) * e.ds, pin = Math.min(3, (n >> 1) - 1);
+  for (let i = 0; i <= pin; i++) { h[i] = A.y; h[n - i] = B.y; }
+  for (let q = 0; q < 5000; q++) { let bad = 0; for (let j = 0; j < n; j++) { const i = q & 1 ? n - 1 - j : j, d = h[i + 1] - h[i], x = Math.abs(d) - mg; if (x > 1e-3) { bad = 1; const m = Math.sign(d) * x, l = i <= pin ? 0 : 1, r = i + 1 >= n - pin ? 0 : 1; if (l + r) { h[i] += m * l / (l + r); h[i + 1] -= m * r / (l + r); } } } if (!bad) break; }
+  for (let q = 0; q < 6; q++) { const o = h.slice(); for (let i = 1; i < n; i++) h[i] = (o[i - 1] + o[i] * 2 + o[i + 1]) / 4; }
+  e.y.set(h);
+  for (let i = 0; i <= n; i++) { const a = Math.max(0, i - 1), b = Math.min(n, i + 1), dx = e.x[b] - e.x[a], dz = e.z[b] - e.z[a], l = Math.hypot(dx, dz) || 1; e.tx[i] = dx / l; e.tz[i] = dz / l; }
+}
+// ---- hash spasial ruas jalan ----
+const CELL = 40, GN = Math.ceil((HALF * 2 + 800) / CELL), OFF = HALF + 400, REACH = 48;
+const grid = new Array(GN * GN);
+for (const e of E) for (let i = 0; i < e.n; i++) {
+  const x0 = Math.min(e.x[i], e.x[i + 1]) - REACH, x1 = Math.max(e.x[i], e.x[i + 1]) + REACH, z0 = Math.min(e.z[i], e.z[i + 1]) - REACH, z1 = Math.max(e.z[i], e.z[i + 1]) + REACH;
+  for (let a = Math.floor((x0 + OFF) / CELL); a <= Math.floor((x1 + OFF) / CELL); a++) for (let b = Math.floor((z0 + OFF) / CELL); b <= Math.floor((z1 + OFF) / CELL); b++) { const k = a * GN + b; if (k >= 0 && k < grid.length) (grid[k] ||= []).push(e.i * 4096 + i); }
+}
+// jalan terdekat (jarak dari tepi) -> hasil dipakai ulang
+const R = { e: null, d: 1e9, edge: 1e9, s: 0, y: 0, side: 0 };
+const bestD = new Float32Array(E.length), bestY = new Float32Array(E.length), touched = [];
+export function nearestRoad(x, z, out = R, collect = false) {
+  out.e = null; out.d = 1e9; out.edge = 1e9; touched.length = 0;
+  const c = grid[Math.floor((x + OFF) / CELL) * GN + Math.floor((z + OFF) / CELL)]; if (!c) return out;
+  for (let q = 0; q < c.length; q++) {
+    const e = E[(c[q] / 4096) | 0], i = c[q] % 4096, ax = e.x[i], az = e.z[i], bx = e.x[i + 1] - ax, bz = e.z[i + 1] - az;
+    const t = clamp(((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz)), px = x - ax - bx * t, pz = z - az - bz * t, d = Math.sqrt(px * px + pz * pz), g = d - e.t.hw;
+    if (collect) { if (touched.indexOf(e.i) < 0) { touched.push(e.i); bestD[e.i] = 1e9; } if (d < bestD[e.i]) { bestD[e.i] = d; bestY[e.i] = e.y[i] + (e.y[i + 1] - e.y[i]) * t; } }
+    if (g < out.edge) { out.edge = g; out.d = d; out.e = e; out.s = (i + t) * e.ds; out.y = e.y[i] + (e.y[i + 1] - e.y[i]) * t; out.side = Math.sign(bx * pz - bz * px); }
+  }
+  return out;
+}
+const R2 = { ...R };
+// tinggi tanah yang sudah menyesuaikan jalan
+export function terrainH(x, z) {
+  const h = rawH(x, z); nearestRoad(x, z, R2, true); if (!R2.e) return h;
+  let sw = 0, sh = 0, m = 0;
+  for (const i of touched) { const t = E[i].t, d = Math.max(0, bestD[i] - t.hw), f = 1 - smooth(t.flat, t.flat + 27, d); if (f <= 0) continue; const w = f / (1 + d * d * 0.35); sw += w; sh += w * (bestY[i] - (t.id > 3 ? 0.08 : 0.16)); if (f > m) m = f; }
+  return sw ? lerp(h, sh / sw, m) : h;
+}
+export function pointAt(e, s, off = 0, out = {}) {
+  const f = clamp(s / e.ds, 0, e.n - 1e-4), i = Math.floor(f), t = f - i; let tx = lerp(e.tx[i], e.tx[i + 1], t), tz = lerp(e.tz[i], e.tz[i + 1], t); const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+  out.x = lerp(e.x[i], e.x[i + 1], t) - tz * off; out.z = lerp(e.z[i], e.z[i + 1], t) + tx * off; // off>0 = kanan arah a->b
+  out.y = lerp(e.y[i], e.y[i + 1], t); out.tx = tx; out.tz = tz; out.gr = (e.y[i + 1] - e.y[i]) / e.ds; return out;
+}
+// ---- rute (Dijkstra) ----
+export function routeNodes(a, b, allow = () => true) {
+  const D = { [a]: 0 }, P = {}, Q = new Set([a]);
+  while (Q.size) {
+    let u = null; for (const q of Q) if (u === null || D[q] < D[u]) u = q; Q.delete(u); if (u === b) break;
+    for (const e of N[u].edges) { if (!allow(e)) continue; const v = e.a === u ? e.b : e.a, c = D[u] + e.len * (e.type === 'trail' ? 1.7 : e.type === 'gravel' ? 1.3 : 1); if (D[v] === undefined || c < D[v]) { D[v] = c; P[v] = e; Q.add(v); } }
+  }
+  if (D[b] === undefined) return null; const legs = []; let v = b; while (v !== a) { const e = P[v], f = e.a === v; legs.unshift({ e, rev: f }); v = f ? e.b : e.a; } return legs;
+}
+export function legsPath(legs, off = 0) {
+  const pts = []; for (const { e, rev } of legs) for (let k = 0; k <= e.n; k++) { const i = rev ? e.n - k : k, d = rev ? -1 : 1; if (pts.length && k === 0) continue; pts.push({ x: e.x[i] - e.tz[i] * off * d, y: e.y[i], z: e.z[i] + e.tx[i] * off * d, e }); } return pts;
+}
+// rute dari posisi bebas ke posisi bebas: potongan ruas awal + tengah + ruas akhir
+export function route(from, to) {
+  const A = { ...nearestAny(from.x, from.z) }, B = { ...nearestAny(to.x, to.z) }; let best = null;
+  const seg = (e, s0, s1) => { const o = [], d = s1 > s0 ? 1 : -1; let i = d > 0 ? Math.ceil(s0 / e.ds) : Math.floor(s0 / e.ds); o.push(pointAt(e, s0)); for (; d > 0 ? i * e.ds < s1 : i * e.ds > s1; i += d) o.push({ x: e.x[i], y: e.y[i], z: e.z[i], e }); o.push(pointAt(e, s1)); return o; };
+  if (A.e === B.e) return seg(A.e, A.s, B.s);
+  for (const [na, da, sa] of [[A.e.a, A.s, 0], [A.e.b, A.e.len - A.s, A.e.len]]) for (const [nb, db, sb] of [[B.e.a, B.s, 0], [B.e.b, B.e.len - B.s, B.e.len]]) {
+    const legs = na === nb ? [] : routeNodes(na, nb); if (!legs) continue; const L = da + db + legs.reduce((q, l) => q + l.e.len, 0); if (!best || L < best.L) best = { L, legs, sa, sb };
+  }
+  return [...seg(A.e, A.s, best.sa), ...legsPath(best.legs), ...seg(B.e, best.sb, B.s)].filter((p, i, a) => !i || Math.hypot(p.x - a[i - 1].x, p.z - a[i - 1].z) > 0.3);
+}
+export function nearestAny(x, z) {
+  const r = nearestRoad(x, z, { ...R }); if (r.e) return r; let b = null, bd = 1e18;
+  for (const e of E) for (let i = 0; i <= e.n; i += 2) { const d = (e.x[i] - x) ** 2 + (e.z[i] - z) ** 2; if (d < bd) { bd = d; b = { e, s: i * e.ds, y: e.y[i], d: Math.sqrt(d), edge: Math.sqrt(d) - e.t.hw }; } } return b;
+}
+export const pathLen = (p) => { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i].x - p[i - 1].x, p[i].z - p[i - 1].z); return L; };
