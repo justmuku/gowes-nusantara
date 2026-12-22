@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Pilih karakter: Bagas, Sari, atau Pak Slamet. Beli dan coba kemeja, flanel, batik, jaket, celana, sandal jepit, helm, gaya rambut, dan kerudung
+- Barang antaran sekarang terlihat: di keranjang, di boncengan, atau di tas punggung, sesuai sepeda dan jenis barangnya
+- Bar tenaga dan perut pindah ke bawah panel data
 - Setelah jatuh, pesepeda berjalan ke sepedanya, menegakkannya, lalu naik lagi. Warga juga begitu
 - Wheelie: tahan tombol Wheelie. Makin jauh, makin banyak XP
 - Mundur: tahan rem saat berhenti, kaki turun mendorong

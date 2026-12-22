@@ -38,3 +38,17 @@ def sederhana(tugas,mode=''): # tugas: [(Part, atribut nx, bobot, [target segiti
         for _ in tg: k=R[o]; L.append(R[o+1:o+1+k].reshape(-1,3).astype(int)); o+=1+k
         out.append(L)
     os.remove(a); os.remove(c); return out
+# ---- dipakai pemain & warga ----
+def kerudung(b,dalam,pj=.255):
+    hx=b.head; k=b.k; yc=hx[1]+.034*k
+    def cut(g):
+        x,y,z=g[...,0],g[...,1],g[...,2]; e=np.sqrt((x/(.070*k))**2+((y-yc)/(.103*k))**2); face=np.where(z>hx[2]+.012,(1.-e)*.07,-1); low=(hx[1]-pj*k-.09*k*np.exp(-(x/(.10*k))**2)*(z>0))-y; return np.maximum(low,np.abs(x)-.168*k)
+    h=b.levelset([b.badan,dalam],.0135*k,(-.2,hx[1]-(pj+.13)*k,-.2),(.2,hx[1]+.25*k,.25),cut=cut,res=.0062); 
+    e=np.sqrt((h.P[:,0]/(.073*k))**2+((h.P[:,1]-yc)/(.104*k))**2); h.potong(np.where(h.P[:,2]>hx[2]-.0,e-1,.5)); h.tebal(.003,.010)
+    y=h.P[:,1]; w=sm(hx[1]-.10*k,hx[1]-.02*k,y)[:,None]; H1=np.zeros_like(h.W); H1[:,IX['head']]=1; h.W=h.W*(1-w)+H1*w; fold=np.sin(np.arctan2(h.P[:,0],h.P[:,2]-hx[2]+.02)*17+y*30)*.0028*(1-sm(hx[1]-.09*k,hx[1]-.03*k,y)); h.P+=h.N*fold[:,None]; return h
+def polaXY(p,s=2.4): p.T=np.c_[p.P[:,0]*s+p.P[:,2]*s*.6,p.P[:,1]*s]; return p
+def suit06(b,lengan=None): su=b.prox('clothes','male_casualsuit06'); up=su.T[:,1]>.57; k=su.cp(); k.buang(~up); j=su.cp(); j.buang(up); return k,j
+def longgar(b,p,q,it): # haluskan kuat di bagian bawah supaya kain jatuh lurus, tidak mencetak tubuh
+    k=np.round(p.P*1e5).astype(np.int64); _,w=np.unique(k,axis=0,return_inverse=True); w=w.reshape(-1); n=w.max()+1; P=np.zeros((n,3)); P[w]=p.P; Q=np.zeros(n); Q[w]=q; import scipy.sparse as sp; I=w[p.I]; e=np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[2,0]]]; A=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(n,n)).tocsr(); A.data[:]=1; dg=np.asarray(A.sum(1)).ravel()[:,None]; y=P[:,1].copy(); N0=vnormal(P,I)
+    for _ in range(it): P=P+(.5*Q)[:,None]*((A@P)/dg-P); P[:,1]=y
+    P=P+N0*(.010*Q)[:,None]; p.P=P[w]; p.N=vnormal(P,I)[w]; return p

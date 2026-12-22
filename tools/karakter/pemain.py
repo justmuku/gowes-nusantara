@@ -148,7 +148,7 @@ def alpha(p,n,size,col=None,gain=1):
     g=q[...,:3].mean(-1,keepdims=True); w=q[...,3:]>40
     if col: g=np.clip(g/g[w].mean(),.3,2.4); q[...,:3]=np.clip(g*col,0,255)
     q[...,:3]=np.where(q[...,3:]>8,q[...,:3],q[...,:3][w[...,0]].mean(0)); Image.fromarray(q.astype(np.uint8)).save(OUT+n+'.webp',quality=88,exact=True)
-alpha(glob.glob(D+'eyelashes/eyelashes01/*.png')[0],'bulu',(256,256),(14,11,10)); alpha(glob.glob(D+'hair/short01/*.png')[0],'rambut',(1024,1024),(34,28,25))
+alpha(glob.glob(D+'eyelashes/eyelashes01/*.png')[0],'bulu',(256,256),(14,11,10))
 kepala.T=(kepala.T-[uvK[0],uvK[1]])/[uvK[2],uvK[3]]
 # ---------- genggaman ----------
 H=Tangan(T); r=.0168
@@ -166,7 +166,10 @@ for Cx,Ax,Fx,tk,an in ((C0,H.k,F0,tk0,{2:(.42,.42,.25),3:(.5,.5,.3)}),(C1,A1,F1,
     REM.append(ekspor(Q,Cx,Fx))
 import numpy as _n
 lemas={i:[Rt.from_rotvec(_n.cross((H.K[i][1]-H.K[i][0])/_n.linalg.norm(H.K[i][1]-H.K[i][0]),H.p)*q) for q in ((.05,.1,.1) if i==1 else (.22,.32,.2))] for i in range(1,6)}
+from busana import sederhana
+pd=[helm,aero,topi]
+for q,I in zip(pd,sederhana([(q,np.c_[q.N,np.c_[q.A[:,1],q.A[:,1]]*2.],[.5,.5,.5,1,1],[5200],.05) for q in pd])): q.I=I[0]; q.rapikan()
 o=Tulis()
-for n,p in dict(kepala=kepala,lengan=lengan,kaki=kaki,kaos=kaos,celana=celana,jersey=jersey,bib=bib,sepatu=sepatu,kauskaki=kaos_kaki,sarung=sarung,mata=mata,bulu=bulu,rambut=rambut,rbawah=rbawah,jam=jm).items(): o.tambah(n,p)
+for n,p in dict(kepala=kepala,lengan=lengan,kaki=kaki,kaos=kaos,celana=celana,jersey=jersey,bib=bib,sepatu=sepatu,kauskaki=kaos_kaki,sarung=sarung,mata=mata,bulu=bulu,rbawah=rbawah,jam=jm).items(): o.tambah(n,p)
 for n,p in dict(helm=helm,aero=aero,tali=tali,topi=topi,kacamata=kcm).items(): o.tambah(n,p,False)
 o.simpan(OUT+'pemain',{'tulang':TULANG,'sendi':T.sendi(),'genggam':G,'rem':REM,'lemas':ekspor(lemas,C0,F0),'rata':rata.round(1).tolist()})
