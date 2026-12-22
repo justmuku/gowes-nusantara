@@ -21,7 +21,7 @@ def poli_susut(P,r): # geser tiap sisi ke dalam sejauh r
 CAT=lambda ro=.20:('white',0xffffff,ro,.06,1); KACA=('white',0x0e151a,.05,.42,0); KARET=('white',0x101113,.6,0.,0); HIT=('white',PLS,.55,0.,0)
 class Bodi:
     # K: (z, ybawah, wsill, wmaks, ybelt, wbelt, yatas) ; miring = kemiringan dinding kaca (m per m)
-    def __init__(b,s,K,miring=.26,sudut=.085,mahkota=.035,nz=170,cat=None,buka_bawah=False,cincin=0):
+    def __init__(b,s,K,miring=.26,sudut=.085,mahkota=.035,nz=170,cat=None,buka_bawah=False,cincin=10):
         b.s=s; b.miring=miring; K=np.array(K,float); 
         from scipy.interpolate import PchipInterpolator as PC
         o=np.argsort(K[:,0]); K=K[o]; b.K=K; d=np.r_[0,np.cumsum(np.hypot(np.diff(K[:,0]),np.diff(K[:,6])*.8+np.diff(K[:,3])*.5)+.012)]; Q=PC(d,K)(np.linspace(0,d[-1],nz)); b.f=PC(K[:,0]+np.arange(len(K))*1e-6,K)
