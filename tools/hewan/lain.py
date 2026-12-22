@@ -1,5 +1,5 @@
 # Kucing, anjing, monyet ekor panjang, komodo, biawak, dan unggas.
-from badan import *; from ungulata import bising,terang
+from badan import *; from ungulata import bising,terang; from anatomi import sm,gs
 def cakar(nama,h,zf,zh,wx,trunk,leher,kepala,kaki,ekor,c,**o): # kaki berjari: kucing & anjing
     H=Hewan(nama); bd=c['badan']; rd,yd,rp,yp,rg,yg=trunk; H.tulang('pinggul',(0,yg+rg*.3,zh)); H.tulang('dada',(0,yd+rd*.3,zf*.4+zh*.6),'pinggul'); L=[np.array(q,float) for q in leher['j']]; H.tulang('leher1',L[0],'dada',L[1]); H.tulang('leher2',L[1],'leher1',L[2]); K0,K1=[np.array(q,float) for q in kepala['j']]; H.tulang('kepala',K0,'leher2',K1); E=[np.array(q,float) for q in ekor['j']]
     for i in range(3): H.tulang(f'ekor{i+1}',E[i],'pinggul' if i==0 else f'ekor{i}',E[i+1])
@@ -35,16 +35,24 @@ def melata(nama,k,c,gemuk=1.): # komodo & biawak: k = skala terhadap komodo 2,6 
     for i in range(3): H.tulang(f'ekor{i+1}',E[i],'pinggul' if i==0 else f'ekor{i}',E[i+1])
     S,El,Wr,Fk,To=q(.13,.27,.34),q(.27,.23,.27),q(.29,.07,.36),q(.295,.03,.38),q(.32,.018,.47); H.kakinya('dp','dada',S,El,Wr,Fk,To,(.8,.5,-.6)); Hp,Kn,Hk,Fh,Th=q(.12,.26,-.38),q(.28,.25,-.28),q(.29,.07,-.40),q(.295,.03,-.385),q(.33,.018,-.28); H.kakinya('bl','pinggul',Hp,Kn,Hk,Fh,Th,(.8,.6,.5)); up=(0,1,0)
     K=lambda t,a,b,ra,rb,col=bd,kk=None,**o:H.kap(t,q(*a),q(*b),ra*k*g,rb*k*g,col,k=(kk or .5*min(ra,rb))*k*g,**o)
-    K(('pinggul','dada',.0,.8),(0,.265,-.40),(0,.265,.05),.125,.165,kk=.10,n=up,f=1.12); K(('dada','leher1',.3,1.2),(0,.265,.05),(0,.275,.36),.165,.125,kk=.10,n=up,f=1.12); K(('dada','leher1',.4,1.2),(0,.29,.30),(0,.325,.54),.115,.085,kk=.07); K(('leher1','leher2',.3,1.),(0,.32,.50),(0,.355,.70),.088,.076,kk=.06); K('leher2',(0,.29,.50),(0,.31,.66),.07,.06,kk=.05)
-    K('kepala',(0,.355,.73),(0,.350,.86),.074,.064,kk=.04,n=up,f=1.05); K('kepala',(0,.345,.84),(0,.330,1.03),.060,.040,kk=.03,n=up,f=1.2); K('kepala',(.035,.375,.82),(.028,.365,.92),.026,.018,kk=.02); H.mata.append((q(.052*g,.382,.855),.0125*k,'kepala')); K('kepala',(.018,.352,1.035),(.020,.350,1.045),.007,.006,0x14120f,kk=.003)
+    R=lambda q:[(a[0]*k,a[1]*k,a[2]*k*g,a[3]*k*g,a[4]*k*g,*a[5:]) for a in q]; H.dasar=0.; u=H.uk=dict(K0=q(0,.350,.74),K1=q(0,.333,1.06)); u['d']=u['K1']-u['K0']; u['dn']=u['d']/np.linalg.norm(u['d']); u['n']=A(0,u['dn'][2],-u['dn'][1])
+    H.loft(('pinggul','dada',.25,.80),R([(.262,-.64,.070,.075,.075),(.268,-.50,.108,.100,.108),(.272,-.34,.142,.106,.126),(.272,-.15,.172,.112,.142,2.,2.3),(.272,.05,.184,.118,.148,2.,2.3),(.278,.22,.164,.114,.138,2.,2.3),(.285,.36,.124,.104,.124),(.292,.47,.090,.085,.100)]),bd,k=.05*k,s_=.03*k); H.loft(('dada','leher2',.10,.85),R([(.288,.32,.108,.090,.112),(.302,.46,.092,.084,.106,2,1.9),(.322,.59,.081,.075,.096,2,1.9),(.338,.70,.074,.062,.080)]),bd,k=.06*k,s_=.03*k)
+    H.loft(('leher2','kepala',.0,.35),R([(.340,.66,.066,.054,.070),(.348,.74,.076,.054,.066,2.4,2.2),(.351,.81,.080,.050,.058,2.8,2.4),(.348,.88,.070,.042,.050,3.,2.6),(.342,.95,.055,.034,.042,3.,2.8),(.337,1.01,.047,.030,.036,2.8,2.8),(.334,1.05,.040,.026,.031,2.6,2.6),(.332,1.08,.022,.015,.018)]),bd,k=.035*k,s_=.02*k)
+    for a,b,rr in (('pinggul','ekor1',[(.268,-.40,.095,.095,.10),(.258,-.60,.088,.092,.095),(.235,-.76,.066,.082,.082,2,2.4)]),('ekor1','ekor2',[(.240,-.72,.070,.084,.084,2,2.4),(.205,-.88,.052,.074,.072,1.9,2.4),(.150,-1.08,.038,.062,.058,1.8,2.4)]),('ekor2','ekor3',[(.160,-1.04,.040,.063,.060,1.8,2.4),(.105,-1.26,.026,.046,.044,1.8,2.4),(.055,-1.52,.013,.022,.022),(.044,-1.66,.004,.006,.006)])): H.loft((a,b,.25,.95),R(rr),bd,k=.007*k,s_=.03*k)
+    K('kepala',(.040,.386,.80),(.034,.374,.90),.022,.013,kk=.02); m=q(.066*g,.366,.842); H.mata.append((m,.0125*k,'kepala')); K('kepala',(.058,.382,.825),(.058,.380,.862),.012,.011,kk=.008); K('kepala',(.030,.352,1.030),(.031,.350,1.040),.010,.008,kk=.008)
+    def ukir(P,N):
+        x,y,z=(P/k).T; ax=np.abs(x); b=bising(P/k,16,2); o=.004*bising(P/k,30,4)+.0016*bising(P/k,75,5); lh=sm(.34,.42,z)*sm(.76,.68,z); o-=.0075*lh*np.abs(np.sin((z-.30*(y-.3)+.010*b)*2*np.pi/.105))**5*sm(.40,.30,y); o-=.0045*np.clip(.5+bising(P/k,6,9),0,1)*sm(.45,.9,np.abs(N[:,0]))*sm(-.30,-.2,z)*sm(.30,.22,z)*np.abs(np.sin((y*1.0+.05*np.sin(z*7)+.016*b)*2*np.pi/.095))**6; o-=.005*gs(z,.24,.06)*np.abs(np.sin((z+.5*y)*2*np.pi/.045))**4*(ax>.08)
+        mu=.325+.10*np.clip(.90-z,0,1)-.010*np.clip((z-.95)/.1,0,1); o-=.0075*gs(y,mu,.0045)*sm(.785,.82,z)*(np.abs(N[:,1])<.95)*(z<1.075); lb=np.exp(-np.sum(((np.c_[ax,y,z]-A(.036*g,.352,1.045))/.0065)**2,1)); return (o-.006*lb)*k
+    H.ukir=ukir
     K(('dada','dp0L',.0,.5),(.09,.27,.30),(.13,.27,.34),.085,.072,kk=.05); K(('dp0L','dp1L',.6,1.),(.13,.27,.34),(.27,.23,.27),.064,.050,kk=.03); K(('dp1L','dp2L',.85,1.1),(.27,.23,.27),(.29,.07,.36),.050,.034,kk=.02); K(('dp2L','dp3L',.5,1.),(.29,.07,.36),(.295,.03,.38),.034,.030,kk=.015); K(('pinggul','bl0L',.0,.5),(.08,.26,-.40),(.12,.26,-.38),.095,.082,kk=.05); K(('bl0L','bl1L',.6,1.),(.12,.26,-.38),(.28,.25,-.28),.078,.056,kk=.03); K(('bl1L','bl2L',.85,1.1),(.28,.25,-.28),(.29,.07,-.40),.056,.036,kk=.02); K(('bl2L','bl3L',.5,1.),(.29,.07,-.40),(.295,.03,-.385),.036,.031,kk=.015)
     for t,z0 in (('dp3L',.38),('bl3L',-.385)):
         for a in (-.45,-.1,.25,.6): e=(.295+.115*np.sin(a),.014,z0+.115*np.cos(a)); m=(.295+.075*np.sin(a),.022,z0+.075*np.cos(a)); K(t,(.295,.028,z0),m,.022,.015,kk=.008); K(t,m,e,.013,.005,0x2a2622,kk=.004)
-    er=(.105,.074,.046,.010)
-    for i in range(3): H.kap((f'ekor{i+1}',f'ekor{i+2}',.4,1.2) if i<2 else 'ekor3',E[i],E[i+1],er[i]*k*g,er[i+1]*k*g,bd,k=.5*er[i+1]*k*g,f=1.25)
-    K('pinggul',(0,.28,-.42),(0,.285,-.52),.115,.10,kk=.07); H.uk={}; return H
+    return H
 def komodo():
-    H=melata('komodo',1.,dict(badan=0x6e6656),1.05); H.cat=lambda P,N,C:terang(P,N,C,0x9a8c70,.0,.5)*(1+.20*bising(P,14,1)+.10*bising(P,60,2))[:,None]; H.tex=('sisik',4.); return H
+    H=melata('komodo',1.,dict(badan=0x5e5646),1.05)
+    def f(P,N,C):
+        x,y,z=P.T; ax=np.abs(x); b=bising(P,9,1); C=C*(1+.26*b+.16*bising(P,34,2)+.12*bising(P,90,6))[:,None]; o=np.clip(sm(.25,.8,bising(P,7,8)),0,1)*.5; C=C+(lin(0x8a7450)-C)*o[:,None]; C=C+(lin(0x7c6a50)-C)*(sm(.66,.86,z)*.45)[:,None]; C=terang(P,N,C,0x94866a,.0,.45); mu=.325+.10*np.clip(.90-z,0,1); C=C*(1-.6*gs(y,mu,.006)*(z>.79))[:,None]; bw=sm(mu,mu-.02,y)*(z>.78); C=C+(lin(0xa8977a)-C)*(bw*.45)[:,None]; lh=sm(.36,.44,z)*sm(.76,.68,z)*np.abs(np.sin((z-.30*(y-.3))*2*np.pi/.105))**5*sm(.40,.30,y); return C*(1-.35*lh)[:,None]
+    H.cat=f; H.tex=('sisik',5.); return H
 def biawak():
     H=melata('biawak',.62,dict(badan=0x4a4a3a),.82)
     def f(P,N,C): b=np.sin(P[:,2]*46+np.abs(P[:,0])*20+bising(P,30,3)); w=np.clip(b*4-2.6,0,1)*(N[:,1]>-.1); C=C+(lin(0xc8b860)-C)*(w*.75)[:,None]; return terang(P,N,C,0xc0b488,.0,.8)*(1+.10*bising(P,60,2))[:,None]
