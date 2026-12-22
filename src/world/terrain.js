@@ -33,7 +33,8 @@ export class Terrain {
       }; m.customProgramCacheKey = () => 'ter' + far; return m; };
     this.uR = { value: 0 }; this.mNear = mk(false); this.mFar = mk(true);
     // jala jauh
-    const S = HALF + 380, n = q.farN, g = this.grid(-S, -S, (S * 2) / n, n, (x, z) => terrainH(x, z)); this.far = new THREE.Mesh(g, this.mFar); this.far.frustumCulled = false; scene.add(this.far);
+    const S = HALF + 380, n = q.farN, g = this.grid(-S, -S, (S * 2) / n, n, (x, z) => terrainH(x, z)); this.far = new THREE.Mesh(g, this.mFar); this.far.frustumCulled = false; this.far.position.y = -0.7; // sedikit lebih rendah supaya jalan jauh tidak tertelan jala kasar
+     scene.add(this.far);
     // laut
     waterN.repeat.set(1, 1); const wm = new THREE.MeshStandardMaterial({ color: 0x1c6f7e, roughness: 0.12, metalness: 0.05, transparent: true, opacity: 0.9, normalMap: waterN, normalScale: new THREE.Vector2(0.5, 0.5) }); const wg = new THREE.PlaneGeometry(9000, 4200, 1, 1).rotateX(-Math.PI / 2); wg.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 420 : 900) / 6; }); this.sea = new THREE.Mesh(wg, wm);
     this.sea.position.set(0, 0.35, SEA_Z - 60 + 2100); scene.add(this.sea);
