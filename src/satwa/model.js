@@ -1,10 +1,11 @@
 // Hewan: muat model bertulang (tools/hewan), hitung gerak jalan / diam / makan-duduk / lari, lalu panggang ke tekstur animasi yang sama dengan warga.
+import { bin } from '../core/unduh.js';
 import * as THREE from 'three';
 import { L as LAPIS } from '../gfx/material.js';
 import { clamp, lerp, smooth } from '../core/util.js';
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = () => new THREE.Quaternion(), E = new THREE.Euler(), PI2 = Math.PI * 2, sin = Math.sin, cos = Math.cos, X1 = V3(1, 0, 0);
 let DATA = null, BUF = null;
-export async function muatHewan() { [DATA, BUF] = await Promise.all([fetch('./model/hewan.json').then((r) => r.json()), fetch('./model/hewan.bin').then((r) => r.arrayBuffer())]); }
+export async function muatHewan() { [DATA, BUF] = await Promise.all([fetch('./model/hewan.json').then((r) => r.json()), bin('./model/hewan.bin')]); }
 // v laju jalan, r laju lari (m/detik); A panjang langkah telapak, h angkat kaki, G ayunan ruas bawah, lipat tekukan saat mengayun; A2,h2 saat lari; c1 = 'rumput' | 'duduk' | 'patuk' | 'rebah'
 export const JENIS = {
   kerbau: { v: 0.85, r: 4.2, A: 0.62, h: 0.10, G: 0.32, lipat: 0.75, A2: 0.95, h2: 0.17, c1: 'rumput', L: 2.5, W: 0.95, H: 1.5, ekor: 0.4 }, sapi: { v: 0.9, r: 5, A: 0.62, h: 0.10, G: 0.34, lipat: 0.8, A2: 1.0, h2: 0.18, c1: 'rumput', L: 2.2, W: 0.75, H: 1.5, ekor: 0.45 },

@@ -1,4 +1,5 @@
 // Manusia berkulit (skinned mesh). Bentuk & tekstur dari tools/karakter (bahan dasar MakeHuman, CC0).
+import { bin } from '../core/unduh.js';
 import * as THREE from 'three';
 import { terang } from '../gfx/material.js';
 import { M4, siapkan } from '../orang/boneka.js';
@@ -10,7 +11,7 @@ const tex = {}, jl = {};
 export const T = {};
 const gambar = (n) => (tex[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); if (SRGB(n)) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; T[n] = t; ok(t); }; i.onerror = () => { delete tex[n]; no(new Error('gagal memuat ' + n)); }; i.src = `./char/${n}.webp`; }));
 export async function muatTubuh(id) {
-  if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), fetch(`./char/${n}.bin`).then((r) => r.arrayBuffer())]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata }); })());
+  if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), bin(`./char/${n}.bin`)]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata }); })());
 }
 // tekstur yang dibutuhkan satu gaya
 export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'rambut_' + rambutDari(s), 'rambut_' + CAP[s.karakter || 'pria']]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); return [...new Set(L)]; }

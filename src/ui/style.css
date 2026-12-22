@@ -202,3 +202,17 @@ svg{width:1.4em;height:1.4em;display:block}
 #petaT{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:14px}
 .ptt{position:absolute;left:10px;right:64px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}.ptt button{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:10px;background:rgba(24,28,31,.86);color:#fff;font-size:16px;font-weight:700}.ptt i{width:10px;height:10px;border-radius:50%}.ptt small{font-size:14px;font-weight:500;color:rgba(255,255,255,.72)}.ptt small:empty{display:none}
 .brp .brt2{display:flex;gap:7px;margin:0}@media(orientation:portrait){.brp .brt2{flex-basis:100%;padding-left:14px}}.brg+.antar{margin-top:14px}
+/* ---- web & komputer ---- */
+#pilihw{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(8,14,11,.62);transition:opacity .25s;overflow:auto}#pilihw.pergi{opacity:0;pointer-events:none}
+#pilihw .rambu{width:min(100%,460px);max-width:none}#pilihw h2{font-size:38px;line-height:.95;font-weight:700}.pilw{display:grid;gap:9px;margin-top:16px}
+.pilw button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;border-radius:13px;background:rgba(0,0,0,.26);min-height:66px}.pilw svg{width:28px;height:28px;flex:none}.pilw b{display:block;font-size:22px;line-height:1.1;font-weight:700}.pilw small{display:block;font-size:17px;line-height:1.2;color:#d9e8df;margin-top:1px}.pilw .utm{background:var(--kuning);color:#20190a}.pilw .utm small{color:#4a3a0c}
+#pilihw .pwc{max-width:none;margin-top:14px;font-size:18px;line-height:1.3}
+@media (max-height:520px){#pilihw{padding:10px}#pilihw .rambu{width:min(100%,780px);padding:14px 20px 16px}#pilihw h2{font-size:32px}.pilw{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.pilw button{flex-direction:column;align-items:flex-start;gap:8px}#pilihw .pwc{margin-top:10px}}
+kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
+.desk #ui{zoom:var(--uz)}.desk #dlg .rambu{max-height:calc(92vh / var(--uz))}.desk #pilihw .rambu{zoom:var(--uz)}
+.desk #hud .setir,.desk #hud .tsetir,.desk #hud #turun,.desk #hud .aksi3,.desk #hud .kecil,.desk #hud #rem,.desk #hud #naik,.desk #hud #lari{display:none!important}
+.desk kbd{display:inline-block;font:inherit;font-weight:700;font-size:.86em;line-height:1.25;background:rgba(0,0,0,.42);border-radius:5px;padding:0 6px;margin-left:8px;color:#fff}.desk .set .tuts kbd{margin:0 4px 0 0}
+.desk .tutsp{position:absolute;left:calc(12px + var(--sl));bottom:calc(12px + var(--sb));display:flex;flex-wrap:wrap;gap:5px 14px;width:min(46%,520px);pointer-events:auto;cursor:pointer;font-size:16px;font-weight:600;line-height:1.3;padding:9px 12px;border-radius:12px;background:var(--gelas)}.desk .tutsp.kcl{width:auto}.desk .tutsp span{display:flex;align-items:center;gap:5px;white-space:nowrap}.desk .tutsp kbd{margin:0}
+.desk .sisi button{position:relative}.desk .pucuk{column-gap:32px}.desk .sisi button::before{content:attr(data-k);position:absolute;right:calc(100% + 5px);top:50%;transform:translateY(-50%);font-size:13px;line-height:1.25;font-weight:700;color:#fff;background:rgba(0,0,0,.5);border-radius:5px;padding:0 5px}.desk .sisi button{overflow:visible}.desk #orderm kbd{background:rgba(0,0,0,.18);color:inherit}
+.desk #hud .gowes{cursor:ns-resize}.desk button:hover:not(:disabled){filter:brightness(1.12)}.desk button:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.desk .jeda,.desk .setg,.desk .kisi{max-width:1180px}
