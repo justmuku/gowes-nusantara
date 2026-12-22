@@ -2,6 +2,7 @@
 import { Mqtt } from './mqtt.js';
 const uji = new URLSearchParams(location.search).get('mq');
 const SERVER = uji ? { A: uji } : { A: 'wss://broker.emqx.io:8084/mqtt', B: 'wss://broker.hivemq.com:8884/mqtt', C: 'wss://test.mosquitto.org:8081/mqtt' };
+export const HURUFSERVER = Object.keys(SERVER);
 const HURUF = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', acak = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) => HURUF[v % HURUF.length]).join('');
 const E = new TextEncoder(), D = new TextDecoder(), hex = (b) => Array.from(new Uint8Array(b), (v) => v.toString(16).padStart(2, '0')).join('');
 export const MAKS = 6, rapikan = (k) => String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, 'Q').replace(/[I1L]/g, 'J').slice(0, 6);
@@ -13,8 +14,8 @@ export class Ruang {
   async kunci(kode) { const b = await crypto.subtle.importKey('raw', E.encode('gowes:' + kode), 'PBKDF2', false, ['deriveBits', 'deriveKey']), s = E.encode('gowes-nusantara-bareng-1'), o = { name: 'PBKDF2', hash: 'SHA-256', iterations: 60000 }; this.k = await crypto.subtle.deriveKey({ ...o, salt: s }, b, { name: 'AES-GCM', length: 128 }, false, ['encrypt', 'decrypt']); this.akar = 'gowesnusantara/' + hex(await crypto.subtle.deriveBits({ ...o, salt: E.encode('topik-1') }, b, 96)); }
   async buka(h) { const c = new Mqtt(SERVER[h], { id: 'gn' + this.id + acak(4), wasiat: this.akar ? [this.akar + '/w/' + this.id, new Uint8Array([1])] : null, pesan: (t, d) => this.terima(t, d), putus: () => this.terputus() }); await c.sambung(); return c; }
   // host: server yang paling dulu menjawab dipakai
-  async buat() {
-    let h; const jwb = Object.keys(SERVER).map(async (k) => { const c = new Mqtt(SERVER[k], { id: 'gnc' + acak(8) }); await c.sambung(8000); c.akhiri(); return k; }); try { h = await Promise.any(jwb); } catch { throw new Error('Tidak bisa menghubungi server. Cek internetmu.'); }
+  async buat(paksa) {
+    let h = paksa; if (!h) { const jwb = Object.keys(SERVER).map(async (k) => { const c = new Mqtt(SERVER[k], { id: 'gnc' + acak(8) }); await c.sambung(8000); c.akhiri(); return k; }); try { h = await Promise.any(jwb); } catch { throw new Error('Tidak bisa menghubungi server. Cek internetmu.'); } }
     this.kode = h + acak(5); this.host = this.id; await this.kunci(this.kode); await this.masuk(h); return this.kode;
   }
   async gabung(kode) {
