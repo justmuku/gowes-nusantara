@@ -132,6 +132,32 @@ public class MainActivity extends Activity {
             });
         }
         /** dipanggil dari menu Keluar (sudah dikonfirmasi di dalam game) */
+        /** simpan foto kamera game (JPEG base64) ke Galeri: Pictures/Gowes Nusantara */
+        @JavascriptInterface public String simpanFoto(final String b64, final String nama) {
+            try {
+                if (b64 == null || b64.length() > 12000000) return "besar";
+                byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                if (d.length < 4 || (d[0] & 0xff) != 0xff || (d[1] & 0xff) != 0xd8) return "bukan";
+                String n = (nama == null ? "Gowes" : nama.replaceAll("[^A-Za-z0-9 _-]", "")).trim() + ".jpg";
+                if (Build.VERSION.SDK_INT >= 29) {
+                    android.content.ContentValues v = new android.content.ContentValues();
+                    v.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, n);
+                    v.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                    v.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Gowes Nusantara");
+                    v.put(android.provider.MediaStore.Images.Media.IS_PENDING, 1);
+                    Uri u = getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                    if (u == null) return "gagal";
+                    try (java.io.OutputStream o = getContentResolver().openOutputStream(u)) { o.write(d); }
+                    v.clear();
+                    v.put(android.provider.MediaStore.Images.Media.IS_PENDING, 0);
+                    getContentResolver().update(u, v, null, null);
+                } else {
+                    java.io.File f = new java.io.File(getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES), n);
+                    try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(d); }
+                }
+                return "ok";
+            } catch (Exception e) { return "gagal"; }
+        }
         @JavascriptInterface public void keluar() { runOnUiThread(() -> finishAndRemoveTask()); }
         @JavascriptInterface public void vibrate(long ms) {
             try {
