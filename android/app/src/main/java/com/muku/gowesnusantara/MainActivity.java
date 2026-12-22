@@ -3,7 +3,9 @@ package com.muku.gowesnusantara;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -21,7 +23,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
 
-/** Pembungkus WebView Gowes Nusantara: layar penuh, potret/lanskap, tombol Back, getar. Sepenuhnya offline. */
+/** Pembungkus WebView Gowes Nusantara: layar penuh, potret/lanskap, tombol Back, getar. Main offline; internet hanya utk mengecek versi baru. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
@@ -117,6 +119,17 @@ public class MainActivity extends Activity {
                     "portrait".equals(mode) ? ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT
                             : "landscape".equals(mode) ? ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE
                             : ActivityInfo.SCREEN_ORIENTATION_FULL_USER));
+        }
+        /** nomor versi APK yang terpasang, mis. "1.3" */
+        @JavascriptInterface public String versi() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+        }
+        /** buka unduhan rilis di browser; hanya alamat rilis game ini yang diterima */
+        @JavascriptInterface public void buka(final String url) {
+            if (url == null || !url.startsWith("https://github.com/justmuku/gowes-nusantara/")) return;
+            runOnUiThread(() -> {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+            });
         }
         @JavascriptInterface public void vibrate(long ms) {
             try {

@@ -1,6 +1,6 @@
 // Manusia berkulit (skinned mesh). Bentuk & tekstur dari tools/karakter (bahan dasar MakeHuman, CC0).
 import * as THREE from 'three';
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), M4 = () => new THREE.Matrix4();
+import { M4, siapkan } from '../orang/boneka.js';
 export let CHR = null; // data karakter pemain
 const tex = {};
 const gambar = (n, srgb) => (tex[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error('gagal memuat ' + n)); i.src = `./char/${n}.webp`; }));
@@ -8,7 +8,7 @@ export const T = {};
 export async function muatKarakter() {
   const [j, b] = await Promise.all([fetch('./char/pemain.json').then((r) => r.json()), fetch('./char/pemain.bin').then((r) => r.arrayBuffer())]);
   await Promise.all(['kepala', 'kulit', 'kaos', 'celana', 'jersey', 'bib', 'sepatu', 'kauskaki', 'mata', 'bulu', 'rambut'].map(async (n) => { T[n] = await gambar(n, true); })); await Promise.all(['kaos_n', 'celana_n', 'jersey_n', 'bib_n'].map(async (n) => { T[n] = await gambar(n, false); }));
-  const geo = {}; for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); CHR = { ...j, geo, R: Object.fromEntries(Object.entries(j.sendi).map(([k, v]) => [k, V(...v)])), ix: Object.fromEntries(j.tulang.map((t, i) => [t, i])) };
+  const geo = {}; for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); CHR = { ...siapkan(j, j.tulang), geo, rata: j.rata };
 }
 export function bacaGeo(buf, m) { // posisi/uv terkuantisasi -> dikembalikan ke meter supaya normal & skinning tetap sederhana
   const g = new THREE.BufferGeometry(), q = new Uint16Array(buf, m.p, m.n * 4), p = new Float32Array(m.n * 3), t = new Uint16Array(buf, m.uv, m.n * 2), uv = new Float32Array(m.n * 2); for (let i = 0; i < m.n; i++) { for (let k = 0; k < 3; k++) p[i * 3 + k] = m.lo[k] + q[i * 4 + k] / 65535 * m.sc[k]; for (let k = 0; k < 2; k++) uv[i * 2 + k] = m.tl[k] + t[i * 2 + k] / 65535 * m.ts[k]; }
@@ -35,7 +35,6 @@ export function bahanKulit(map, warna, rata, o = {}) {
 export function bahanRambut(map, o = {}) { const m = new THREE.MeshStandardMaterial({ map: T[map], roughness: 0.42, metalness: 0, alphaTest: o.at ?? 0.35, side: THREE.DoubleSide }); m.onBeforeCompile = (s) => { pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb*=vAo;').replace('#include <alphatest_fragment>', 'diffuseColor.a=(diffuseColor.a-alphaTest)/max(fwidth(diffuseColor.a),0.0001)+0.5; if(diffuseColor.a<0.5) discard; diffuseColor.a=1.0;'); }; m.customProgramCacheKey = () => 'rambut'; return m; }
 // rangka: tiap tulang = matriks (sekarang x kebalikan istirahat), ditulis langsung
 export class Rangka {
-  constructor(n) { this.n = n; this.m = Array.from({ length: n }, M4); const bones = this.m.map(() => new THREE.Bone()); this.sk = new THREE.Skeleton(bones, bones.map(M4)); this.sk.update = () => { if (this.kotor) { this.m.forEach((x, i) => x.toArray(this.sk.boneMatrices, i * 16)); if (this.sk.boneTexture) this.sk.boneTexture.needsUpdate = true; this.kotor = false; } }; this.kotor = true; }
+  constructor(n, m) { this.n = n; this.m = m || Array.from({ length: n }, M4); const bones = this.m.map(() => new THREE.Bone()); this.sk = new THREE.Skeleton(bones, bones.map(M4)); this.sk.update = () => { if (this.kotor) { this.m.forEach((x, i) => x.toArray(this.sk.boneMatrices, i * 16)); if (this.sk.boneTexture) this.sk.boneTexture.needsUpdate = true; this.kotor = false; } }; this.kotor = true; }
   mesh(geo, mat, nama) { const s = new THREE.SkinnedMesh(geo, mat); s.bindMode = THREE.DetachedBindMode; s.skeleton = this.sk; s.bindMatrix.identity(); s.bindMatrixInverse.identity(); s.frustumCulled = false; s.castShadow = s.receiveShadow = true; s.name = nama; return s; }
 }
-export { V, Q, M4 };

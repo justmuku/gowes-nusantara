@@ -1,0 +1,12 @@
+import sys; from tulis import *; import motor, mobil, besar, kecil
+B=Berkas(); pilih=sys.argv[1:]
+D=dict(bebek=lambda:B.tambah('bebek',motor.bebek(),(9000,2600,500)),matik=lambda:B.tambah('matik',motor.matik(),(9000,2600,500)),ojol=lambda:B.tambah('ojol',motor.matik(True),(9000,2600,500)),sport=lambda:B.tambah('sport',motor.sport(),(9500,2600,500)),
+ mpv=lambda:B.tambah('mpv',mobil.mpv(),(12000,3200,600)),city=lambda:B.tambah('city',mobil.city(),(12000,3200,600)),
+ angkot=lambda:B.tambah('angkot',besar.angkot(),(12000,3200,600)),pickup=lambda:B.tambah('pickup',besar.pickup(),(15000,3600,700)),truk=lambda:B.tambah('truk',besar.truk(),(15000,3800,700)),bus=lambda:B.tambah('bus',besar.bus(),(14000,3400,600)),bajaj=lambda:B.tambah('bajaj',besar.bajaj(),(10000,2800,600)),
+ sayur=lambda:B.tambah('sayur',kecil.sayur(),(25000,5000,900)),galon=lambda:B.tambah('galon',kecil.galon(),(13000,3400,700)),kerupuk=lambda:B.tambah('kerupuk',kecil.kerupuk(),(17000,3800,800)),becak=lambda:B.tambah('becak',kecil.becak(),(11000,3000,600)),gerobak=lambda:B.tambah('gerobak',kecil.gerobak(),(9000,2600,500)),sepeda=lambda:sepeda())
+def sepeda():
+    R=kecil.sepeda_mentah(['ontel','city','road']); g=Rupa(); g.c('wood',0xc89868,.8).kotak((0,.80,-.52),(.24,.022,.44),.004,k=2.); import numpy as np; rg=np.random.default_rng(1); kecil.karung(g,(0,.92,-.50),(.17,.12,.30),rg); kecil.karung(g,(.02,1.12,-.50),(.16,.10,.28),rg,0xd8d0b8)
+    B.mentah('ontel',R['ontel'],(8000,2400,500),tambah=g); B.mentah('citybike',R['city'],(8000,2400,500)); B.mentah('roadbike',R['road'],(8000,2400,500))
+for k,f in D.items():
+    if not pilih or k in pilih: f()
+B.tulis(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/model/kendaraan'))

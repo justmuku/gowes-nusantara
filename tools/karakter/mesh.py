@@ -54,7 +54,7 @@ def ao(parts,occ,ray=48,jarak=.35,eps=.0015,seed=1):
     for o in occ: I.append(o.I+k); k+=len(o.P)
     ix=RayMeshIntersector(trimesh.Trimesh(P,np.concatenate(I),process=False)); r=np.random.default_rng(seed); u=(np.arange(ray)+.5)/ray; ph=np.arange(ray)*2.39996; z=np.sqrt(1-u); d0=np.stack([np.sqrt(u)*np.cos(ph),np.sqrt(u)*np.sin(ph),z],1)
     for p in parts:
-        n=p.N; t=np.cross(n,np.where(np.abs(n[:,[1]])<.9,[[0,1,0]],[[1,0,0]])); t/=np.linalg.norm(t,axis=1,keepdims=True); b=np.cross(n,t); hit=np.zeros(len(n)); o=p.P+n*eps
+        n=p.N; t=np.cross(n,np.where(np.abs(n[:,[1]])<.9,[[0,1,0]],[[1,0,0]])); t/=np.maximum(np.linalg.norm(t,axis=1,keepdims=True),1e-9); b=np.cross(n,t); hit=np.zeros(len(n)); o=p.P+n*eps
         for d in d0:
             D=t*d[0]+b*d[1]+n*d[2]; loc,ir,_=ix.intersects_location(o,D,multiple_hits=False); h=np.linalg.norm(loc-o[ir],axis=1); hit[ir]+=np.clip(1-h/jarak,0,1)
         p.A=np.concatenate([(1-hit/ray)[:,None],p.A[:,1:]],1)

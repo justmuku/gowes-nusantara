@@ -13,6 +13,9 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "manifold-3d": "^4.0.0",
+    "meshoptimizer": "^1.3.0",
+    "three-mesh-bvh": "^0.10.1",
     "vite": "7.3.7"
   }
 }

@@ -1,0 +1,8 @@
+// Bayangan kontak: noda gelap lembut tepat di bawah kendaraan & orang supaya tidak tampak melayang.
+import * as THREE from 'three';
+export class Noda {
+  constructor(scene, max = 64) { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); this.a = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); g.setAttribute('kuat', this.a); const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, vertexShader: 'attribute float kuat; varying vec2 u; varying float k; void main(){ u=uv*2.0-1.0; k=kuat; gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.0); }', fragmentShader: 'varying vec2 u; varying float k; void main(){ vec2 q=abs(u); float d=pow(pow(q.x,2.6)+pow(q.y,2.6),1.0/2.6); float a=(1.0-smoothstep(0.25,1.0,d))*k; if(a<0.01) discard; gl_FragColor=vec4(0.01,0.012,0.02,a); }' }); this.m = new THREE.InstancedMesh(g, m, max); this.m.frustumCulled = false; this.m.renderOrder = 1; this.m.count = 0; this.max = max; scene.add(this.m); this.e = this.m.instanceMatrix.array; }
+  mulai() { this.n = 0; }
+  add(x, y, z, yaw, w, l, k = 0.6, pitch = 0) { if (this.n >= this.max) return; const o = this.n * 16, a = this.e, c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch); a[o] = c * w; a[o + 1] = 0; a[o + 2] = -s * w; a[o + 3] = 0; a[o + 4] = s * sp; a[o + 5] = cp; a[o + 6] = c * sp; a[o + 7] = 0; a[o + 8] = s * cp * l; a[o + 9] = -sp * l; a[o + 10] = c * cp * l; a[o + 11] = 0; a[o + 12] = x; a[o + 13] = y + 0.012; a[o + 14] = z; a[o + 15] = 1; this.a.array[this.n++] = k; }
+  selesai() { this.m.count = this.n; this.m.instanceMatrix.needsUpdate = true; this.a.needsUpdate = true; }
+}
