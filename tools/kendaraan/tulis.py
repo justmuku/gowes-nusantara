@@ -14,7 +14,7 @@ def rakit(R,tanah=True): # Rupa -> Part gabungan; A = ao, rgb, lapis, tint, kasa
         n=len(p.P); a=p.A[:,0] if pk else np.ones(n)
         if m>1.5: a=np.ones(n)
         p.A=np.c_[a,np.tile(lin(col),(n,1)),np.full(n,LY.index(tex)),np.full(n,tint),np.full(n,r),np.full(n,m)]; kunci.append(np.full(n,1. if (tex=='white' and col==0x0b0b0c) else 0.)); p.W=np.tile(np.array(sw,float),(n,1)); out.append(p)
-    q=gabung(*out); q.A=np.c_[q.A,np.concatenate(kunci)]; return q
+    q=gabung(*out); q.A=np.c_[q.A,np.concatenate(kunci)]; hr=np.concatenate([np.full(len(p.I),hasattr(p,'huruf')) for p in out]); q.hr=hr if hr.any() else None; return q
 class Berkas:
     def __init__(s): s.b=bytearray(); s.m={}; s.t=[]
     def tambah(s,nama,R,target,**o): # target: daftar jumlah segitiga LOD setelah LOD0
@@ -27,10 +27,16 @@ class Berkas:
         while len(s.b)%4: s.b.append(0)
         k=len(s.b); s.b.extend(x.tobytes()); return k
     def tulis(s,path):
-        tg=[]
+        tg=[]; from copy import copy
         for n,p,t,o in s.t:
-            q=np.c_[p.N,p.A[:,1:4]*1.0,p.A[:,4:5]*3,p.A[:,5:6]*2,p.A[:,7:8]*.8,p.A[:,0:1]*.5,(p.W[:,3:4]>0)*4.,p.W[:,1:2]*2]; p.K=(p.A[:,8]>.5); tg.append((p,q,[.45]*3+[.8]*3+[1,1,.6,.35,2,1],list(t),-.06 if 'spd' in o else .06))
-        for (n,p,t,o),L in zip(s.t,sederhana(tg,'kasar')):
+            hr=getattr(p,'hr',None)
+            q=np.c_[p.N,p.A[:,1:4]*1.0,p.A[:,4:5]*3,p.A[:,5:6]*2,p.A[:,7:8]*.8,p.A[:,0:1]*.5,(p.W[:,3:4]>0)*4.,p.W[:,1:2]*2]; p.K=(p.A[:,8]>.5); bb=[.45]*3+[.8]*3+[1,1,.6,.35,2,1]; tl=-.06 if 'spd' in o else .06
+            if hr is None: tg.append((p,q,bb,list(t),tl))
+            else: p1=copy(p); p1.I=p.I[~hr]; tg+=[(p1,q,bb,[t[0]],tl),(p,q,bb,list(t[1:]),tl)] # tulisan tidak ikut disederhanakan di LOD terdekat
+        H=iter(sederhana(tg,'kasar'))
+        for n,p,t,o in s.t:
+            L=next(H); hr=getattr(p,'hr',None)
+            if hr is not None: L=[np.concatenate([np.asarray(L[0]).reshape(-1,3),p.I[hr]])]+list(next(H))
             M=s.m[n]={**o,'l':[]}
             uw,iw=np.unique(np.round(p.W,4),axis=0,return_inverse=True); iw=iw.reshape(-1); M['sw']=uw.round(4).tolist()
             for I in L:

@@ -10,8 +10,8 @@ import { uberDalam } from '../gfx/material.js';
 import { Noda } from '../gfx/noda.js';
 import { nodes, pointAt, region, nearestRoad } from '../world/map.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
-const CAR = ['#e8e8e6', '#1c1e22', '#8f969c', '#9c1f1c', '#23406e', '#c9b89a', '#5a6066', '#f2f2f0'].map(rgb), ANG = ['#1f6fc0', '#2f9a48', '#d83a2a', '#e88a1c'].map(rgb), MTR = ['#c22a22', '#1d1f24', '#2558a8', '#e6e6e4', '#2a8a5a', '#d0a020'].map(rgb), TRK = ['#d8b020', '#2f8a58', '#b83028', '#2a6ab0'].map(rgb), JRS = ['#e0402c', '#f0c020', '#2a80c8', '#30a060', '#f0f0f0', '#e06aa0', '#7a50b0', '#18c0c0'].map(rgb);
-const tintOf = (t, r) => { const L = t === 'angkot' ? ANG : t === 'truk' || t === 'pickup' ? TRK : t === 'bus' ? [[0.9, 0.9, 0.88], [0.75, 0.8, 0.86]] : t === 'becak' ? ANG : V[t].L < 2.3 ? (t === 'goweser' ? JRS : MTR) : CAR; return L[Math.floor(r * L.length)]; };
+const CAR = ['#e8e8e6', '#1c1e22', '#8f969c', '#9c1f1c', '#23406e', '#c9b89a', '#5a6066', '#f2f2f0'].map(rgb), ANG = ['#1f6fc0', '#2f9a48', '#d83a2a', '#e88a1c'].map(rgb), MTR = ['#c22a22', '#1d1f24', '#2558a8', '#e6e6e4', '#2a8a5a', '#d0a020'].map(rgb), TRK = ['#d8b020', '#2f8a58', '#b83028', '#2a6ab0'].map(rgb), GRB = ['#1f64b4', '#2a78bc', '#b82a22', '#f0ede2'].map(rgb), GRM = ['#1c7a46', '#2c8a50', '#c8881c', '#f0ede2'].map(rgb), JRS = ['#e0402c', '#f0c020', '#2a80c8', '#30a060', '#f0f0f0', '#e06aa0', '#7a50b0', '#18c0c0'].map(rgb);
+const tintOf = (t, r) => { const L = t === 'angkot' ? ANG : t === 'truk' || t === 'pickup' ? TRK : t === 'bus' ? [[0.9, 0.9, 0.88], [0.75, 0.8, 0.86]] : t === 'becak' ? ANG : t === 'gerobak' ? GRB : t === 'mieayam' ? GRM : V[t].L < 2.3 ? (t === 'goweser' ? JRS : MTR) : CAR; return L[Math.floor(r * L.length)]; };
 // a percepatan, b rem nyaman, lat percepatan menyamping saat menikung, s0 jarak henti, T jeda detik, r jarak mulai belok, g goyang bodi
 const WATAK = { motor: { a: 2.4, b: 3, lat: 3.4, s0: 1.1, T: 0.8, r: 1.6, g: 0 }, mobil: { a: 1.7, b: 2.5, lat: 2.3, s0: 1.7, T: 1.25, r: 3.4, g: 0.0125 }, besar: { a: 0.8, b: 1.8, lat: 1.25, s0: 2.3, T: 1.7, r: 5.8, g: 0.021 }, kayuh: { a: 0.7, b: 2, lat: 2, s0: 1, T: 1, r: 1.6, g: 0 } };
 const watak = (m) => (m.big ? WATAK.besar : m.eng ? (m.motor ? WATAK.motor : WATAK.mobil) : WATAK.kayuh);
@@ -30,7 +30,7 @@ export class Traffic {
   luarPandang(v, D) { const c = this.kam; if (!c) return true; const dx = v.x - c.position.x, dz = v.z - c.position.z, d = Math.hypot(dx, dz), e = c.matrixWorld.elements, f = -(dx * e[8] + dz * e[10]) / (Math.hypot(e[8], e[10]) || 1); return d > D || (f < d * 0.35 && d > 28); }
   get peds() { return this.pj.list; }
   clear() { this.kb.bersih(); this.list.length = 0; this.pj.list.length = 0; }
-  ok(t, e) { const v = V[t], id = e.t.id; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && t !== 'gerobak'; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
+  ok(t, e) { const v = V[t], id = e.t.id; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && !v.dorong; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
   lane(e, v) { const big = !V[v.t].motor; if (e.t.lanes === 2) return v.fast ? 1.9 : big ? 5.1 : 5.7; return big ? Math.max(e.t.hw * 0.47, 1.3) : Math.min(e.t.hw - 0.9, e.t.hw * 0.62); }
   vmax(v) { return Math.max(1.1, v.e.t.speed * V[v.t].sp * v.k * (this.malam ? 1.05 : 1) * (1 - 0.2 * (this.hujan || 0))); }
 
@@ -109,7 +109,10 @@ export class Traffic {
     if (lead?.player && lg < 12 && v.v < v0 * 0.7) { v.block += dt; if (v.block > 1.8) { v.block = -3 - R() * 4; this.ev.push(['klakson', v]); } } else if (v.block > 0) v.block -= dt;
     if (pikir && !v.turn) { this.lajur(v, m, w, S, lead, lg, onc, v0, sisa); this.samping(v, m, S); }
     // angkot & bus menepi menjemput penumpang
-    if (m.stop && !v.turn) { if (v.stop > 0) { const tj = v.off - (v.e.t.hw - m.W / 2 - 0.25); v.want = Math.min(0, tj); v.slip = 1; if (Math.abs(v.sh - v.want) < 0.45 || v.stop < 3) { v.stop -= dt; v.diam = Math.max(v.diam || 0, 0.12); } if (v.stop <= 0) v.slip = 0.3; } else if (R() < dt * 0.02 && sisa > 45 && v.s > 25 && v.s < v.e.len - 25) v.stop = 3.5 + R() * 4; }
+    if (m.stop && !v.turn) { if (v.stop > 0) { const tj = v.off - (v.e.t.hw - m.W / 2 - 0.25); v.want = Math.min(0, tj); v.slip = 1; if (Math.abs(v.sh - v.want) < 0.45 || v.stop < 3) { v.stop -= dt; v.diam = Math.max(v.diam || 0, 0.12); } if (v.stop <= 0) v.slip = 0.3; } else if (R() < dt * (m.dagang ? 0.035 : 0.02) && sisa > 45 && v.s > 25 && v.s < v.e.len - 25) { v.stop = m.dagang ? 16 + R() * 16 : 3.5 + R() * 4; v.beli = 0; } }
+    if (m.dagang) { // gerobak: menunggu, melayani, lalu jalan lagi
+      const henti = v.v < 0.1, kl = henti && v.stop > 0 ? 1 : 0; if (kl && !v.beli) { v.beli = 1; this.pj.pembeli(v); } v.cl ??= 0; if (henti && kl !== v.cl) { v.cw = damp(v.cw || 0, 0, 9, dt); if (v.cw < 0.06) v.cl = kl; } else v.cw = damp(v.cw || 0, henti ? 1 : 0, 5, dt);
+    }
     // geser menyamping halus, sebanding laju
     { const lim = Math.min(1.5, (v.v < 4 ? 0.62 : 0.3) * v.v + 0.01), t = clamp((v.want - v.sh) * 1.25, -lim, lim); v.shv = damp(v.shv, t, 3.2, dt); if (!v.turn) v.sh += v.shv * dt; if (dorong) { if (!v.turn) { v.sh += clamp(dorong * 2, -0.9, 0.9) * dt; } } }
     const d = v.v * dt; v.ph += d; v.brk = v.a < -0.7 || v.v < 0.2; const y0 = v.yaw;
@@ -151,7 +154,7 @@ export class Traffic {
   taruh(t, op, x, y, z, yaw, s, tint, ph, pitch, roll, bl = 0) { const b = this.B[t], c = this.C, d = Math.hypot(x - c.x, z - c.z); b[op % b.length][this.lod(d)].add(x, y, z, yaw, s, tint, ph, pitch, roll, s, bl); if (d < 70) { const v = V[t], two = v.L < 2.3 && !v.ped && !v.dorong; this.nd.add(x, y, z, yaw, v.ped ? 0.62 : two ? Math.min(v.W, 0.95) * 0.9 : v.W * 1.12, v.ped ? 0.62 : v.L * 1.06, (v.ped ? 0.5 : two ? 0.55 : 0.82) * Math.min(1, (70 - d) / 25), pitch); } }
   draw(cam, extra) {
     this.C = cam.position; this.nd.mulai(); if (this.pl && !this.pl.crash) this.nd.add(this.pl.x, Math.min(this.pl.y, this.pl.gy ?? this.pl.y), this.pl.z, this.pl.yaw, 0.6, this.pl.kaki ? 0.6 : 1.75, 0.55 * Math.max(0, 1 - (this.pl.y - (this.pl.gy ?? this.pl.y)) * 2)); if (this.pl?.parkir) { const k = this.pl.parkir; this.nd.add(k.x, k.y, k.z, k.yaw, 0.5, 1.75, 0.5); } for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.begin(); this.glow.length = 0;
-    for (const v of this.list) { const m = V[v.t]; if (!v.korban) this.taruh(v.t, v.op || 0, v.x, v.y, v.z, v.yaw, 1, v.tint, v.ph, -Math.atan(v.gr || 0) + (v.pt || 0), (v.oleng || 0) + (v.rl || 0), v.st || 0); if (m.eng && v.d < 260 && !v.korban) this.glow.push(v); }
+    for (const v of this.list) { const m = V[v.t]; if (!v.korban) this.taruh(v.t, v.op || 0, v.x, v.y, v.z, v.yaw, 1, v.tint, v.ph, -Math.atan(v.gr || 0) + (v.pt || 0), (v.oleng || 0) + (v.rl || 0), m.dagang ? (v.cl || 0) + Math.min(0.97, v.cw || 0) : v.st || 0); if (m.eng && v.d < 260 && !v.korban) this.glow.push(v); }
     for (const p of this.pj.list) if (!p.korban) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, p.t[0] === 'o' ? 0.96 + (p.tw || 0) * 0.08 : 1, p.tint, p.ph, 0, p.oleng || 0, (p.cl || 0) + Math.min(0.97, p.cw || 0)); for (const r of extra) if (!r.korban) this.taruh('goweser', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, -Math.atan(r.gr || 0), r.lean || 0); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.end(); this.nd.selesai();
   }
 }

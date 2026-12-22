@@ -65,17 +65,88 @@ def becak():
     nx,nz=15,11; X,Zz=np.meshgrid(np.linspace(-.52,.52,nx),np.linspace(.12,1.08,nz)); u=np.abs(X/.52); Y=1.84-.17*u**3.2-.10*((Zz-.55)/.55)**2*np.sign(Zz-.55)*.6-.02*np.cos(Zz*18); s.c('terpal',0xffffff,.75).add(np.c_[X.ravel(),Y.ravel(),Zz.ravel()],grid(nx,nz),70,keluar=A(0,1.,.5),k=1.4); s.c('terpal',0xe0e0ff,.8).lembar([(1.80,.125,.46,-.0,0),(1.45,.13,.47,.0,0),(1.05,.15,.45,.0,0)],.004,11,8)
     # rangka belakang + sadel + setang dorong
     RG().pipa([(0,.52,.20),(0,.46,-.10),(0,.42,-.26)],.022,10,12).pipa([(0,.42,-.26),(0,.94,-.50)],.020,10,2).pipa([(0,.80,.16),(0,.66,-.12),(0,.62,-.36)],.018,8,12).cermin(lambda q:s.pipa([(q*.03,.42,-.26),(q*.055,r,-.86)],.013,8,2).pipa([(q*.02,.80,-.44),(q*.055,r,-.86)],.011,8,2)); s.c('white',0x2a2018,.5).selongsong([(.965,-.66,.10,.025,.035,2.8),(.970,-.58,.105,.03,.04,2.8),(.960,-.46,.05,.022,.03,2.6),(.950,-.36,.025,.016,.02,2.4)],20,22); s.c('white',0xb8bcc0,.25,.9).pipa([(-.42,1.06,-.06),(-.40,1.06,.10),(-.20,1.05,.165),(.20,1.05,.165),(.40,1.06,.10),(.42,1.06,-.06)],.013,8,26); s.cermin(lambda q:s.c('ban',0x2a2a2c,.95).cyl((q*.418,1.06,.02),(q*.422,1.06,-.10),.0165,.0165,10,.003)); s.c('white',KRM,.2,.9).putar(.42,-.26); s.sw=(.42,-.26,1.26,2); s.lathe((-.045,.42,-.26),(-.039,.42,-.26),[(0,.06),(0,.088),(1,.088),(1,.06)],28,tutup=False); [s.pipa([(-.042,.42,-.26),(-.042,.42+np.cos(a)*.075,-.26+np.sin(a)*.075)],.006,5,2) for a in np.arange(5)*1.2566]; s.cermin(lambda q:s.pipa([(q*.05,.42,-.26),(q*.065,.42-q*.165,-.26)],.009,6,2)); s.diam(); return s
-def gerobak():
-    s=Rupa(); r=.30; M=lambda c=0x2a78bc,ro=.42:s.c('white',c,ro)
-    for q in (1,-1): x=q*.44; s.ban(x,.05,r,.045,r-.035,seg=34); s.putar(r,.05).c('white',0xb0b4b8,.35,.85).lathe((x-.016,r,.05),(x+.016,r,.05),[(0,r-.036),(0,r-.055),(1,r-.055),(1,r-.036)],34,tutup=False); [s.pipa([(x,r,.05),(x,r+np.cos(i/12*6.2832)*(r-.05),.05+np.sin(i/12*6.2832)*(r-.05))],.003,4,2,tutup=False) for i in range(12)]; s.diam()
-    s.c('white',0x8a8e92,.4,.7).cyl((-.47,r,.05),(.47,r,.05),.012,seg=8); M().kotak((0,.86,0),(.74,.58,1.20),.012); M(0xf2efe6).kotak((0,.90,0),(.752,.34,.96),.006); s.c('white',0xc8281c,.4).kotak((0,1.10,0),(.76,.035,1.22),.006).kotak((0,.60,0),(.76,.035,1.22),.006); s.c('papan1',0xffffff,.5); s.bidang((.379,.76,.46),(.379,.76,-.46),(.379,1.04,-.46),(.379,1.04,.46),uv=(0,.75,1,.875)); s.bidang((-.379,.76,-.46),(-.379,.76,.46),(-.379,1.04,.46),(-.379,1.04,-.46),uv=(0,.75,1,.875))
-    s.c('wood',0xc89868,.7).kotak((0,1.165,0),(.80,.030,1.28),.006,k=2.)
-    for x in (-.36,.36):
-        for z in (.58,.06,-.58): M().kotak((x,1.46,z),(.034,.58,.034),.004)
-    s.c('white',0xc4d4d8,.04,.25); [s.kotak((x,1.44,.32),(.004,.46,.48),.001) for x in (-.36,.36)]; s.kotak((0,1.44,.585),(.68,.46,.004),.001); s.c('wood',0xc89868,.7).kotak((0,1.42,.32),(.68,.014,.46),.003,k=2.)
-    g=np.random.default_rng(2); s.c('white',0xb8a898,.5); [s.bola((g.uniform(-.26,.26),1.205+.022*(i%2),.16+g.uniform(0,.34)),.024,8,6) for i in range(26)]; s.c('white',0xf0d890,.6); [s.bola((-.24+i*.12,1.46,.32+g.uniform(-.12,.12)),(.05,.028,.06),9,6) for i in range(5)]
-    s.c('white',0xc4c8cc,.18,.95).lathe((0,1.18,-.30),(0,1.44,-.30),[(0,.17),(.04,.19),(.92,.19),(.96,.20),(1,.20),(1,.18)],28).lathe((0,1.44,-.30),(0,1.51,-.30),[(0,.195),(.3,.18),(.7,.10),(.8,.03),(1,.03),(1,.0001)],28); s.c('white',0xf4f2ea,.3); [s.lathe((-.28,1.18+i*.026,-.02),(-.28,1.22+i*.026,-.02),[(0,.035),(1,.075),(1,.07)],14) for i in range(5)]; s.c('white',0xc82818,.25).lathe((.28,1.18,-.05),(.28,1.36,-.05),[(0,.032),(.7,.032),(.85,.014),(1,.010)],10).lathe((.20,1.18,.02),(.20,1.36,.02),[(0,.032),(.7,.032),(.85,.014),(1,.010)],10)
-    M().selongsong([(1.78,-.76,.44,.02,.02,6),(1.80,-.70,.47,.022,.02,6),(1.84,0,.47,.05,.02,6),(1.80,.70,.47,.022,.02,6),(1.78,.76,.44,.02,.02,6)],26,24,miring=0.); s.c('white',0xf0c828,.4); [s.kotak((q*.47,1.755,-.66+i*.12),(.008,.07,.06),.002) for q in (1,-1) for i in range(12)]; s.c('white',0x8a8e92,.4,.7).pipa([(-.30,1.02,-.60),(-.30,1.06,-.88),(.30,1.06,-.88),(.30,1.02,-.60)],.014,8,22); M().kotak((-.30,.35,-.5),(.04,.60,.04),.004).kotak((.30,.35,-.5),(.04,.60,.04),.004); return s
+def dbl(s,e=.0015): # lembar tipis: tambah sisi belakang
+    s.L.append([s.L[-1][0].cp(),*s.L[-1][1:]]); p=s.L[-1][0]; p.I=p.I[:,::-1]; p.N=-p.N; p.P=p.P+p.N*e
+def mangkuk(s,c,r=.072,n=1,col=0xf6f4ee): # tumpukan mangkuk bergaris
+    for i in range(n): b=A(*c)+A(0,i*.021,0); s.c('white',col,.22).lathe(b,b+A(0,.052,0),[(0,r*.46),(.12,r*.50),(.55,r*.86),(1,r),(1,r*.955),(.55,r*.80),(.18,r*.40),(.18,.0001)],16,28,tutup=False); s.c('white',0x2a6a3a,.3).lathe(b+A(0,.041,0),b+A(0,.046,0),[(0,r*.966),(1,r*.990)],16,tutup=False)
+def botol(s,c,h,r,col,tutup=0xf4f4f0,label=None): c=A(*c); s.c('white',col,.16).lathe(c,c+A(0,h,0),[(0,r*.8),(.02,r),(.56,r),(.68,r*.86),(.80,r*.42),(.88,r*.38),(1,r*.38)],12); s.c('white',tutup,.4).lathe(c+A(0,h*.95,0),c+A(0,h*1.16,0),[(0,r*.46),(.45,r*.46),(.6,r*.2),(1,r*.12)],10); (s.c('white',label,.5).lathe(c+A(0,h*.18,0),c+A(0,h*.48,0),[(0,r*1.015),(1,r*1.015)],12,tutup=False) if label else None)
+def bangku(s,c,col,R): # bangku plastik kecil, tumpuk
+    c=A(*c); Q=lambda p:c+R@A(*p); s.c('white',col,.38).kotak(Q((0,.0,0)),(.235,.016,.235),.007,R=R)
+    for x in (-1,1):
+        for z in (-1,1): s.pipa([Q((x*.098,-.005,z*.098)),Q((x*.120,-.215,z*.120))],[.017,.013],6,2)
+    for q in (0,1):
+        for d in (-1,1): a=(d*.109,-.10,-.109),(d*.109,-.10,.109); a=[(p[2],p[1],p[0]) if q else p for p in a]; s.pipa([Q(a[0]),Q(a[1])],.007,5,2)
+def gerobak(mie=False): # gerobak bakso / mie ayam: rangka alumunium, lemari kaca bertulisan, panci di belakang, tabung gas, meja lipat
+    s=Rupa(); r=.325; g=np.random.default_rng(5 if mie else 2); W=.36; AL=lambda ro=.34:s.c('white',0xc6cacd,ro,.82); CT=lambda ro=.42:s.c('white',0xffffff,ro,0.,1); PT=lambda:s.c('white',0xf4f1e8,.45); MR=0xc81e18; HJ=0x146a38
+    ZR=.08
+    for q in (1,-1):
+        x=q*.445; s.ban(x,ZR,r,.042,r-.034,seg=38); s.putar(r,ZR).c('white',0xb4b8bc,.3,.88).lathe((x-.015,r,ZR),(x+.015,r,ZR),[(0,r-.035),(0,r-.054),(.5,r-.050),(1,r-.054),(1,r-.035)],38,tutup=False).lathe((x-.045,r,ZR),(x+.045,r,ZR),[(0,.012),(.06,.028),(.22,.028),(.28,.016),(.72,.016),(.78,.028),(.94,.028),(1,.012)],14)
+        for i in range(18): a=i/18*6.2832; e=a+(.5 if i%4<2 else -.5); s.pipa([(x+(.030 if i%2 else -.030),r+np.cos(e)*.026,ZR+np.sin(e)*.026),(x,r+np.cos(a)*(r-.05),ZR+np.sin(a)*(r-.05))],.0017,4,2,tutup=False)
+        s.diam(); s.c('white',0x303236,.5,.6); [s.pipa([(q*.33,.455,ZR+b*.23),(q*.36,.372,ZR+b*.10),(q*.36,.355,ZR)],.007+.002*k,6,8,gepeng=2.6) for b in (-1,1) for k in (0,)]; s.kotak((q*.36,.345,ZR),(.05,.045,.06),.006)
+    s.c('white',0x55585c,.45,.7).cyl((-.47,r,ZR),(.47,r,ZR),.011,seg=10)
+    # badan bawah: depan tertutup panel, belakang terbuka untuk tabung gas
+    s.c('white',0x3c3e42,.55,.6); [s.kotak((q*.34,.445,0),(.034,.034,1.22),.004) for q in (1,-1)]; [s.kotak((0,.445,z),(.70,.030,.034),.004) for z in (-.59,-.1,.59)]; s.c('wood',0x9a7a54,.8).kotak((0,.470,0),(.70,.016,1.20),.003,k=2.)
+    CT(); [s.kotak((q*.348,.725,.262),(.014,.50,.674),.003) for q in (1,-1)]; s.kotak((0,.725,.602),(.70,.50,.014),.003).kotak((0,.725,-.078),(.70,.50,.012),.003)
+    AL(); [s.kotak((q*.356,.725,z),(.022,.53,.022),.003) for q in (1,-1) for z in (.604,-.080,-.604)]; [s.kotak((q*.358,y,0),(.016,.030,1.22),.003) for q in (1,-1) for y in (.488,.962)]; [s.kotak((0,y,z),(.72,.030,.016),.003) for y in (.488,.962) for z in (.608,-.608)]
+    for q in (1,-1): # panel bertulis
+        PT().kotak((q*.3565,.728,.262),(.004,.33,.56),.001); s.c('white',MR,.4); [s.kotak((q*.3592,.728+a*.155,.262),(.002,.006,.55),.0005) for a in (1,-1)]; [s.kotak((q*.3592,.728,.262+a*.272),(.002,.316,.006),.0005) for a in (1,-1)]
+        u=(0,0,-q); s.c('white',HJ if mie else MR,.4).huruf('MIE AYAM' if mie else 'BAKSO',(q*.3592,.782,.262),u,(0,1,0),.118,lebar=.50,dua=False); s.c('white',0x1c2a5a if not mie else MR,.4).huruf('PAKDE GIMAN' if mie else 'URAT · TELUR · HALUS',(q*.3592,.652,.262),u,(0,1,0),.050,lebar=.48,dua=False)
+    PT().kotak((0,.728,.6105),(.56,.33,.004),.001); s.c('white',HJ if mie else MR,.4).huruf('MIE AYAM' if mie else 'BAKSO',(0,.782,.6137),(1,0,0),(0,1,0),.118,lebar=.50,dua=False); s.c('white',0x1c2a5a if not mie else MR,.4).huruf('PANGSIT · CEKER' if mie else 'PAK KUMIS',(0,.652,.6137),(1,0,0),(0,1,0),.050,lebar=.48,dua=False)
+    # tabung gas 3 kg + ember di rongga belakang
+    s.c('white',0x4aa83a,.36,.08).lathe((.10,.48,-.36),(.10,.735,-.36),[(0,.098),(.03,.118),(.12,.134),(.5,.139),(.88,.130),(.97,.102),(1,.055)],24); [s.pipa([(.10+.085*np.cos(a-.75),.725,-.36+.085*np.sin(a-.75)),(.10+.092*np.cos(a-.75),.815,-.36+.092*np.sin(a-.75)),(.10+.092*np.cos(a),.830,-.36+.092*np.sin(a)),(.10+.092*np.cos(a+.75),.815,-.36+.092*np.sin(a+.75)),(.10+.085*np.cos(a+.75),.725,-.36+.085*np.sin(a+.75))],.0075,6,16) for a in (0,np.pi)]; s.c('white',0xb89a4a,.35,.8).cyl((.10,.735,-.36),(.10,.785,-.36),.017,.013,10,.003); s.c('white',0x1a1a1c,.5).cyl((.10,.785,-.36),(.10,.822,-.36),.030,.026,12,.004); s.c('white',0xe08a20,.5).pipa([(.10,.80,-.36),(.02,.83,-.30),(-.04,.90,-.28),(-.02,.97,-.30)],.008,6,18)
+    s.c('white',0x2a66b8,.4).lathe((-.20,.48,-.36),(-.20,.71,-.36),[(0,.085),(.9,.118),(.92,.126),(1,.126),(1,.114),(.9,.110),(.55,.099),(.55,.0001)],20); s.c('white',0x8ab0c0,.1).lathe((-.20,.605,-.36),(-.20,.607,-.36),[(0,.098),(1,.098),(1,.0001)],16)
+    # meja alumunium
+    AL(.30).kotak((0,.990,0),(.775,.026,1.285),.005); [s.kotak((q*.384,1.006,0),(.008,.016,1.285),.002) for q in (1,-1)]
+    # lemari kaca
+    AL(); [s.kotak((q*.352,1.40,z),(.020,.80,.020),.003) for q in (1,-1) for z in (.604,-.604)]; [s.kotak((q*.352,1.292,.02),(.018,.58,.018),.003) for q in (1,-1)]; [s.kotak((q*.352,y,.312),(.018,.018,.57),.003) for q in (1,-1) for y in (1.012,1.292,1.574)]; [s.kotak((0,y,z),(.69,.018,.018),.003) for y in (1.012,1.574) for z in (.604,.02)]; s.kotak((0,1.292,.604),(.69,.018,.018),.003)
+    s.c('wood',0xc89c68,.65).kotak((0,1.285,.312),(.68,.012,.56),.002,k=2.); s.c('white',0xf4f6f6,.4).kotak((0,1.006,.312),(.68,.006,.56),.001); AL(.4).kotak((0,1.580,.312),(.71,.008,.60),.002)
+    for q in (1,-1): # tulisan cat di kaca samping, garis kilau kaca
+        u=(0,0,-q); s.c('white',MR,.3).huruf('MIE AYAM' if mie else 'BAKSO',(q*.360,1.440,.312),u,(0,1,0),.120,lebar=.50); s.c('white',HJ,.3).huruf('PANGSIT' if mie else 'MIE · BIHUN',(q*.360,1.155,.312),u,(0,1,0),.066,lebar=.46)
+    s.c('white',MR,.3).huruf('MIE AYAM' if mie else 'BAKSO',(0,1.440,.612),(1,0,0),(0,1,0),.120,lebar=.58)
+    if mie: # gulungan mi mentah, sawi, pangsit
+        for i in range(5):
+            for j in range(3):
+                c=A(-.25+i*.125,1.325+.0,.14+j*.155)+A(*g.uniform(-.008,.008,3))*[1,0,1]; s.c('white',[0xf0cc5a,0xecc450,0xf4d468][g.integers(3)],.55).bola(c,(.052,.032,.058),10,7)
+                for k in range(4): a=g.uniform(0,6.28); s.pipa([c+A(np.cos(a+t)*.046*(1-.12*k),.012+.007*k,np.sin(a+t)*.050*(1-.12*k)) for t in np.linspace(0,4.2,7)],.0055,5,14,tutup=False)
+        for i in range(6):
+            c=A(-.25+i*.10,1.02,.47+g.uniform(-.02,.02)); s.c('white',0xe8efd8,.5); [s.pipa([c+A(g.uniform(-.018,.018),.0,-.06),c+A(g.uniform(-.02,.02),.016,.02)],[.007,.010],5,2) for _ in range(3)]; s.c('sayur',0x8fd05a,.7).bola(c+A(0,.030,.055),(.040,.030,.055),8,6)
+        s.c('white',0xe8b868,.55); [s.add(c0+A([-.05,0,-.03],[.05,0,-.04],[.04,.012,.05],[-.04,.018,.045],[0,.030,0])@ry(g.uniform(0,6)).T,[[0,1,4],[1,2,4],[2,3,4],[3,0,4],[1,0,4],[2,1,4],[3,2,4],[0,3,4]],20,keluar=False) for c0 in [A(g.uniform(-.26,-.04),1.018+.012*(i%4),.12+g.uniform(0,.20)) for i in range(20)]]; mangkuk(s,(.14,1.012,.16),.070,7); mangkuk(s,(.27,1.012,.27),.070,5)
+    else: # bakso di nampan, tahu, mi kuning, bihun
+        AL(.25); [s.kotak((x,1.018,.30),(.30,.012,.44),.004) for x in (-.165,.165)]
+        for q,x0 in ((0,-.165),(1,.165)):
+            for l in range(3):
+                nx,nz=6-l,8-l
+                for i in range(nx):
+                    for j in range(nz):
+                        if q and l>1: continue
+                        c=(x0+(i-(nx-1)/2)*.044+g.uniform(-.003,.003),1.044+l*.034,.30+(j-(nz-1)/2)*.050+g.uniform(-.003,.003))
+                        if q and (i+j)%3==0 and l: s.c('white',0xdcb070,.6).kotak(c,(.044,.040,.044),.006,R=ry(g.uniform(0,1)))
+                        else: s.c('white',[0xa89484,0xb09c8c,0x9c8878][g.integers(3)],.42).bola(c,.0235,8,6)
+        for i in range(3): c=A(-.24+i*.12,1.33,.22); s.c('white',0xf2cf4e,.5).bola(c,(.055,.036,.075),10,7); [s.pipa([c+A(np.cos(a)*.05,.02,np.sin(a)*.06),c+A(np.cos(a+1.6)*.03,.040,np.sin(a+1.6)*.05),c+A(np.cos(a+3.)*.05,.018,np.sin(a+3.)*.066)],.005,5,8,tutup=False) for a in np.arange(6)*1.047]
+        for i in range(2): c=A(-.18+i*.15,1.33,.42); s.c('white',0xf4f2ec,.5).bola(c,(.060,.034,.070),10,7)
+        s.c('sayur',0x8fd05a,.7); [s.bola((.10+.05*(i%3),1.315+.02*(i//3),.44),(.036,.026,.06),8,6) for i in range(5)]; mangkuk(s,(.19,1.296,.20),.070,8)
+    # panci di belakang, sebagian tenggelam di meja; tutup separuh terbuka
+    zp=-.33; s.c('white',0xc8ccd0,.17,.95).lathe((-.06,.90,zp),(-.06,1.205,zp),[(0,.20),(.28,.215),(.94,.215),(.96,.224),(1,.224),(1,.206),(.6,.204),(.6,.0001)],34); s.c('white',0xc8a878,.12).lathe((-.06,1.150,zp),(-.06,1.151,zp),[(0,.205),(1,.205),(1,.0001)],26); s.c('white',0xa8968a,.4); [s.bola((-.06+.14*np.sqrt(g.random())*np.cos(a),1.152,zp+.09+.07*np.sin(a)),.021,8,5) for a in g.uniform(0,6.28,9)]
+    th=np.linspace(-np.pi/2-1.57,np.pi/2-1.57,17); P=[(-.06+.222*np.cos(a),1.212,zp+.222*np.sin(a)) for a in th]; k=len(P); Q=[(x,1.218+.0,z) for x,_,z in P]; s.c('white',0xccd0d4,.16,.95).add(np.array(P+Q+[(-.06,1.255,zp-.07)]),[[i,i+1,k+i+1] for i in range(k-1)]+[[i,k+i+1,k+i] for i in range(k-1)]+[[k+i,k+i+1,2*k] for i in range(k-1)]+[[k-1,0,k],[k-1,k,2*k-1],[2*k-1,k,2*k]],40,keluar=A(-.06,1.19,zp-.1)); s.c('white',0x1c1c1e,.5).pipa([(-.10,1.250,zp-.07),(-.09,1.280,zp-.07),(-.03,1.280,zp-.07),(-.02,1.250,zp-.07)],.007,6,12); [s.pipa([(-.06+q*.222,1.14,zp-.05),(-.06+q*.262,1.145,zp-.03),(-.06+q*.262,1.145,zp+.03),(-.06+q*.222,1.14,zp+.05)],.007,6,12) for q in (1,-1)]
+    s.c('white',0xc8ccd0,.2,.9).lathe((.232,1.012,-.52),(.232,1.13,-.52),[(0,.045),(1,.050),(1,.046),(.1,.041)],14); [s.pipa([(.232+g.uniform(-.02,.02),1.03,-.52+g.uniform(-.02,.02)),(.232+g.uniform(-.045,.045),1.20,-.52+g.uniform(-.045,.045))],[.003,.005],5,2) for _ in range(9)]
+    # meja lipat di sisi trotoar: saus, kecap, sambal, tisu
+    s.c('wood',0xb88a58,.7).kotak((.470,.955,.26),(.185,.016,.60),.004,k=2.); AL(); [s.pipa([(.366,.80,z),(.54,.945,z)],.006,6,2) for z in (.02,.50)]; z0=.05
+    for z,cl,lb in ((.03,0xd02818,0xf0d020),(.095,0xd02818,0xf0d020),(.165,0x2a120a,0xc83028),(.23,0xe06a18,0xf4f4f0)): botol(s,(.475,.963,z),.165,.029,cl,label=lb)
+    s.c('white',0xe8ecec,.15).lathe((.475,.963,.315),(.475,1.03,.315),[(0,.036),(1,.040),(1,.036)],14); s.c('white',0xc8200c,.35).lathe((.475,.965,.315),(.475,1.018,.315),[(0,.036),(1,.038)],14); s.c('white',0xe0408a,.45).kotak((.475,.996,.42),(.10,.066,.13),.010); s.c('white',0xfafafa,.7).add(A([.455,1.028,.39],[.495,1.028,.45],[.500,1.075,.44],[.452,1.070,.395],[.478,1.060,.42]),[[0,1,4],[1,2,4],[2,3,4],[3,0,4],[1,0,4],[2,1,4],[3,2,4],[0,3,4]],20,keluar=False)
+    # atap: seng tipis melengkung dgn lisplang bergigi & lampu
+    s.selongsong([(1.822,-.74,.455,.040,.008,5),(1.826,-.70,.462,.044,.010,5),(1.832,0,.462,.050,.010,5),(1.826,.70,.462,.044,.010,5),(1.822,.74,.455,.040,.008,5)],26,16,miring=0.); s.L[-1][1]=('seng',0xe6eaee,.42,.35,0); CT(.5); [s.kotak((q*.458,1.800,0),(.012,.075,1.48),.003) for q in (1,-1)]; [s.kotak((0,1.800,z),(.92,.075,.012),.003) for z in (.738,-.738)]
+    for q in (1,-1):
+        u=(0,0,-q); s.c('white',0xf6e04a,.4).huruf('MIE AYAM PAKDE GIMAN' if mie else 'BAKSO PAK KUMIS',(q*.4652,1.802,0),u,(0,1,0),.046,dua=False)
+        for i in range(15): z=-.70+i*.10; s.c('kain',[0xf4c828,0xf2f0e8][i%2],.8).add(A([q*.459,1.764,z-.048],[q*.459,1.764,z+.048],[q*.462,1.716,z+.034],[q*.463,1.700,z],[q*.462,1.716,z-.034]),[[0,1,2],[0,2,3],[0,3,4]],180,keluar=False); dbl(s)
+    for z in (.739,): 
+        for i in range(9): x=-.40+i*.10; s.c('kain',[0xf4c828,0xf2f0e8][i%2],.8).add(A([x-.048,1.764,z],[x+.048,1.764,z],[x+.034,1.716,z+.003],[x,1.700,z+.004],[x-.034,1.716,z+.003]),[[0,1,2],[0,2,3],[0,3,4]],180,keluar=False); dbl(s)
+    s.c('white',0x2a2a2c,.6).pipa([(0,1.80,-.14),(0,1.70,-.14)],.004,5,2); s.c('white',0xfff0d0,.3,2.).bola((0,1.665,-.14),(.028,.036,.028),12,8); s.c('white',0xf2f4f4,.3); [s.pipa([(x,1.78,-.50),(x+g.uniform(-.01,.01),1.70,-.50),(x+g.uniform(-.02,.02),1.60,-.50+g.uniform(-.02,.02))],[.004,.018,.030],7,8) for x in (-.22,-.17,-.12)]
+    # gagang dorong, kaki, kentongan, lap, bangku
+    s.c('white',0x8a8e92,.36,.75).pipa([(-.315,.955,-.60),(-.305,1.01,-.74),(-.29,1.062,-.875),(-.24,1.066,-.89),(.24,1.066,-.89),(.29,1.062,-.875),(.305,1.01,-.74),(.315,.955,-.60)],.0145,10,42); s.c('ban',0x2a2a2c,.95); [s.cyl((q*.20,1.066,-.89),(q*.315 if 0 else q*.278,1.066,-.887),.0185,.0185,12,.004) for q in (1,-1)]
+    s.c('white',0x3c3e42,.5,.6); [s.pipa([(q*.32,.45,-.52),(q*.325,.06,-.575)],.013,8,2) for q in (1,-1)]; s.pipa([(-.322,.17,-.56),(.322,.17,-.56)],.009,6,2); s.c('ban',0x2a2a2c,.95); [s.cyl((q*.325,.045,-.577),(q*.325,.09,-.571),.018,.017,10,.004) for q in (1,-1)]
+    s.c('wood',0xd8b468,.55).lathe((-.376,1.24,-.655),(-.376,1.46,-.655),[(0,.024),(.05,.030),(.94,.030),(1,.025)],14); s.c('white',0x140c06,.9).kotak((-.376,1.35,-.6855),(.008,.13,.004),.001); s.c('white',0x3a3028,.8).pipa([(-.376,1.46,-.655),(-.360,1.52,-.63),(-.352,1.54,-.615)],.003,4,6)
+    s.c('kain',0xd8503c,.95).add(*(lambda n,m:(np.array([[.335-.012*np.sin(v*2.2)*0+.10*(u-.5)*(.9 if v>.3 else 1),1.083-.20*abs(v-.35)-.004*np.cos(u*14),-.885+(v-.35)*.045*(1 if v>.35 else 1.4)+.006*np.sin(u*11+v*5)] for v in np.linspace(0,1,m) for u in np.linspace(0,1,n)])-A(.17,0,0),grid(n,m)))(9,11),70,keluar=A(.17,1.0,-.86)); dbl(s)
+    R=rz(np.pi/2+.10); [bangku(s,(-.415-.045*i,.700,-.355),[0xd83a2a,0x2a6ac0,0xd83a2a][i],R@ry(.0)) for i in range(3)]; s.c('white',0x303236,.6,.4).pipa([(-.37,.86,-.355),(-.55,.845,-.355),(-.56,.70,-.355)],.004,5,8); return s
 def sepeda_mentah(ids):
     subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'sepeda.mjs'),'/tmp/spd.bin',*ids],check=True,stdout=subprocess.DEVNULL); b=open('/tmp/spd.bin','rb').read(); out={}
     for m in json.load(open('/tmp/spd.bin.json')): g=lambda k,c,t='<f4',n=None:np.frombuffer(b,t,(n or m['n'])*c,m[k]).reshape(-1,c).astype(float); out[m['id']]=(g('P',3),g('N',3),g('T',2),g('C',3),g('M',4),g('S',4),np.frombuffer(b,'<u4',m['ni'],m['I']).reshape(-1,3).astype(int),m)
