@@ -17,7 +17,7 @@ export class Penunjuk {
         float jauh=smoothstep(26.0,70.0,d); isi=mix(isi,0.62*(1.0-smoothstep(0.80,0.9,a)),smoothstep(1.2,3.0,fw)); // sangat jauh: panah melebur jadi garis menyala
         float pita=(1.0-smoothstep(0.35,0.95,a))*mix(0.26,0.55,jauh);
         vec3 k=vec3(1.0,0.80,0.06), c=mix(vec3(0.05,0.045,0.02),mix(k,vec3(1.0,0.90,0.38),nt*0.35),isi/max(max(isi,tepi),0.001)); float al=max(isi,tepi*0.72); c=mix(k,c,al/max(al+pita*(1.0-al),0.001)); al=al+pita*(1.0-al);
-        al*=smoothstep(1.5,5.0,d)*(1.0-smoothstep(95.0,138.0,d))*(1.0-smoothstep(uj-3.0,uj-0.5,v.y)); if(al<0.01) discard; gl_FragColor=vec4(c,al*0.96); }` });
+        al*=smoothstep(1.5,5.0,d)*(1.0-smoothstep(95.0,138.0,d))*(1.0-smoothstep(uj-3.0,uj-0.5,v.y)); if(al<0.01) discard; gl_FragColor=vec4(c,al*0.96); \n#ifndef TONE_MAPPING\n gl_FragColor.rgb=pow(max(gl_FragColor.rgb,0.0),vec3(2.2));\n#endif\n}` });
     this.o = new THREE.Mesh(g, this.m); this.o.frustumCulled = false; this.o.visible = false; this.o.renderOrder = 2; sc.add(this.o);
     // rambu belok
     const cv = document.createElement('canvas'); cv.width = cv.height = 256; const c = cv.getContext('2d'); c.lineJoin = c.lineCap = 'round'; c.fillStyle = '#0d5a38'; c.strokeStyle = '#fff'; c.lineWidth = 11; c.beginPath(); c.roundRect(12, 12, 232, 232, 44); c.fill(); c.stroke();

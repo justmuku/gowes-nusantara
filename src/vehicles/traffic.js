@@ -31,7 +31,8 @@ export class Traffic {
   get peds() { return this.pj.list; }
   clear() { this.kb.bersih(); this.list.length = 0; this.pj.list.length = 0; }
   ok(t, e) { const v = V[t], id = e.t.id; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && !v.dorong; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
-  lane(e, v) { const big = !V[v.t].motor; if (e.t.lanes === 2) return v.fast ? 1.9 : big ? 5.1 : 5.7; return big ? Math.max(e.t.hw * 0.47, 1.3) : Math.min(e.t.hw - 0.9, e.t.hw * 0.62); }
+  // gerobak, becak, delman, dan sepeda selalu menyusuri tepi jalan
+  lane(e, v) { const m = V[v.t], big = !m.motor; if (m.dorong || m.dagang || m.kayuh || m.kuda) return Math.max(e.t.hw - m.W / 2 - 0.4, 0.9); if (e.t.lanes === 2) return v.fast ? 1.9 : big ? 5.1 : 5.7; return big ? Math.max(e.t.hw * 0.47, 1.3) : Math.min(e.t.hw - 0.9, e.t.hw * 0.62); }
   vmax(v) { return Math.max(1.1, v.e.t.speed * V[v.t].sp * v.k * (this.malam ? 1.05 : 1) * (1 - 0.2 * (this.hujan || 0))); }
 
   baru(t, e, s) { return { t, e, dir: 1, s, k: 0.85 + R() * 0.3, fast: R() < 0.4, tint: tintOf(t, R()), ph: R() * 6, sh: 0, shv: 0, want: 0, block: 0, stop: 0, a: 0, st: 0, rl: 0, rlv: 0, pt: 0, tk: R() * 0.3, id: R(), sabar: 3 + R() * 4, op: Math.floor(R() * V[t].opsi.length) }; }
