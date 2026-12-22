@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.2 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
 const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
   for(int i=0;i<10;i++){ if(i>=uKn) break; vec3 kl=uKl[i]-vCw; float d2=dot(kl,kl); kl*=inversesqrt(d2); float nl=dot(kn,kl); if(nl<=0.0) continue; vec3 kh=normalize(kl+kv); float nh=dot(kn,kh), q=nh*nh*(k2-1.0)+1.0, D=k2/(3.1416*q*q), F=0.03+0.97*pow(1.0-max(dot(kh,kv),0.0),5.0), G=0.5/(nl*sqrt(nv*nv*(1.0-k2)+k2)+nv*sqrt(nl*nl*(1.0-k2)+k2)); ks+=uKc[i]*min(D*F*G*nl/d2,3.0); }
@@ -66,6 +66,13 @@ mat2 swR(){ float a = aSw.w > 8.5 ? aSw.z*sin(iPh*0.5) : aSw.w < 1.5 ? aSw.z*sin
 const KOTOR = `if(vM.x>0.5&&vM.x<7.5&&vM.w<1.05&&abs(vM.x-2.0)>0.6&&abs(vM.x-3.5)>1.0){ vec2 q=vLk+vec2(vSeed*37.0,0.0); vec3 n1=texture2D(uNoise,q*vec2(0.09,0.07)).rgb, n2=texture2D(uNoise,q*vec2(0.42,0.018)+0.3).rgb; float t=max(vLk.y-0.2,0.0);
   float bw=smoothstep(0.55+n1.r*0.9,0.0,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.52,0.43,0.34)+vec3(0.035,0.022,0.012),bw*0.62*(0.35+vSeed*0.65)); float lm=smoothstep(0.5,0.72,n1.g+0.16*vSeed)*smoothstep(1.6,0.1,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.50,0.56,0.42),lm*0.55);
   float al=smoothstep(0.52,0.78,n2.r)*(0.35+0.65*n1.b); diffuseColor.rgb*=1.0-0.26*al*(0.3+0.7*vSeed); diffuseColor.rgb*=0.93+0.12*n1.b; }`;
+// sisi dalam kabin kendaraan: pelapis abu-abu, kaca bening dari dalam
+const DALAM = `
+#ifdef DOUBLE_SIDED
+ if(!gl_FrontFacing){ if(vM.w>0.38&&vM.w<0.46&&vM.z<0.08) discard; dlm=1.0; diffuseColor.rgb=mix(vec3(0.20,0.195,0.18),diffuseColor.rgb*0.5,0.22); }
+#endif
+`;
+export const uberKend = () => uber({ side: THREE.DoubleSide, shadowSide: THREE.BackSide });
 export function uber(opts = {}) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, envMapIntensity: 1, ...opts });
   const own = { iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }; m.userData.u = own;
@@ -84,9 +91,9 @@ export function uber(opts = {}) {
         #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed,vLp; varying vec2 vLk;`)
-      .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC;\n' + KOTOR)
-      .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float roughnessFactor = mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.12, glass);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vM.w>1.1 ? glass*0.35 : vM.w;')
+      .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC; float dlm=0.0;\n' + KOTOR + DALAM)
+      .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float roughnessFactor = mix(mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.12, glass), 0.92, dlm);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = (vM.w>1.1 ? glass*0.35 : vM.w)*(1.0-dlm);')
       .replace('#include <emissivemap_fragment>', `
         if(vM.w>2.25 && vM.w<2.55) totalEmissiveRadiance += diffuseColor.rgb*(vLp*3.4+0.02); // sein: hanya menyala saat berkedip
         else if(vM.w>2.55 && vM.w<2.85) totalEmissiveRadiance += diffuseColor.rgb*(uNight*1.0+vLp*3.0); // lampu belakang + rem
@@ -104,12 +111,12 @@ export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacki
 export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
-    terang(s); s.uniforms.uTime = U.uTime; s.uniforms.uAngin = U.uAngin; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
+    terang(s); s.uniforms.uTime = U.uTime; s.uniforms.uFs = U.uFs; s.uniforms.uAngin = U.uAngin; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin,uFs;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
-       float ph = instanceMatrix[3].x*0.3+instanceMatrix[3].z*0.4; float k = aCol.g*0.035*position.y*(0.45+uAngin*2.6); k=min(k,0.18+0.42*uAngin); float gst=k*uAngin*(1.1+0.9*sin(uTime*0.6+ph*0.25));
-       transformed.x += sin(uTime*(1.5+uAngin*1.3)+ph+position.y*0.7+position.z)*k+gst; transformed.z += cos(uTime*1.3+ph+position.x*0.9)*k*0.7; vC = iTint*aCol.r;
+       float ph = instanceMatrix[3].x*0.3+instanceMatrix[3].z*0.4; float k = aCol.g*0.035*position.y*(0.10+uAngin*1.7); k=min(k,0.03+0.5*uAngin); float gst=k*uAngin*(1.1+0.9*sin(uFs*0.45+ph*0.25)), hl=aCol.g*(0.004+0.022*uAngin); // dahan berayun pelan, daun bergetar halus; keduanya mengikuti kuat angin
+       transformed.x += sin(uFs*1.1+ph+position.y*0.35)*k+gst+sin(uFs*3.7+position.y*5.0+position.z*7.0+ph)*hl; transformed.z += cos(uFs*0.9+ph*1.3+position.x*0.4)*k*0.6+cos(uFs*4.3+position.x*6.0+ph)*hl; vC = iTint*aCol.r;
       #else
        vC = vec3(aCol.r);
       #endif`);

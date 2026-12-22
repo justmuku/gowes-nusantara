@@ -4,11 +4,11 @@ import { clamp, damp, lerp, smooth } from '../core/util.js';
 import { U } from '../gfx/material.js';
 
 const J = { // awan, gelap, hujan, angin, kabut (pengali), lama (detik)
-  cerah: { nama: 'Cerah', ikon: 'cerah', awan: 0.42, gelap: 0, hujan: 0, angin: 0.2, kabut: 1, lama: [150, 290] },
-  berawan: { nama: 'Berawan', ikon: 'awan', awan: 0.6, gelap: 0.24, hujan: 0, angin: 0.38, kabut: 1.1, lama: [90, 180] },
-  mendung: { nama: 'Mendung', ikon: 'awan', awan: 0.92, gelap: 0.62, hujan: 0, angin: 0.7, kabut: 1.5, lama: [45, 80] },
-  gerimis: { nama: 'Gerimis', ikon: 'hujan', awan: 0.88, gelap: 0.56, hujan: 0.3, angin: 0.35, kabut: 1.8, lama: [60, 120] },
-  hujan: { nama: 'Hujan', ikon: 'hujan', awan: 1, gelap: 0.76, hujan: 0.72, angin: 0.6, kabut: 2.6, lama: [90, 160] },
+  cerah: { nama: 'Cerah', ikon: 'cerah', awan: 0.42, gelap: 0, hujan: 0, angin: 0.09, kabut: 1, lama: [150, 290] },
+  berawan: { nama: 'Berawan', ikon: 'awan', awan: 0.6, gelap: 0.24, hujan: 0, angin: 0.2, kabut: 1.1, lama: [90, 180] },
+  mendung: { nama: 'Mendung', ikon: 'awan', awan: 0.92, gelap: 0.62, hujan: 0, angin: 0.45, kabut: 1.5, lama: [45, 80] },
+  gerimis: { nama: 'Gerimis', ikon: 'hujan', awan: 0.88, gelap: 0.56, hujan: 0.3, angin: 0.28, kabut: 1.8, lama: [60, 120] },
+  hujan: { nama: 'Hujan', ikon: 'hujan', awan: 1, gelap: 0.76, hujan: 0.72, angin: 0.55, kabut: 2.6, lama: [90, 160] },
   badai: { nama: 'Hujan petir', ikon: 'hujan', awan: 1, gelap: 0.88, hujan: 1, angin: 1, kabut: 3.4, lama: [60, 100], petir: 1 },
   kabut: { nama: 'Berkabut', ikon: 'awan', awan: 0.55, gelap: 0.3, hujan: 0, angin: 0.05, kabut: 9.5, lama: [90, 150] },
 };
@@ -20,7 +20,7 @@ const acak = (L) => { let s = 0; for (const [, w] of L) s += w; let u = Math.ran
 
 export class Cuaca {
   constructor(scene, q) {
-    this.jenis = 'cerah'; this.sisa = 110 + Math.random() * 120; this.awan = 0.42; this.gelap = 0; this.hujan = 0; this.angin = 0.2; this.kabut = 1; this.basah = 0; this.kilat = 0; this.pelangi = 0; this.tP = 8; this.kunci = null; this.habis = 999; this.ev = []; this.vk = new THREE.Vector3(); this.kamL = null; this.tetes(scene, q); Object.assign(this, { nama: J.cerah.nama, ikon: J.cerah.ikon });
+    this.jenis = 'cerah'; this.sisa = 110 + Math.random() * 120; this.awan = 0.42; this.gelap = 0; this.hujan = 0; this.angin = 0.09; this.kabut = 1; this.basah = 0; this.kilat = 0; this.pelangi = 0; this.tP = 8; this.kunci = null; this.habis = 999; this.ev = []; this.vk = new THREE.Vector3(); this.kamL = null; this.tetes(scene, q); Object.assign(this, { nama: J.cerah.nama, ikon: J.cerah.ikon });
   }
   ganti(k, langsung) { const a = J[k]; if (!a) return; const lama = this.jenis; this.jenis = k; this.sisa = lerp(...a.lama, Math.random()); this.nama = a.nama; this.ikon = a.ikon; this.versi = (this.versi || 0) + 1; if (lama !== k) this.ev.push([k, lama]); if (langsung) { for (const n of ['awan', 'gelap', 'hujan', 'angin', 'kabut']) this[n] = a[n]; this.basah = a.hujan > 0.2 ? 1 : this.basah; } }
   // mode setelan: 'ubah' (berganti sendiri) atau jenis tetap
@@ -37,15 +37,15 @@ export class Cuaca {
     // petir
     this.kilat = Math.max(0, this.kilat - dt * (this.kilat > 0.5 ? 9 : 3.2)); if (this.ulang > 0) { this.ulang -= dt; if (this.ulang <= 0) this.kilat = 0.75; }
     if (a.petir && this.hujan > 0.6) { this.tP -= dt; if (this.tP <= 0) { this.tP = 6 + Math.random() * 13; this.kilat = 1; this.ulang = Math.random() < 0.6 ? 0.13 + Math.random() * 0.1 : 0; this.ev.push(['petir', Math.random()]); } }
-    U.uWet.value = this.basah; U.uHujan.value = this.hujan; U.uAngin.value = this.angin * (0.8 + 0.35 * Math.sin(U.uTime.value * 0.37) + 0.2 * Math.sin(U.uTime.value * 0.91 + 2));
+    U.uWet.value = this.basah; U.uHujan.value = this.hujan; U.uAngin.value = this.angin * (0.8 + 0.35 * Math.sin(U.uTime.value * 0.37) + 0.2 * Math.sin(U.uTime.value * 0.91 + 2)); U.uFs.value += dt * (0.9 + 1.5 * U.uAngin.value);
   }
 
   // ---- hujan yang terlihat ----
   tetes(scene, q) {
     const N = this.N = q.hujan || 1100, g = new THREE.InstancedBufferGeometry(), A = new Float32Array(N * 4); for (let i = 0; i < N * 4; i++) A[i] = Math.random(); g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('aP', new THREE.InstancedBufferAttribute(A, 4)); g.instanceCount = 0;
-    this.uH = { t: { value: 0 }, vk: { value: this.vk }, an: { value: new THREE.Vector3() }, w: { value: new THREE.Color() }, k: { value: 0 } };
-    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: this.uH, vertexShader: `attribute vec4 aP; uniform float t; uniform vec3 vk,an; varying float a; varying float y;
-      void main(){ vec3 B=vec3(18.0,12.0,18.0); vec3 v=vec3(an.x,-8.6-2.4*aP.w,an.z); vec3 p=mod(aP.xyz*B+v*t-cameraPosition,B)-B*0.5; float D=length(p); vec3 d=normalize(v-vk*0.8); vec3 s=normalize(cross(d,p)); float L=0.20+0.022*length(v-vk);
+    this.uH = { t: { value: 0 }, vk: { value: this.vk }, an: { value: new THREE.Vector3() }, dg: { value: new THREE.Vector3() }, w: { value: new THREE.Color() }, k: { value: 0 } };
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: this.uH, vertexShader: `attribute vec4 aP; uniform float t; uniform vec3 vk,an,dg; varying float a; varying float y;
+      void main(){ vec3 B=vec3(18.0,12.0,18.0); vec3 v=vec3(an.x,-8.6-2.4*aP.w,an.z); vec3 p=mod(aP.xyz*B+vec3(dg.x,v.y*t,dg.z)-cameraPosition,B)-B*0.5; float D=length(p); vec3 d=normalize(v-vk*0.8); vec3 s=normalize(cross(d,p)); float L=0.20+0.022*length(v-vk);
         vec3 w=cameraPosition+p-d*position.y*L+s*position.x*(0.006+0.0014*D); a=smoothstep(0.6,2.2,D)*(1.0-smoothstep(6.0,9.6,D)); y=position.y; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.0); }`,
     fragmentShader: `uniform vec3 w; uniform float k; varying float a,y; void main(){ gl_FragColor=vec4(w,a*k*(0.25+0.75*(1.0-y))); 
       #include <tonemapping_fragment>
@@ -62,7 +62,7 @@ export class Cuaca {
   }
   gambar(dt, cam, p, tanah, cahaya) {
     const h = this.hujan, on = h > 0.01; this.mH.visible = this.mP.visible = on; const c = cam.position; if (this.kamL) { const v = _v.copy(c).sub(this.kamL).divideScalar(Math.max(dt, 1e-3)); if (v.lengthSq() < 2500) this.vk.lerp(v, Math.min(1, dt * 6)); } else this.kamL = new THREE.Vector3(); this.kamL.copy(c); if (!on) return;
-    this.uH.t.value += dt; this.uH.an.value.set(2.6 * this.angin, 0, 1.3 * this.angin); this.uH.w.value.copy(cahaya); this.uH.k.value = 0.24 + 0.3 * h; this.mH.geometry.instanceCount = Math.floor(this.N * clamp(0.1 + 0.9 * h));
+    this.uH.t.value += dt; this.uH.an.value.set(2.6 * this.angin, 0, 1.3 * this.angin); this.uH.dg.value.addScaledVector(this.uH.an.value, dt); this.uH.w.value.copy(cahaya); this.uH.k.value = 0.24 + 0.3 * h; this.mH.geometry.instanceCount = Math.floor(this.N * clamp(0.1 + 0.9 * h));
     const n = Math.floor(this.M * clamp(0.25 + h)), A = this.pP.array, fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw); this.uP.k.value = 0.35 + 0.35 * h; for (let i = 0; i < n; i++) { const o = i * 4; A[o + 3] += dt * (3.4 + (i % 5) * 0.4); if (A[o + 3] >= 1 || !A[o + 1]) { const R = 1 + 9 * Math.sqrt(Math.random()), a = Math.random() * 6.283, x = p.x - fx * 3.2 + Math.cos(a) * R, z = p.z - fz * 3.2 + Math.sin(a) * R; A[o] = x; A[o + 2] = z; A[o + 1] = tanah(x, z); A[o + 3] = Math.random() * 0.15; } } this.mP.geometry.instanceCount = n; this.pP.needsUpdate = true;
   }
 }

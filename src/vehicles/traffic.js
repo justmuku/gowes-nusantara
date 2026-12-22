@@ -6,7 +6,7 @@ import { K } from './muat.js';
 import { Korban, bisaJatuh } from './korban.js';
 import { Pejalan } from '../orang/pejalan.js';
 import { Batch, rgb } from '../gfx/geo.js';
-import { uberDalam, U } from '../gfx/material.js';
+import { uberDalam, uberKend, U } from '../gfx/material.js';
 import { Noda } from '../gfx/noda.js';
 import { nodes, pointAt, region, nearestRoad } from '../world/map.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
@@ -22,7 +22,7 @@ const kubik = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u
 export class Traffic {
   constructor(scene, mat, world, terr, q) {
     this.world = world; this.terr = terr; this.q = q; this.B = {}; this.list = []; this.dens = 1; this.T = 0; this.time = 0;
-    for (const [k, v] of Object.entries(V)) this.B[k] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, mat, k === 'goweser' ? 16 : v.ped ? 20 : 12, l < 2); if (v.ped || v.kayuh || v.dorong) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); scene.add(b.mesh); return b; }));
+    const mK = uberKend(); for (const [k, v] of Object.entries(V)) this.B[k] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, v.eng && l < 2 && !v.motor ? mK : mat, k === 'goweser' ? 16 : v.ped ? 20 : 12, l < 2); if (v.ped || v.kayuh || v.dorong) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); scene.add(b.mesh); return b; }));
     this.nd = new Noda(scene, 80); this.kb = new Korban(scene, mat, terr, world); this.kb.jalur = (e, v) => this.lane(e, v); this.kb.tempat = (v) => { v.s = clamp(v.s + as(v.t).f * v.dir, 1, v.e.len - 1); v.nx = v.turn = null; v.shv = 0; v.st = v.rl = v.rlv = 0; this.place(v, 0, true); };
     this.kinds = Object.keys(V).filter((k) => V[k].w); this.near = []; this.ev = []; this.glow = []; this.pj = new Pejalan(this);
   }
