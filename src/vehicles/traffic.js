@@ -94,7 +94,7 @@ export class Traffic {
     else {
       const e = v.e, i0 = clamp(Math.round(v.s / e.ds), 0, e.n); for (let j = 1; j <= 7; j++) { const a = i0 + v.dir * (j - 1), b = a + v.dir * 2; if (b < 0 || b > e.n) break; const c = Math.abs(e.tx[a] * e.tz[b] - e.tz[a] * e.tx[b]) / (2 * e.ds); if (c > 0.004) turunKe(Math.sqrt(w.lat / c), (j - 1) * e.ds); }
       sisa = (v.dir > 0 ? e.len - v.s : v.s) - (v.nx ? v.nx.r : 0);
-      if (v.nx) { const x = v.nx; turunKe(x.v, sisa); if (x.n.signal && sisa > -1) { const ax = Math.abs(e.tx[v.dir > 0 ? e.n : 0]) > 0.5 ? 0 : 1, sg = this.signal(x.n, ax), garis = sisa + x.r - x.n.r - 5.6 - lip; if ((sg === 'r' && !(x.jns === 'kiri' && v.id < 0.35)) || (sg === 'y' && garis > v.v * v.v / (2 * w.b * 1.5))) { if (garis > -2.2) hal.push({ g: Math.max(0.05, garis + w.s0 - 0.5), v: 0, lampu: 1 }); } }
+      if (v.nx) { const x = v.nx; turunKe(x.v, sisa); if (x.n.signal && sisa > -1) { const ax = Math.abs(e.tx[v.dir > 0 ? e.n : 0]) > 0.5 ? 0 : 1, sg = this.signal(x.n, ax), garis = sisa + x.r - x.n.r * (x.n.edges.length > 2 ? 1.38 : 1) - 4.5 - lip; if ((sg === 'r' && !(x.jns === 'kiri' && v.id < 0.35)) || (sg === 'y' && garis > v.v * v.v / (2 * w.b * 1.5))) { if (garis > -2.2) hal.push({ g: Math.max(0.05, garis + w.s0 - 0.5), v: 0, lampu: 1 }); } }
         if (sisa < 26 && sisa > -0.6) { const penuh = this.buntu(v, m), ragu = penuh || this.mengalah(v, sisa, simp) && (v.tg || 0) < v.sabar; if (ragu) { hal.push({ g: Math.max(0.05, sisa - lip + w.s0 + 0.4), v: 0 }); if (v.v < 1 && !penuh) v.tg = (v.tg || 0) + dt; } } }
       for (const b of dp0 < 90 ? this.world.bumps : []) { if (!b || b.t !== 'polisitidur') continue; const dx = b.x - v.fx, dz = b.z - v.fz; if (Math.abs(dx) > 20 || Math.abs(dz) > 20) continue; const f = dx * hx + dz * hz; if (f > -1.6 && Math.abs(dx * hz - dz * hx) < 3) turunKe(m.motor ? 3.4 : 2.2, f - 0.5); }
     }
@@ -152,7 +152,7 @@ export class Traffic {
   draw(cam, extra) {
     this.C = cam.position; this.nd.mulai(); if (this.pl && !this.pl.crash) this.nd.add(this.pl.x, Math.min(this.pl.y, this.pl.gy ?? this.pl.y), this.pl.z, this.pl.yaw, 0.55, 1.75, 0.55 * Math.max(0, 1 - (this.pl.y - (this.pl.gy ?? this.pl.y)) * 2)); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.begin(); this.glow.length = 0;
     for (const v of this.list) { const m = V[v.t]; if (!v.korban) this.taruh(v.t, v.op || 0, v.x, v.y, v.z, v.yaw, 1, v.tint, v.ph, -Math.atan(v.gr || 0) + (v.pt || 0), (v.oleng || 0) + (v.rl || 0), v.st || 0); if (m.eng && v.d < 260 && !v.korban) this.glow.push(v); }
-    for (const p of this.pj.list) if (!p.korban) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, p.t[0] === 'o' ? 0.96 + (p.tw || 0) * 0.08 : 1, p.tint, p.ph, 0, (p.oleng || 0) + (p.gy || 0)); for (const r of extra) if (!r.korban) this.taruh('goweser', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, -Math.atan(r.gr || 0), r.lean || 0); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.end(); this.nd.selesai();
+    for (const p of this.pj.list) if (!p.korban) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, p.t[0] === 'o' ? 0.96 + (p.tw || 0) * 0.08 : 1, p.tint, p.ph, 0, p.oleng || 0, (p.cl || 0) + Math.min(0.97, p.cw || 0)); for (const r of extra) if (!r.korban) this.taruh('goweser', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, -Math.atan(r.gr || 0), r.lean || 0); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.end(); this.nd.selesai();
   }
 }
 export { JRS };

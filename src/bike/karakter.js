@@ -1,5 +1,6 @@
 // Manusia berkulit (skinned mesh). Bentuk & tekstur dari tools/karakter (bahan dasar MakeHuman, CC0).
 import * as THREE from 'three';
+import { terang } from '../gfx/material.js';
 import { M4, siapkan } from '../orang/boneka.js';
 export const CHRS = {}; // karakter pemain yang sudah dimuat: id -> { sendi, geo, rata, ... }
 // ---- katalog karakter & lemari ----
@@ -29,7 +30,7 @@ export function bahanKain(map, nmap, c1, c2, c3, o = {}) {
   const m = new THREE.MeshStandardMaterial({ map: T[map], normalMap: nmap ? T[nmap] : null, roughness: o.r ?? 0.86, metalness: 0, side: THREE.DoubleSide, normalScale: new THREE.Vector2(o.ns ?? 1, o.ns ?? 1) }); const u = { k1: { value: new THREE.Color(c1) }, k2: { value: new THREE.Color(c2) }, k3: { value: new THREE.Color(c3 || '#f2f2ee') } };
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n uniform vec3 k1,k2,k3;').replace('#include <map_fragment>', 'vec4 tk=texture2D(map,vMapUv); vec3 kk=mix(mix(k1,k2,tk.g),k3,tk.b); diffuseColor.rgb*=kk*(tk.r*1.22)*vAo; float bulu=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),3.0); diffuseColor.rgb+=kk*bulu*0.10;'); }; m.customProgramCacheKey = () => 'kain' + (nmap ? 1 : 0); return m;
 }
-const pakaiAO = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute float ao; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vAo=mix(0.32,1.0,ao);'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying float vAo;'); };
+const pakaiAO = (s) => { terang(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute float ao; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vAo=mix(0.32,1.0,ao);'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying float vAo;'); };
 // kulit: cahaya sedikit "tembus" di batas gelap-terang (merah hangat) + minyak halus
 export function bahanKulit(map, warna, rata, o = {}) {
   const m = new THREE.MeshStandardMaterial({ map: T[map], roughness: o.r ?? 0.56, metalness: 0 }), a = new THREE.Color(`rgb(${rata.map(Math.round).join(',')})`), w = new THREE.Color(warna); m.color.setRGB(w.r / a.r, w.g / a.g, w.b / a.b);
