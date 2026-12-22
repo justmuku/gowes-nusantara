@@ -12,24 +12,24 @@ const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', 
 export class Pejalan {
   constructor(tr) { this.tr = tr; this.list = []; this.T = 0; this.pusat = null; }
   // ---- munculkan / singkirkan ----
-  isi(pl) {
-    const tr = this.tr, N = tr.q.peds * (tr.malam ? 0.4 : 1) * (1 - 0.55 * (tr.hujan || 0)) * Math.min(1, tr.dens + 0.4); this.list = this.list.filter((p) => p.korban || p.acak || (!p.mati && (Math.hypot(p.x - pl.x, p.z - pl.z) < 120 || !tr.luarPandang(p, 165)))); if (this.list.length >= N) return;
+  isi(pl, PS = [pl]) {
+    const tr = this.tr, N = tr.q.peds * (tr.malam ? 0.4 : 1) * (1 - 0.55 * (tr.hujan || 0)) * Math.min(1, tr.dens + 0.4); this.list = this.list.filter((p) => p.korban || p.acak || (!p.mati && (PS.some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 120) || !tr.luarPandang(p, 165)))); if (this.list.length >= N * (PS.length > 1 ? 1.4 : 1)) return;
     const a = R() * 6.283, d = tr.first ? 15 + R() * 100 : 90 + R() * 50, r = nearestRoad(pl.x + Math.sin(a) * d, pl.z + Math.cos(a) * d); if (!r.e || r.edge > 20 || r.e.t.id > 3 || r.e.t.layang) return; const e = r.e, s = clamp(r.s, 10, e.len - 10), g = region(pointAt(e, s, 0, tP).x, tP.z), city = g.kota > 0.5, vil = g.kampung > 0.3; if (!city && !vil && R() < 0.8) return;
     const u = R(), L = city ? KOTA : DESA, t = pilih(L, tr.malam), sd = R() < 0.5 ? 1 : -1, hew = V[t].animal, n = t === 'ayam' ? 3 : !hew && !V[t].lari && !V[t].hp && R() < 0.24 ? 2 : 1, dir = R() < 0.5 ? 1 : -1, v = hew ? 0.5 : V[t].v * (0.9 + R() * 0.2), o = e.t.hw + (city ? 0.85 : 0.75) + R() * 1.1;
     if (!tr.first && !tr.luarPandang(tP, 130)) return; for (let i = 0; i < n; i++) this.list.push({ t: i && !hew ? (V[t].anak ? (R() < 0.6 ? 'orang4' : 'orang3') : V[t].tua ? 'orang' + Math.floor(R() * 4) : pilih(['orang0', 'orang1', 'orang2', 'orang3', 'orang4'], tr.malam)) : t, e, s: s + i * (hew ? 0.7 : 0.12), sd, base: o + (i && !hew ? 0.62 : hew ? R() * 0.8 : 0), o: sd * (o + (i && !hew ? 0.62 : 0)), dir, v, tint: BAJU[Math.floor(R() * BAJU.length)], ph: R() * 6, jd: 'jalan', tm: 4 + R() * 14, vs: 0, vo: 0, x: 0, z: 0, y: 0, yaw: 0, tw: R() });
   }
   bel(pl) { for (const p of this.list) if (!p.korban && Math.hypot(p.x - pl.x, p.z - pl.z) < 24) { p.kaget = 1; if (Math.abs(p.o) < p.e.t.hw + 0.6) this.minggir(p, pl, 1); } }
   // ada yang jatuh: orang terdekat berlari kecil menghampiri
-  jatuh(pl) { let n = 0; for (const p of this.list.filter((p) => !p.korban && !V[p.t].animal && p.jd !== 'seberang' && !p.acak).sort((a, b) => Math.hypot(a.x - pl.x, a.z - pl.z) - Math.hypot(b.x - pl.x, b.z - pl.z))) { if (n > 3 || Math.hypot(p.x - pl.x, p.z - pl.z) > 32) break; const a = 0.8 + n * 1.7 + R() * 0.5; p.jd = 'tolong'; p.tj = [Math.cos(a) * 2.1, Math.sin(a) * 2.1]; p.tm = 14; n++; } }
+  jatuh(pl) { let n = 0; for (const p of this.list.filter((p) => !p.korban && !p.jauh && !V[p.t].animal && p.jd !== 'seberang' && !p.acak).sort((a, b) => Math.hypot(a.x - pl.x, a.z - pl.z) - Math.hypot(b.x - pl.x, b.z - pl.z))) { if (n > 3 || Math.hypot(p.x - pl.x, p.z - pl.z) > 32) break; const a = 0.8 + n * 1.7 + R() * 0.5; p.jd = 'tolong'; p.tj = [Math.cos(a) * 2.1, Math.sin(a) * 2.1]; p.tm = 14; n++; } }
   // gerobak berhenti: satu dua orang yang lewat di sisi itu mampir membeli
-  pembeli(v) { let n = 0; const m = V[v.t], sd = -v.dir; for (const p of this.list) { if (n > 1) break; if (p.korban || p.acak || V[p.t].animal || V[p.t].lari || p.e !== v.e || p.sd !== sd || (p.jd !== 'jalan' && p.jd !== 'diam') || Math.abs(p.s - v.s) > 26) continue; p.jd = 'beli'; p.gr = v; p.gz = (n ? -0.15 : 0.6) + (m.maju || 0); p.tm = 40; p.dekat = 0; n++; } }
+  pembeli(v) { let n = 0; const m = V[v.t], sd = -v.dir; for (const p of this.list) { if (n > 1) break; if (p.korban || p.acak || p.jauh || V[p.t].animal || V[p.t].lari || p.e !== v.e || p.sd !== sd || (p.jd !== 'jalan' && p.jd !== 'diam') || Math.abs(p.s - v.s) > 26) continue; p.jd = 'beli'; p.gr = v; p.gz = (n ? -0.15 : 0.6) + (m.maju || 0); p.tm = 40; p.dekat = 0; n++; } }
   // lompat menjauhi garis laju sepeda (sumbu melintang jalan)
   minggir(p, pl, k) { const q = pointAt(p.e, p.s, 0, tP), fx = Math.sin(pl.yaw), fz = Math.cos(pl.yaw), dx = p.x - pl.x, dz = p.z - pl.z, f = dx * fx + dz * fz, a = (dx - fx * f) * -q.tz + (dz - fz * f) * q.tx; p.hd = { v: (Math.abs(a) > 0.08 ? Math.sign(a) : Math.sign(p.o) || 1) * (2 + k), t: 0.55 + 0.25 * k }; }
 
   langkah(dt, pl) {
     const tr = this.tr, near = tr.near, hj = tr.hujan || 0; this.T += dt; if (pl.crash > 0 && !this.lapor) { this.lapor = 1; this.jatuh(pl); } else if (pl.crash <= 0) this.lapor = 0;
     for (const p of this.list) {
-      if (p.korban) continue; const m = V[p.t], hw = p.e.t.hw, hew = m.animal; if (p.diam > 0) { p.diam -= dt; p.vs = p.vo = 0; continue; } if (p.oleng) { p.olT += dt; p.oleng = p.olA * Math.sin(p.olT * 7) * Math.exp(-p.olT * 2.4); if (p.olT > 2) p.oleng = 0; }
+      if (p.korban) continue; if (p.jauh) { if (!V[p.t].animal || p.t === 'ayam') this.tabrak(p, pl, Math.hypot(p.x - pl.x, p.z - pl.z)); continue; } const m = V[p.t], hw = p.e.t.hw, hew = m.animal; if (p.diam > 0) { p.diam -= dt; p.vs = p.vo = 0; continue; } if (p.oleng) { p.olT += dt; p.oleng = p.olA * Math.sin(p.olT * 7) * Math.exp(-p.olT * 2.4); if (p.olT > 2) p.oleng = 0; }
       const d = Math.hypot(p.x - pl.x, p.z - pl.z), cepat = 1 + 0.75 * hj; let vs = 0, vo = 0, hadap = null; p.tm -= dt;
       if (hew) this.hewan(p, pl, d, dt, near, (a, b) => { vs = a; vo = b; });
       else switch (p.jd) {
@@ -46,6 +46,7 @@ export class Pejalan {
       }
       // sepeda pemain mengarah ke sini: lompat ke samping
       if (!p.hd && !p.acak && pl.v > 2 && d < 4 + pl.v * 0.9 && p.jd !== 'tolong') { const fx = Math.sin(pl.yaw), fz = Math.cos(pl.yaw), dx = p.x - pl.x, dz = p.z - pl.z, f = dx * fx + dz * fz, l = Math.abs(dx * fz - dz * fx); if (f > 0 && l < 0.75 && f / pl.v < (hew ? 0.8 : p.kaget ? 1.5 : 0.62 + 0.4 * p.tw)) this.minggir(p, pl, hew ? 1 : 0.4); }
+      for (const t of tr.tamu) if (!p.hd && !p.acak && t.k.v > 2) { const k = t.k, dx = p.x - k.x, dz = p.z - k.z, f = dx * Math.sin(k.yaw) + dz * Math.cos(k.yaw); if (f > 0 && f / k.v < 1 && Math.abs(dx * Math.cos(k.yaw) - dz * Math.sin(k.yaw)) < 0.8) this.minggir(p, k, 0.4); }
       if (p.hd) { p.hd.t -= dt; vo = p.hd.v; vs *= 0.4; if (p.hd.t <= 0) p.hd = null; } if (p.kaget && (p.kaget -= dt * 0.4) < 0) p.kaget = 0;
       const k = p.hd ? 12 : 5; p.vs = damp(p.vs, vs, k, dt); p.vo = damp(p.vo, vo, k, dt); p.s += p.vs * dt; p.o = clamp(p.o + p.vo * dt, -hw - 5, hw + 5); if (p.s < 3 || p.s > p.e.len - 3) { p.dir *= -1; p.s = clamp(p.s, 3, p.e.len - 3); }
       const q = pointAt(p.e, p.s, p.o, tP), mv = Math.hypot(p.vs, p.vo), ed = Math.abs(p.o) - hw; p.x = q.x; p.z = q.z; p.y = damp(p.y || q.y, ed < 0 ? q.y + 0.03 : p.e.t.id < 2 && region(q.x, q.z).kota > 0.6 ? q.y + 0.18 : tr.terr.h(q.x, q.z), 14, dt); if (Math.abs(p.y - q.y) > 3) p.y = q.y;
@@ -68,6 +69,6 @@ export class Pejalan {
     let k = null; if (d < 6.5 && pl.v > 2.4) k = pl; else for (const v of near) if (v.v > 2 && Math.hypot(v.x - p.x, v.z - p.z) < 6) { k = v; break; } if (k) { const q = pointAt(p.e, p.s, 0, tP), dx = p.x - k.x, dz = p.z - k.z, L = Math.hypot(dx, dz) || 1, c = ayam ? 3.4 : 1.8; vs = (dx * q.tx + dz * q.tz) / L * c; vo = (Math.sign(p.o) || 1) * c * 0.9; p.kabur = 0.8; } else if (p.kabur > 0) { p.kabur -= dt; vs *= 2; } if (R() < dt * 0.05) p.dir *= -1; set(vs, vo);
   }
   tabrak(p, pl, d) {
-    if (pl.kaki) { if (d < 0.55 && !p.hit && pl.v > 1.2) { p.hit = 1; if (p.t !== 'ayam') this.tr.ev.push(['orang', p]); } else if (d > 1.5) p.hit = 0; return; } if (d < 0.75 && pl.v > 1 && !p.hit && pl.crash <= 0) { p.hit = 1; if (p.t === 'ayam') { this.tr.ev.push(['ayam', p]); return; } const kp = new THREE.Vector3(pl.v * Math.sin(pl.yaw), 0, pl.v * Math.cos(pl.yaw)), l = (pl.x - p.x) * Math.cos(p.yaw) - (pl.z - p.z) * Math.sin(p.yaw); if (p.kw) { p.kw.kw = null; p.kw = null; } p.jd = 'jalan'; p.tm = 10; if (pl.v > 2.6 && this.tr.kb.tabrak(p, kp, l > 0 ? 1 : -1)) { this.tr.ev.push(['orangjatuh', p]); pl.fall('orang', kp.clone().multiplyScalar(0.25)); } else { p.olT = 0; p.olA = 0.16 * (l > 0 ? -1 : 1); p.oleng = 0.001; this.tr.ev.push(['orang', p]); pl.v *= 0.25; } } else if (d > 3) p.hit = 0;
+    if (pl.kaki) { if (d < 0.55 && !p.hit && pl.v > 1.2) { p.hit = 1; if (p.t !== 'ayam') this.tr.ev.push(['orang', p]); } else if (d > 1.5) p.hit = 0; return; } if (d < 0.75 && pl.v > 1 && !p.hit && pl.crash <= 0) { p.hit = 1; if (p.t === 'ayam') { this.tr.ev.push(['ayam', p]); return; } const kp = new THREE.Vector3(pl.v * Math.sin(pl.yaw), 0, pl.v * Math.cos(pl.yaw)), l = (pl.x - p.x) * Math.cos(p.yaw) - (pl.z - p.z) * Math.sin(p.yaw); if (p.kw) { p.kw.kw = null; p.kw = null; } p.jd = 'jalan'; p.tm = 10; if (pl.v > 2.6 && this.tr.kb.tabrak(p, kp, l > 0 ? 1 : -1)) { this.tr.ev.push(['orangjatuh', p]); pl.fall('orang', kp.clone().multiplyScalar(0.25)); } else { p.olT = 0; p.olA = 0.16 * (l > 0 ? -1 : 1); p.oleng = 0.001; p.kena = 1; this.tr.lapor?.(p, 'oleng', 1); this.tr.ev.push(['orang', p]); pl.v *= 0.25; } } else if (d > 3) p.hit = 0;
   }
 }

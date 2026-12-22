@@ -10,6 +10,7 @@ import { Langkah, NS } from '../orang/langkah.js';
 import { Bangun } from '../orang/bangun.js';
 import { ground } from '../bike/physics.js';
 import { BALAP, namaTempat } from './jobs.js';
+import { Npc } from './npc.js';
 import { nearestRoad, pointAt } from '../world/map.js';
 import { clamp, damp, lerp, smooth, wrapPi, rupiah, mmss } from '../core/util.js';
 const go = {}, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), TW = Math.PI * 2, R2 = (v, k) => Math.round(v * k) / k;
@@ -46,7 +47,7 @@ class Teman {
   bersih() { this.lepasModel(); this.G.sc.remove(this.sp); this.sp.material.map.dispose(); this.sp.material.dispose(); }
 }
 export class Bareng {
-  constructor(G) { this.G = G; this.r = null; this.T = new Map(); this.obrol = []; this.L = []; this.kosong = []; this.baru = 0; }
+  constructor(G) { this.G = G; this.r = null; this.T = new Map(); this.obrol = []; this.L = []; this.kosong = []; this.baru = 0; this.npc = new Npc(this); G.traffic.kb.kabar = (o, k, a) => { if (this.on) this.npc.jatuh(o, k, a); }; G.traffic.lapor = (o, j, n) => { if (this.on) this.npc.lapor(o, j, n); }; }
   get on() { return !!this.r?.nyala; } get teman() { return [...this.T.values()]; }
   // kendaraan tambahan utk lalu lintas (gambar jauh + dihindari warga)
   get ekstra() { return this.L; }
@@ -56,7 +57,7 @@ export class Bareng {
   async gabung(k) { this.tungguan = 'Mencari ruang…'; this.ubah(); const r = this.bikinRuang(); try { await r.gabung(k); this.mulai(); } catch (e) { this.r = null; this.usai(true); throw e; } finally { this.tungguan = null; this.ubah(); } }
   mulai() { this.obrol = []; this.baru = 0; this.G.hud.el.classList.add('bareng'); this.G.hud.resize(); this.sT = 0; this.catat(null, this.r.akuHost ? `Ruang ${this.r.kode} dibuka. Bagikan kodenya ke teman.` : `Kamu masuk ke ruang ${this.r.kode}.`); }
   keluar() { if (!this.r) return; const m = this.G.misi; if (m?.br) { this.r.kirim('odah', { o: m.br.o }, m.br.id); m.br = null; } this.r.keluar(); this.usai(); this.G.toast('Keluar dari ruang.'); }
-  usai(diam) { for (const t of this.T.values()) t.bersih(); this.T.clear(); this.L = []; this.r = null; if (this.G.misi?.br) this.G.misi.br = null; if (this.G.balap?.mp && !diam) this.G.batalBalap(); this.G.hud.el.classList.remove('bareng'); this.G.hud.resize(); this.G.terapkan('cuaca'); this.tutupObrol(); this.ubah(); }
+  usai(diam) { this.npc.usai(); for (const t of this.T.values()) t.bersih(); this.T.clear(); this.L = []; this.r = null; if (this.G.misi?.br) this.G.misi.br = null; if (this.G.balap?.mp && !diam) this.G.batalBalap(); this.G.hud.el.classList.remove('bareng'); this.G.hud.resize(); this.G.terapkan('cuaca'); this.tutupObrol(); this.ubah(); }
   ubah() { const u = this.G.ui; if (u.isOpen && u.tab === 'bareng' && !u.isi.contains(document.activeElement?.tagName === 'INPUT' ? document.activeElement : null)) u.draw(); }
   datang(id, o, b) { let t = this.T.get(id); if (!t) { this.T.set(id, (t = new Teman(this, id, o))); if (b) { this.catat(null, `${t.nama} masuk`); if (this.G.jalan) this.G.toast(`${t.nama} masuk ke ruang`, 'ok'); } if (this.r.akuHost) setTimeout(() => this.dunia(), 500); } else { t.atur(o); } this.sT = 0; this.ubah(); }
   pergi(id, diam) { const t = this.T.get(id); if (!t) return; this.T.delete(id); t.bersih(); if (!diam) { this.catat(null, `${t.nama} keluar`); if (this.G.jalan) this.G.toast(`${t.nama} keluar dari ruang`); } const m = this.G.misi; if (m?.br?.id === id) { m.br = null; this.G.toast('Temanmu keluar. Order ini jadi milikmu sendiri.'); } this.ubah(); }
@@ -66,6 +67,7 @@ export class Bareng {
     L.forEach((t, i) => { const dekat = t.jr < 58 && i < mx; t.penuh = false; if (dekat) { t.lama = 0; if (!t.pn) t.muatModel(); else t.penuh = true; } else if (t.pn && (t.lama = (t.lama || 0) + dt) > 6) t.lepasModel(); if (t.pn) { const lt = dekat || t.jr < 75; t.pn.g.visible = t.pn.R.g.visible = lt; t.penuh = lt; if (lt) t.gambar(dt); }
       const s = t.sp, D = Math.hypot(t.x - c.x, t.y - c.y, t.z - c.z); s.visible = G.jalan && !G.studioOn && D < 420 && !G.kamera?.on; if (s.visible) { const h = clamp(D * 0.052, 0.42, 14) * (G.pot ? 1.25 : 1); s.scale.set(h * 4, h, 1); s.position.set(t.x, t.y + 1.95 + h * 0.62, t.z); s.material.opacity = D > 300 ? (420 - D) / 120 : 1; t.tulis(t.jr > 30 ? `${Math.round(t.jr / 5) * 5} m` : ''); } }); this.L = L;
     { const N = G.navi; if (N?.tm && !G.paused && (this.nT -= dt) <= 0) { this.nT = 4; const t = this.T.get(N.tm); if (!t?.ada) { G.navigasi(null); } else if (t.jr < 22) { G.navigasi(null); G.toast(`Kamu sudah bersama ${t.nama}.`, 'ok'); } else if (Math.hypot(N.x - t.x, N.z - t.z) > 25) { const r2 = nearestRoad(t.x, t.z), q = r2.e ? pointAt(r2.e, clamp(r2.s, 1, r2.e.len - 1), 0, {}) : t; N.x = t.x; N.z = t.z; G.setTujuan({ x: q.x, y: q.y ?? t.y, z: q.z }); } } }
+    this.npc.langkah(dt);
     this.sT -= dt; if (this.sT <= 0) { const dm = p.v < 0.05 && G.now - (this.gT || 0) > 1.2; this.sT = dm ? 1 : dk < 170 ? 0.12 : dk < 700 ? 0.4 : 1; if (p.v > 0.05) this.gT = G.now; const k = G.kk, B = G.balap, m = p.crash > 0 && !k.on ? 2 : k.on && k.fase === 'jalan' ? 1 : 0, a = [Math.round(performance.now()), R2(p.x, 100), R2(p.y, 100), R2(p.z, 100), R2(m === 1 ? k.yaw : p.yaw, 1000), R2(p.v, 100), R2(p.lean || 0, 100), R2(p.pitch || 0, 100), m, Math.round(p.cad || 0), R2(p.stand || 0, 100), R2(p.steer || 0, 100), R2(clamp((p.P || 0) / p.fit.ftp, 0, 2), 100), (p.pedaling ? 1 : 0) | (G.now < (G.bT || 0) ? 2 : 0) | (G.now < (G.sT || 0) ? 4 : 0), R2(p.wh || 0, 100), B?.mp && B.fase !== 'siap' ? R2(B.s || 0, 10) : -1]; if (m === 1 && k.park) a.push(R2(k.park.x, 100), R2(k.park.z, 100), R2(k.park.yaw, 100)); r.kirim('s', { a }); }
     if (r.akuHost && (this.dT = (this.dT || 0) - dt) <= 0) this.dunia(); const ks = JSON.stringify([G.S.gaya, G.S.aktif, G.S.sepeda[G.S.aktif].warna, G.S.sepeda[G.S.aktif].part, G.S.sepeda[G.S.aktif].aks]); if ((this.kT = (this.kT || 0) - dt) <= 0) { this.kT = 2; if (this.kS && this.kS !== ks) r.salam(0); this.kS = ks; } if (this.ajak && r.waktu() > this.ajak.t0 + 1000) this.ajak = null;
   }
@@ -80,7 +82,7 @@ export class Bareng {
   // ---- pesan masuk ----
   pesan(j, d, id) {
     const G = this.G, t = this.T.get(id); if (!t) return; const m = G.misi, r = this.r;
-    if (j === 's') return t.terima(d.a); if (j === 'ob') { const s = teks(d.t, 120); if (s && !t.bisu) this.catat(t, s); return; }
+    if (j === 's') return t.terima(d.a); if (j === 'npc') return this.npc.pesan(d, id); if (j === 'njt' || j === 'nlp') return this.npc.kejadian(j, d, id); if (j === 'ob') { const s = teks(d.t, 120); if (s && !t.bisu) this.catat(t, s); return; }
     if (j === 'dunia') { if (id !== r.host || G.balap) return; const J = +d.j; if (J >= 0 && J < 24 && Math.abs(wrapPi((J - G.S.jam) / 24 * TW)) > 0.04) { G.S.jam = J; G.sky.set(J); } const w = G.sky.cuaca; if (typeof d.c === 'string' && w.jenis !== d.c) w.atur(d.c); return; }
     // balapan bersama
     if (j === 'balap') { const b = BALAP.find((q) => q.id === d.b), sisa = (+d.t0 - r.waktu()) / 1000; if (id !== r.host || !b || !(sisa > 2 && sisa < 60) || G.balap) return; this.ajak = { b, t0: +d.t0, P: new Set([id]), fin: {} }; G.ponsel.tutupTawaran?.(); this.ajakM = b.nama; if (m) return G.toast(`${t.nama} membuka balapan ${b.nama}. Selesaikan ordermu dulu.`, '', 5000); return G.ponsel.tawaran({ judul: 'Balapan bareng', harga: `${Math.ceil(sisa)} detik lagi`, isi: b.nama, kecil: `${t.nama} mengajak balapan. Tanpa biaya, kamu langsung dibawa ke garis start.`, ya: 'Ikut', tidak: 'Lewat', cb: () => { G.ponsel.tutupTawaran(); this.masukLomba(); } }); }

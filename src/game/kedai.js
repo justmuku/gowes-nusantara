@@ -13,7 +13,7 @@ export class Kedai {
   // yang bisa dibeli dari tempat berdiri / berhenti sekarang
   dekat(p, kaki) { let b = null, bd = 1e9; for (const k of this.L) { const d = Math.min(Math.hypot(k.x - p.x, k.z - p.z), kaki ? 1e9 : Math.hypot(k.jx - p.x, k.jz - p.z)); if (d < (kaki ? 2.6 : 5.2) && d < bd) { bd = d; b = k; } } return b; }
   // pedagang gerobak yang lewat: berhenti kalau ada yang mendekat pelan
-  keliling(p, tr, V) { for (const v of tr.near) { const m = V[v.t]; if (!m.dagang || v.korban || v.turn || Math.hypot(v.x - p.x, v.z - p.z) > 3.8) continue; v.stop = Math.max(v.stop || 0, 5); const K = KELILING[m.dagang]; return { nama: K[0], menu: K[1], v }; } return null; }
+  keliling(p, tr, V) { for (const v of tr.near) { const m = V[v.t]; if (!m.dagang || v.korban || v.turn || Math.hypot(v.x - p.x, v.z - p.z) > 3.8) continue; v.stop = Math.max(v.stop || 0, 5); tr.lapor?.(v, 'stop', 6); const K = KELILING[m.dagang]; return { nama: K[0], menu: K[1], v }; } return null; }
   terdekat(p) { let b = null, bd = 1e9; for (const k of this.L) { if (k.obat) continue; const d = Math.hypot(k.x - p.x, k.z - p.z); if (d < bd) { bd = d; b = k; } } return b && { k: b, d: bd }; }
 }
 export const BEKAL_MAKS = 5, jumlahBekal = (S) => Object.values(S.bekal || {}).reduce((a, n) => a + n, 0);
