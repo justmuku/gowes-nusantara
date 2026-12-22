@@ -18,7 +18,7 @@ export class Langkah {
   // isi keadaan dunia: jalan (w = 1) dilebur dengan berdiri (w = 0). ar = arah gerak kaki, yaw = arah badan
   isi(S, x, z, yaw, ar, w, tanah, diam = {}) {
     const L = this.b; let A = S1; if (w > 0.002) { poseJalan(L, this.u, this.opsi(this.am, this.la)); this.baca(S1); } if (w < 0.998) { poseDiam(L, this.t % 1, { ...this.g, ...diam }, diam.bicara || 0); this.baca(S2); if (w <= 0.002) A = S2; else for (let i = 0; i < NS; i++) S1[i] = lerp(S2[i], S1[i], w); }
-    const c = Math.cos(yaw), s = Math.sin(yaw), ca = Math.cos(ar), sa = Math.sin(ar), gy = tanah(x, z); S.set(A); S[0] = x + A[0] * c + A[2] * s; S[2] = z - A[0] * s + A[2] * c; S[1] = gy + A[1]; S[3] = yaw + A[3]; S[25] = S[26] = w * this.la > 0.5 ? 1 : 0; if (diam.kepal) S[25] = 1; let turun = 0;
+    const c = Math.cos(yaw), s = Math.sin(yaw), ca = Math.cos(ar), sa = Math.sin(ar), gy = tanah(x, z); S.set(A); S[0] = x + A[0] * c + A[2] * s; S[2] = z - A[0] * s + A[2] * c; S[1] = gy + A[1]; S[3] = yaw + A[3]; S[25] = S[26] = w * this.la > 0.5 ? 1 : 0; if (diam.kepal) S[25] = 1; if (diam.kepal > 1) S[26] = 1; let turun = 0;
     for (const i of [0, 1]) { const o = 9 + i * 5, X = x + A[o] * c + A[o + 2] * sa, Z = z - A[o] * s + A[o + 2] * ca, g = tanah(X, Z); S[o] = X; S[o + 2] = Z; S[o + 1] = g + A[o + 1]; turun = Math.min(turun, g - gy); const h = 19 + i * 3; S[h] = x + A[h] * c + A[h + 2] * s; S[h + 1] = gy + A[h + 1]; S[h + 2] = z - A[h] * s + A[h + 2] * c; } if (turun < 0) { const t = Math.max(-0.22, turun) * 0.7; S[1] += t; S[20] += t; S[23] += t; } return S;
   }
 }

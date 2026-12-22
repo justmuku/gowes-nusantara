@@ -1,12 +1,10 @@
 Yang baru di versi ini:
 
-- Panah GPS di jalan sekarang besar, menyala, dan ada di lajurmu. Menjelang belokan ada rambu melayang yang menunjukkan arah.
-- Trotoar dan zebra cross lengkap di semua simpang kota.
-- Hewan lokal hidup di tempatnya: kerbau di sawah, sapi bali dan kambing di kampung, monyet dan rusa di hutan, komodo dan kuda di sabana, unggas, kucing, dan anjing kampung.
-- Hewan besar dibentuk ulang dengan otot, lipatan kulit, tanduk, dan bulu. Mereka makan rumput, berlari, dan bereaksi saat dilewati.
-- Kendaraan baru: taksi, SUV, travel, ambulans, mobil boks, truk tangki, truk pasir, bus kota, motor trail, motor roda tiga, bentor, dan delman berkuda.
-- Roda dan tulisan kendaraan tetap rapi dari kejauhan.
-- Karung di boncengan petani sekarang tertutup, tidak bolong lagi.
-- Bersepeda lintas wilayah lebih mulus, tanpa sendat saat dunia dimuat.
+- Main bareng teman: buat ruang atau masuk dengan kode 6 huruf, sampai 6 orang. Tidak perlu akun, cukup tulis nama.
+- Obrolan di dalam game, lengkap dengan balasan cepat.
+- Order bisa dikerjakan berdua dan upahnya dibagi dua. Kalau tiba bersama, upahnya ditambah 20%.
+- Balapan bareng teman di semua lintasan, dengan papan hasil yang ikut berubah sampai semua finis.
+- Teman terlihat di peta kecil dan peta besar. Tekan Susul supaya panah GPS mengarah ke mereka.
+- Menambal ban: karaktermu jalan ke sepedanya, jongkok menambal, lalu memompa. Setelah itu orangnya naik dan lanjut gowes.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.

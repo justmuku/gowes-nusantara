@@ -3,6 +3,7 @@ package com.muku.gowesnusantara;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Build;
@@ -160,6 +161,13 @@ public class MainActivity extends Activity {
             } catch (Exception e) { return "gagal"; }
         }
         /** dipanggil dari menu Keluar (sudah dikonfirmasi di dalam game) */
+        /** bagikan undangan main bareng lewat menu berbagi Android */
+        @JavascriptInterface public void bagikan(final String teks) {
+            if (teks == null || teks.isEmpty() || teks.length() > 500) return;
+            runOnUiThread(() -> {
+                try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, teks), "Undang teman")); } catch (Exception ignored) { }
+            });
+        }
         @JavascriptInterface public void keluar() { runOnUiThread(() -> finishAndRemoveTask()); }
         @JavascriptInterface public void vibrate(long ms) {
             try {

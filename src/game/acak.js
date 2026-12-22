@@ -1,15 +1,16 @@
 // Kejadian acak di jalan: pesepeda bocor ban, dompet jatuh, nenek mau menyeberang, dan tantangan sprint.
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
-import { V, kendaraanDari } from '../vehicles/models.js';
-import { geoDari } from '../vehicles/muat.js';
+import { V } from '../vehicles/models.js';
+import { Bocor } from './ban.js';
 import { nodes, nearestRoad, pointAt, region } from '../world/map.js';
 import { rgb } from '../gfx/geo.js';
 import { clamp, rupiah, lerp } from '../core/util.js';
 const R = Math.random, acak = (L) => L[Math.floor(R() * L.length)], ORG = ['Bu Haji', 'Pak Darmo', 'Mbak Lestari', 'Mas Yanto', 'Pak Guru', 'Bude Yem'], tP = {};
 export class Acak {
   constructor(G) { this.G = G; this.e = null; this.t = 70; this.akhir = ''; const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#f6c21a'; x.beginPath(); x.arc(48, 42, 34, 0, 7); x.fill(); x.beginPath(); x.moveTo(36, 70); x.lineTo(60, 70); x.lineTo(48, 92); x.fill(); x.fillStyle = '#20190a'; x.font = '700 54px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', 48, 44); this.tk = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: true, transparent: true })); this.tk.scale.set(0.62, 0.62, 1); this.tk.visible = false; G.sc.add(this.tk); this.g = new THREE.Group(); G.sc.add(this.g); }
-  bersih() { const e = this.e; if (!e) return; for (const p of e.org || []) { p.jd = 'jalan'; p.tm = 12; p.acak = 0; } for (const m of [...this.g.children]) { this.g.remove(m); m.geometry.dispose(); } this.tk.visible = false; this.e = null; this.t = 100 + R() * 90; }
+  get parkir() { const b = this.e?.bc; return b && b.f !== 'pergi' ? b : null; }
+  bersih() { const e = this.e; if (!e) return; if (e.bc && e.bc.f !== 'pergi') { if (this.G.kk.tj || this.G.kk.kerja) { this.G.kk.tj = this.G.kk.kerja = null; } e.bc.hapus(); } e.bc?.alat(false); for (const p of e.org || []) { p.jd = 'jalan'; p.tm = 12; p.acak = 0; } for (const m of [...this.g.children]) { this.g.remove(m); m.geometry.dispose(); } this.tk.visible = false; this.e = null; this.t = 100 + R() * 90; }
   mesh(geo, x, y, z, yaw, roll = 0) { const m = new THREE.Mesh(geo, this.G.mat); m.position.set(x, y, z); m.rotation.set(0, yaw, roll, 'YXZ'); m.castShadow = m.receiveShadow = true; this.g.add(m); return m; }
   // warga khusus: berdiri menunggu di tepi jalan
   orang(t, e, s, sd, o, tint) { const p = { t, e, s, sd, base: o, o: sd * o, dir: 1, v: V[t].v, tint: rgb(tint), ph: 0, jd: 'acak', tm: 999, vs: 0, vo: 0, x: 0, z: 0, y: 0, yaw: 0, tw: 0.5, cl: 0, cw: 0.97, acak: 1 }; const q = pointAt(e, s, p.o, tP); p.x = q.x; p.z = q.z; p.y = q.y; this.G.traffic.pj.list.push(p); return p; }
@@ -17,22 +18,27 @@ export class Acak {
   tempat(min = 90) { const p = this.G.p, r = nearestRoad(p.x, p.z); if (!r.e || r.edge > 6 || r.e.t.id > 3 || r.e.t.layang) return null; const e = r.e, q = pointAt(e, clamp(r.s, 1, e.len - 1), 0, tP), dir = q.tx * Math.sin(p.yaw) + q.tz * Math.cos(p.yaw) >= 0 ? 1 : -1, s = r.s + dir * (min + R() * 70); if (s < 16 || s > e.len - 16) return null; return { e, s, dir, sd: -dir }; }
   mulai(j) {
     const G = this.G, T = this.tempat(); if (!T) return false; const { e, s, sd } = T, hw = e.t.hw, kota = region(pointAt(e, s, 0, tP).x, tP.z).kota > 0.5, tepi = hw + (kota ? 1.1 : 0.9), y = (x, z) => G.kk.tanah(x, z); this.akhir = j; const E = this.e = { j, e, s, sd, t: 0, f: 'tunggu' };
-    if (j === 'ban') { E.org = [this.orang('orang0', e, s, sd, tepi, '#e0a030')]; const q = pointAt(e, s + 1.5, sd * (tepi + 0.15), {}); this.mesh(geoDari(kendaraanDari(V.anaksd, 0)), q.x, y(q.x, q.z), q.z, Math.atan2(q.tx, q.tz) + 0.2, -0.15); G.toast('Ada pesepeda berhenti di depan. Sepertinya butuh bantuan.', '', 4200); }
+    if (j === 'ban') { const o = hw + (kota ? 0.95 : 0.6), bebas = (a) => { const q = pointAt(e, s + a * T.dir, sd * (o + 0.45), {}); return !G.world.near(q.x, q.z).some((b) => (b.h || 3) > 0.3 && Math.abs((q.x - b.x) * b.c - (q.z - b.z) * b.s) < b.hw + 0.5 && Math.abs((q.x - b.x) * b.s + (q.z - b.z) * b.c) < b.hd + 0.5); }; if (![-1.6, -0.7, 0.2, 0.9].every(bebas)) { this.e = null; return false; } E.bc = new Bocor(G, T, o); G.toast('Ada pesepeda berhenti di depan. Bannya bocor.', '', 4200); }
     else if (j === 'nenek') { E.org = [this.orang('orang7', e, s, sd, hw + 0.5, '#8a6ab0')]; G.toast('Seorang nenek ingin menyeberang di depan.', '', 4200); }
     else if (j === 'dompet') { const q = pointAt(e, s, sd * (hw - 0.5), {}); E.x = q.x; E.z = q.z; const yy = y(q.x, q.z); this.mesh(new Geo().s('kulit', 0x6a3a20, 0.6).box(0, 0, 0, 0.21, 0.035, 0.13, 0.2).push(0.02, 0.035, 0.01, 0.12).box(0, 0, 0, 0.2, 0.016, 0.125, 0.2).pop().s('white', 0x4a9a5a, 0.8).box(0.1, 0.02, 0.02, 0.1, 0.004, 0.06).build(), q.x, yy + 0.02, q.z, R() * 6, 0); E.y = yy; }
     return true;
   }
   // ---- tiap langkah ----
   step(dt) {
-    const G = this.G, p = G.p, E = this.e; if (this.pr) { this.pr.t -= dt; if (this.pr.t <= 0) { const f = this.pr.f; this.pr = null; G.kk.kerja = 0; f(); } return; } if (!E) { if (G.balap || G.p.crash > 0 || G.misi || G.mampir || G.kk.on || G.ponsel.on || G.ponsel.tw || (this.t -= dt) > 0) return; this.t = 9; if (p.v < 2) return; const L = ['ban', 'dompet', 'nenek', 'adu'].filter((j) => j !== this.akhir && !(j === 'nenek' && G.traffic.malam)), j = acak(L); if (j === 'adu') this.adu(); else if (!this.mulai(j)) this.t = 6; return; }
-    E.t += dt; const o = E.org?.[0], x = o ? o.x : E.x, z = o ? o.z : E.z, d = Math.hypot(x - p.x, z - p.z); E.d = d; this.tk.visible = E.f !== 'balik'; this.tk.position.set(x, (o ? o.y + 1.95 : E.y + 0.7) + Math.sin(G.now * 3) * 0.05, z); if (o) { o.dekat = d < 7; o.hd2 = d < 14 ? Math.atan2(p.x - o.x, p.z - o.z) : null; if (o.korban || !G.traffic.pj.list.includes(o)) return this.bersih(); }
+    const G = this.G, p = G.p, E = this.e; if (!E) { if (G.balap || G.p.crash > 0 || G.misi || G.mampir || G.kk.on || G.ponsel.on || G.ponsel.tw || (this.t -= dt) > 0) return; this.t = 9; if (p.v < 2) return; const L = ['ban', 'dompet', 'nenek', 'adu'].filter((j) => j !== this.akhir && !(j === 'nenek' && G.traffic.malam)), j = acak(L); if (j === 'adu') this.adu(); else if (!this.mulai(j)) this.t = 6; return; }
+    E.t += dt; const o = E.org?.[0] || E.bc?.o, x = o ? o.x : E.x, z = o ? o.z : E.z, d = Math.hypot(x - p.x, z - p.z); E.d = d; this.tk.visible = E.f === 'tunggu' || (E.f === 'jalan' && E.j === 'nenek'); this.tk.position.set(x, (o ? o.y + 1.95 : E.y + 0.7) + Math.sin(G.now * 3) * 0.05, z); if (E.bc) return this.ban(dt, d); if (o) { o.dekat = d < 7; o.hd2 = d < 14 ? Math.atan2(p.x - o.x, p.z - o.z) : null; if (o.korban || !G.traffic.pj.list.includes(o)) return this.bersih(); }
     if (E.j === 'nenek' && E.f === 'jalan') { if (o.jd === 'jalan') { E.f = 'beres'; if (d < 16) { const n = 15000 + 1000 * G.S.lv; G.uang(n); G.xp(60); G.toast(`"Terima kasih, Nak. Ini buat jajan." +${rupiah(n)}`, 'ok', 4600); } else G.toast('Nenek sudah sampai di seberang.', 'ok'); this.bersih(); return; } }
     if (E.f === 'balik') { if (Math.hypot(E.ke.x - p.x, E.ke.z - p.z) < 6.5 && p.v < 2.4) { const n = 45000 + 2500 * G.S.lv; G.uang(n); G.xp(120); G.navi = null; G.setTujuan(null); G.ponsel.pesan(E.nm, 'Alhamdulillah dompet saya kembali utuh. Terima kasih banyak ya!'); G.toast(`${E.nm} senang sekali. Imbalan +${rupiah(n)}`, 'ok', 4600); this.bersih(); } else if (!G.navi && !G.mampir) this.bersih(); return; }
     if (d > 260 || (E.t > 200 && d > 40)) this.bersih();
   }
+  // pesepeda bocor ban
+  ban(dt, d) {
+    const G = this.G, p = G.p, E = this.e, B = E.bc; if (!B.hidup) return this.bersih(); if (E.f === 'kerja' && B.f === 'tunggu') E.f = 'tunggu'; B.step(dt, d); if (B.f === 'pergi') return this.bersih();
+    if (!G.kk.on && p.v > 1.6 && p.crash <= 0) { const a = Math.hypot(B.x - p.x, B.z - p.z); if (a < 1.5 || d < 0.75) { B.lepas(); this.bersih(); return; } } if (B.f === 'tunggu' && E.t > 200 && d > 40) this.bersih();
+  }
   // tombol kontekstual
   aksi(L) {
-    const G = this.G, E = this.e, p = G.p; if (!E || this.pr || E.d === undefined) return; if (E.j === 'ban' && E.f === 'tunggu' && E.d < 7.5 && p.v < 1.6) L.push(G.kk.on ? { t: 'Bantu tambal ban', f: () => { G.kk.kerja = 1; this.pr = { t: 4.2, f: () => { const n = 12000 + 1500 * G.S.lv; G.uang(n); G.xp(70); G.toast(`"Wah, makasih banyak!" +${rupiah(n)}`, 'ok', 4200); this.bersih(); } }; G.toast('Menambal ban...', '', 3800); } } : { t: 'Turun untuk membantu', f: () => G.turunSepeda() });
+    const G = this.G, E = this.e, p = G.p; if (!E || E.d === undefined) return; if (E.j === 'ban' && E.f === 'tunggu' && E.d < 7.5 && p.v < 1.6) L.push(G.kk.on ? { t: 'Bantu tambal ban', f: () => { E.f = 'kerja'; E.bc.bantu(() => { const n = 12000 + 1500 * G.S.lv; E.f = 'beres'; G.uang(n); G.xp(70); G.toast(`"Wah, makasih banyak!" +${rupiah(n)}`, 'ok', 4200); }); } } : { t: 'Turun untuk membantu', f: () => G.turunSepeda() });
     if (E.j === 'nenek' && E.f === 'tunggu' && E.d < 7.5 && p.v < 1.6) L.push({ t: 'Bantu nenek menyeberang', f: () => { const o = E.org[0]; E.f = 'jalan'; o.jd = 'seberang'; o.arah = -o.sd; o.v = 0.62; G.toast(G.kk.on ? 'Temani nenek sampai ke seberang.' : 'Kendaraan berhenti. Awasi sampai nenek sampai di seberang.', 'ok', 3600); } });
     if (E.j === 'dompet' && E.f === 'tunggu' && E.d < 3.2 && p.v < 3) L.push({ t: 'Ambil dompet', f: () => this.dompet() });
   }
