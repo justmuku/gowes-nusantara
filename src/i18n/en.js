@@ -718,7 +718,7 @@ Kendaraan|Traffic
 Mesin, klakson, pedagang keliling|Engines, horns, street vendors
 Efek menu|Menu effects
 Uang masuk, tombol, kemenangan|Money, buttons, victories
-Versi *|Version $1
+Versi *|Version %1
 Versi baru diunduh dan dipasang dari dalam game|New versions download and install inside the game
 Cek versi baru|Check for updates
 Layar penuh|Full screen
@@ -781,6 +781,7 @@ Tanah & kerikil|Dirt & gravel
 Kelincahan|Agility
 Dari sepeda butut sampai Raja Puncak. Kota, sawah, kebun teh, dan pantai menunggu.|From a rusty old bike to King of the Summit. Cities, rice paddies, tea fields and beaches await.
 Mulai gowes|Start riding
+Tentang game|About the game
 Pasang|Install
 Tersimpan di slot *|Saved in slot {1}
 Penyimpanan HP penuh, gagal menyimpan.|Storage is full, could not save.
@@ -918,8 +919,8 @@ Podium|Podiums
 Kali jatuh|Falls
 Mulai gowes dulu, grafiknya muncul di sini.|Start riding and the graphs will show up here.
 maks * *|max {1} {2}
-Versi * sudah ada|Version $1 is out
-Unduhan * MB. Versi terpasang *. Uang, sepeda, dan progres tetap aman.|{1} MB download. Installed version $2. Your money, bikes and progress stay safe.
+Versi * sudah ada|Version %1 is out
+Unduhan * MB. Versi terpasang *. Uang, sepeda, dan progres tetap aman.|{1} MB download. Installed version %2. Your money, bikes and progress stay safe.
 Perbarui|Update
 Nanti saja|Later
 Mengunduh versi *|Downloading version $1
@@ -935,7 +936,7 @@ Lanjutkan|Continue
 Satu izin lagi|One more permission
 Android perlu izin supaya game bisa memasang pembaruannya sendiri. Ketuk Buka izin, nyalakan "Izinkan dari sumber ini", lalu kembali ke game.|Android needs permission for the game to install its own updates. Tap Open permission, turn on "Allow from this source", then come back.
 Buka izin|Open permission
-Versi * siap dipasang|Version $1 is ready to install
+Versi * siap dipasang|Version %1 is ready to install
 Ketuk Perbarui di jendela Android yang muncul, lalu Buka setelah selesai. Progres tetap aman.|Tap Update in the Android window, then Open when it is done. Your progress stays safe.
 Di Safari, ketuk tombol Bagikan, lalu pilih|In Safari, tap the Share button, then choose
 Buka menu titik tiga di browser, lalu pilih|Open the browser's three-dot menu, then choose
@@ -946,12 +947,12 @@ Klik ikon pasang di ujung kanan bilah alamat. Tersedia di Chrome dan Edge.|Click
 Unduh APK terbaru|Download the latest APK
 Paling mulus di HP Android|Smoothest on Android phones
 Untuk dipasang di HP Android|For installing on an Android phone
-Versi *, * MB. *|Version $1, {2} MB. {3}
 Tambah ke Layar Utama|Add to Home Screen
 Pasang sebagai aplikasi|Install as an app
-Ikon sendiri, layar penuh, bisa tanpa internet|Its own icon, full screen, works offline
+Layar penuh, bisa tanpa internet|Full screen, works offline
 Main di browser|Play in the browser
-Langsung mulai, tanpa memasang apa pun|Start right away, nothing to install
+Langsung mulai tanpa memasang|Start right away, nothing to install
+Versi|Version
 Mau main lewat apa?|How do you want to play?
 Unduhan dimulai. Setelah selesai, buka berkasnya dan izinkan pemasangan dari browser ini.|Download started. When it is done, open the file and allow installs from this browser.
 Unduhan dimulai. Pindahkan berkasnya ke HP Android, lalu buka untuk memasang.|Download started. Move the file to your Android phone and open it to install.

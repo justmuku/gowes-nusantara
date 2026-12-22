@@ -11,7 +11,7 @@ const lari = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const angka = (s) => s.replace(/(Rp\s?-?)(\d[\d.]*)|(\d),(?=\d)/g, (m, r, n, d) => (r ? r + n.replace(/\./g, ',') : d + '.')).replace(/^\d{1,2}\.\d\d$/, (m) => m.replace('.', ':'));
 function terjemah(s) {
   const k = kamus.get(s); if (k !== undefined) return k; if (!/[a-z]{2}/i.test(s)) return angka(s); if (s === s.toLowerCase()) { const q = kecil.get(s); if (q) return q.toLowerCase(); }
-  for (const [r, t] of pola) { const m = r.exec(s); if (m) return t.replace(/\{(\d)\}|\$(\d)/g, (_, a, b) => (a ? T(m[+a]) : angka(m[+b] ?? ''))); }
+  for (const [r, t] of pola) { const m = r.exec(s); if (m) return t.replace(/\{(\d)\}|\$(\d)|%(\d)/g, (_, a, b, c) => (a ? T(m[+a]) : c ? m[+c] : angka(m[+b] ?? ''))); }
   tak?.add(s); return angka(s);
 }
 export function T(s) { if (!kamus || typeof s !== 'string' || !s) return s; let v = simpan.get(s); if (v !== undefined) return v; const a = s.match(/^\s*/)[0], i = s.trim(); v = i ? a + terjemah(i) + s.slice(a.length + i.length) : s; if (simpan.size > 4000) simpan.clear(); simpan.set(s, v); return v; }
