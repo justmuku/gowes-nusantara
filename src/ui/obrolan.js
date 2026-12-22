@@ -1,5 +1,6 @@
 // Obrolan ruang main bareng: baris singkat di layar gowes, dan panel untuk menulis.
 import { I } from './icons.js';
+import { T } from '../i18n/bahasa.js';
 const CEPAT = ['Ayo gas!', 'Tunggu aku', 'Ke sini dong', 'Awas, hati-hati', 'Mantap!', 'Makan dulu yuk', 'Balapan?', 'Makasih!'];
 export class Obrolan {
   constructor(root, G) {
@@ -8,7 +9,7 @@ export class Obrolan {
     this.el.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (e.target === this.el || b?.dataset.o === 'tutup') return this.tutup(); if (b?.dataset.o === 'c') { this.G.bareng.bicara(b.textContent); this.tutup(); } });
     this.el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const t = this.inp.value; if (!t.trim()) return; this.G.bareng.bicara(t); this.inp.value = ''; if (matchMedia('(pointer:coarse)').matches) this.tutup(); });
   }
-  item(o) { const p = document.createElement('p'); if (o.n) { const b = document.createElement('b'); b.textContent = o.n; b.style.color = o.w; p.append(b, ' '); } else p.className = 'sis'; p.append(o.t); return p; }
+  item(o) { const p = document.createElement('p'); if (o.n) { p.dataset.asli = ''; const b = document.createElement('b'); b.textContent = o.aku ? T(o.n) : o.n; b.style.color = o.w; p.append(b, ' '); } else p.className = 'sis'; p.append(o.t); return p; }
   tambah(o, dering) { if (this.on) { this.dft.prepend(this.item(o)); return; } const G = this.G; if (!G.jalan || G.paused) { if (o.n && !o.aku) this.tanda(1); return; } const p = this.item(o); this.baris.append(p); while (this.baris.children.length > 4) this.baris.firstChild.remove(); setTimeout(() => p.classList.add('hil'), 7000); setTimeout(() => p.remove(), 7700); if (o.n && !o.aku) this.tanda(1); if (dering) G.audio.blip?.(1046, 0.09, 0.07, 'sine', 1318, 0); }
   tanda(n) { this.bl = n ? (this.bl || 0) + 1 : 0; const b = this.G.hud.$('bOb'); b.dataset.n = this.bl > 9 ? '9+' : this.bl; b.classList.toggle('baru', !!this.bl); }
   buka() { const G = this.G; if (!G.bareng.on) return; this.on = true; this.tanda(0); this.baris.replaceChildren(); this.dft.replaceChildren(...[...G.bareng.obrol].reverse().map((o) => this.item(o))); this.el.querySelector('#obS').textContent = `${G.bareng.T.size + 1} orang`; this.el.classList.add('on'); G.hud.keys = {}; if (!matchMedia('(pointer:coarse)').matches) this.inp.focus(); }

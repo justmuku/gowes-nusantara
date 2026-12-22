@@ -218,3 +218,5 @@ kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
 .desk .jeda,.desk .setg,.desk .kisi{max-width:1180px}
 .ptl img{width:20px;height:20px;margin-right:6px;vertical-align:-5px}.ptl i{width:14px;height:14px;margin:0 9px 0 3px;border:3px solid var(--kuning);background:none!important;vertical-align:-2px}.ikt{width:30px;height:30px;margin:-4px 9px -8px 0;vertical-align:-3px}.kjr{align-self:center;font-size:17px;color:#b5beb8;padding-left:6px}
 #menu.on~#orderm{display:none!important}
+#judul #jdB{position:absolute;right:calc(18px + var(--sr));top:calc(16px + var(--st));min-height:42px;padding:0 16px;border-radius:12px;background:rgba(24,28,31,.86);font-size:17px;font-weight:700}
+.misi>div{grid-template-columns:minmax(0,1fr)}
