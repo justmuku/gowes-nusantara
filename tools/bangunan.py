@@ -67,6 +67,12 @@ def warung(): # rak isi dagangan, dilukis per barang dgn pencahayaan tabung/kota
         for k in range(L): y0=14+k*66+g.uniform(-2,2); sx=x+np.sin(k*.6+x)*3; D.rectangle([sx,y0,sx+w_,y0+62],fill=mix(c,.95-.02*k)+(255,)); D.rectangle([sx,y0,sx+w_*.26,y0+62],fill=(255,255,255,46)); D.rectangle([sx+6,y0+18,sx+w_-6,y0+42],fill=mix(c2,.95)+(255,)); D.rectangle([sx,y0,sx+w_,y0+6],fill=(255,255,255,70)); D.line([sx,y0+63,sx+w_,y0+63],fill=(0,0,0,140),width=4); D.rectangle([sx+w_*.8,y0,sx+w_,y0+62],fill=(0,0,0,56))
         x+=w_+g.uniform(6,22)
     a=np.asarray(im.resize((N,N),Image.LANCZOS)).astype(float); a*=(.80+.20*np.linspace(1,0,N))[:,None,None]; simpan('warung',a)
+def concrete(): # beton/acian: bisa diulang, noda diatur shader
+    a=np.array([158,155,148.])*(1+.055*fr(1.7,91,M)+.045*fr(.8,92,M))[...,None]; h=fr(1.1,93,M)*.8; g=np.random.default_rng(9); po=np.zeros((M,M)); 
+    for i in range(260): x,y=g.integers(0,M,2); r=g.integers(1,4); yy2,xx2=np.ogrid[-r:r+1,-r:r+1]; po[np.ix_((np.arange(y-r,y+r+1))%M,(np.arange(x-r,x+r+1))%M)]+=(xx2*xx2+yy2*yy2<=r*r)
+    h=h-np.clip(po,0,1)*3; rt=np.abs(fr(1.6,94,M)); w=np.clip(1-rt/.010,0,1)*(G(fr(1.9,95,M),8)>.9); simpan('concrete',turun(a*relief(h,.22)[...,None]*sela(h,3,.10)[...,None]*(1-.4*G(w,.8))[...,None])*1.02)
+def plaster(): # tembok cat: jejak rol & retak rambut tipis, hampir putih supaya warna cat keluar
+    a=np.full((M,M,3),232.)*(1+.018*fr(1.8,81,M)+.012*fr(.9,82,M))[...,None]; h=fr(.75,83,M)*.55; rt=np.abs(fr(1.7,84,M)); w=np.clip(1-rt/.007,0,1)*(G(fr(1.9,85,M),8)>1.1); simpan('plaster',turun(a*relief(h,.16)[...,None]*(1-.3*G(w,.7))[...,None])*1.03)
 def petak(nama,js,kus,n,boven,ambang=True,ter=False): # petak fasad jauh: dinding + jendela (sama letaknya dgn bentuk 3D-nya)
     S=1024; im=Image.open(OUT+'plaster.webp').convert('RGB').resize((S,S)); K=Image.open(OUT+'kaca.webp').convert('RGB'); D=ImageDraw.Draw(im); mk=lambda k:tuple(int(c*k) for c in kus)
     for i,(x,y,w,h) in enumerate(js):
@@ -77,7 +83,7 @@ def petak(nama,js,kus,n,boven,ambang=True,ter=False): # petak fasad jauh: dindin
 def jendela(): petak('jendela',[(.18,.25,.64,.55)],(96,62,34),3,.22,ter=True)
 def ruko2(): petak('ruko2',[(.075,.25,.39,.55),(.54,.25,.39,.55)],(222,222,216),2,.25)
 if __name__=='__main__':
-    n=[f for f in (genteng,brick,gedek,pintu,kaca,warung,jendela,ruko2)]
+    n=[f for f in (concrete,plaster,genteng,brick,gedek,pintu,kaca,warung,jendela,ruko2)]
     for f in n:
         if len(sys.argv)<2 or f.__name__ in sys.argv: f(); print(f.__name__)
-    S=Image.new('RGB',(512*8,512)); [S.paste(Image.open(OUT+f.__name__+'.webp').convert('RGB'),(i*512,0)) for i,f in enumerate(n)]; S.save('/tmp/bg.jpg')
+    S=Image.new('RGB',(512*10,512)); [S.paste(Image.open(OUT+f.__name__+'.webp').convert('RGB'),(i*512,0)) for i,f in enumerate(n)]; S.save('/tmp/bg.jpg')
