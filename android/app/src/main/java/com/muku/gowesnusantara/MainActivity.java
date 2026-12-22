@@ -131,6 +131,8 @@ public class MainActivity extends Activity {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
             });
         }
+        /** dipanggil dari menu Keluar (sudah dikonfirmasi di dalam game) */
+        @JavascriptInterface public void keluar() { runOnUiThread(() -> finishAndRemoveTask()); }
         @JavascriptInterface public void vibrate(long ms) {
             try {
                 Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);

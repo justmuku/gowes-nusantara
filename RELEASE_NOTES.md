@@ -1,9 +1,10 @@
 Yang baru di versi ini:
 
-- Karakter, warga, dan pengendara dibuat ulang jadi manusia sungguhan
-- Motor, mobil, angkot, pickup, truk, bus, bajaj, dan becak baru yang jauh lebih detail
-- Menabrak pejalan, pesepeda, atau pemotor sekarang membuat keduanya jatuh
-- Motor sayur dan kerupuk yang tertabrak menumpahkan dagangannya ke jalan
-- Pop-up di menu utama kalau ada versi baru
+- Tampilan saat gowes dirapikan: panel data ringkas (ketuk untuk grafik), tidak ada lagi yang saling menutupi
+- Bel pindah ke dekat tombol gowes, gembok diganti tombol Auto gowes
+- Menu jeda baru, peta bergambar, dan tampilan potret yang lebih lega
+- Simpan dan muat: 3 slot simpanan, plus tombol keluar dari game
+- Rumah, ruko, warung, dan gedung sekarang punya jendela, pintu, genteng, dan perabot sungguhan
+- Pohon, rumput, aspal, dan tanah lebih realistis
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
