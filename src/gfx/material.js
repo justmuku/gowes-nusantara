@@ -2,7 +2,24 @@
 import * as THREE from 'three';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.2 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null } };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.2 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) } };
+// Cahaya lampu jalan: peta terang kecil (dilihat dari atas) di sekitar pemain, dibaca semua bahan. Aspal, dinding, motor, dan orang ikut terkena.
+const LN = 160, LC = 1.5; export function terang(s) {
+  s.uniforms.uLm = U.uLm; s.uniforms.uLp = U.uLp;
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw;').replace('#include <project_vertex>', `#include <project_vertex>
+  { vec4 cw=vec4(transformed,1.0);
+  #ifdef USE_INSTANCING
+  cw=instanceMatrix*cw;
+  #endif
+  vCw=(modelMatrix*cw).xyz; }`);
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;').replace('#include <opaque_fragment>', `if(uLp.w>0.01){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*(0.46+0.54*ny)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
+  #include <opaque_fragment>`);
+}
+export class Lampu {
+  constructor() { this.d = new Uint16Array(LN * LN * 2); this.f = new Float32Array(LN * LN * 2); const t = this.t = new THREE.DataTexture(this.d, LN, LN, THREE.RGFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; U.uLm.value = t; this.x = 1e9; this.z = 0; }
+  // dihitung ulang hanya setelah pemain berpindah cukup jauh
+  langkah(p, L, k) { U.uLp.value.w = k; if (k < 0.01 || Math.hypot(p.x - this.x, p.z - this.z) < 26) return; this.x = p.x; this.z = p.z; const F = this.f, ox = Math.round(p.x / LC) * LC - LN * LC / 2, oz = Math.round(p.z / LC) * LC - LN * LC / 2, R = 12.5, q = Math.ceil(R / LC); F.fill(0); for (const l of L) { const cx = (l.x - ox) / LC - 0.5, cz = (l.z - oz) / LC - 0.5; if (cx < -q || cz < -q || cx > LN + q || cz > LN + q) continue; for (let j = Math.max(1, Math.ceil(cz - q)); j <= Math.min(LN - 2, cz + q); j++) for (let i = Math.max(1, Math.ceil(cx - q)); i <= Math.min(LN - 2, cx + q); i++) { const d = Math.hypot(i - cx, j - cz) * LC / R; if (d >= 1) continue; const w = (1 - d) * (1 - d) * (1 + 1.6 * d), o = (j * LN + i) * 2; F[o] += w; F[o + 1] += w * (l.y - 7); } } const H = THREE.DataUtils.toHalfFloat; for (let i = 0; i < F.length; i++) this.d[i] = F[i] ? H(F[i]) : 0; this.t.needsUpdate = true; U.uLp.value.x = ox; U.uLp.value.y = oz; }
+}
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gagal memuat ' + src)); i.src = src; });
 export let leafTex, waterN;
 export async function loadTextures(renderer, size, prog) {
@@ -26,6 +43,11 @@ uniform vec3 iTint; uniform float iPh;
 varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;
 uniform highp sampler2D uVP; uniform highp sampler2D uVN;
 ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
+uniform float uTime;
+// warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari) + bobot
+vec3 vatA(highp sampler2D t,float f0,float f1,float w){ return mix(texelFetch(t,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(t,vatU(aSw.x+f1*aSw.z),0).xyz,w); }
+vec3 vatW(highp sampler2D t){ float fr=fract(iPh)*16.0,f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
+  if(k>1.5) return mix(a,vatA(t,32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0),w); float q=fract(uTime*(k>0.5?0.30:0.16)+fract(iTint.r*13.7+iTint.b*7.3))*8.0,g=floor(q),o=k>0.5?24.0:16.0; return mix(a,vatA(t,o+g,o+mod(g+1.0,8.0),q-g),w); }
 // kaki dua ruas: 3/4 = paha/betis pesepeda, 5/6 = becak, 7/8 = pejalan. aSw.xy = pinggul (y,z), aSw.z = sisi
 vec2 rt2(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y, s*p.x+c*p.y); }
 vec3 legA(){ float L=0.42; float t,k; if(aSw.w<6.5){ float a=iPh*1.26+(aSw.z>0.0?0.0:3.14159); vec2 bb = aSw.w<4.5 ? vec2(-0.63,0.19) : vec2(-0.58,0.38); vec2 an=bb+vec2(-cos(a)*0.165+0.085,-sin(a)*0.165-0.07); float D=min(length(an),0.835); float f=atan(an.y,-an.x), al=acos(clamp(D/(2.0*L),-1.0,1.0)); t=f+al; vec2 kn=L*vec2(-cos(t),sin(t)); vec2 e=an-kn; k=atan(e.y,-e.x); }
@@ -44,9 +66,9 @@ export function uber(opts = {}) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
-      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>10.5) objectNormal=vatW(uVN); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.35,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
+        if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.35,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
         vC = aCol*mix(vec3(1.0), iTint, aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING
         vSeed = fract(instanceMatrix[3].x*0.137+instanceMatrix[3].z*0.071);
@@ -63,16 +85,17 @@ export function uber(opts = {}) {
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;
         else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
+    terang(s);
   };
   m.customProgramCacheKey = () => 'uber'; return m;
 }
 // bayangan utk orang beranimasi (kaki & kayuhan ikut bergerak di bayangan)
-export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uVP: U.uVP, uVN: U.uVN, iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP).replace('#include <begin_vertex>', `#include <begin_vertex>
-  if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); }`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
+export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uTime: U.uTime, uVP: U.uVP, uVN: U.uVN, iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP).replace('#include <begin_vertex>', `#include <begin_vertex>
+  if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); }`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
 export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uTime = U.uTime; s.uniforms.uAngin = U.uAngin; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
+    terang(s); s.uniforms.uTime = U.uTime; s.uniforms.uAngin = U.uAngin; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING

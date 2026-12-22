@@ -5,6 +5,8 @@ import { V } from '../vehicles/models.js';
 import { pointAt, region, nearestRoad } from '../world/map.js';
 import { rgb } from '../gfx/geo.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
+// siapa yang biasa ada di mana
+const KOTA = ['orang0', 'orang0', 'orang1', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9'], DESA = ['orang0', 'orang1', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang5', 'orang6', 'orang7'], pilih = (L, malam) => { let t; do t = L[Math.floor(R() * L.length)]; while (malam && V[t].anak); return t; };
 const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0'].map(rgb), R = Math.random, tP = {};
 
 export class Pejalan {
@@ -12,9 +14,9 @@ export class Pejalan {
   // ---- munculkan / singkirkan ----
   isi(pl) {
     const tr = this.tr, N = tr.q.peds * (tr.malam ? 0.4 : 1) * (1 - 0.55 * (tr.hujan || 0)) * Math.min(1, tr.dens + 0.4); this.list = this.list.filter((p) => p.korban || (!p.mati && (Math.hypot(p.x - pl.x, p.z - pl.z) < 120 || !tr.luarPandang(p, 165)))); if (this.list.length >= N) return;
-    const a = R() * 6.283, d = tr.first ? 15 + R() * 100 : 90 + R() * 50, r = nearestRoad(pl.x + Math.sin(a) * d, pl.z + Math.cos(a) * d); if (!r.e || r.edge > 20 || r.e.t.id > 3) return; const e = r.e, s = clamp(r.s, 10, e.len - 10), g = region(pointAt(e, s, 0, tP).x, tP.z), city = g.kota > 0.5, vil = g.kampung > 0.3; if (!city && !vil && R() < 0.8) return;
-    const u = R(), t = city ? 'orang' + Math.floor(u * 5) : u < 0.3 ? 'ayam' : u < 0.38 ? 'kambing' : 'orang' + Math.floor(R() * 6), sd = R() < 0.5 ? 1 : -1, hew = V[t].animal, n = t === 'ayam' ? 3 : !hew && R() < 0.24 ? 2 : 1, dir = R() < 0.5 ? 1 : -1, v = hew ? 0.5 : 0.95 + R() * 0.55, o = e.t.hw + (city ? 0.85 : 0.75) + R() * 1.1;
-    if (!tr.first && !tr.luarPandang(tP, 130)) return; for (let i = 0; i < n; i++) this.list.push({ t: i && !hew ? 'orang' + Math.floor(R() * 4) : t, e, s: s + i * (hew ? 0.7 : 0.12), sd, base: o + (i && !hew ? 0.62 : hew ? R() * 0.8 : 0), o: sd * (o + (i && !hew ? 0.62 : 0)), dir, v, tint: BAJU[Math.floor(R() * BAJU.length)], ph: R() * 6, jd: 'jalan', tm: 4 + R() * 14, vs: 0, vo: 0, x: 0, z: 0, y: 0, yaw: 0, tw: R() });
+    const a = R() * 6.283, d = tr.first ? 15 + R() * 100 : 90 + R() * 50, r = nearestRoad(pl.x + Math.sin(a) * d, pl.z + Math.cos(a) * d); if (!r.e || r.edge > 20 || r.e.t.id > 3 || r.e.t.layang) return; const e = r.e, s = clamp(r.s, 10, e.len - 10), g = region(pointAt(e, s, 0, tP).x, tP.z), city = g.kota > 0.5, vil = g.kampung > 0.3; if (!city && !vil && R() < 0.8) return;
+    const u = R(), L = city ? KOTA : DESA, t = city ? pilih(L, tr.malam) : u < 0.3 ? 'ayam' : u < 0.38 ? 'kambing' : pilih(L, tr.malam), sd = R() < 0.5 ? 1 : -1, hew = V[t].animal, n = t === 'ayam' ? 3 : !hew && !V[t].lari && !V[t].hp && R() < 0.24 ? 2 : 1, dir = R() < 0.5 ? 1 : -1, v = hew ? 0.5 : V[t].v * (0.9 + R() * 0.2), o = e.t.hw + (city ? 0.85 : 0.75) + R() * 1.1;
+    if (!tr.first && !tr.luarPandang(tP, 130)) return; for (let i = 0; i < n; i++) this.list.push({ t: i && !hew ? (V[t].anak ? (R() < 0.6 ? 'orang4' : 'orang3') : V[t].tua ? 'orang' + Math.floor(R() * 4) : pilih(['orang0', 'orang1', 'orang2', 'orang3', 'orang4'], tr.malam)) : t, e, s: s + i * (hew ? 0.7 : 0.12), sd, base: o + (i && !hew ? 0.62 : hew ? R() * 0.8 : 0), o: sd * (o + (i && !hew ? 0.62 : 0)), dir, v, tint: BAJU[Math.floor(R() * BAJU.length)], ph: R() * 6, jd: 'jalan', tm: 4 + R() * 14, vs: 0, vo: 0, x: 0, z: 0, y: 0, yaw: 0, tw: R() });
   }
   bel(pl) { for (const p of this.list) if (!p.korban && Math.hypot(p.x - pl.x, p.z - pl.z) < 24) { p.kaget = 1; if (Math.abs(p.o) < p.e.t.hw + 0.6) this.minggir(p, pl, 1); } }
   // ada yang jatuh: orang terdekat berlari kecil menghampiri
@@ -31,7 +33,7 @@ export class Pejalan {
       else switch (p.jd) {
         case 'jalan': { vs = p.v * p.dir * cepat; const tj = p.sd * (p.base + 0.18 * Math.sin(p.s * 0.31 + p.tw * 9)); vo = clamp((tj + (p.gs || 0) - p.o) * 1.4, -0.7, 0.7);
           if ((p.ck = (p.ck || 0) - dt) <= 0) { p.ck = 0.28 + R() * 0.1; this.hindar(p); }
-          if (p.tm <= 0) { const u = R(), g = p.e.t.id < 3 && !tr.malam; if (u < 0.34 && g && hj < 0.4) { p.jd = 'tunggu'; p.tm = 0; p.tg = 0; } else if (u < 0.72 && hj < 0.2) { p.jd = 'diam'; p.tm = 3 + R() * 7; p.hy = R() < 0.6 ? Math.PI / 2 * (R() < 0.5 ? 1 : -1) : 0; } else { p.tm = 8 + R() * 16; if (R() < 0.25) p.dir *= -1; } } break; }
+          if (p.tm <= 0) { const u = R(), g = p.e.t.id < 3 && !tr.malam; if (u < 0.34 && g && hj < 0.4) { p.jd = 'tunggu'; p.tm = 0; p.tg = 0; } else if (u < 0.72 && hj < 0.2 && !m.lari) { p.jd = 'diam'; p.tm = 3 + R() * 7; p.hy = R() < 0.6 ? Math.PI / 2 * (R() < 0.5 ? 1 : -1) : 0; } else { p.tm = 8 + R() * 16; if (R() < 0.25) p.dir *= -1; } } break; }
         case 'diam': hadap = Math.atan2(tP.tx, tP.tz); { const q = pointAt(p.e, p.s, p.o, tP); hadap = Math.atan2(q.tx * p.dir, q.tz * p.dir) + p.hy; } if (p.tm <= 0 || hj > 0.3) { p.jd = 'jalan'; p.tm = 8 + R() * 14; } break;
         case 'ngobrol': { const k = p.kw; if (!k || k.kw !== p || k.korban || p.tm <= 0 || hj > 0.3) { if (k && k.kw === p) k.kw = null; p.kw = null; p.jd = 'jalan'; p.tm = 10 + R() * 12; p.jm = 20; } else hadap = Math.atan2(k.x - p.x, k.z - p.z); break; }
         case 'tunggu': { const tj = p.sd * (hw + 0.4); vo = clamp((tj - p.o) * 2, -1.1, 1.1); if (Math.abs(tj - p.o) < 0.12) { const q = pointAt(p.e, p.s, p.o, tP); hadap = Math.atan2(q.tz * p.sd, -q.tx * p.sd); p.tg += dt; if ((p.ck = (p.ck || 0) - dt) <= 0) { p.ck = 0.25; if (this.aman(p, p.tg > 5 ? 0.6 : 1.3, pl)) { p.jd = 'seberang'; p.arah = -p.sd; } else if (p.tg > 16) { p.jd = 'jalan'; p.tm = 12; } } } break; }
@@ -44,8 +46,9 @@ export class Pejalan {
       const k = p.hd ? 12 : 5; p.vs = damp(p.vs, vs, k, dt); p.vo = damp(p.vo, vo, k, dt); p.s += p.vs * dt; p.o = clamp(p.o + p.vo * dt, -hw - 5, hw + 5); if (p.s < 3 || p.s > p.e.len - 3) { p.dir *= -1; p.s = clamp(p.s, 3, p.e.len - 3); }
       const q = pointAt(p.e, p.s, p.o, tP), mv = Math.hypot(p.vs, p.vo), ed = Math.abs(p.o) - hw; p.x = q.x; p.z = q.z; p.y = damp(p.y || q.y, ed < 0 ? q.y + 0.03 : p.e.t.id < 2 && region(q.x, q.z).kota > 0.6 ? q.y + 0.18 : tr.terr.h(q.x, q.z), 14, dt); if (Math.abs(p.y - q.y) > 3) p.y = q.y;
       const ya = mv > 0.12 ? Math.atan2(q.tx * p.vs - q.tz * p.vo, q.tz * p.vs + q.tx * p.vo) : hadap; if (ya !== null) p.yaw += wrapPi(ya - p.yaw) * Math.min(1, dt * (hew ? 7 : 6));
-      if (mv > 0.12) p.ph += mv * dt * (p.t === 'ayam' ? 16 : 8.4); else if (m.sik) { const f = (p.ph * m.sik) % 1, t = f < 0.5 ? 0.25 : 0.75; p.ph += (t - f) / m.sik * Math.min(1, dt * 7); } // berhenti dengan kaki rapat
-      p.gy = mv < 0.12 && !hew ? Math.sin(this.T * 0.9 + p.tw * 20) * 0.012 : 0; this.tabrak(p, pl, d);
+      if (hew) { if (mv > 0.12) p.ph += mv * dt * (p.t === 'ayam' ? 16 : 8.4); } else { // klip: jalan -> diam / ngobrol / lari, dilebur halus; panjang langkah mengikuti klip supaya telapak tidak meluncur
+        const kl = mv < 0.14 + 0.12 * p.v ? (p.jd === 'ngobrol' ? 1 : 0) : 2, tg = kl < 2 ? 1 : m.lari ? 0 : clamp((mv / m.v - 1.42) / 0.35); if (p.cl === undefined) { p.cl = 0; p.cw = 0; } if (kl !== p.cl) { p.cw = damp(p.cw, 0, 14, dt); if (p.cw < 0.06 || tg < 0.01) { if (p.cw < 0.06) p.cl = kl; } } else p.cw = damp(p.cw, tg, kl === 2 ? 7 : 5.5, dt);
+        const lk = p.cl === 2 ? lerp(m.lk[0], m.lk[1], p.cw) : m.lk[0]; if (mv > 0.05) p.ph = (p.ph + mv * dt / lk) % 1; else if (p.cw < 0.9) p.ph = (p.ph + dt * 0.25) % 1; } this.tabrak(p, pl, d);
     }
   }
   // tetangga & penghalang di depan
