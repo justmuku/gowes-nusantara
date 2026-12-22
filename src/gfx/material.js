@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import './warna.js';
 import { Padat } from './padat.js';
+import { SILUET, KAMAR } from './pantul.js';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
@@ -11,7 +12,7 @@ const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,vie
   outgoingLight+=ks*smoothstep(0.1,0.7,uWet); } }`;
 // Cahaya lampu jalan: peta terang kecil (dilihat dari atas) di sekitar pemain, dibaca semua bahan. Aspal, dinding, motor, dan orang ikut terkena.
 // Sifat yang mengikuti mutu grafis; diisi sebelum bahan pertama dibuat
-export const MUTU = { ao: true, relief: 256, dekat: 24 };
+export const MUTU = { ao: true, relief: 256, dekat: 24, pantul: false, kamar: 45 };
 // bayangan lembut langit (lihat oklusi.js): cahaya langit berkurang dekat dinding & di bawah pohon, cahaya matahari hanya sedikit
 const TEDUH = `{ vec2 au=(vCw.xz-uAp.xy)*uAp.z; if(uAp.w>0.5&&au.x>0.0&&au.y>0.0&&au.x<1.0&&au.y<1.0){ vec2 ao=texture2D(uAo,au).rg; if(ao.r>0.004){ float ay=vCw.y-ao.g/ao.r, an=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz), ak=ao.r*(1.0-smoothstep(0.25,mix(3.4,1.5,max(an,0.0)),ay)); reflectedLight.indirectDiffuse*=1.0-0.78*ak; reflectedLight.indirectSpecular*=1.0-ak; reflectedLight.directDiffuse*=1.0-0.22*ak; } } }`;
 // Relief permukaan dekat kamera. Kerangka singgungnya dihitung dari turunan layar, jadi geometri tidak perlu data tambahan.
@@ -56,7 +57,7 @@ uniform vec3 iTint; uniform float iPh;
 #define iBl 0.0
 #define iLm 0.0
 #endif
-varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed,vLp; varying vec2 vLk;
+varying vec3 vC; varying vec4 vM; varying vec2 vU; flat varying float vSeed; varying float vLp; varying vec2 vLk;
 uniform highp sampler2D uVP; uniform highp sampler2D uVN;
 ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
 uniform float uTime;
@@ -100,17 +101,18 @@ export function uber(opts = {}) {
         vSeed = 0.3;
         #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed,vLp; varying vec2 vLk;`)
+      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; flat varying float vSeed; varying float vLp; varying vec2 vLk;`)
       .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC; float dlm=0.0;\n' + KOTOR + DALAM)
-      .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float roughnessFactor = mix(mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.12, glass), 0.92, dlm);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = (vM.w>1.1 ? glass*0.35 : vM.w)*(1.0-dlm);')
+      .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float kcm=step(0.38,vM.w)*step(vM.w,0.46)*step(vM.z,0.08)*(1.0-dlm); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.012,0.018,0.020)+diffuseColor.rgb*0.4,kcm); float roughnessFactor = mix(mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.08, glass), 0.92, dlm);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = (vM.w>1.1 ? glass*0.12 : vM.w*(1.0-kcm))*(1.0-dlm);')
       .replace('#include <emissivemap_fragment>', `
         if(vM.w>2.25 && vM.w<2.55) totalEmissiveRadiance += diffuseColor.rgb*(vLp*3.4+0.02); // sein: hanya menyala saat berkedip
         else if(vM.w>2.55 && vM.w<2.85) totalEmissiveRadiance += diffuseColor.rgb*(uNight*1.0+vLp*3.0); // lampu belakang + rem
         else if(vM.w>1.5 && vM.w<2.25) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;
-        else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
+        else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*(${MUTU.kamar ? 'mix(vec3(0.34),kmr*1.05,kw)' : '0.34'}); ${MUTU.kamar ? 'totalEmissiveRadiance+=kmr*kw*(0.17*(1.0-uNight)+0.006);' : ''} }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
+    if (MUTU.kamar) { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + KAMAR(MUTU.kamar, L.tower, L.office)).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + SILUET); }
     terang(s, 1); relief(s, 'normal=tegak(normal,-vViewPosition,vU,(texture(uNrm,vec3(vU,floor(vM.x+0.5))).rg*2.0-1.0)*dk*(1.0-glass)*(1.0-dlm));');
   };
   m.customProgramCacheKey = () => 'uber'; return m;
