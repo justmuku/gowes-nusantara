@@ -46,7 +46,7 @@ ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
 uniform float uTime;
 // warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari) + bobot
 vec3 vatA(highp sampler2D t,float f0,float f1,float w){ return mix(texelFetch(t,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(t,vatU(aSw.x+f1*aSw.z),0).xyz,w); }
-vec3 vatW(highp sampler2D t){ float fr=fract(iPh)*16.0,f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
+vec3 vatW(highp sampler2D t){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
   if(k>1.5) return mix(a,vatA(t,32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0),w); float q=fract(uTime*(k>0.5?0.30:0.16)+fract(iTint.r*13.7+iTint.b*7.3))*8.0,g=floor(q),o=k>0.5?24.0:16.0; return mix(a,vatA(t,o+g,o+mod(g+1.0,8.0),q-g),w); }
 // kaki dua ruas: 3/4 = paha/betis pesepeda, 5/6 = becak, 7/8 = pejalan. aSw.xy = pinggul (y,z), aSw.z = sisi
 vec2 rt2(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y, s*p.x+c*p.y); }

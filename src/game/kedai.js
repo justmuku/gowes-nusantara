@@ -7,10 +7,13 @@ export const MAKAN = {
   soto: ['Soto ayam + nasi', 15000, 0.62, 0.22], lele: ['Pecel lele', 18000, 0.72, 0.15], jeruk: ['Es jeruk', 6000, 0.08, 0.36], bakso: ['Bakso kuah', 15000, 0.52, 0.2], mieayam: ['Mie ayam pangsit', 14000, 0.58, 0.15], rendang: ['Nasi rendang', 25000, 0.9, 0.2], padang: ['Nasi ayam pop', 21000, 0.8, 0.2], vitamin: ['Vitamin C', 9000, 0, 0.45, 1],
 };
 const TOKO = { warung0: ['Warung Bu Tini', ['nasibungkus', 'gorengan', 'esteh', 'air', 'pisang']], warung1: ['Warung Kopi Pak De', ['kopi', 'mirebus', 'pisgor', 'roti', 'air']], warung2: ['Toko Sembako Berkah', ['roti', 'isotonik', 'air', 'cokelat', 'pisang']], tenda: ['Soto Ayam Lamongan', ['soto', 'lele', 'jeruk', 'esteh', 'air']], ruko1: ['Bakso & Mie Ayam', ['bakso', 'mieayam', 'esteh', 'jeruk', 'air']], ruko2: ['RM Padang Salero', ['rendang', 'padang', 'jeruk', 'esteh', 'air']], ruko3: ['Apotek Sehat', ['vitamin', 'isotonik', 'air']] };
+const KELILING = { bakso: ['Bakso Pak Kumis', ['bakso', 'esteh']], mieayam: ['Mie Ayam Pakde Giman', ['mieayam', 'esteh']] };
 export class Kedai {
   constructor(world) { this.L = []; for (const c of world.cells) for (const o of c) { const T = TOKO[o.t]; if (!T) continue; const f = o.t[0] === 'r' ? 5.9 : o.t === 'tenda' ? 1.9 : 2.7, x = o.x + Math.sin(o.yaw) * f, z = o.z + Math.cos(o.yaw) * f, n = nearestRoad(x, z); if (!n.e || n.edge > 14) continue; const a = pointAt(n.e, clamp(n.s, 3, n.e.len - 3), 0, {}), sd = (x - a.x) * -a.tz + (z - a.z) * a.tx > 0 ? 1 : -1, p = pointAt(n.e, clamp(n.s, 3, n.e.len - 3), sd * (n.e.t.hw - 0.7), {}); this.L.push({ nama: T[0], menu: T[1], x, z, y: o.y, yaw: o.yaw, jx: p.x, jz: p.z, jy: p.y, obat: o.t === 'ruko3' }); } }
   // yang bisa dibeli dari tempat berdiri / berhenti sekarang
   dekat(p, kaki) { let b = null, bd = 1e9; for (const k of this.L) { const d = Math.min(Math.hypot(k.x - p.x, k.z - p.z), kaki ? 1e9 : Math.hypot(k.jx - p.x, k.jz - p.z)); if (d < (kaki ? 2.6 : 5.2) && d < bd) { bd = d; b = k; } } return b; }
+  // pedagang gerobak yang lewat: berhenti kalau ada yang mendekat pelan
+  keliling(p, tr, V) { for (const v of tr.near) { const m = V[v.t]; if (!m.dagang || v.korban || v.turn || Math.hypot(v.x - p.x, v.z - p.z) > 3.8) continue; v.stop = Math.max(v.stop || 0, 5); const K = KELILING[m.dagang]; return { nama: K[0], menu: K[1], v }; } return null; }
   terdekat(p) { let b = null, bd = 1e9; for (const k of this.L) { if (k.obat) continue; const d = Math.hypot(k.x - p.x, k.z - p.z); if (d < bd) { bd = d; b = k; } } return b && { k: b, d: bd }; }
 }
 export const BEKAL_MAKS = 5, jumlahBekal = (S) => Object.values(S.bekal || {}).reduce((a, n) => a + n, 0);

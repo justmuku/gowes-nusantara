@@ -132,6 +132,37 @@ class Rupa:
         s.putar(r,z).c('white',0xb8bcc0,.28,.95); s.lathe((x-.002,r,z),(x+.002,r,z),[(0,R*.62),(0,R),(1,R),(1,R*.62),(0,R*.62)],36,30,tutup=False); s.c('white',0x1c1d20,.5,.4); s.lathe((x-.004,r,z),(x+.004,r,z),[(0,.02),(0,R*.66),(1,R*.66),(1,.02)],18); s.diam().c('white',0x3a3c40,.45,.5)
         for t in kaliper: s.kotak((x+q*.004,r+np.cos(t)*R*.86,z+np.sin(t)*R*.86),(.046,.07,.05),.010,R=rx(t+1.57))
         return s
+_F={}
+def huruf(s,teks,c,u,v,t,font='ofl/anton/Anton-Regular.ttf',lebar=None,rapat=.04,dua=True): # tulisan cat: poligon tipis. c pusat, u arah baca, v atas, t tinggi huruf besar
+    from fontTools.ttLib import TTFont; from fontTools.pens.recordingPen import DecomposingRecordingPen; from shapely.geometry import Polygon; from shapely.ops import unary_union; import mapbox_earcut as ec
+    f=_F.setdefault(font,TTFont('/usr/share/fonts/truetype/google-fonts/'+font)); gs=f.getGlyphSet(); cm=f.getBestCmap(); cap=getattr(f['OS/2'],'sCapHeight',0) or 1400; x=0; Q=[]
+    for h in teks:
+        n=cm.get(ord(h),'space'); pen=DecomposingRecordingPen(gs); gs[n].draw(pen); kon=[]; cur=[]
+        for op,a in pen.value:
+            if op=='moveTo': cur=[a[0]]
+            elif op=='lineTo': cur.append(a[0])
+            elif op=='qCurveTo':
+                pts=list(a); p0=cur[-1]
+                for i,p in enumerate(pts[:-1]):
+                    e=pts[i+1] if i==len(pts)-2 else ((p[0]+pts[i+1][0])/2,(p[1]+pts[i+1][1])/2)
+                    for k in (1/3,2/3,1): cur.append(tuple((1-k)**2*p0[j]+2*k*(1-k)*p[j]+k*k*e[j] for j in (0,1)))
+                    p0=e
+            elif op=='curveTo':
+                p0=cur[-1]
+                for k in (.25,.5,.75,1): cur.append(tuple((1-k)**3*p0[j]+3*k*(1-k)**2*a[0][j]+3*k*k*(1-k)*a[1][j]+k**3*a[2][j] for j in (0,1)))
+            elif op in ('closePath','endPath') and len(cur)>2: kon.append(cur); cur=[]
+        P=[Polygon(k).buffer(0) for k in kon]; P.sort(key=lambda p:-p.area); G=None
+        for p in P: G=p if G is None else (G.difference(p) if G.contains(p.representative_point()) else G.union(p))
+        if G is not None: G=G.simplify(cap*.012); Q+= [(g,x) for g in (G.geoms if hasattr(G,'geoms') else [G])]
+        x+=gs[n].width+cap*rapat
+    k=t/cap; w=x*k; kx=k*(lebar/w if lebar and w>lebar else 1); c,u,v=A(*c),A(*u),A(*v); nn=np.cross(u,v)
+    for g,ox in Q:
+        rg=[np.array(g.exterior.coords)[:-1]]+[np.array(r.coords)[:-1] for r in g.interiors]; X=np.concatenate(rg); I=ec.triangulate_float64(X,np.cumsum([len(r) for r in rg]).astype(np.uint32)).reshape(-1,3).astype(int); P=c+((X[:,:1]+ox-x/2)*kx)*u+((X[:,1:]-cap/2)*k)*v; t3=P[I]
+        if (np.cross(t3[:,1]-t3[:,0],t3[:,2]-t3[:,0])@nn).sum()<0: I=I[:,::-1]
+        s.add(P+nn*.0012,I,180,keluar=False); s.L[-1][0].huruf=1
+        if dua: s.add(P-nn*.0012,I[:,::-1],180,keluar=False); s.L[-1][0].huruf=1
+    return s
+Rupa.huruf=huruf
 def rx(a): c,s=np.cos(a),np.sin(a); return np.array([[1,0,0],[0,c,-s],[0,s,c]])
 def ry(a): c,s=np.cos(a),np.sin(a); return np.array([[c,0,s],[0,1,0],[-s,0,c]])
 def rz(a): c,s=np.cos(a),np.sin(a); return np.array([[c,-s,0],[s,c,0],[0,0,1]])
