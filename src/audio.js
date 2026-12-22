@@ -1,19 +1,127 @@
-// Semua suara dibuat langsung (WebAudio), tanpa berkas.
-import { clamp } from './core/util.js';
+// Mesin suara. Bunyinya disintesis lebih dulu oleh tools/suara.py lalu disimpan di public/snd;
+// di sini diputar, dicampur, dan ditempatkan di ruang (jarak, kiri-kanan, doppler).
+import { clamp, lerp, smooth } from './core/util.js';
+import { SEA_Z } from './world/map.js';
+
+const PUTAR = ['angin', 'rantai', 'gelinding_aspal', 'gelinding_kerikil', 'gelinding_tanah', 'selip', 'rem_karet', 'rem_cakram', 'kota', 'daun', 'jangkrik', 'kodok', 'tonggeret', 'ombak', 'hujan'];
+const MESIN = ['motor_diam', 'motor_jalan', 'matik_diam', 'matik_jalan', 'sport_jalan', 'bajaj_jalan', 'mobil_diam', 'mobil_jalan', 'truk_diam', 'truk_jalan', 'ban_mobil'];
+const SEKALI = ['freewheel', 'gigi', 'bel_tua', 'bel_baru', 'decit', 'jatuh', 'gedebuk', 'getar', 'langkah', 'klakson_motor', 'klakson_mobil', 'klakson_truk', 'telolet', 'koin', 'hela', 'hembus', 'mangkok', 'kentongan', 'burung1', 'burung2', 'burung3', 'burung4', 'tekukur', 'perkutut', 'ayam', 'petok', 'ciprat', 'guntur'];
+
+// d/j = putaran langsam & jalan, r0/r1 = putaran mesin saat direkam, gigi = batas kecepatan (m/s) tiap gigi
+const bebek = { d: 'motor_diam', j: 'motor_jalan', r0: 1550, r1: 5200, gigi: [4.5, 8.5, 13, 30], bawah: 2700, atas: 6900, v: 0.5 };
+const matik = { d: 'matik_diam', j: 'matik_jalan', r0: 1700, r1: 5600, cvt: 1, bawah: 3900, atas: 6800, v: 0.46 };
+const mobil = { d: 'mobil_diam', j: 'mobil_jalan', r0: 850, r1: 2500, gigi: [5, 9.5, 15, 34], bawah: 1350, atas: 3100, v: 0.34, ban: 0.34 };
+const truk = { d: 'truk_diam', j: 'truk_jalan', r0: 680, r1: 1700, gigi: [2.6, 5, 8, 12, 30], bawah: 1000, atas: 2150, v: 0.85, ban: 0.42, angin: 1 };
+const M = {
+  bebek, sayur: { ...bebek, v: 0.55 }, galon: { ...bebek, v: 0.55 }, kerupuk: bebek, matic2: matik, ojol: matik,
+  sport: { ...bebek, d: 'motor_diam', j: 'sport_jalan', r1: 6400, gigi: [7, 12, 17, 40], bawah: 3600, atas: 8800, v: 0.62 },
+  bajaj: { d: 'motor_diam', j: 'bajaj_jalan', r0: 1550, r1: 3000, gigi: [3.5, 7, 11, 30], bawah: 2100, atas: 3900, v: 0.7 },
+  mpv: mobil, city: { ...mobil, v: 0.3 }, angkot: { ...mobil, v: 0.48 }, pickup: { ...mobil, v: 0.44, d: 'truk_diam', r0: 680 }, truk, bus: { ...truk, v: 0.8 },
+};
+
 export class Audio {
-  constructor() { this.on = true; this.c = null; this.tk = 0; }
-  init() { if (this.c) { this.c.state === 'suspended' && this.c.resume(); return; } try { const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); this.m = c.createGain(); this.m.gain.value = this.on ? 0.8 : 0; const cp = c.createDynamicsCompressor(); this.m.connect(cp); cp.connect(c.destination); const n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.nb = n; this.wind = this.loop('bandpass', 500, 0.6); this.roll = this.loop('lowpass', 300, 0.5); this.kota = this.loop('lowpass', 180, 0.4); this.crik = this.osc('sawtooth', 4400, 0); this.eng = []; for (let i = 0; i < 3; i++) this.eng.push(this.engine()); this.skid = this.loop('bandpass', 900, 3); } catch { this.c = null; } }
-  loop(t, f, q) { const c = this.c, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nb; s.loop = true; b.type = t; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(this.m); s.start(Math.random()); return { b, g }; }
-  osc(t, f) { const c = this.c, o = c.createOscillator(), g = c.createGain(); o.type = t; o.frequency.value = f; g.gain.value = 0; o.connect(g); g.connect(this.m); o.start(); return { o, g }; }
-  engine() { const c = this.c, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), p = c.createStereoPanner(); o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = 0; o.connect(f); o2.connect(f); f.connect(g); g.connect(p); p.connect(this.m); o.start(); o2.start(); return { o, o2, f, g, p }; }
-  set(v) { this.on = v; if (this.c) this.m.gain.setTargetAtTime(v ? 0.8 : 0, this.c.currentTime, 0.05); }
-  blip(f, d, v = 0.2, t = 'sine', f2 = f, at = 0) { if (!this.c) return; const c = this.c, o = c.createOscillator(), g = c.createGain(), T = c.currentTime + at; o.type = t; o.frequency.setValueAtTime(f, T); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), T + d); g.gain.setValueAtTime(0, T); g.gain.linearRampToValueAtTime(v, T + 0.006); g.gain.exponentialRampToValueAtTime(0.0004, T + d); o.connect(g); g.connect(this.m); o.start(T); o.stop(T + d + 0.02); }
-  hit(f, d, v = 0.3, q = 1, at = 0) { if (!this.c) return; const c = this.c, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(), T = c.currentTime + at; s.buffer = this.nb; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(v, T); g.gain.exponentialRampToValueAtTime(0.0004, T + d); s.connect(b); b.connect(g); g.connect(this.m); s.start(T, Math.random()); s.stop(T + d); }
-  bel(tua) { for (const k of [0, 0.16]) { this.blip(tua ? 1850 : 2350, 0.7, 0.16, 'sine', tua ? 1840 : 2340, k); this.blip(tua ? 4700 : 5900, 0.35, 0.07, 'sine', 4690, k); } }
-  klakson(t, vol = 1) { const v = 0.13 * vol; if (t === 'bus') { [523, 659, 784, 659, 523, 784].forEach((f, i) => { this.blip(f, 0.2, v, 'sawtooth', f, i * 0.17); this.blip(f / 2, 0.2, v, 'square', f / 2, i * 0.17); }); } else if (t === 'truk') { this.blip(233, 0.7, v, 'sawtooth', 230); this.blip(294, 0.7, v, 'sawtooth', 290); } else if (/mpv|city|angkot|pickup/.test(t)) { this.blip(420, 0.32, v, 'square', 418); this.blip(525, 0.32, v, 'square', 522); } else for (const k of [0, 0.17]) this.blip(610, 0.11, v, 'square', 600, k); }
-  duit() { [880, 1175, 1568].forEach((f, i) => this.blip(f, 0.22, 0.13, 'triangle', f, i * 0.07)); } klik() { this.blip(760, 0.05, 0.06, 'triangle', 520); } gigi() { this.hit(2600, 0.05, 0.16, 3); this.hit(1500, 0.06, 0.12, 4, 0.05); } menang() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.blip(f, 0.3, 0.14, 'triangle', f, i * 0.13)); } jatuh() { this.hit(180, 0.5, 0.8, 0.7); this.hit(2400, 0.4, 0.3, 1.5, 0.05); this.blip(300, 0.3, 0.12, 'square', 90, 0.1); } dug(q) { this.hit(120, 0.16, 0.6 * q, 0.8); this.hit(1900, 0.1, 0.16 * q, 2, 0.02); } hitung(n) { this.blip(n ? 660 : 1320, n ? 0.16 : 0.5, 0.18, 'square', n ? 660 : 1320); }
-  update(dt, p, near, night, area, bike, active) { const c = this.c; if (!c) return; const T = c.currentTime, S = (g, v) => g.gain.setTargetAtTime(active ? v : 0, T, 0.08), v = p.v; S(this.wind.g, clamp((v - 2) / 22) ** 1.6 * 0.42); this.wind.b.frequency.setTargetAtTime(300 + v * 46, T, 0.2); const rg = p.air ? 0 : p.surf === 'aspal' || p.surf === 'beton' || p.surf === 'trotoar' ? 0.07 : 0.3; S(this.roll.g, rg * clamp(v / 7)); this.roll.b.frequency.setTargetAtTime(p.surf === 'kerikil' ? 1500 : 260 + v * 22, T, 0.1); S(this.kota.g, area.kota * 0.16 * (1 - night * 0.5)); S(this.skid.g, p.skid > 0.1 && v > 1 ? 0.16 : 0); S(this.crik.g, 0);
-    if (active && v > 1 && !p.air) { this.tk -= dt * (p.pedaling || bike.fixed ? 0 : 1); if (!p.pedaling && !bike.fixed) { if (this.tk <= 0) { this.tk = Math.max(0.028, 0.42 / v); this.hit(3800, 0.012, bike.karat ? 0.05 : 0.11, 5); } } const ph = Math.floor(p.crank / 6.2832); if (ph !== this.ph) { this.ph = ph; if (bike.karat && p.pedaling) { this.blip(1050, 0.13, 0.028, 'sawtooth', 1500); this.blip(1450, 0.12, 0.022, 'sawtooth', 980, 0.17); } } }
-    const e = near.filter((q) => q.eng).slice(0, 3); this.eng.forEach((g, i) => { const q = e[i]; if (!q) { S(g.g, 0); return; } const base = q.eng === 'motor' ? 62 : q.eng === 'truk' ? 30 : 42, f = base + q.v * (q.eng === 'motor' ? 9 : 4); g.o.frequency.setTargetAtTime(f, T, 0.1); g.o2.frequency.setTargetAtTime(f * 1.5 + 1, T, 0.1); g.f.frequency.setTargetAtTime(q.eng === 'motor' ? 700 : 300, T, 0.1); S(g.g, clamp(1 - q.d / 38) ** 2 * (q.eng === 'truk' ? 0.32 : 0.17)); g.p.pan.setTargetAtTime(clamp(q.pan, -0.9, 0.9), T, 0.05); });
-    this.amb = (this.amb || 0) - dt; if (active && this.amb <= 0) { if (night > 0.5) { this.amb = 0.5 + Math.random() * 0.7; for (let i = 0; i < 3; i++) this.blip(4300 + Math.random() * 300, 0.05, 0.012, 'sine', 4300, i * 0.07); } else if (area.kota < 0.4) { this.amb = 1.6 + Math.random() * 4; const f = 2300 + Math.random() * 1800, n = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) this.blip(f, 0.09, 0.022, 'sine', f * (0.8 + Math.random() * 0.6), i * 0.13); if (area.kampung > 0.4 && Math.random() < 0.2) [520, 700, 880, 640].forEach((q, i) => this.blip(q, i === 2 ? 0.6 : 0.2, 0.035, 'sawtooth', q * 0.95, 0.5 + i * 0.2)); } else this.amb = 2; } }
+  constructor() { this.on = 1; this.c = null; this.buf = {}; this.L = {}; this.mesin = new Map(); this.amb = 1; this.fw = 0; this.nafas = 0; }
+
+  init() {
+    if (this.c) { if (this.c.state === 'suspended') this.c.resume(); return; }
+    try {
+      const c = this.c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+      const G = (v, ke) => { const g = c.createGain(); g.gain.value = v; g.connect(ke); return g; };
+      const cp = c.createDynamicsCompressor(); cp.threshold.value = -16; cp.ratio.value = 5; cp.attack.value = 0.004; cp.release.value = 0.18; cp.connect(c.destination);
+      this.m = G(+this.on || 0, cp); this.dunia = G(0, this.m); this.alam = G(0.8, this.dunia); this.jalan = G(1, this.dunia); this.dekat = G(1, this.dunia); this.antar = G(0.8, this.m);
+      // gema pendek ruang luar: pantulan tembok & jalan
+      const n = Math.floor(c.sampleRate * 0.42), ir = c.createBuffer(2, n, c.sampleRate); for (let q = 0; q < 2; q++) { const d = ir.getChannelData(q); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 6.5) * (i < 300 ? 0 : 1); }
+      const cv = c.createConvolver(); cv.buffer = ir; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; this.gema = G(0.16, cv); cv.connect(lp); lp.connect(this.dunia); this.jalan.connect(this.gema);
+      this.muat();
+    } catch (e) { console.warn(e); this.c = null; }
+  }
+
+  async muat() {
+    const ambil = async (n) => { try { const r = await fetch(`snd/${n}.ogg`), a = await r.arrayBuffer(); this.buf[n] = await new Promise((ok, no) => this.c.decodeAudioData(a, ok, no)); } catch (e) { console.warn('suara', n, e?.message); } };
+    for (const L of [['koin', 'bel_tua', 'bel_baru', 'freewheel', ...PUTAR.slice(0, 5)], MESIN, SEKALI, PUTAR]) await Promise.all(L.filter((n) => !this.buf[n]).map(ambil));
+  }
+
+  set(v) { this.on = +v; if (this.c) this.m.gain.setTargetAtTime(this.on, this.c.currentTime, 0.05); }
+
+  // ---- alat ----
+  // bunyi sekali: v keras, r laju, pan -1..1, lp batas nada (Hz), at tunda (detik)
+  main(n, { v = 1, r = 1, pan = 0, lp = 0, at = 0, ke = this.dekat, d = 0 } = {}) {
+    const b = this.buf[n], c = this.c; if (!b || !c || v < 0.003) return null; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = r; g.gain.value = v; let u = s;
+    if (lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; u.connect(f); u = f; } u.connect(g); u = g; if (pan) { const p = c.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); u = p; } u.connect(ke); s.start(c.currentTime + at); if (d) s.stop(c.currentTime + at + d); return s;
+  }
+  // dari titik di dunia: jarak meredam dan menumpulkan suara
+  titik(n, q, o = {}) { const J = q.d ?? 0, R = o.R || 7; this.main(n, { ...o, v: (o.v ?? 1) / (1 + (J / R) ** 1.5), pan: (q.pan || 0) * clamp(J / 3), lp: 700 + 15000 * Math.exp(-J / 26), ke: this.jalan }); }
+  putar(n, ke) { let l = this.L[n]; if (l) return l; const b = this.buf[n]; if (!b) return null; const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; s.loop = true; f.type = 'lowpass'; f.frequency.value = 15000; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(ke); s.start(0, Math.random() * b.duration); l = this.L[n] = { s, f, g, v: 0 }; return l; }
+  atur(n, v, r = 1, lp = 15000, ke = this.dekat, tc = 0.09) { if (v < 0.002 && !this.L[n]) return; const l = this.putar(n, ke); if (!l) return; const T = this.c.currentTime; if (Math.abs(v - l.v) > 0.002 || v === 0 && l.v) { l.g.gain.setTargetAtTime(v, T, tc); l.v = v; } if (v > 0.002) { l.s.playbackRate.setTargetAtTime(r, T, tc); l.f.frequency.setTargetAtTime(lp, T, tc); } }
+  blip(f, d, v = 0.2, t = 'sine', f2 = f, at = 0) { if (!this.c) return; const c = this.c, o = c.createOscillator(), g = c.createGain(), T = c.currentTime + at; o.type = t; o.frequency.setValueAtTime(f, T); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), T + d); g.gain.setValueAtTime(0, T); g.gain.linearRampToValueAtTime(v, T + 0.006); g.gain.exponentialRampToValueAtTime(0.0004, T + d); o.connect(g); g.connect(this.antar); o.start(T); o.stop(T + d + 0.02); }
+
+  // ---- kejadian ----
+  bel(tua) { this.main(tua ? 'bel_tua' : 'bel_baru', { v: tua ? 0.42 : 0.6, r: 0.98 + Math.random() * 0.04 }); }
+  klakson(t, q = {}) { const n = t === 'bus' ? 'telolet' : t === 'truk' ? 'klakson_truk' : /mpv|city|angkot|pickup/.test(t) ? 'klakson_mobil' : 'klakson_motor'; this.titik(n, q, { v: t === 'bus' || t === 'truk' ? 0.8 : 0.55, R: 14, r: t === 'bus' ? 1 : 0.94 + Math.random() * 0.13 }); }
+  duit() { this.main('koin', { v: 0.5, ke: this.antar }); this.main('koin', { v: 0.35, r: 1.12, at: 0.13, ke: this.antar }); }
+  klik() { this.blip(720, 0.045, 0.05, 'triangle', 520); }
+  gigi() { this.main('gigi', { v: 0.6, r: 0.94 + Math.random() * 0.12 }); }
+  langkah(v = 0.5) { this.main('langkah', { v, r: 0.85 + Math.random() * 0.35 }); }
+  menang() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => { this.blip(f, 0.34, 0.12, 'triangle', f, i * 0.13); this.blip(f * 2, 0.2, 0.03, 'sine', f * 2, i * 0.13); }); }
+  hitung(n) { this.blip(n ? 660 : 1320, n ? 0.16 : 0.5, 0.15, 'triangle', n ? 660 : 1320); }
+  jatuh() { this.main('jatuh', { v: 0.68, r: 0.93 + Math.random() * 0.14 }); this.main('gedebuk', { v: 0.7, at: 0.05 }); this.main('gedebuk', { v: 0.55, r: 1.2, at: 0.3 }); }
+  dug(q) { this.main('gedebuk', { v: 0.8 * q, r: 1.05 + Math.random() * 0.3 }); this.main('getar', { v: 0.75 * q, r: 0.9 + Math.random() * 0.25 }); }
+  petok(q) { this.titik('petok', q || {}, { v: 0.6, r: 0.95 + Math.random() * 0.2 }); }
+
+  // ---- mesin kendaraan: tiap kendaraan terdekat punya suaranya sendiri ----
+  mesinBaru(q) {
+    const m = M[q.t], c = this.c; if (!this.buf[m.j] || !this.buf[m.d]) return null; const T = c.currentTime, out = c.createGain(), p = c.createStereoPanner(), f = c.createBiquadFilter(); out.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 3000; f.connect(p); p.connect(out); out.connect(this.jalan);
+    const S = (n) => { const s = c.createBufferSource(), g = c.createGain(); s.buffer = this.buf[n]; s.loop = true; g.gain.value = 0; s.connect(g); g.connect(f); s.start(T, Math.random() * s.buffer.duration); return { s, g }; };
+    return { m, out, p, f, D: S(m.d), J: S(m.j), B: m.ban && this.buf.ban_mobil ? S('ban_mobil') : null, beda: 0.94 + Math.random() * 0.13, rpm: m.r0, v: q.v, a: 0, d: q.d, vd: 0, g: 0 };
+  }
+  mesinStep(dt, near, aktif) {
+    const T = this.c.currentTime, pakai = new Set();
+    for (const q of near) { if (pakai.size >= 5) break; if (!M[q.t] || q.d > 60 || q.jatuh) continue; pakai.add(q.ref); let e = this.mesin.get(q.ref); if (!e) { e = this.mesinBaru(q); if (!e) continue; this.mesin.set(q.ref, e); }
+      const m = e.m, k = Math.min(1, dt * 5); e.a = lerp(e.a, (q.v - e.v) / dt, k); e.v = q.v; e.vd = lerp(e.vd, clamp((q.d - e.d) / dt, -30, 30), k); e.d = q.d;
+      // putaran mesin mengikuti gigi; turun sebentar saat pindah gigi
+      let rpm; if (m.cvt) rpm = lerp(m.bawah, m.atas, clamp(q.v / 17) ** 1.4) + clamp(e.a, -1, 2) * 420; else { let i = 0; while (i < m.gigi.length - 1 && q.v > m.gigi[i]) i++; const a = i ? m.gigi[i - 1] : 0, b = Math.min(m.gigi[i], i ? a + 9 : 99); if (i !== e.i) { e.i = i; e.kop = 0.22; } rpm = lerp(i ? m.bawah * 1.12 : m.bawah * 0.8, m.atas, clamp((q.v - a) / (b - a)) * 0.8) + clamp(e.a, -1, 2) * 160; }
+      e.kop = Math.max(0, (e.kop || 0) - dt); const jl = smooth(0.15, 2.2, q.v); e.rpm = lerp(e.rpm, lerp(m.r0, rpm * (e.kop ? 0.82 : 1), jl), Math.min(1, dt * 7)); const w = smooth(1.15, 1.9, e.rpm / m.r0), dop = clamp(340 / (340 + e.vd), 0.9, 1.1) * e.beda, beban = clamp(0.55 + e.a * 0.4, 0.38, 1.15) * (e.kop ? 0.5 : 1);
+      const S = (P, x, tc = 0.06) => P.setTargetAtTime(x, T, tc); S(e.D.s.playbackRate, dop * clamp(e.rpm / m.r0, 0.8, 2.2)); S(e.J.s.playbackRate, dop * clamp(e.rpm / m.r1, 0.35, 1.7)); S(e.D.g.gain, (1 - w) * 1.1); S(e.J.g.gain, w * beban); if (e.B) { S(e.B.g.gain, m.ban * clamp(q.v / 14) ** 1.5 * (1 + this.basah)); S(e.B.s.playbackRate, dop * (0.75 + q.v * 0.025)); }
+      const J = Math.max(0, q.d - 1), v = m.v * 1.45 / (1 + (J / 6.5) ** 1.6) * (1 - smooth(36, 46, q.d)) * (e.vd > 0 ? 1.18 : 0.92); S(e.out.gain, aktif ? v : 0, 0.08); S(e.f.frequency, (700 + 9500 * Math.exp(-J / 17)) * (0.6 + 0.4 * beban)); S(e.p.pan, clamp(q.pan * clamp(q.d / 3), -0.95, 0.95), 0.08);
+    }
+    for (const [r, e] of this.mesin) if (!pakai.has(r)) { this.mesin.delete(r); e.out.gain.cancelScheduledValues(T); e.out.gain.setTargetAtTime(0, T, 0.1); for (const x of [e.D, e.J, e.B]) x?.s.stop(T + 0.6); setTimeout(() => e.out.disconnect(), 900); }
+  }
+
+  // ---- tiap gambar ----
+  update(dt, p, near, o) {
+    const c = this.c; if (!c || c.state !== 'running') return; const T = c.currentTime, A = o.aktif, v = p.v, tanah = !p.air && !p.crash, hj = o.hujan || 0; this.basah = o.basah || 0;
+    this.dunia.gain.setTargetAtTime(A ? 1 : 0, T, 0.12);
+    // angin di telinga
+    this.atur('angin', clamp((v - 1.5) / 19) ** 1.55 * 0.62 * (1 - 0.3 * (p.draft || 0)) + (o.angin || 0) * 0.1, 0.72 + v * 0.026, 500 + v * 190);
+    // ban di atas permukaan
+    const su = p.surf, g = clamp(v / 8) ** 0.8, h = tanah ? 1 : 0, kr = su === 'kerikil', th = su === 'tanah' || su === 'rumput' || su === 'pasir' || su === 'sawah', kasar = o.pacul ? 1.7 : 1;
+    this.atur('gelinding_aspal', !kr && !th ? g * 0.17 * h * kasar * (1 + this.basah * 1.2) : 0, 0.66 + v * 0.042, 1500 + v * 420 + this.basah * 5000); this.atur('gelinding_kerikil', kr ? g * 0.5 * h : 0, 0.7 + v * 0.045, 4000 + v * 600); this.atur('gelinding_tanah', th ? g * 0.4 * h : 0, 0.7 + v * 0.04, 2500 + v * 400);
+    this.atur('selip', p.skid > 0.1 && v > 1 && tanah ? (th || kr ? 0.1 : 0.34) * clamp(p.skid * 1.4) : 0, 0.86 + v * 0.012, 9000, this.dekat, 0.03); if (p.skid > 0.1 && (th || kr) && tanah && v > 1) this.atur('gelinding_kerikil', 0.7, 1.15);
+    // rem: karet menjerit saat hampir berhenti, cakram mendesis
+    const rm = (p.remK || 0) * (v > 0.4 && tanah ? 1 : 0), cak = o.rem === 'cakram'; this.atur('rem_cakram', cak ? rm * clamp(v / 5) * 0.2 * (1 + this.basah) : 0, 0.8 + v * 0.025, 8000, this.dekat, 0.05); this.atur('rem_karet', !cak && o.rem !== 'torpedo' ? rm * (o.karat ? 0.2 : 0.07) * smooth(0.4, 1.2, v) * (1 - smooth(4, 9, v) * 0.75) : 0, 0.9 + v * 0.012, 6500, this.dekat, 0.05);
+    // rantai & freewheel
+    const gw = p.pedaling || (o.fixed && v > 0.5); this.atur('rantai', gw && !p.crash ? clamp(p.cad / 70) * (0.05 + 0.10 * clamp(p.P / 320)) * (o.karat ? 2 : 1) : 0, clamp(p.cad / 60, 0.3, 2.2), 9000);
+    if (A && v > 0.7 && !gw && !p.crash && this.buf.freewheel) { const jd = 1 / clamp(v * 9.5, 7, 95), vo = (o.karat ? 0.1 : o.keras ? 0.34 : 0.2) * clamp(0.5 + v / 12); if (this.fw < T) this.fw = T + 0.004; while (this.fw < T + 0.07) { const s = c.createBufferSource(); s.buffer = this.buf.freewheel; s.playbackRate.value = (o.keras ? 1.12 : 0.96) + Math.random() * 0.05; s.connect(this.fwG ||= (() => { const q = c.createGain(); q.connect(this.dekat); return q; })()); s.start(this.fw); this.fw += jd; } this.fwG.gain.value = vo; } else this.fw = 0;
+    const pt = Math.floor(p.crank / 6.2832); if (pt !== this.pt) { this.pt = pt; if (A && o.karat && p.pedaling && !p.crash) { this.main('decit', { v: 0.10 + Math.random() * 0.05, r: 0.88 + clamp(p.cad / 90) * 0.35 + Math.random() * 0.05 }); if (Math.random() < 0.6) this.main('decit', { v: 0.05, r: 1.45, at: 0.22 }); } }
+    // napas saat kerja berat
+    const ln = clamp((p.P / Math.max(80, o.ftp) - 0.75) * 1.6) * 0.7 + clamp(((p.hr || 100) - 145) / 45) * 0.6; this.nafas -= dt; if (A && ln > 0.12 && this.nafas <= 0 && !p.crash) { const L = lerp(2.3, 1.05, clamp(ln)); this.main('hela', { v: 0.10 * ln, r: 1.5 / L }); this.main('hembus', { v: 0.17 * ln, r: 1.4 / L, at: L * 0.46 }); this.nafas = L; }
+    // kaki mendorong saat mundur
+    if (p.mundur) { const l = Math.floor(p.langkah / 0.42); if (l !== this.lk) { this.lk = l; this.langkah(0.4); } }
+    this.mesinStep(dt, near, A); this.suasana(dt, p, near, o);
+  }
+
+  // ---- suasana sekitar ----
+  suasana(dt, p, near, o) {
+    const a = o.area, mlm = clamp(o.malam), siang = 1 - mlm, hj = o.hujan || 0, jam = o.jam ?? 12, alam = clamp(1 - a.kota * 1.2), rim = clamp(a.hutan + a.teh * 0.5 + a.kampung * 0.6 + 0.2 * alam), K = this.alam, tc = 0.8, sepi = 1 - hj * 0.85;
+    this.atur('kota', a.kota * (0.17 - 0.09 * mlm), 1, 2600, K, tc); this.atur('daun', rim * (0.08 + 0.3 * (o.angin || 0.2)), 0.9 + (o.angin || 0) * 0.25, 9000, K, tc);
+    this.atur('jangkrik', mlm * alam * 0.34 * sepi, 1, 12000, K, tc); this.atur('kodok', (mlm * 0.75 + (o.basah || 0) * 0.5) * (o.sawah ? 0.4 : 0.05 * alam) * (1 - hj * 0.4), 1, 9000, K, tc);
+    this.atur('tonggeret', siang * smooth(9, 11, jam) * (1 - smooth(17, 18, jam)) * clamp(a.hutan + a.gunung * 0.3 + a.kampung * 0.25) * 0.16 * sepi, 1, 12000, K, tc);
+    const lt = SEA_Z - 40 - p.z; this.atur('ombak', lt < 420 ? 0.6 * (1 - smooth(10, 420, lt)) ** 1.6 : 0, 1, 1200 + 9000 * (1 - smooth(20, 260, lt)), K, tc); this.atur('hujan', hj * 0.62, 0.96, 3000 + hj * 10000, K, 0.5);
+    this.amb -= dt; if (!o.aktif || this.amb > 0) return; const R = Math.random, pan = R() * 1.8 - 0.9, J = 8 + R() * 40, T = (n, v, r = 1) => this.titik(n, { d: J, pan }, { v, r, R: 16 });
+    if (siang > 0.5 && alam > 0.2 && hj < 0.4) { const pagi = 1 - smooth(8, 11, jam) + smooth(15.5, 17, jam) * 0.6; this.amb = lerp(4.2, 1.1, pagi) * (0.4 + R()) / (0.5 + rim); const u = R(); if (a.kampung > 0.3 && u < (jam < 8 ? 0.3 : 0.08)) T('ayam', 0.55, 0.95 + R() * 0.12); else if (u < 0.2 && (a.kampung > 0.2 || o.sawah)) T(R() < 0.5 ? 'tekukur' : 'perkutut', 0.4, 0.94 + R() * 0.1); else T('burung' + (1 + Math.floor(R() * 4)), 0.22 + R() * 0.16, 0.88 + R() * 0.26); if (a.hutan > 0.4 && R() < 0.4) T('burung3', 0.2, 0.7 + R() * 0.2); }
+    else this.amb = 1.5 + R() * 2;
+  }
+  // pedagang keliling memanggil pembeli dengan mangkok atau kentongan
+  dagang(q, malam) { this.titik(malam ? 'kentongan' : 'mangkok', q, { v: 0.62, R: 10, r: 0.98 + Math.random() * 0.05 }); }
+  petir(jauh) { this.main('guntur', { v: lerp(0.95, 0.35, jauh), r: lerp(1, 0.78, jauh), lp: lerp(9000, 500, jauh), at: jauh * 4, ke: this.dunia, pan: Math.random() - 0.5 }); }
 }
