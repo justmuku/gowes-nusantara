@@ -32,6 +32,7 @@ export class Boneka {
   puntirkan(rel, a, k, out) { const d = rel.x * a.x + rel.y * a.y + rel.z * a.z; _q.set(a.x * d, a.y * d, a.z * d, rel.w); if (_q.lengthSq() < 1e-6) return out.copy(rel); _q.normalize(); if (_q.w < 0) _q.set(-_q.x, -_q.y, -_q.z, -_q.w); _q2.copy(_q).invert(); out.copy(rel).multiply(_q2); return out.multiply(_q2.slerpQuaternions(ID, _q, k)); }
   // hitung semua matriks tulang dari bingkai maya
   kulitkan(rem = 0) {
+    if (this.bayang) return; // boneka bayangan hanya dipakai menghitung pose
     const ix = this.C.ix, rk = this.m4, R = this.C.R, D = Q(), F = Q(), H = Q(), rel = Q(), out = Q(), P0 = V(), dari = (o, inv, n) => { o.updateMatrix(); return rk[n].multiplyMatrices(o.matrix, inv); }, putar = (n, q, rest, now) => rk[n].compose(now, q, ONE).multiply(_m.makeTranslation(-rest.x, -rest.y, -rest.z)); const qr = this.pq0 ||= Q(); qr.setFromRotationMatrix(rk[ix.root]);
     for (const i of [0, 1]) { const r = this.rs[i], e = i ? '.L' : '.R', [a1, a2] = this.arms[i], [l1, l2, l3] = this.legs[i];
       // tulang selangka mengikuti bahu
