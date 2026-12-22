@@ -69,15 +69,15 @@ export class Geo {
 }
 // kumpulan instance dgn warna & fase sendiri
 export class Batch {
-  constructor(geo, mat, max, cast = false) { const g = geo.clone(); this.tint = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3); this.ph = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); g.setAttribute('iTint', this.tint); g.setAttribute('iPh', this.ph); this.mesh = new THREE.InstancedMesh(g, mat, max); this.mesh.frustumCulled = false; this.mesh.castShadow = cast; this.mesh.receiveShadow = true; this.max = max; this.n = 0; this.mesh.count = 0; this.a = this.mesh.instanceMatrix.array; }
+  constructor(geo, mat, max, cast = false) { const g = geo.clone(); this.tint = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3); this.ph = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); this.bl = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); this.pakaiBl = false; g.setAttribute('iTint', this.tint); g.setAttribute('iPh', this.ph); g.setAttribute('iBl', this.bl); this.mesh = new THREE.InstancedMesh(g, mat, max); this.mesh.frustumCulled = false; this.mesh.castShadow = cast; this.mesh.receiveShadow = true; this.max = max; this.n = 0; this.mesh.count = 0; this.a = this.mesh.instanceMatrix.array; }
   begin() { this.n = 0; }
   // yaw: arah +z lokal; pitch & roll kecil
-  add(x, y, z, yaw, s = 1, tint = null, ph = 0, pitch = 0, roll = 0, sy = s) {
+  add(x, y, z, yaw, s = 1, tint = null, ph = 0, pitch = 0, roll = 0, sy = s, bl = 0) {
     if (this.n >= this.max) return; const i = this.n++, o = i * 16, a = this.a, cy = Math.cos(yaw), sn = Math.sin(yaw);
     if (pitch || roll) { const cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll); a[o] = (cy * cr + sn * sp * sr) * s; a[o + 1] = cp * sr * s; a[o + 2] = (-sn * cr + cy * sp * sr) * s; a[o + 4] = (-cy * sr + sn * sp * cr) * sy; a[o + 5] = cp * cr * sy; a[o + 6] = (sn * sr + cy * sp * cr) * sy; a[o + 8] = sn * cp * s; a[o + 9] = -sp * s; a[o + 10] = cy * cp * s; } else { a[o] = cy * s; a[o + 1] = 0; a[o + 2] = -sn * s; a[o + 4] = 0; a[o + 5] = sy; a[o + 6] = 0; a[o + 8] = sn * s; a[o + 9] = 0; a[o + 10] = cy * s; }
-    a[o + 3] = a[o + 7] = a[o + 11] = 0; a[o + 12] = x; a[o + 13] = y; a[o + 14] = z; a[o + 15] = 1; const t = this.tint.array; if (tint) { t[i * 3] = tint[0]; t[i * 3 + 1] = tint[1]; t[i * 3 + 2] = tint[2]; } else t[i * 3] = t[i * 3 + 1] = t[i * 3 + 2] = 1; this.ph.array[i] = ph;
+    a[o + 3] = a[o + 7] = a[o + 11] = 0; a[o + 12] = x; a[o + 13] = y; a[o + 14] = z; a[o + 15] = 1; const t = this.tint.array; if (tint) { t[i * 3] = tint[0]; t[i * 3 + 1] = tint[1]; t[i * 3 + 2] = tint[2]; } else t[i * 3] = t[i * 3 + 1] = t[i * 3 + 2] = 1; this.ph.array[i] = ph; if (bl || this.pakaiBl) { this.bl.array[i] = bl; this.pakaiBl = true; }
   }
-  end() { this.mesh.count = this.n; this.mesh.visible = this.n > 0; if (!this.n) return; this.up(this.mesh.instanceMatrix, 16); this.up(this.tint, 3); this.up(this.ph, 1); }
+  end() { this.mesh.count = this.n; this.mesh.visible = this.n > 0; if (!this.n) return; this.up(this.mesh.instanceMatrix, 16); this.up(this.tint, 3); this.up(this.ph, 1); if (this.pakaiBl) this.up(this.bl, 1); }
   up(at, k) { at.clearUpdateRanges(); at.addUpdateRange(0, this.n * k); at.needsUpdate = true; }
 }
 export const rgb = (h) => { _c.set(h); return [_c.r, _c.g, _c.b]; };

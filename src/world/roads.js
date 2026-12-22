@@ -21,7 +21,7 @@ export function buildRoads(scene) {
         else { c*=0.86+0.4*n.r; c*=1.0-0.16*smoothstep(0.45,0.85,n.g);
           // tambalan persegi: aspal baru lebih gelap dan halus, dibingkai garis ter
           vec2 cl=vec2(floor(vR.y/11.0),step(0.0,vR.x)+k*7.0); float h1=fract(sin(dot(cl,vec2(127.1,311.7))+floor(vW.x*0.004)*3.1)*43758.5); if(h1>0.80&&k<2.5&&d<0.98){ float h2=fract(h1*91.7),h3=fract(h1*413.3); vec2 q=vec2(ax-hw*(0.32+0.3*h2),fract(vR.y/11.0)*11.0-3.5-4.0*h3), z=vec2(0.55+0.5*h3,0.8+1.9*h2); vec2 w2=abs(q)+vec2((m.g-0.5)*0.10,(m.r-0.5)*0.10)-z; float sd=max(w2.x,w2.y), fw=fwidth(sd)+0.012, dl=1.0-smoothstep(-fw,fw,sd); c=mix(c,c*0.66+vec3(0.006),dl*0.8*(1.0-d)); c*=1.0-0.45*(1.0-smoothstep(0.012,0.03+fw,abs(sd)))*(1.0-d); }
-          { float rt=abs(texture2D(uNoise,p*0.055+0.21).r-0.5), rk=1.0-smoothstep(0.003,0.011+fwidth(rt),rt); c*=1.0-0.42*rk*smoothstep(0.52,0.62,n.r)*(1.0-smoothstep(0.0,0.45,d)); } float tr = k<0.5 ? min(abs(ax-1.9),abs(ax-5.2)) : abs(ax-hw*0.48); c*=1.0-0.1*(1.0-smoothstep(0.3,1.0,abs(tr-0.75))); 
+          { float rt=abs(texture2D(uNoise,p*0.085+0.21).r-0.5), rk=1.0-smoothstep(0.0015,0.0055+fwidth(rt),rt); c*=1.0-0.24*rk*smoothstep(0.52,0.62,n.r)*(1.0-smoothstep(0.0,0.45,d)); } float tr = k<0.5 ? min(abs(ax-1.9),abs(ax-5.2)) : abs(ax-hw*0.48); c*=1.0-0.1*(1.0-smoothstep(0.3,1.0,abs(tr-0.75))); 
           if(k<6.5){ float wear=smoothstep(0.30,0.62,m.r+0.12); vec3 w=vec3(0.86,0.86,0.82)*wear; float q=0.0;
             if(k<0.5){ q=ln(0.16,0.06); q=max(q,ln(hw-0.35,0.07)); float ds=step(fract(vR.y/8.0),0.42); q=max(q,ln(3.55,0.06)*ds); }
             else { float ds=step(fract(vR.y/7.0),0.44); q=max(q,ln(0.0,0.06)*ds); if(k>1.5) q=max(q,ln(hw-0.3,0.055)*0.9); }

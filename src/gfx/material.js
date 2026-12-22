@@ -18,9 +18,10 @@ export async function loadTextures(renderer, size, prog) {
 const VP = `
 attribute vec3 aCol; attribute vec4 aMat; attribute vec4 aSw;
 #ifdef USE_INSTANCING
-attribute vec3 iTint; attribute float iPh;
+attribute vec3 iTint; attribute float iPh; attribute float iBl;
 #else
 uniform vec3 iTint; uniform float iPh;
+#define iBl 0.0
 #endif
 varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;
 uniform highp sampler2D uVP; uniform highp sampler2D uVN;
@@ -29,6 +30,9 @@ ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
 vec2 rt2(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y, s*p.x+c*p.y); }
 vec3 legA(){ float L=0.42; float t,k; if(aSw.w<6.5){ float a=iPh*1.26+(aSw.z>0.0?0.0:3.14159); vec2 bb = aSw.w<4.5 ? vec2(-0.63,0.19) : vec2(-0.58,0.38); vec2 an=bb+vec2(-cos(a)*0.165+0.085,-sin(a)*0.165-0.07); float D=min(length(an),0.835); float f=atan(an.y,-an.x), al=acos(clamp(D/(2.0*L),-1.0,1.0)); t=f+al; vec2 kn=L*vec2(-cos(t),sin(t)); vec2 e=an-kn; k=atan(e.y,-e.x); }
  else { float a=iPh*0.5+(aSw.z>0.0?0.0:3.14159); t=0.44*sin(a)+0.05; k=t-(0.12+0.85*pow(max(0.0,sin(a+1.15)),1.5)); } return vec3(-t,-k,L); }
+// roda depan mobil dibelokkan pada porosnya
+vec3 belok(vec3 p){ float c=cos(iBl),s=sin(iBl); return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z); }
+bool rodaBelok(){ return aSw.w>1.5&&aSw.w<2.5&&aSw.y>0.3&&abs(aSw.w-2.0)>0.02; }
 mat2 swR(){ float a = aSw.w > 8.5 ? aSw.z*sin(iPh*0.5) : aSw.w < 1.5 ? aSw.z*sin(iPh) : aSw.z*iPh; float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }`;
 // dinding (plester, anyaman, bata, beton): percikan tanah di kaki dinding, lumut lembap, alur air hujan; tiap bangunan berbeda
 const KOTOR = `if(vM.x>0.5&&vM.x<7.5&&vM.w<1.05&&abs(vM.x-2.0)>0.6&&abs(vM.x-3.5)>1.0){ vec2 q=vLk+vec2(vSeed*37.0,0.0); vec3 n1=texture2D(uNoise,q*vec2(0.09,0.07)).rgb, n2=texture2D(uNoise,q*vec2(0.42,0.018)+0.3).rgb; float t=max(vLk.y-0.2,0.0);
@@ -40,9 +44,9 @@ export function uber(opts = {}) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
-      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; }')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; }
+        if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.35,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
         vC = aCol*mix(vec3(1.0), iTint, aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING
         vSeed = fract(instanceMatrix[3].x*0.137+instanceMatrix[3].z*0.071);
