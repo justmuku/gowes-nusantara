@@ -66,6 +66,7 @@ export class Audio {
   hitung(n) { this.blip(n ? 660 : 1320, n ? 0.16 : 0.5, 0.15, 'triangle', n ? 660 : 1320); }
   jatuh() { this.main('jatuh', { v: 0.68, r: 0.93 + Math.random() * 0.14 }); this.main('gedebuk', { v: 0.7, at: 0.05 }); this.main('gedebuk', { v: 0.55, r: 1.2, at: 0.3 }); }
   dug(q) { this.main('gedebuk', { v: 0.8 * q, r: 1.05 + Math.random() * 0.3 }); this.main('getar', { v: 0.75 * q, r: 0.9 + Math.random() * 0.25 }); }
+  terbang(q) { for (let i = 0; i < 9; i++) this.titik('langkah', q, { v: 0.22, r: 1.9 + Math.random() * 0.8, at: i * 0.045 + Math.random() * 0.03 }); this.titik('burung2', q, { v: 0.22, r: 1.1 }); }
   petok(q) { this.titik('petok', q || {}, { v: 0.6, r: 0.95 + Math.random() * 0.2 }); }
 
   // ---- mesin kendaraan: tiap kendaraan terdekat punya suaranya sendiri ----

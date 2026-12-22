@@ -6,11 +6,13 @@ import { hash2 } from '../core/util.js';
 export function buildRoads(scene) {
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
   mat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise });
+    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uWet: U.uWet, uHujan: U.uHujan, uTime: U.uTime });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aR; varying vec4 vR; varying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vR=aR; vW=position;');
     // aR: x = meter melintang dr tengah, y = meter memanjang, z = setengah lebar, w = jenis
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform highp sampler2DArray uArr; uniform sampler2D uNoise; varying vec4 vR; varying vec3 vW; float rgh;
+      uniform highp sampler2DArray uArr; uniform sampler2D uNoise; varying vec4 vR; varying vec3 vW; float rgh,gen; uniform float uWet,uHujan,uTime;
+      // riak tetes hujan di genangan
+      vec2 riak(vec2 p,float t){ vec2 g=floor(p),f=fract(p)-0.5; float h=fract(sin(dot(g,vec2(41.3,289.1)))*4375.5), q=fract(t*1.25+h), i=floor(t*1.25+h); vec2 o=(fract(vec2(h*7.3+i*0.37,h*13.1+i*0.71))-0.5)*0.55, d=f-o; float l=length(d); return d/max(l,0.02)*sin((l-q*0.42)*70.0)*smoothstep(0.075,0.0,abs(l-q*0.42))*(1.0-q); }
       float ln(float c,float w){ float f=fwidth(vR.x)*0.75; return 1.0-smoothstep(w-f,w+f,abs(abs(vR.x)-c)); }`)
       .replace('#include <map_fragment>', `
       vec2 p=vW.xz; float k=floor(vR.w+0.5), ax=abs(vR.x), hw=vR.z; float d=smoothstep(8.0,60.0,length(vW-cameraPosition)); vec3 n=texture2D(uNoise,p*0.021).rgb, m=texture2D(uNoise,p*0.13).rgb; vec3 c; rgh=0.88;
@@ -24,7 +26,10 @@ export function buildRoads(scene) {
         float ed=smoothstep(hw-0.45,hw+0.05,ax+(m.g-0.5)*0.7); if(k>1.5&&k<6.5) c=mix(c,texture(uArr,vec3(p*0.4,${L.tanah}.0)).rgb*0.9,ed*0.85); }
       else if(k<4.5){ c=mix(texture(uArr,vec3(p*0.45,${L.kerikil}.0)).rgb,texture(uArr,vec3(p*0.09,${L.kerikil}.0)).rgb,0.25+0.4*d); vec3 t=texture(uArr,vec3(p*0.3,${L.tanah}.0)).rgb; float tr=1.0-smoothstep(0.2,0.65,abs(ax-0.95)); c=mix(c,t*1.05,0.55*tr); float md=1.0-smoothstep(0.1,0.45,ax+(m.r-0.5)*0.5); vec3 g=texture(uArr,vec3(p*0.42,${L.rumput}.0)).rgb; c=mix(c,g,md*0.75); c=mix(c,g,smoothstep(hw-0.7,hw,ax+(m.g-0.5)*1.4)); c*=0.8+0.35*n.r; rgh=0.97; }
       else { c=mix(texture(uArr,vec3(p*0.4,${L.tanah}.0)).rgb,texture(uArr,vec3(p*0.09,${L.tanah}.0)).rgb,0.3); c*=0.72+0.5*m.g; vec3 g=texture(uArr,vec3(p*0.42,${L.hutan}.0)).rgb; c=mix(c,g,smoothstep(hw-0.5,hw+0.05,ax+(m.g-0.5)*0.9)); rgh=0.98; }
-      diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rgh;');
+      // basah: aspal menggelap & mengilap, air menggenang di cekungan dan tepi
+        gen=0.0; if(uWet>0.01){ float kr=step(3.5,k)*step(k,6.5), q=texture2D(uNoise,p*0.034+0.37).g, b=n.b*0.42+q*0.40+m.r*0.18+0.07*smoothstep(hw*0.55,hw*0.95,ax)*(1.0-kr)+(kr>0.5?0.08*(1.0-smoothstep(0.2,0.7,abs(ax-0.95))):0.0); gen=smoothstep(0.545-0.05*uWet,0.70-0.06*uWet,b)*smoothstep(0.15,0.7,uWet)*(1.0-smoothstep(hw-0.15,hw+0.1,ax)); c*=mix(1.0,mix(0.60,0.70,kr),uWet); c=mix(c,c*0.62+(kr>0.5?vec3(0.045,0.030,0.016):vec3(0.0)),gen); rgh=mix(rgh,mix(0.44,0.68,kr),uWet); rgh=mix(rgh,0.05,smoothstep(0.2,0.8,gen)); }
+      diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rgh;').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+ if(uHujan>0.02&&gen>0.05){ float D=length(vW-cameraPosition); if(D<16.0){ vec2 r=(riak(vW.xz*3.1,uTime)+riak(vW.xz*4.3+5.7,uTime+0.4)*0.8)*gen*(1.0-smoothstep(8.0,16.0,D))*min(1.0,uHujan*1.6); normal=normalize(normal+(viewMatrix*vec4(r.x,0.0,r.y,0.0)).xyz*0.42); } }`).replace('#include <aomap_fragment>', `#include <aomap_fragment>\n if(uWet>0.01){ vec3 rf=inverseTransformDirection(reflect(-geometryViewDir,normal),viewMatrix); float bk=0.30+0.70*smoothstep(0.02,0.5,rf.y+0.10*(texture2D(uNoise,rf.xz*1.7).r-0.5)); reflectedLight.indirectSpecular*=mix(1.0,bk*mix(0.62,0.86,gen),uWet); }`);
   };
   const add = (P, N, R, I) => { if (!I.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(R, 4)); g.setIndex(I); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); };
   for (const e of edges) {

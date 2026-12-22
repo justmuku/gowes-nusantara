@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Cuaca berganti sendiri: cerah, berawan, mendung, gerimis, hujan, petir, dan kabut. Jalan jadi basah, licin, dan memantulkan lampu, lalu pelangi muncul sesudahnya
+- Langit, awan, bulan, dan bintang dibuat ulang. Ada kawanan burung, burung gereja, kupu-kupu, layang-layang sore, dan kunang-kunang malam
 - Semua suara dibuat ulang: mesin motor, matik, mobil, dan truk yang naik turun gigi, telolet bus, rantai, freewheel, rem, ban, napas, burung, ayam, jangkrik, sampai mangkok tukang bakso
 - Suara datang dari arahnya, menjauh dan mendekat seperti aslinya
 - Pilih karakter: Bagas, Sari, atau Pak Slamet. Beli dan coba kemeja, flanel, batik, jaket, celana, sandal jepit, helm, gaya rambut, dan kerudung

@@ -14,10 +14,10 @@ export class Terrain {
   constructor(scene, q) {
     this.scene = scene; this.ch = new Map(); this.R = q.near; this.queue = [];
     const mk = (far) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0 }); m.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uPl: U.uPl, uR: this.uR, uTime: U.uTime });
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; attribute vec2 aS2; varying vec4 vS; varying vec2 vS2; varying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=aS; vS2=aS2; vW=position;');
+      Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uPl: U.uPl, uR: this.uR, uTime: U.uTime, uWet: U.uWet });
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; attribute vec2 aS2; varying vec4 vS; varying vec2 vS2; varying vec3 vW; varying float vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=aS; vS2=aS2; vW=position; vNw=normal.y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        uniform highp sampler2DArray uArr; uniform sampler2D uNoise; uniform vec3 uPl; uniform float uR,uTime; varying vec4 vS; varying vec2 vS2; varying vec3 vW; float wetK;
+        uniform highp sampler2DArray uArr; uniform sampler2D uNoise; uniform vec3 uPl; uniform float uR,uTime,uWet; varying vec4 vS; varying vec2 vS2; varying vec3 vW; varying float vNw; float wetK;
         vec3 T(float l, vec2 p, float d){ return mix(texture(uArr,vec3(p*0.42,l)).rgb, texture(uArr,vec3(p.yx*0.061,l)).rgb, 0.35+0.55*d); }`)
         .replace('#include <map_fragment>', `${far ? 'if(max(abs(vW.x-uPl.x),abs(vW.z-uPl.z))<uR) discard;' : ''}
         vec2 p=vW.xz; float d=smoothstep(12.0,90.0,length(vW-cameraPosition)); vec3 nz=texture2D(uNoise,p*0.0055).rgb; vec3 n2=texture2D(uNoise,p*0.043).rgb;
@@ -27,6 +27,7 @@ export class Terrain {
           float row=0.5+0.5*sin(w.x*18.0)*sin(w.y*18.0); row=mix(row,0.5,d); vec3 pd = h<0.42? vec3(0.17,0.33,0.045) : h<0.66? vec3(0.30,0.42,0.07) : h<0.84? vec3(0.52,0.42,0.12) : vec3(0.13,0.12,0.075); pd*=(0.62+0.6*row)*(0.8+0.4*n2.b); if(h>=0.84) wetK=(1.0-bund)*vS.z; pd=mix(pd,T(${L.tanah}.0,p,d)*vec3(0.62,0.85,0.45),bund); c=mix(c,pd,smoothstep(0.3,0.6,vS.z)); }
         if(vS.z<-0.02){ vec2 w=p+(nz.rg-0.5)*20.0; float q=abs(fract((w.y*0.94+w.x*0.34)/1.8)-0.5)*2.0; vec3 t=mix(vec3(0.045,0.095,0.02),vec3(0.13,0.24,0.045),smoothstep(0.15,0.8,q))*(0.75+0.5*n2.g); c=mix(c,mix(t,vec3(0.085,0.165,0.032)*(0.8+0.4*n2.g),d*0.7),smoothstep(0.2,0.6,-vS.z)); }
         c=mix(c,T(${L.batu}.0,p,d)*0.95,smoothstep(0.2,0.8,vS2.x+(n2.r-0.5)*0.6)); c=mix(c,T(${L.paving}.0,p*0.55,d)*mix(vec3(0.75),vec3(1.0),n2.r),smoothstep(0.4,0.6,vS2.y)); c=mix(c,T(${L.pasir}.0,p,d),smoothstep(0.35,0.65,vS.w+(n2.g-0.5)*0.4)); float wl=(1.0-smoothstep(0.15,1.1,vW.y))*vS.w; c*=1.0-0.42*wl; wetK=max(wetK,wl*0.7);
+        if(uWet>0.01){ float gn=smoothstep(0.60,0.70,n2.b*0.6+nz.g*0.4+0.10*vS.x)*smoothstep(0.3,0.9,uWet)*smoothstep(0.985,0.998,vNw)*(1.0-smoothstep(0.1,0.4,abs(vS.z))); c*=1.0-0.34*uWet; c=mix(c,c*0.55+vec3(0.02,0.014,0.008),gn); wetK=max(wetK,max(gn*0.95,0.34*uWet)); }
         diffuseColor.rgb=c;`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,0.09,wetK);');
       }; m.customProgramCacheKey = () => 'ter' + far; return m; };
