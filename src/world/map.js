@@ -173,7 +173,7 @@ const kotaRuas = (e) => (e._kt ??= !e.t.layang && region(e.x[e.n >> 1], e.z[e.n 
 export function terrainH(x, z) {
   const h = rawH(x, z); nearestRoad(x, z, R2, true); if (!R2.e) return h;
   let sw = 0, sh = 0, m = 0;
-  for (const i of touched) { const t = E[i].t; if (t.layang) continue; const d = Math.max(0, bestD[i] - t.hw), f = 1 - smooth(t.flat, t.flat + 27, d); if (f <= 0) continue; const w = f / (1 + d * d * 0.35); sw += w; sh += w * (bestY[i] - (t.id > 3 ? 0.08 : 0.16) + (t.id < 2 && d > 0.8 && kotaRuas(E[i]) ? 0.285 * smooth(0.8, 2.5, d) : 0)); // halaman kota rata dengan trotoar
+  for (const i of touched) { const t = E[i].t; if (t.layang) continue; const d = Math.max(0, bestD[i] - t.hw), f = 1 - smooth(t.flat, t.flat + 27, d); if (f <= 0) continue; const w = f / (1 + d * d * 0.35 + d * d * d * d * 0.03); sw += w; sh += w * (bestY[i] - (t.id > 3 ? 0.08 : 0.16) + (t.id < 2 && d > 0.8 && kotaRuas(E[i]) ? 0.285 * smooth(0.8, 2.5, d) : 0)); // halaman kota rata dengan trotoar
     if (f > m) m = f; }
   return sw ? lerp(h, sh / sw, m) : h;
 }

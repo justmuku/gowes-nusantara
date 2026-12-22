@@ -2,15 +2,17 @@
 import * as THREE from 'three';
 import { edges, nodes, pointAt, region } from './map.js';
 import { smooth } from '../core/util.js';
-export const LEBAR = 2.6, TINGGI = 0.17, LANDAI = 1.3; const layak = (e) => (e._ly ??= e.t.id < 2 && !e.t.layang && region(e.x[e.n >> 1], e.z[e.n >> 1]).kota >= 0.6);
+export const LEBAR = 2.6, TINGGI = 0.17, LANDAI = 1.3; // bentang trotoar tiap ruas [awal, akhir]; jalan yang keluar kota hanya bertrotoar sampai batas kota
+export const jangkau = (e) => { if (e._ly !== undefined) return e._ly; e._ly = null; if (e.t.id > 2 || e.t.layang) return null; const k = (i) => region(e.x[i], e.z[i]).kota; if (e.t.id < 2 && k(e.n >> 1) >= 0.6) return (e._ly = [0, e.len]); if (k(0) >= 0.6) { let i = 0; while (i < e.n && k(i + 1) >= 0.5) i++; if (i > 3) e._ly = i >= e.n ? [0, e.len] : [0, i * e.ds]; } else if (k(e.n) >= 0.6) { let i = e.n; while (i > 0 && k(i - 1) >= 0.5) i--; if (e.n - i > 3) e._ly = [i * e.ds, e.len]; } return e._ly; };
+const layak = (e, n) => { const j = jangkau(e); return !!j && (e.a === n.id ? j[0] === 0 : j[1] === e.len); };
 const kali = (a, b) => a[0] * b[1] - a[1] * b[0], temu = (p, d, q, e) => { const c = kali(d, e); if (Math.abs(c) < 0.12) return null; const w = [q[0] - p[0], q[1] - p[1]]; return [kali(w, e) / c, kali(w, d) / c]; };
 let siap = null;
 export function susunTrotoar() {
-  if (siap) return siap; const lajur = new Map(), pojok = []; for (const e of edges) if (layak(e)) lajur.set(e, { [-1]: [1.5, e.len - 1.5, 1, 1], 1: [1.5, e.len - 1.5, 1, 1] }); // [awal, akhir, tutup awal, tutup akhir]
+  if (siap) return siap; const lajur = new Map(), pojok = []; for (const e of edges) { const j = jangkau(e); if (j) { const L = [Math.max(1.5, j[0]), Math.min(e.len - 1.5, j[1]), 1, 1]; lajur.set(e, { [-1]: L, 1: [...L] }); } } // [awal, akhir, tutup awal, tutup akhir]
   for (const n of Object.values(nodes)) {
-    if (!n.edges.some(layak) || n.edges.length < 2) continue; const L = n.edges.map((e) => { const a = e.a === n.id, p = pointAt(e, a ? 3 : e.len - 3, 0, {}), g = a ? 1 : -1; return { e, a, d: [p.tx * g, p.tz * g], th: Math.atan2(p.tz * g, p.tx * g) }; }).sort((x, y) => x.th - y.th);
+    if (n.edges.length < 2 || !n.edges.some((e) => layak(e, n))) continue; const L = n.edges.map((e) => { const a = e.a === n.id, p = pointAt(e, a ? 3 : e.len - 3, 0, {}), g = a ? 1 : -1; return { e, a, d: [p.tx * g, p.tz * g], th: Math.atan2(p.tz * g, p.tx * g) }; }).sort((x, y) => x.th - y.th);
     for (let i = 0; i < L.length; i++) {
-      const A = L[i], B = L[(i + 1) % L.length], ka = layak(A.e), kb = layak(B.e); if (!ka && !kb) continue; let gp = B.th - A.th; if (gp <= 0) gp += Math.PI * 2; const m1 = [-A.d[1], A.d[0]], m2 = [B.d[1], -B.d[0]], ga = (h) => [n.x + m1[0] * h, n.z + m1[1] * h], gb = (h) => [n.x + m2[0] * h, n.z + m2[1] * h], h1 = A.e.t.hw, h2 = B.e.t.hw;
+      const A = L[i], B = L[(i + 1) % L.length], ka = layak(A.e, n), kb = layak(B.e, n); if (!ka && !kb) continue; let gp = B.th - A.th; if (gp <= 0) gp += Math.PI * 2; const m1 = [-A.d[1], A.d[0]], m2 = [B.d[1], -B.d[0]], ga = (h) => [n.x + m1[0] * h, n.z + m1[1] * h], gb = (h) => [n.x + m2[0] * h, n.z + m2[1] * h], h1 = A.e.t.hw, h2 = B.e.t.hw;
       const t0 = temu(ga(h1), A.d, gb(h2), B.d), t1 = temu(ga(h1 + LEBAR), A.d, gb(h2 + LEBAR), B.d), t2 = temu(ga(h1 + LEBAR + LANDAI), A.d, gb(h2 + LEBAR + LANDAI), B.d); let l1 = 0.02, l2 = 0.02, I, J, J2; if (t0) { const T = gp > Math.PI ? 1.6 : 2.8; l1 = Math.max(0.3, t0[0] + T, (t1?.[0] ?? 0) + 0.04, (t2?.[0] ?? 0) + 0.04); l2 = Math.max(0.3, t0[1] + T, (t1?.[1] ?? 0) + 0.04, (t2?.[1] ?? 0) + 0.04); I = [ga(h1)[0] + A.d[0] * t0[0], ga(h1)[1] + A.d[1] * t0[0]]; if (t1) J = [ga(h1 + LEBAR)[0] + A.d[0] * t1[0], ga(h1 + LEBAR)[1] + A.d[1] * t1[0]]; if (t2) J2 = [ga(h1 + LEBAR + LANDAI)[0] + A.d[0] * t2[0], ga(h1 + LEBAR + LANDAI)[1] + A.d[1] * t2[0]]; }
       else if (Math.abs(h1 - h2) > 0.3) l1 = l2 = 1.5; l1 = Math.min(l1, A.e.len * 0.42); l2 = Math.min(l2, B.e.len * 0.42);
       if (!(ka && kb)) { const Q = ka ? A : B, l = Math.max(0.3, (t0 ? t0[ka ? 0 : 1] : 0) + 0.9), s = lajur.get(Q.e)[ka ? (Q.a ? 1 : -1) : Q.a ? -1 : 1]; if (Q.a) { s[0] = l; s[2] = 1; } else { s[1] = Q.e.len - l; s[3] = 1; } continue; }
