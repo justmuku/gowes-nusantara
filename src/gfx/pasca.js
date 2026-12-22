@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { S } from './pantul.js';
 const VS = 'varying vec2 u; void main(){ u=position.xy*0.5+0.5; gl_Position=vec4(position.xy,0.0,1.0); }';
 export class Pasca {
+  // sesudah bingkai pertama: semua sasaran gambar dan shader benar-benar diterima GPU ini? Kalau tidak, dunia digambar langsung tanpa efek
+  sah() { const r = this.r, g = r.getContext(); let ok = true; for (const m of [this.mT, this.mN, this.mO, this.mB, this.mC, this.mS, this.mA]) { const p = r.properties.get(m).currentProgram?.program; if (p && !g.getProgramParameter(p, g.LINK_STATUS)) ok = false; } for (const t of [this.A, this.K[0], this.O[0], this.G, this.S]) { r.setRenderTarget(t); if (g.checkFramebufferStatus(g.FRAMEBUFFER) !== g.FRAMEBUFFER_COMPLETE) ok = false; } r.setRenderTarget(null); if (!ok) S.uSk.value = 0; return ok; }
   static bisa(r) { const g = r.getContext(); return !!g.getExtension('EXT_color_buffer_float') && g.getParameter(g.MAX_SAMPLES) >= 4; }
   constructor(r) {
     this.r = r; this.w = this.h = 0; const rt = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { format: THREE.RGBFormat, type: THREE.UnsignedInt101111Type, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, ...o });

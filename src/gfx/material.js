@@ -124,8 +124,9 @@ export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
     terang(s); s.uniforms.uTime = U.uTime; s.uniforms.uFs = U.uFs; s.uniforms.uAngin = U.uAngin; s.uniforms.uGr = U.uGr; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin,uFs; uniform vec3 uGr;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; varying float vKt; uniform float uTime,uAngin,uFs; uniform vec3 uGr;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
+      vKt=aCol.b>0.2&&aCol.b<0.5?1.0:0.0;
       #ifdef USE_INSTANCING
        if(aCol.b>0.5) transformed*=1.0-smoothstep(uGr.z*0.72,uGr.z*1.02*aCol.b,distance(instanceMatrix[3].xz,uGr.xy)); // rumput mengecil halus di tepi jangkauan
        float ph = instanceMatrix[3].x*0.3+instanceMatrix[3].z*0.4; float k = aCol.g*0.035*position.y*(0.10+uAngin*1.7); k=min(k,0.03+0.5*uAngin); float gst=k*uAngin*(1.1+0.9*sin(uFs*0.45+ph*0.25)), hl=aCol.g*(0.004+0.022*uAngin); // dahan berayun pelan, daun bergetar halus; keduanya mengikuti kuat angin
@@ -133,8 +134,8 @@ export function foliage(opts = {}) {
       #else
        vC = vec3(aCol.r);
       #endif`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec3 vC; uniform vec3 uSunV, uSunC;')
-      .replace('#include <color_fragment>', 'diffuseColor.rgb *= vC;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec3 vC; varying float vKt; uniform vec3 uSunV, uSunC;')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb *= vC; if(vKt>0.5){ vec3 gn=cross(dFdx(vViewPosition),dFdy(vViewPosition)); diffuseColor.a*=smoothstep(0.10,0.50,abs(dot(gn,normalize(vViewPosition)))/max(length(gn),1e-12)); } // lembar daun yang tepat menyamping tampak seperti garis: hilangkan')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
       .replace('#include <opaque_fragment>', 'float tr = pow(max(dot(normalize(-vViewPosition), uSunV),0.0),4.0); outgoingLight += diffuseColor.rgb*uSunC*tr*0.16;\n#include <opaque_fragment>');
   };
