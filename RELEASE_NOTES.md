@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Kejadian acak di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet jatuh, sampai ditantang adu sprint. Cari tanda seru di jalan dan di peta kecil
+- 7 balapan baru di wilayah baru: keliling Kota Lawas, Kota Samudra, Pulau Karang, Telaga Sunyi, Sirkuit Mandala, Lautan Pasir, dan tanjakan Kawah Candra
+- Kerja baru Kurir Antar Wilayah: jarak jauh, bayaran besar
+- Nama wilayah baru muncul di peta
+- Lebih mulus di perjalanan panjang, dan resolusi otomatis tidak lagi naik turun
 - Turun dari sepeda: tekan Turun saat berhenti, lalu jalan kaki atau lari ke mana saja. Sepeda diparkir dengan standar, dan pemain naik lagi lewat tombol Naik sepeda
 - Jajan di warung, tenda soto, bakso & mie ayam, rumah makan Padang, dan apotek. Tiap menu mengisi perut dan tenaga berbeda, dan sebagian bisa dibungkus untuk bekal
 - Pemberitahuan saat perut lapar atau tenaga hampir habis, lengkap dengan tombol ke warung terdekat. Ketuk bar Tenaga atau Perut untuk melihat cara mengisinya
