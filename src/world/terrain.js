@@ -1,0 +1,61 @@
+// Tanah: potongan dekat (detail) + jala jauh satu dunia, dgn tekstur campuran & sawah.
+import * as THREE from 'three';
+import { terrainH, region, nearestRoad, HALF, SEA_Z, isSawah } from './map.js';
+import { clamp, smooth, fbm } from '../core/util.js';
+import { U, L, waterN } from '../gfx/material.js';
+export const CS = 160, Q = 20, D = CS / Q; // potongan 160 m, petak 8 m
+const key = (a, b) => (a + 100) * 1000 + b + 100;
+function splat(x, z, h, slope, o, i) { // bobot: rumput, tanah, hutan, sawah | pasir, batu, paving, basah
+  const r = region(x, z), n = fbm(x / 34, z / 34, 3), rd = nearestRoad(x, z), nr = rd.edge < 1e8 ? 1 - smooth(1, 7, rd.edge) : 0; const sw = isSawah(x, z, r) ? 1 : 0;
+  let pas = smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.5);
+  if (r.teh > 0.3 && !sawah && rd.edge > 3) { o.set([tn * 0.4, 0, -smooth(0.3, 0.6, r.teh), 0], i); return [bt * 0.5, 0]; } o.set([tn, ht, sawah, pas], i); return [bt, pav];
+}
+export class Terrain {
+  constructor(scene, q) {
+    this.scene = scene; this.ch = new Map(); this.R = q.near; this.queue = [];
+    const mk = (far) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0 }); m.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uPl: U.uPl, uR: this.uR, uTime: U.uTime });
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; attribute vec2 aS2; varying vec4 vS; varying vec2 vS2; varying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=aS; vS2=aS2; vW=position;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+        uniform highp sampler2DArray uArr; uniform sampler2D uNoise; uniform vec3 uPl; uniform float uR,uTime; varying vec4 vS; varying vec2 vS2; varying vec3 vW; float wetK;
+        vec3 T(float l, vec2 p, float d){ return mix(texture(uArr,vec3(p*0.42,l)).rgb, texture(uArr,vec3(p.yx*0.061,l)).rgb, 0.35+0.55*d); }`)
+        .replace('#include <map_fragment>', `${far ? 'if(max(abs(vW.x-uPl.x),abs(vW.z-uPl.z))<uR) discard;' : ''}
+        vec2 p=vW.xz; float d=smoothstep(12.0,90.0,length(vW-cameraPosition)); vec3 nz=texture2D(uNoise,p*0.0055).rgb; vec3 n2=texture2D(uNoise,p*0.043).rgb;
+        vec3 c=T(${L.rumput}.0,p,d)*mix(vec3(0.80,0.95,0.62),vec3(1.22,1.12,0.8),nz.r)*(0.82+0.36*n2.g); wetK=0.0;
+        c=mix(c,T(${L.hutan}.0,p,d),clamp(vS.y,0.0,1.0)); c=mix(c,T(${L.tanah}.0,p,d),smoothstep(0.25,0.75,vS.x+(n2.r-0.5)*0.9));
+        if(vS.z>0.02){ vec2 w=p+(nz.rg-0.5)*36.0; vec2 g=vec2(w.x*0.92+w.y*0.38,w.y*0.92-w.x*0.38)/vec2(38.0,24.0); vec2 id=floor(g), f=fract(g); float h=fract((fract(id.x*0.1031)+1.7)*(fract(id.y*0.2973)+2.3)*17.31); vec2 e=min(f,1.0-f)*vec2(38.0,24.0); float bund=1.0-smoothstep(0.35,0.9,min(e.x,e.y));
+          float row=0.5+0.5*sin(w.x*18.0)*sin(w.y*18.0); row=mix(row,0.5,d); vec3 pd = h<0.42? vec3(0.17,0.33,0.045) : h<0.66? vec3(0.30,0.42,0.07) : h<0.84? vec3(0.52,0.42,0.12) : vec3(0.13,0.12,0.075); pd*=(0.62+0.6*row)*(0.8+0.4*n2.b); if(h>=0.84) wetK=(1.0-bund)*vS.z; pd=mix(pd,T(${L.tanah}.0,p,d)*vec3(0.62,0.85,0.45),bund); c=mix(c,pd,smoothstep(0.3,0.6,vS.z)); }
+        if(vS.z<-0.02){ vec2 w=p+(nz.rg-0.5)*20.0; float q=abs(fract((w.y*0.94+w.x*0.34)/1.8)-0.5)*2.0; vec3 t=mix(vec3(0.045,0.095,0.02),vec3(0.13,0.24,0.045),smoothstep(0.15,0.8,q))*(0.75+0.5*n2.g); c=mix(c,mix(t,vec3(0.085,0.165,0.032)*(0.8+0.4*n2.g),d*0.7),smoothstep(0.2,0.6,-vS.z)); }
+        c=mix(c,T(${L.batu}.0,p,d)*0.95,smoothstep(0.2,0.8,vS2.x+(n2.r-0.5)*0.6)); c=mix(c,T(${L.paving}.0,p*0.55,d)*mix(vec3(0.75),vec3(1.0),n2.r),smoothstep(0.4,0.6,vS2.y)); c=mix(c,T(${L.pasir}.0,p,d),smoothstep(0.35,0.65,vS.w+(n2.g-0.5)*0.4)); float wl=(1.0-smoothstep(0.15,1.1,vW.y))*vS.w; c*=1.0-0.42*wl; wetK=max(wetK,wl*0.7);
+        diffuseColor.rgb=c;`)
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,0.09,wetK);');
+      }; m.customProgramCacheKey = () => 'ter' + far; return m; };
+    this.uR = { value: 0 }; this.mNear = mk(false); this.mFar = mk(true);
+    // jala jauh
+    const S = HALF + 380, n = q.farN, g = this.grid(-S, -S, (S * 2) / n, n, (x, z) => terrainH(x, z)); this.far = new THREE.Mesh(g, this.mFar); this.far.frustumCulled = false; scene.add(this.far);
+    // laut
+    waterN.repeat.set(1, 1); const wm = new THREE.MeshStandardMaterial({ color: 0x1c6f7e, roughness: 0.12, metalness: 0.05, transparent: true, opacity: 0.9, normalMap: waterN, normalScale: new THREE.Vector2(0.5, 0.5) }); const wg = new THREE.PlaneGeometry(9000, 4200, 1, 1).rotateX(-Math.PI / 2); wg.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 420 : 900) / 6; }); this.sea = new THREE.Mesh(wg, wm);
+    this.sea.position.set(0, 0.35, SEA_Z - 60 + 2100); scene.add(this.sea);
+    wm.onBeforeCompile = (s) => { s.uniforms.uTime = U.uTime; s.vertexShader = s.vertexShader.replace('void main() {', 'uniform float uTime;\nvoid main() {').replace('#include <uv_vertex>', '#include <uv_vertex>\n vNormalMapUv += vec2(uTime*0.02,uTime*0.035);'); };
+  }
+  grid(x0, z0, d, n, H) {
+    const N = n + 1, P = new Float32Array(N * N * 3), No = new Float32Array(N * N * 3), S = new Float32Array(N * N * 4), S2 = new Float32Array(N * N * 2), hs = new Float32Array((N + 2) * (N + 2));
+    for (let j = -1; j <= N; j++) for (let i = -1; i <= N; i++) hs[(j + 1) * (N + 2) + i + 1] = H(x0 + i * d, z0 + j * d);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, q = (j + 1) * (N + 2) + i + 1, h = hs[q], sx = (hs[q + 1] - hs[q - 1]) / (2 * d), sz = (hs[q + N + 2] - hs[q - N - 2]) / (2 * d), l = 1 / Math.sqrt(1 + sx * sx + sz * sz), x = x0 + i * d, z = z0 + j * d; P.set([x, h, z], k * 3); No.set([-sx * l, l, -sz * l], k * 3); S2.set(splat(x, z, h, Math.hypot(sx, sz), S, k * 4), k * 2); }
+    const I = new Uint32Array(n * n * 6); let t = 0; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * N + i; I[t++] = a; I[t++] = a + N; I[t++] = a + 1; I[t++] = a + 1; I[t++] = a + N; I[t++] = a + N + 1; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(No, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 4)); g.setAttribute('aS2', new THREE.BufferAttribute(S2, 2)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
+  }
+  make(a, b) { const g = this.grid(a * CS, b * CS, D, Q, terrainH), m = new THREE.Mesh(g, this.mNear); m.receiveShadow = true; m.matrixAutoUpdate = false; g.computeBoundingSphere(); this.scene.add(m); this.ch.set(key(a, b), { a, b, m, P: g.attributes.position.array }); }
+  // muat potongan di sekitar; budget potongan per frame
+  update(x, z, budget = 1) {
+    const ca = Math.floor(x / CS), cb = Math.floor(z / CS), R = this.R, want = []; for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const k = key(ca + i, cb + j); if (!this.ch.has(k)) want.push([Math.hypot(i, j), ca + i, cb + j]); }
+    want.sort((p, q) => p[0] - q[0]); for (let i = 0; i < Math.min(budget, want.length); i++) this.make(want[i][1], want[i][2]);
+    for (const [k, c] of this.ch) if (Math.abs(c.a - ca) > R + 1 || Math.abs(c.b - cb) > R + 1) { this.scene.remove(c.m); c.m.geometry.dispose(); this.ch.delete(k); }
+    const hole = want.length > budget ? want[budget][0] : R + 1; const cx = (ca + 0.5) * CS, cz = (cb + 0.5) * CS; U.uPl.value.set(cx, 0, cz); this.uR.value = Math.max(0, (hole > R ? R + 0.5 : Math.max(0.5, Math.floor(hole / 1.42) - 0.5)) * CS); return want.length - budget;
+  }
+  h(x, z) { // tinggi persis seperti segitiga yang terlihat
+    const c = this.ch.get(key(Math.floor(x / CS), Math.floor(z / CS))); if (!c) return terrainH(x, z);
+    const fx = (x - c.a * CS) / D, fz = (z - c.b * CS) / D, i = Math.min(Q - 1, Math.floor(fx)), j = Math.min(Q - 1, Math.floor(fz)), u = fx - i, v = fz - j, N = Q + 1, P = c.P, y = (a, b) => P[((j + b) * N + i + a) * 3 + 1];
+    return u + v < 1 ? y(0, 0) + (y(1, 0) - y(0, 0)) * u + (y(0, 1) - y(0, 0)) * v : y(1, 1) + (y(0, 1) - y(1, 1)) * (1 - u) + (y(1, 0) - y(1, 1)) * (1 - v);
+  }
+}
