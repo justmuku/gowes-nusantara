@@ -22,7 +22,7 @@ const kubik = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u
 export class Traffic {
   constructor(scene, mat, world, terr, q) {
     this.world = world; this.terr = terr; this.q = q; this.B = {}; this.list = []; this.dens = 1; this.T = 0; this.time = 0;
-    const mK = uberKend(); for (const [k, v] of Object.entries(V)) this.B[k] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, v.eng && l < 2 && !v.motor ? mK : mat, k === 'goweser' ? 16 : v.ped ? 20 : 12, l < 2); if (v.ped || v.kayuh || v.dorong) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); scene.add(b.mesh); return b; }));
+    const mK = uberKend(); for (const [k, v] of Object.entries(V)) this.B[k] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, v.eng && l < 2 && !v.motor ? mK : mat, k === 'goweser' ? 16 : v.ped ? 30 : 12, l < 2); if (v.ped || v.kayuh || v.dorong) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); scene.add(b.mesh); return b; }));
     this.nd = new Noda(scene, 80); this.kb = new Korban(scene, mat, terr, world); this.kb.jalur = (e, v) => this.lane(e, v); this.kb.tempat = (v) => { v.s = clamp(v.s + as(v.t).f * v.dir, 1, v.e.len - 1); v.nx = v.turn = null; v.shv = 0; v.st = v.rl = v.rlv = 0; this.place(v, 0, true); };
     this.kinds = Object.keys(V).filter((k) => V[k].w); this.near = []; this.ev = []; this.glow = []; this.pj = new Pejalan(this);
   }
@@ -155,7 +155,7 @@ export class Traffic {
   draw(cam, extra) {
     this.C = cam.position; this.nd.mulai(); if (this.pl && !this.pl.crash) this.nd.add(this.pl.x, Math.min(this.pl.y, this.pl.gy ?? this.pl.y), this.pl.z, this.pl.yaw, 0.6, this.pl.kaki ? 0.6 : 1.75, 0.55 * Math.max(0, 1 - (this.pl.y - (this.pl.gy ?? this.pl.y)) * 2)); if (this.pl?.parkir) { const k = this.pl.parkir; this.nd.add(k.x, k.y, k.z, k.yaw, 0.5, 1.75, 0.5); } for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.begin(); this.glow.length = 0;
     for (const v of this.list) { const m = V[v.t]; if (!v.korban) this.taruh(v.t, v.op || 0, v.x, v.y, v.z, v.yaw, 1, v.tint, v.ph, -Math.atan(v.gr || 0) + (v.pt || 0), (v.oleng || 0) + (v.rl || 0), m.dagang ? (v.cl || 0) + Math.min(0.97, v.cw || 0) : v.st || 0, m.eng ? (v.kd = v.sein && (U.uTime.value * 1.45 + v.id * 7) % 1 < 0.52 ? (v.sein > 0 ? 1 : 2) : 0) + (v.brk ? 3 : 0) : -1); if (m.eng && v.d < 260 && !v.korban) this.glow.push(v); }
-    for (const p of this.pj.list) if (!p.korban) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, p.t[0] === 'o' ? 0.96 + (p.tw || 0) * 0.08 : 1, p.tint, p.ph, 0, p.oleng || 0, (p.cl || 0) + Math.min(0.97, p.cw || 0)); for (const r of extra) if (!r.korban) this.taruh('goweser', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, -Math.atan(r.gr || 0), r.lean || 0); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.end(); this.nd.selesai();
+    for (const p of this.pj.list) if (!p.korban) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, p.t[0] === 'o' ? 0.96 + (p.tw || 0) * 0.08 : 1, p.tint, p.ph, 0, p.oleng || 0, (p.cl || 0) + Math.min(0.97, p.cw || 0)); if (this.tetap) for (const p of this.tetap) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, 0.96 + p.tw * 0.08, p.tint, p.ph, 0, 0, p.cl + 0.97); for (const r of extra) if (!r.korban) this.taruh('goweser', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, -Math.atan(r.gr || 0), r.lean || 0); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.end(); this.nd.selesai();
   }
 }
 export { JRS };

@@ -6,6 +6,7 @@ import { uber, foliage, U } from '../gfx/material.js';
 import { edges, nodes, nearestRoad, pointAt, region, terrainH, BATAS, SEA_Z, isSawah } from './map.js';
 import { jalanTampak } from './roads.js';
 import { isiLandmark, bangunKhusus, LM_BARU } from './tempat.js';
+import { hadapkan, isiLahan, TS } from './gedung.js';
 import { rng, smooth, fbm, clamp, hash2 } from '../core/util.js';
 import { DANAU } from './wilayah.js';
 const CELL = 80, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), HC = 24;
@@ -13,8 +14,10 @@ const WALL = ['#f3ede0', '#e9d7b4', '#cfe0d0', '#bcd6dc', '#f0c9b0', '#e6b7a8', 
 export class World {
   constructor(scene, renderer, q, terrain) {
     this.q = q; this.scene = scene; this.terr = terrain; this.cells = Array.from({ length: GNX * GN }, () => []); this.isi = new Uint8Array(GNX * GN); this.col = new Map(); this.mat = uber(); this.leafM = foliage(); this.B = {}; this.t = 0; this.last = new THREE.Vector3(1e9, 0, 0); this.lastYaw = 9; this.lamps = []; this.count = 0; this.wires = []; this.holes = []; this.bumps = [];
-    this.scatter(); this.rapikan(); this.batches(renderer);
+    this.scatter(); this.rapikan(); isiLahan(this, this.lahan); this.batches(renderer);
   }
+  // toko sepeda bisa dimasuki: yang padat hanya dinding, meja kasir, dan sepeda pajangan
+  badanToko(l) { const c = Math.cos(l[4]), s = Math.sin(l[4]), T = (a, b, hw, hd, h, k, y = 0) => this.hit(l[2] + c * a + s * b, l[3] - s * a + c * b, hw, hd, l[4] + y, h, k); for (const a of [-7.9, 7.9]) T(a, 0, 0.12, 6, 7, 'bangunan'); T(0, -5.75, 8, 0.4, 7, 'bangunan'); T(5.6, -3.6, 1.8, 0.45, 1.1, 'pagar'); T(7.4, 1.4, 0.4, 1.5, 1, 'pagar'); for (const [, a, b, y] of TS.pajang) T(a, b, 0.25, 0.8, 1, 'pagar', y); }
   put(t, x, z, yaw = 0, s = 1, tint = W1, y = null, pitch = 0) { const i = Math.floor((x + OX) / CELL), j = Math.floor((z + OZ) / CELL); if (i < 0 || j < 0 || i >= GNX || j >= GN) return null; const o = { t, x, z, y: y ?? terrainH(x, z), yaw, s, tint, pitch }; this.cells[i * GN + j].push(o); this.count++; return o; }
   hit(x, z, hw, hd, yaw, h, kind) { const o = { x, z, hw, hd, c: Math.cos(yaw), s: Math.sin(yaw), r: Math.hypot(hw, hd), h, kind }; const a0 = Math.floor((x - o.r) / HC), a1 = Math.floor((x + o.r) / HC), b0 = Math.floor((z - o.r) / HC), b1 = Math.floor((z + o.r) / HC); for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { const k = a * 100003 + b; if (!this.col.has(k)) this.col.set(k, []); this.col.get(k).push(o); } return o; }
   near(x, z) { return this.col.get(Math.floor(x / HC) * 100003 + Math.floor(z / HC)) || []; }
@@ -28,10 +31,11 @@ export class World {
     const r = rng(2024), wall = () => r.pick(WALL);
     // landmark dulu, supaya tempatnya terjamin
     const LM = this.LM = [['tugu', 'Tugu Merdeka', 72, 60, 0], ['masjid', 'Masjid Agung', -70, 170, Math.PI], ['tokosepeda', 'Toko Sepeda Maju Jaya', 262, 100, 0], ['menara', 'Menara Pandang Puncak', 300, -2130, 2.4], ['mercusuar', 'Mercusuar Pantai Selatan', -330, 1668, 0], ['papanwisata', 'Kebun Teh Lembah Hijau', 1060, -1690, 0.3], ['papanwisata', 'Hutan Pinus Rimba', -1262, -1330, 2.0], ['gapura', 'Gapura Sukamaju', 1078, 0, 0], ['papanwisata', 'Pantai Nelayan', 545, 1722, 3.6], ['gapura', 'Gapura Karanganyar', 1765, 0, 0], ['papanwisata', 'Sawah Berundak Luhur', 1540, 62, 1.0], ['papanwisata', 'Pantai Senja Barat', -1610, 1512, 2.9], ...LM_BARU.map((l) => [...l])];
-    const snap = { gapura1: ['gerbangT', 'sukamaju', 0.7] };
+    { const t = LM[0], n = nearestRoad(t[2], t[3]), a = pointAt(n.e, n.s, 0, {}); t[3] = a.z - n.e.t.hw - 3.1 - 43; this.lahan = [{ t: 'alun', x: t[2], z: t[3], hw: 29, hd: 43, yaw: 0 }]; }
+    const HAL = { 'Masjid Agung': 13, 'Masjid Raya Samudra': 13, 'Toko Sepeda Maju Jaya': 3.2, 'Menara Jam Lawas': 14 };
     LM.forEach((l, i) => { if (l[0] === 'gapura') { const e = edges.find((e) => (i === 7 ? e.a === 'gerbangT' && e.b === 'sukamaju' : e.a === 'sawahT' && e.b === 'karang')), p = pointAt(e, e.len * (i === 7 ? 0.62 : 0.8), 0, {}); l[2] = p.x; l[3] = p.z; l[4] = Math.atan2(p.tx, p.tz); this.put('gapura', p.x, p.z, l[4], 1, W1, p.y); for (const o of [-4.6, 4.6]) this.hit(p.x + Math.cos(l[4]) * o, p.z - Math.sin(l[4]) * o, 0.6, 0.6, l[4], 5, 'tiang'); return; }
-      const p = P[l[0]]; let [, , x, z, yaw] = l; for (let k = 0; k < 60 && !this.free(x, z, p.w, p.d, yaw, 2); k++) { const n = nearestRoad(x, z), a = n.e ? pointAt(n.e, n.s, 0, {}) : { x: 0, z: 0 }; const dx = x - a.x, dz = z - a.z, L = Math.hypot(dx, dz) || 1; x += dx / L * 1.2; z += dz / L * 1.2; } l[2] = x; l[3] = z; if (l[0] === 'papanwisata' || l[0] === 'menara') { const n = nearestRoad(x, z); if (n.e) { const a = pointAt(n.e, n.s, 0, {}); l[4] = yaw = Math.atan2(a.x - x, a.z - z); } } this.hit(x, z, p.w / 2, p.d / 2, yaw, 9, 'bangunan'); this.put(l[0], x, z, yaw, 1, W1); });
-    for (let i = 0; i < 4; i++) this.put('bendera', LM[0][2] + (i % 2 ? 7 : -7), LM[0][3] + (i > 1 ? 7 : -7));
+      const p = P[l[0]], hal = HAL[l[1]]; if (hal !== undefined) { const q = hadapkan(l, p, hal, nearestRoad, pointAt); if (q) { q.t = l[0]; q.l = l; q.nama = l[1] === 'Masjid Raya Samudra' ? 'nama17' : 'nama16'; q.y = terrainH(l[2], l[3]) - 0.05; this.lahan.push(q); this.put(l[0], l[2], l[3], l[4], 1, W1, q.y); if (l[0] === 'tokosepeda') this.badanToko(l); else this.hit(l[2], l[3], p.w / 2 - 0.6, p.d / 2 - 2.4, l[4], 9, 'bangunan'); return; } } let [, , x, z, yaw] = l; for (let k = 0; k < 60 && !this.free(x, z, p.w, p.d, yaw, 2); k++) { const n = nearestRoad(x, z), a = n.e ? pointAt(n.e, n.s, 0, {}) : { x: 0, z: 0 }; const dx = x - a.x, dz = z - a.z, L = Math.hypot(dx, dz) || 1; x += dx / L * 1.2; z += dz / L * 1.2; } l[2] = x; l[3] = z; if (l[0] === 'papanwisata' || l[0] === 'menara') { const n = nearestRoad(x, z); if (n.e) { const a = pointAt(n.e, n.s, 0, {}); l[4] = yaw = Math.atan2(a.x - x, a.z - z); } } this.hit(x, z, p.w / 2, p.d / 2, yaw, 9, 'bangunan'); this.put(l[0], x, z, yaw, 1, W1); });
+    for (const q of this.lahan) q.kunci = this.hit(q.x, q.z, q.hw, q.hd, q.yaw, 0.1, 'bangunan');
     // sepanjang jalan
     for (const e of edges) {
       if (e.t.layang || e.t.id === 8) continue; const A = nodes[e.a], B = nodes[e.b], hw = e.t.hw, S0 = A.r + 7, S1 = e.len - B.r - 7, main = e.t.id <= 2;
@@ -74,8 +78,9 @@ export class World {
   diRumah(x, z, m) { for (const b of this.near(x, z)) { if (b.kind !== 'bangunan') continue; const dx = x - b.x, dz = z - b.z; if (Math.abs(dx * b.c - dz * b.s) < b.hw + m && Math.abs(dx * b.s + dz * b.c) < b.hd + m) return true; } return false; }
   // buang tanaman & benda yang tumbuh di dalam bangunan atau berdiri di badan jalan
   rapikan() {
-    const LEWAT = /^(lubang|polisitidur|akar|gapura|lampumerah|rumah|ruko|warung|gedung|tokosepeda|masjid|posronda|gubuk|tugu|menara|mercusuar|papanwisata|candi|pilon|kapal|crane|tribun|benteng|kerb|gerbangs|jamkota|menarajam)/, buang = new Set();
+    const LEWAT = /^(lubang|polisitidur|akar|gapura|lampumerah|rumah|ruko|warung|gedung|tokosepeda|masjid|pagarmasjid|gerbangmasjid|nama1|taman|bangku|lamputaman|papanalun|posronda|gubuk|tugu|menara|mercusuar|papanwisata|candi|pilon|kapal|crane|tribun|benteng|kerb|gerbangs|jamkota|menarajam)/, buang = new Set();
     for (let i = 0; i < this.cells.length; i++) { const c = this.cells[i]; if (!c.length) continue; this.cells[i] = c.filter((o) => { if (LEWAT.test(o.t)) return true; const pl = !!T[o.t], m = JARAK[o.t] ?? 0; let x = this.diRumah(o.x, o.z, m); if (!x && !pl && nearestRoad(o.x, o.z).edge < (o.t === 'guard' ? -1 : 0.3)) x = true; if (x) { if (o.hit) buang.add(o.hit); this.count--; } return !x; }); }
+    for (const q of this.lahan) if (q.kunci) buang.add(q.kunci);
     if (buang.size) for (const [k, l] of this.col) if (l.some((h) => buang.has(h))) this.col.set(k, l.filter((h) => !buang.has(h)));
     const ada = new Set(); for (const c of this.cells) for (const o of c) if (o.t === 'tiang' || o.t === 'tiang2') ada.add(o); this.wires = this.wires.filter(([a, b]) => ada.has(a) && ada.has(b));
   }
