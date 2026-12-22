@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null } };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.2 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null } };
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gagal memuat ' + src)); i.src = src; });
 export let leafTex, waterN;
 export async function loadTextures(renderer, size, prog) {
@@ -38,7 +38,7 @@ export function uber(opts = {}) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, envMapIntensity: 1, ...opts });
   const own = { iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }; m.userData.u = own;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uNight, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
+    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -50,14 +50,14 @@ export function uber(opts = {}) {
         vSeed = 0.3;
         #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;`)
+      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;`)
       .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC;\n' + KOTOR)
-      .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float roughnessFactor = mix(vM.z, 0.12, glass);')
+      .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float roughnessFactor = mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.12, glass);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vM.w>1.1 ? glass*0.35 : vM.w;')
       .replace('#include <emissivemap_fragment>', `
         if(vM.w>1.5 && vM.w<2.5) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;
-        else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.72:0.56,h)*(ly==16.0?0.5:1.0)*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
+        else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
   };
   m.customProgramCacheKey = () => 'uber'; return m;
@@ -68,12 +68,12 @@ export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacki
 export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uTime = U.uTime; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
+    s.uniforms.uTime = U.uTime; s.uniforms.uAngin = U.uAngin; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
-       float ph = instanceMatrix[3].x*0.3+instanceMatrix[3].z*0.4; float k = aCol.g*0.035*position.y; k=min(k,0.22);
-       transformed.x += sin(uTime*1.7+ph+position.y*0.7+position.z)*k; transformed.z += cos(uTime*1.3+ph+position.x*0.9)*k*0.7; vC = iTint*aCol.r;
+       float ph = instanceMatrix[3].x*0.3+instanceMatrix[3].z*0.4; float k = aCol.g*0.035*position.y*(0.45+uAngin*2.6); k=min(k,0.18+0.42*uAngin); float gst=k*uAngin*(1.1+0.9*sin(uTime*0.6+ph*0.25));
+       transformed.x += sin(uTime*(1.5+uAngin*1.3)+ph+position.y*0.7+position.z)*k+gst; transformed.z += cos(uTime*1.3+ph+position.x*0.9)*k*0.7; vC = iTint*aCol.r;
       #else
        vC = vec3(aCol.r);
       #endif`);
