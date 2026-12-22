@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { L } from './material.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), _v = V(), _n = V(), _c = new THREE.Color();
 export class Geo {
-  constructor() { this.P = []; this.Nn = []; this.T = []; this.C = []; this.M = []; this.S = []; this.I = []; this.m = new THREE.Matrix4(); this.stk = []; this.set({ tex: 'white', col: 0xffffff, tint: 0, r: 0.8, m: 0, sw: [0, 0, 0, 0] }); }
+  constructor() { this.P = []; this.Nn = []; this.T = []; this.C = []; this.M = []; this.S = []; this.I = []; this.Qd = []; this.m = new THREE.Matrix4(); this.stk = []; this.set({ tex: 'white', col: 0xffffff, tint: 0, r: 0.8, m: 0, sw: [0, 0, 0, 0] }); }
   set(o) { this.st = { ...this.st, ...o }; if (o.col !== undefined) { _c.set(o.col); this.c = [_c.r, _c.g, _c.b]; } this.nm = new THREE.Matrix3().getNormalMatrix(this.m); return this; }
   // gaya cepat: s('genteng', warna, kasar, logam, tint)
   s(tex, col = 0xffffff, r = 0.85, m = 0, tint = 0) { return this.set({ tex, col, r, m, tint }); }
@@ -14,7 +14,13 @@ export class Geo {
   v(x, y, z, nx, ny, nz, u, w) { _v.set(x, y, z).applyMatrix4(this.m); _n.set(nx, ny, nz).applyMatrix3(this.nm).normalize(); const t = this.st; this.P.push(_v.x, _v.y, _v.z); this.Nn.push(_n.x, _n.y, _n.z); this.T.push(u, w); this.C.push(...this.c); this.M.push(L[t.tex] ?? 0, t.tint, t.r, t.m); this.S.push(...t.sw); return this.P.length / 3 - 1; }
   tri(a, b, c) { this.I.push(a, b, c); }
   // 4 titik berlawanan jarum jam dilihat dari luar
-  quad(a, b, c, d, uv = [0, 0, 1, 1]) { const e1 = V().subVectors(V(...b), V(...a)), e2 = V().subVectors(V(...d), V(...a)); let n = e1.cross(e2); if (n.lengthSq() < 1e-9) n = V().subVectors(V(...c), V(...b)).cross(V().subVectors(V(...d), V(...b))); n.normalize(); const i = this.v(...a, n.x, n.y, n.z, uv[0], uv[1]); this.v(...b, n.x, n.y, n.z, uv[2], uv[1]); this.v(...c, n.x, n.y, n.z, uv[2], uv[3]); this.v(...d, n.x, n.y, n.z, uv[0], uv[3]); this.tri(i, i + 1, i + 2); this.tri(i, i + 2, i + 3); return this; }
+  quad(a, b, c, d, uv = [0, 0, 1, 1]) { const e1 = V().subVectors(V(...b), V(...a)), e2 = V().subVectors(V(...d), V(...a)); let n = e1.cross(e2); if (n.lengthSq() < 1e-9) n = V().subVectors(V(...c), V(...b)).cross(V().subVectors(V(...d), V(...b))); n.normalize(); const i = this.v(...a, n.x, n.y, n.z, uv[0], uv[1]); this.v(...b, n.x, n.y, n.z, uv[2], uv[1]); this.v(...c, n.x, n.y, n.z, uv[2], uv[3]); this.v(...d, n.x, n.y, n.z, uv[0], uv[3]); this.tri(i, i + 1, i + 2); this.tri(i, i + 2, i + 3); this.Qd.push(i); return this; }
+  // muka persegi yang sebidang & saling menimpa saling berkedip di layar: yang dibuat belakangan digeser keluar sedikit
+  rapikan(eps) {
+    const P = this.P, N = this.Nn, H = new Map(); for (const i of this.Qd) { const n = [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]], ax = Math.abs(n[0]) > 0.995 ? 0 : Math.abs(n[1]) > 0.995 ? 1 : Math.abs(n[2]) > 0.995 ? 2 : -1; if (ax < 0) continue; const sg = Math.sign(n[ax]), u = (ax + 1) % 3, w = (ax + 2) % 3; let u0 = 1e9, u1 = -1e9, w0 = 1e9, w1 = -1e9; for (let k = 0; k < 4; k++) { const a = P[(i + k) * 3 + u], b = P[(i + k) * 3 + w]; u0 = Math.min(u0, a); u1 = Math.max(u1, a); w0 = Math.min(w0, b); w1 = Math.max(w1, b); } if ((u1 - u0) * (w1 - w0) < 0.002) continue; let d = P[i * 3 + ax] * sg; const L = (ax * 2 + (sg > 0 ? 1 : 0)) * 1e6, near = []; for (const q of [-1, 0, 1, 2, 3]) { const g = H.get(L + Math.round(d / eps) + q); if (g) near.push(...g); }
+      let naik = d; for (let u2 = 0, lagi = true; lagi && u2 < 6; u2++) { lagi = false; for (const o of near) if (Math.abs(o.d - naik) < eps * 0.95 && Math.min(u1, o.u1) - Math.max(u0, o.u0) > 0.02 && Math.min(w1, o.w1) - Math.max(w0, o.w0) > 0.02) { const t = Math.max(naik, o.d + eps); if (t > naik + 1e-6) { naik = t; lagi = true; } } } if (naik > d) { for (let k = 0; k < 4; k++) P[(i + k) * 3 + ax] += (naik - d) * sg; d = naik; } const k = L + Math.round(d / eps); let g = H.get(k); if (!g) H.set(k, g = []); g.push({ d, u0, u1, w0, w1 }); }
+    return this;
+  }
   tri3(a, b, c, uv = [0, 0, 1, 0, 0.5, 1]) { const n = V().subVectors(V(...b), V(...a)).cross(V().subVectors(V(...c), V(...a))).normalize(); const i = this.v(...a, n.x, n.y, n.z, uv[0], uv[1]); this.v(...b, n.x, n.y, n.z, uv[2], uv[3]); this.v(...c, n.x, n.y, n.z, uv[4], uv[5]); this.tri(i, i + 1, i + 2); return this; }
   // kotak, y = alas. k = meter per ulangan tekstur (0 = pas satu)
   box(x, y, z, w, h, d, k = 0, faces = 'fblrtu') {
