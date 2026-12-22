@@ -2,17 +2,22 @@
 import * as THREE from 'three';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.2 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) } };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.2 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
+// Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
+const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
+  for(int i=0;i<10;i++){ if(i>=uKn) break; vec3 kl=uKl[i]-vCw; float d2=dot(kl,kl); kl*=inversesqrt(d2); float nl=dot(kn,kl); if(nl<=0.0) continue; vec3 kh=normalize(kl+kv); float nh=dot(kn,kh), q=nh*nh*(k2-1.0)+1.0, D=k2/(3.1416*q*q), F=0.03+0.97*pow(1.0-max(dot(kh,kv),0.0),5.0), G=0.5/(nl*sqrt(nv*nv*(1.0-k2)+k2)+nv*sqrt(nl*nl*(1.0-k2)+k2)); ks+=uKc[i]*min(D*F*G*nl/d2,3.0); }
+  outgoingLight+=ks*smoothstep(0.1,0.7,uWet); } }`;
 // Cahaya lampu jalan: peta terang kecil (dilihat dari atas) di sekitar pemain, dibaca semua bahan. Aspal, dinding, motor, dan orang ikut terkena.
-const LN = 160, LC = 1.5; export function terang(s) {
-  s.uniforms.uLm = U.uLm; s.uniforms.uLp = U.uLp;
+const LN = 160, LC = 1.5; export function terang(s, basah) {
+  s.uniforms.uLm = U.uLm; s.uniforms.uLp = U.uLp; if (basah) for (const k of ['uKn', 'uKl', 'uKc']) s.uniforms[k] = U[k];
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw;').replace('#include <project_vertex>', `#include <project_vertex>
   { vec4 cw=vec4(transformed,1.0);
   #ifdef USE_INSTANCING
   cw=instanceMatrix*cw;
   #endif
   vCw=(modelMatrix*cw).xyz; }`);
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;').replace('#include <opaque_fragment>', `if(uLp.w>0.01){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*(0.46+0.54*ny)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;' + (basah ? '\nuniform int uKn; uniform vec3 uKl[10]; uniform vec3 uKc[10];' : '')).replace('#include <opaque_fragment>', `if(uLp.w>0.01){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*(0.46+0.54*ny)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
+  ${basah ? KILAP : ''}
   #include <opaque_fragment>`);
 }
 export class Lampu {
@@ -35,12 +40,13 @@ export async function loadTextures(renderer, size, prog) {
 const VP = `
 attribute vec3 aCol; attribute vec4 aMat; attribute vec4 aSw;
 #ifdef USE_INSTANCING
-attribute vec3 iTint; attribute float iPh; attribute float iBl;
+attribute vec3 iTint; attribute float iPh; attribute float iBl; attribute float iLm; // iLm: sein (1 kiri, 2 kanan) + 3 x rem
 #else
 uniform vec3 iTint; uniform float iPh;
 #define iBl 0.0
+#define iLm 0.0
 #endif
-varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;
+varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed,vLp; varying vec2 vLk;
 uniform highp sampler2D uVP; uniform highp sampler2D uVN;
 ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
 uniform float uTime;
@@ -69,6 +75,7 @@ export function uber(opts = {}) {
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>10.5) objectNormal=vatW(uVN); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.35,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
+        vLp = aMat.w>2.25&&aMat.w<2.55 ? step(abs(mod(iLm,3.0)-(position.x>0.0?1.0:2.0)),0.5) : floor(iLm/3.0+0.01);
         vC = aCol*mix(vec3(1.0), iTint, aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING
         vSeed = fract(instanceMatrix[3].x*0.137+instanceMatrix[3].z*0.071);
@@ -76,16 +83,18 @@ export function uber(opts = {}) {
         vSeed = 0.3;
         #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;`)
+      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed,vLp; varying vec2 vLk;`)
       .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC;\n' + KOTOR)
       .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float roughnessFactor = mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.12, glass);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vM.w>1.1 ? glass*0.35 : vM.w;')
       .replace('#include <emissivemap_fragment>', `
-        if(vM.w>1.5 && vM.w<2.5) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
+        if(vM.w>2.25 && vM.w<2.55) totalEmissiveRadiance += diffuseColor.rgb*(vLp*3.4+0.02); // sein: hanya menyala saat berkedip
+        else if(vM.w>2.55 && vM.w<2.85) totalEmissiveRadiance += diffuseColor.rgb*(uNight*1.0+vLp*3.0); // lampu belakang + rem
+        else if(vM.w>1.5 && vM.w<2.25) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;
         else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
-    terang(s);
+    terang(s, 1);
   };
   m.customProgramCacheKey = () => 'uber'; return m;
 }

@@ -15,7 +15,7 @@ export class Terrain {
   constructor(scene, q) {
     this.scene = scene; this.ch = new Map(); this.R = q.near; this.queue = [];
     const mk = (far) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0 }); m.onBeforeCompile = (s) => {
-      terang(s);
+      terang(s, 1);
       Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uPl: U.uPl, uR: this.uR, uTime: U.uTime, uWet: U.uWet });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; attribute vec4 aS2; varying vec4 vS; varying vec4 vS2; varying vec3 vW; varying float vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=aS; vS2=aS2; vW=position; vNw=normal.y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
