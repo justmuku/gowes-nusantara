@@ -1,29 +1,67 @@
 # Gowes Nusantara
 
-Game bersepeda 3D dunia terbuka di jalanan kota dan desa Indonesia. Mulai dari sepeda butut berkarat, kumpulkan uang dari gowesan, lalu jadi Raja Puncak. Bisa dimainkan potret maupun lanskap.
+![Gowes Nusantara](public/bagikan.jpg)
+
+Game bersepeda 3D dunia terbuka di jalanan kota dan desa Indonesia. Mulai dari sepeda butut berkarat, kumpulkan uang dari gowesan, lalu jadi Raja Puncak.
+
+**[Main di browser](https://gowes-nusantara.vercel.app)** · **[Unduh APK Android](https://github.com/justmuku/gowes-nusantara/releases/latest/download/GowesNusantara.apk)**
+
+Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga bisa dipasang sebagai aplikasi dan dibuka tanpa internet.
+
+| | |
+|---|---|
+| ![Kerbau di tepi sawah](docs/gambar/sawah.jpg) | ![Gowes malam di kota](docs/gambar/malam.jpg) |
+| ![Tanjakan pegunungan](docs/gambar/pegunungan.jpg) | ![Main bareng teman](docs/gambar/bareng.jpg) |
+| ![Peta dengan ikon tempat](docs/gambar/peta.jpg) | ![Toko sepeda](docs/gambar/toko.jpg) |
 
 ## Dunia
-- Kota, kampung, sawah berundak, kebun teh, hutan pinus, jalan berkelok ke puncak, dan pantai dalam satu peta tanpa jeda.
-- Ruko, warung, rumah kampung, masjid, gapura, tiang listrik, jemuran, dan gerobak yang akrab di mata.
-- Pagi, siang, sore, dan malam berjalan sendiri. Lampu jalan dan jendela menyala saat gelap.
+- Tiga kota, kampung, sawah, kebun teh, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
+- 30 tempat wisata: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, dan lainnya.
+- Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan.
+- Hewan lokal di tempatnya: kerbau di sawah, sapi bali dan kambing di kampung, monyet dan rusa di hutan, komodo dan kuda di sabana.
 
-## Sepeda
+## Jalanan yang hidup
+- Angkot, bajaj, becak, delman, bentor, ojol, bus, truk, ambulans, tukang sayur, tukang kerupuk, dan pedagang keliling.
+- Warga berjalan, mengobrol, menyeberang, jajan, dan bereaksi pada bel.
+- Tabrakan memakai fisika tubuh: kamu dan warga bisa sama-sama jatuh, lalu bangun lagi.
+- Kejadian di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet, atau ditantang adu sprint.
+
+## Sepeda dan karakter
 - 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, dan aero. Tiap sepeda punya rasa, gir, ban, dan rem sendiri.
-- Ganti warna rangka, pelek, sadel, dan ban. Pasang ban, rem, roda, gir, pedal, keranjang, lampu, sampai pannier.
-- Rantai, pemindah gigi, engkol, dan jari di setang bergerak seperti aslinya.
-
-## Jalanan
-- Motor pembawa sayur, galon, dan kerupuk, ojol, angkot, bajaj, becak, truk, bus, anak sekolah bersepeda, dan pejalan kaki.
-- Tabrakan memakai fisika tubuh: pemain dan warga bisa sama-sama jatuh, dagangan berhamburan, lalu bangun lagi.
+- Ganti warna dan part, dari ban sampai pannier. Beli sepeda baru langsung di toko sepeda.
+- Pilih karakter, rambut, baju, sepatu, dan helm sendiri.
+- Wheelie, lompat, mundur, atau turun dan jalan kaki.
 
 ## Yang bisa dilakukan
-- Antar makanan, koran, sayur, paket, es dawet, galon, dan dokumen kilat.
-- 7 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
-- Pungut barang bekas, kunjungi tempat wisata, dan selesaikan tantangan harian.
+- Terima order dari HP di dalam game: antar makanan, koran, sayur, paket, galon, dan dokumen kilat.
+- 14 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
+- Jaga tenaga dan perut dengan mampir ke warung atau membawa bekal.
+- Foto dan selfie dengan kamera HP.
+- Tantangan harian dan barang bekas yang bisa dipungut.
+
+## Main bareng
+- Buat ruang atau gabung dengan kode 6 huruf, sampai 6 orang. Tidak perlu akun, cukup tulis nama.
+- Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.
+- Teman terlihat di peta, lengkap dengan penunjuk arah untuk menyusul.
+- Pemain APK dan pemain browser bisa masuk ruang yang sama.
 
 ## Data gowes
 - Kecepatan, watt, detak jantung, kadens, tanjakan, dan kalori, lengkap dengan grafiknya.
 - Kamera orang pertama, belakang, jauh, dan samping.
+
+## Tombol di komputer
+| Tombol | Kegunaan |
+|---|---|
+| <kbd>W</kbd> / <kbd>Shift</kbd> | Gowes / sprint |
+| <kbd>A</kbd> <kbd>D</kbd> | Belok |
+| <kbd>S</kbd> | Rem, tahan untuk mundur |
+| Roda tetikus | Atur kuatnya kayuhan |
+| <kbd>L</kbd> | Auto gowes |
+| <kbd>J</kbd> / <kbd>X</kbd> / <kbd>B</kbd> | Lompat / wheelie / bel |
+| <kbd>G</kbd> | Turun atau naik sepeda |
+| <kbd>F</kbd> | Aksi: ambil order, jajan, membantu |
+| <kbd>H</kbd> / <kbd>M</kbd> / <kbd>T</kbd> | HP / peta / obrolan |
+| <kbd>C</kbd> / <kbd>P</kbd> | Ganti kamera / jeda |
 
 ## Kredit
 Tubuh dasar karakter, rambut, dan sebagian pakaian memakai aset inti [MakeHuman](http://www.makehumancommunity.org) (CC0). Semua kendaraan, bangunan, sepeda, dan nama toko adalah rekaan.

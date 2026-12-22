@@ -13,9 +13,10 @@ export class Ruang {
   waktu() { return Date.now() + this.geser; } // jam host
   async kunci(kode) { const b = await crypto.subtle.importKey('raw', E.encode('gowes:' + kode), 'PBKDF2', false, ['deriveBits', 'deriveKey']), s = E.encode('gowes-nusantara-bareng-1'), o = { name: 'PBKDF2', hash: 'SHA-256', iterations: 60000 }; this.k = await crypto.subtle.deriveKey({ ...o, salt: s }, b, { name: 'AES-GCM', length: 128 }, false, ['encrypt', 'decrypt']); this.akar = 'gowesnusantara/' + hex(await crypto.subtle.deriveBits({ ...o, salt: E.encode('topik-1') }, b, 96)); }
   async buka(h) { const c = new Mqtt(SERVER[h], { id: 'gn' + this.id + acak(4), wasiat: this.akar ? [this.akar + '/w/' + this.id, new Uint8Array([1])] : null, pesan: (t, d) => this.terima(t, d), putus: () => this.terputus() }); await c.sambung(); return c; }
-  // host: server yang paling dulu menjawab dipakai
+  // server di port web biasa (443) didahulukan karena bisa ditembus dari hampir semua jaringan; kalau tidak menjawab, pakai yang paling cepat
   async buat(paksa) {
-    let h = paksa; if (!h) { const jwb = Object.keys(SERVER).map(async (k) => { const c = new Mqtt(SERVER[k], { id: 'gnc' + acak(8) }); await c.sambung(8000); c.akhiri(); return k; }); try { h = await Promise.any(jwb); } catch { throw new Error('Tidak bisa menghubungi server. Cek internetmu.'); } }
+    const coba = async (k, ms) => { const c = new Mqtt(SERVER[k], { id: 'gnc' + acak(8) }); await c.sambung(ms); c.akhiri(); return k; }, U = SERVER.E ? 'E' : 'A';
+    const h = paksa || await coba(U, 3500).catch(() => Promise.any(Object.keys(SERVER).map((k) => coba(k, 8000)))).catch(() => { throw new Error('Tidak bisa menghubungi server. Cek internetmu.'); });
     this.kode = h + acak(5); this.host = this.id; await this.kunci(this.kode); await this.masuk(h); return this.kode;
   }
   async gabung(kode) {

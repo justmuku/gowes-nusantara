@@ -216,3 +216,5 @@ kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
 .desk .sisi button{position:relative}.desk .pucuk{column-gap:32px}.desk .sisi button::before{content:attr(data-k);position:absolute;right:calc(100% + 5px);top:50%;transform:translateY(-50%);font-size:13px;line-height:1.25;font-weight:700;color:#fff;background:rgba(0,0,0,.5);border-radius:5px;padding:0 5px}.desk .sisi button{overflow:visible}.desk #orderm kbd{background:rgba(0,0,0,.18);color:inherit}
 .desk #hud .gowes{cursor:ns-resize}.desk button:hover:not(:disabled){filter:brightness(1.12)}.desk button:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
 .desk .jeda,.desk .setg,.desk .kisi{max-width:1180px}
+.ptl img{width:20px;height:20px;margin-right:6px;vertical-align:-5px}.ptl i{width:14px;height:14px;margin:0 9px 0 3px;border:3px solid var(--kuning);background:none!important;vertical-align:-2px}.ikt{width:30px;height:30px;margin:-4px 9px -8px 0;vertical-align:-3px}.kjr{align-self:center;font-size:17px;color:#b5beb8;padding-left:6px}
+#menu.on~#orderm{display:none!important}
