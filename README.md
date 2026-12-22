@@ -22,5 +22,6 @@ npm run dev
 ## APK
 Setiap push ke `main`, GitHub Actions membuat APK dan menaruhnya di halaman Releases (`.github/workflows/android.yml`). Tidak perlu secret apa pun. Kunci tanda tangan ada di `android/app/gowes.keystore`; jangan diganti supaya APK baru bisa dipasang menimpa yang lama.
 
-## Tekstur
-Semua tekstur dibuat oleh `tools/gen_textures.py`, tanpa aset pihak ketiga.
+## Tekstur dan karakter
+- Tekstur jalan, bangunan, dan kendaraan dibuat oleh `tools/gen_textures.py`.
+- Karakter manusia dibuat oleh `tools/karakter/pemain.py`. Tubuh dasar, kulit, rambut, sebagian pakaian dan sepatunya memakai aset inti [MakeHuman](http://www.makehumancommunity.org) (CC0, domain publik); jersey, helm, topi, kacamata, jam, dan pose jarinya dibuat sendiri.
