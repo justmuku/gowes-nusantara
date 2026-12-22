@@ -21,3 +21,7 @@ Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan po
 - Motor, mobil, angkot, pickup, truk, bus, bajaj, becak, dan gerobak dimodelkan sendiri di `tools/kendaraan` (Python), lalu disimpan ke `public/model` dengan bayangan sela dan tiga tingkat detail. Tidak ada merek sungguhan.
 - Tanah, aspal, rumput, dan kerikil: `tools/tanah.py`. Genteng, bata, pintu, kaca, jendela, isi warung: `tools/bangunan.py`. Dedaunan: `tools/daun.py`. Jalankan setelah `gen_textures.py`, karena berkasnya menimpa versi lama.
 - Bentuk bangunan rinci (dekat) dan ringan (jauh) ada di `src/world/props.js` dan `src/world/bagian.js`.
+
+## Suara
+
+`python3 tools/suara.py [mesin jalan sepeda klakson alam orang]` menyintesis semua bunyi ke `public/snd/*.ogg` (butuh numpy, scipy, ffmpeg). `src/audio.js` memutar dan menempatkannya di ruang: tiap kendaraan dekat punya mesin sendiri dengan gigi, beban, jarak, dan doppler.
