@@ -1,0 +1,8 @@
+// Peraga utk uji visual (hanya dipakai saat dev): taruh orang berpose di dunia.
+import * as THREE from 'three';
+import { W, muatWarga, susun, kuliti, boneka, poseDuduk, poseJalan, poseKayuh } from '../../src/orang/warga.js';
+export { THREE, W, muatWarga, susun, kuliti, boneka, poseDuduk, poseJalan, poseKayuh };
+export function taruh(G, n, grup, lod, warna, x, z, yaw, pose) { const o = susun(n, grup, lod, warna), b = boneka(n); pose(b); const r = kuliti(o, b), g = new THREE.BufferGeometry(), f = (k, a, s) => g.setAttribute(k, new THREE.BufferAttribute(a, s)); f('position', r.P, 3); f('normal', r.N, 3); f('uv', o.T, 2); f('aCol', o.C, 3); f('aMat', o.M, 4); f('aSw', new Float32Array(o.n * 4), 4); g.setIndex(new THREE.BufferAttribute(o.I, 1)); const m = new THREE.Mesh(g, G.mat); m.castShadow = m.receiveShadow = true; m.position.set(G.p.x + x, G.p.y, G.p.z + z); m.rotation.y = yaw; G.sc.add(m); return m; }
+import { K, muatKendaraan, geoDari } from '../../src/vehicles/muat.js';
+export { K, muatKendaraan, geoDari };
+export function kendaraan(G, n, lod, x, z, yaw, tint = '#c02020', orang = []) { const bag = [K[n].l[lod], ...orang.map(([v, gr, w, pose]) => { const o = susun(v, gr, lod ? 1 : 0, w), b = boneka(v); pose(b); return { ...o, ...kuliti(o, b) }; })], mt = G.mat.clone(); mt.onBeforeCompile = G.mat.onBeforeCompile; const g = geoDari(...bag), c = new THREE.Color(tint), C = g.attributes.aCol, M = g.attributes.aMat; for (let i = 0; i < C.count; i++) { const t = M.getY(i); if (t) C.setXYZ(i, C.getX(i) * (1 - t + t * c.r), C.getY(i) * (1 - t + t * c.g), C.getZ(i) * (1 - t + t * c.b)); } const m = new THREE.Mesh(g, G.mat); m.castShadow = m.receiveShadow = true; m.position.set(G.p.x + x, G.p.y, G.p.z + z); m.rotation.y = yaw; G.sc.add(m); return m; }

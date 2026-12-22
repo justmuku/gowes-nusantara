@@ -21,8 +21,8 @@ def halus(P,I,sudut=38): # normal per titik dgn lipatan tajam
     return np.array(NP),np.array(NN),NI
 def part(P,N,I,nb,b,zona,T=None): W=np.zeros((len(P),nb)); W[:,b]=1; return Part(P,N,np.zeros((len(P),2)) if T is None else T,W,I,np.c_[np.ones(len(P)),zona])
 class Kepala:
-    def __init__(s,kepala,nb,b): # kepala: Part kulit
-        s.p=kepala; s.nb=nb; s.b=b; s.tm=trimesh.Trimesh(kepala.P,kepala.I,process=False); s.c=np.array([0,1.688,.045]); s.nt,s.np_=96,40
+    def __init__(s,kepala,nb,b,c=None): # kepala: Part kulit
+        s.p=kepala; s.nb=nb; s.b=b; s.tm=trimesh.Trimesh(kepala.P,kepala.I,process=False); s.c=np.array([0,1.688,.045]) if c is None else c; s.nt,s.np_=96,40
         from trimesh.ray.ray_pyembree import RayMeshIntersector; ix=RayMeshIntersector(s.tm); th=np.arange(s.nt)/s.nt*2*np.pi; ph=np.linspace(-.6,np.pi/2,s.np_); TH,PH=np.meshgrid(th,ph,indexing='ij'); d=np.stack([np.cos(PH)*np.sin(TH),np.sin(PH),np.cos(PH)*np.cos(TH)],-1); o=s.c+d.reshape(-1,3)*.4; loc,ir,_=ix.intersects_location(o,-d.reshape(-1,3),multiple_hits=False); r=np.full(len(o),np.nan); r[ir]=np.linalg.norm(loc-s.c,axis=1); r=r.reshape(s.nt,s.np_)
         ear=np.abs(np.abs(TH-np.pi)-np.pi/2)<.42 # telinga jangan ikut
         for j in range(s.np_):
@@ -86,14 +86,14 @@ class Kepala:
         for g in (1,-1):
             Y=[g*.074,1.600,.052]; pita([[g*.079,1.700,.085],[g*.0785,1.655,.072],Y]); pita([[g*.082,1.690,-.002],[g*.081,1.640,.022],Y]); pita([Y,[g*.060,1.562,.075],[g*.030,1.542,.095],[0,1.537,.100]])
         return gabung(*o)
-    def topi(s):
+    def topi(s,ks=1.):
         tepi=lambda th:.16+.07*np.cos(th)-.10*sm(.4,1.,-np.cos(th)); P,I=s.cangkang(lambda th,v:.0125+.004*np.sin(np.pi*np.clip(v,0,1))-.0016*np.exp(-(((th/(np.pi/3)+.5)%1-.5)/.03)**2)*(v>.06)+.006*np.maximum(np.cos(th),0)*sm(0,.4,v)*(1-v),tepi,.0065,nt=144,nv=24); P,N,I=halus(P,I,40); d=P-s.c; th=np.arctan2(d[:,0],d[:,2]); ph=np.arcsin(d[:,1]/np.linalg.norm(d,axis=1)); zona=np.zeros(len(P)); o=[part(P,N,I,s.nb,s.b,zona)]
         # lidah topi melengkung
         n,k=25,9; a=np.linspace(-1.02,1.02,n); A=[]; 
         for w in (0,1):
             for j in range(k):
                 t=j/(k-1); 
-                for x in a: q=s.titik(x,tepi(x)+.02,.0125-.001); L=.072*np.sqrt(max(0,1-(abs(x)/1.06)**2.6)); dr=np.array([np.sin(x)*.22,-.20-.10*t,1.]); dr/=np.linalg.norm(dr); p=q+dr*L*t; p[1]-=.20*(p[0]**2)/.07*.5*t; p[1]-=w*.003; A.append(p)
+                for x in a: q=s.titik(x,tepi(x)+.02,.0125-.001); L=.072*ks*np.sqrt(max(0,1-(abs(x)/1.06)**2.6)); dr=np.array([np.sin(x)*.22,-.20-.10*t,1.]); dr/=np.linalg.norm(dr); p=q+dr*L*t; p[1]-=.20*(p[0]**2)/.07*.5*t; p[1]-=w*.003; A.append(p)
         A=np.array(A); I=[]; h=n*k
         for j in range(k-1):
             for i in range(n-1): c=j*n+i; I+=[[c,c+n,c+1],[c+1,c+n,c+n+1],[h+c,h+c+1,h+c+n],[h+c+1,h+c+n+1,h+c+n]]
