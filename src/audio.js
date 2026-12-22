@@ -5,7 +5,7 @@ import { SEA_Z } from './world/map.js';
 
 const PUTAR = ['angin', 'rantai', 'gelinding_aspal', 'gelinding_kerikil', 'gelinding_tanah', 'selip', 'rem_karet', 'rem_cakram', 'kota', 'daun', 'jangkrik', 'kodok', 'tonggeret', 'ombak', 'hujan'];
 const MESIN = ['motor_diam', 'motor_jalan', 'matik_diam', 'matik_jalan', 'sport_jalan', 'bajaj_jalan', 'mobil_diam', 'mobil_jalan', 'truk_diam', 'truk_jalan', 'ban_mobil'];
-const SEKALI = ['freewheel', 'gigi', 'bel_tua', 'bel_baru', 'decit', 'jatuh', 'gedebuk', 'getar', 'langkah', 'klakson_motor', 'klakson_mobil', 'klakson_truk', 'telolet', 'koin', 'hela', 'hembus', 'mangkok', 'kentongan', 'burung1', 'burung2', 'burung3', 'burung4', 'tekukur', 'perkutut', 'ayam', 'petok', 'ciprat', 'guntur'];
+const SEKALI = ['freewheel', 'gigi', 'bel_tua', 'bel_baru', 'decit', 'jatuh', 'gedebuk', 'getar', 'langkah', 'klakson_motor', 'klakson_mobil', 'klakson_truk', 'telolet', 'koin', 'hela', 'hembus', 'mangkok', 'kentongan', 'burung1', 'burung2', 'burung3', 'burung4', 'tekukur', 'perkutut', 'ayam', 'petok', 'ciprat', 'guntur', 'sapi', 'kerbau', 'kambing', 'kuda', 'kucing', 'anjing', 'bebek', 'monyet', 'tokek', 'merak', 'kepak'];
 
 // d/j = putaran langsam & jalan, r0/r1 = putaran mesin saat direkam, gigi = batas kecepatan (m/s) tiap gigi
 const bebek = { d: 'motor_diam', j: 'motor_jalan', r0: 1550, r1: 5200, gigi: [4.5, 8.5, 13, 30], bawah: 2700, atas: 6900, v: 0.5 };
@@ -124,7 +124,7 @@ export class Audio {
     const lt = SEA_Z - 40 - p.z; this.atur('ombak', lt < 420 ? 0.6 * (1 - smooth(10, 420, lt)) ** 1.6 : 0, 1, 1200 + 9000 * (1 - smooth(20, 260, lt)), K, tc); this.atur('hujan', hj * 0.62, 0.96, 3000 + hj * 10000, K, 0.5);
     this.amb -= dt; if (!o.aktif || this.amb > 0) return; const R = Math.random, pan = R() * 1.8 - 0.9, J = 8 + R() * 40, T = (n, v, r = 1) => this.titik(n, { d: J, pan }, { v, r, R: 16, ke: K });
     if (siang > 0.5 && alam > 0.2 && hj < 0.4) { const pagi = 1 - smooth(8, 11, jam) + smooth(15.5, 17, jam) * 0.6; this.amb = lerp(4.2, 1.1, pagi) * (0.4 + R()) / (0.5 + rim); const u = R(); if (a.kampung > 0.3 && u < (jam < 8 ? 0.3 : 0.08)) T('ayam', 0.55, 0.95 + R() * 0.12); else if (u < 0.2 && (a.kampung > 0.2 || o.sawah)) T(R() < 0.5 ? 'tekukur' : 'perkutut', 0.4, 0.94 + R() * 0.1); else T('burung' + (1 + Math.floor(R() * 4)), 0.22 + R() * 0.16, 0.88 + R() * 0.26); if (a.hutan > 0.4 && R() < 0.4) T('burung3', 0.2, 0.7 + R() * 0.2); }
-    else this.amb = 1.5 + R() * 2;
+    else { this.amb = 1.5 + R() * 2; if (mlm > 0.6 && a.kampung + a.hutan > 0.3 && R() < 0.07) { this.amb = 9; T('tokek', 0.34, 0.95 + R() * 0.1); } }
   }
   // pedagang keliling memanggil pembeli dengan mangkok atau kentongan
   dagang(q, malam) { this.titik(malam ? 'kentongan' : 'mangkok', q, { v: 0.62, R: 10, r: 0.98 + Math.random() * 0.05 }); }
