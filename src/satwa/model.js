@@ -59,3 +59,9 @@ export function buatHewan(V, VAT, geoDari) {
   }
   DATA = BUF = null;
 }
+// kuda penarik delman: derap, lalu berdiri diam bila delman berhenti. z = letak badan kuda
+const TARIK = {}; export function kudaTarik(VAT, l, z) {
+  const D = DATA.kuda, o = { ...JENIS.kuda, A2: 0.98, h2: 0.19 }, R = TARIK.R ||= new Rig(D, o), m = baca(D.l[l = Math.min(l, D.l.length - 1)]), P = new Float32Array(m.n * 96), N = new Float32Array(m.n * 96), S = new Float32Array(m.n * 4), base = VAT.n, lp = LAPIS[D.tex];
+  for (let f = 0; f < 32; f++) { R.pose(f < 16 ? R.langkah(f / 16, true) : R.diam((f % 8) / 8)); R.kulit(m, P, N, f * m.n); } for (let i = 2; i < P.length; i += 3) P[i] += z; VAT.n += m.n * 32; VAT.P.push(P); VAT.N.push(N);
+  for (let j = 0; j < m.n; j++) { S.set([base + j, 0.4 / o.A2, m.n, 11], j * 4); m.M[j * 4] = m.M[j * 4 + 1] ? lp : LAPIS.white; } const C = m.C; for (let j = 0; j < m.n; j++) if (m.M[j * 4 + 1]) { C[j * 3] *= 0.32; C[j * 3 + 1] *= 0.17; C[j * 3 + 2] *= 0.09; m.M[j * 4 + 1] = 0; } return { n: m.n, P: P.slice(0, m.n * 3), N: N.slice(0, m.n * 3), T: m.T, C, M: m.M, S, I: m.I };
+}

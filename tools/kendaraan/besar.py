@@ -52,16 +52,18 @@ def ikat(s,c,rng,col=(0x3f7d2c,0x5a9a3a,0x2f6a28)): # seikat kangkung/bayam
     for i in range(6): a=rng.uniform(-.03,.03,2); s.cyl(A(*c)+R@A(a[0],a[1],-.14),A(*c)+R@A(a[0]*2.2,a[1]*2+.02,.06),.007,.005,5)
     s.c('white',0xd8b050,.7).lathe(A(*c)+R@A(0,0,-.05),A(*c)+R@A(0,0,-.03),[(0,.045),(1,.045)],10,tutup=False)
     for i in range(16): s.c('white',col[i%3],.6); q=A(rng.uniform(-.10,.10),rng.uniform(-.02,.07),rng.uniform(.02,.17)); L=rng.uniform(.06,.10); w=L*.42; Q=R@ry(rng.uniform(-1.2,1.2))@rx(rng.uniform(-.7,.5)); P=np.array([(0,0,-L*.5),(-w,.012,-.05*L),(0,.0,0),(w,.012,-.05*L),(-w*.6,.004,L*.3),(w*.6,.004,L*.3),(0,-.012,L*.6)])@Q.T+A(*c)+R@q; s.add(P,[[0,2,1],[0,3,2],[1,2,4],[2,3,5],[2,5,6],[2,6,4]],80,keluar=A(*c)-A(0,.4,0))
-def karung(s,c,sz,rng,col=0xe8e4d8): 
-    th=np.arange(16)/16*2*np.pi; P=[]; 
-    for v,k in ((-1,.55),(-.92,.85),(-.6,1.),(0,1.06),(.6,1.),(.92,.85),(1,.5)): P.append(np.stack([np.sign(np.cos(th))*np.abs(np.cos(th))**.7*sz[0]*k,np.sign(np.sin(th))*np.abs(np.sin(th))**.8*sz[1]*k*(1+.08*rng.uniform(-1,1)),np.full(16,v*sz[2])+.02*np.cos(th*3)],1))
-    s.c('karung',col,.92).add(np.concatenate(P)@ry(rng.uniform(-.3,.3)).T+A(*c),grid(16,7,True),70,k=2.5)
+def karung(s,c,sz,rng,col=0xe8e4d8): # karung penuh: badan menggembung, kedua ujung dijahit pipih dan tertutup
+    nt=18; th=np.arange(nt)/nt*2*np.pi; P=[]; f=rng.uniform(0,6.28,2); b=rng.uniform(-1,1,nt); K=((-1.04,.80,.05),(-1.0,.83,.09),(-.965,.88,.30),(-.88,.96,.66),(-.66,1.02,.92),(-.33,1.03,1.02),(0,1.05,1.05))
+    for v,kx,ky in K+tuple((-v,kx,ky) for v,kx,ky in K[-2::-1]):
+        x=np.sign(np.cos(th))*np.abs(np.cos(th))**.74*sz[0]*kx; y=np.sign(np.sin(th))*np.abs(np.sin(th))**.82*sz[1]*ky*(1+.05*b*(ky>.5)); y=np.maximum(y,-sz[1]*.90); lip=.012*np.sin(x/sz[0]*5+f[int(v>0)])*(ky<.4); P.append(np.stack([x,y+lip,np.full(nt,v*sz[2]*.96)-np.sign(v)*.10*sz[2]*(np.abs(x)/sz[0])**3*(ky<.7)],1))
+    nv=len(P); P.append(P[0].mean(0)[None]); P.append(P[nv-1].mean(0)[None]); I=np.concatenate([grid(nt,nv,True),[[nv*nt,(i+1)%nt,i] for i in range(nt)],[[nv*nt+1,(nv-1)*nt+i,(nv-1)*nt+(i+1)%nt] for i in range(nt)]])
+    s.c('karung',col,.92).add(np.concatenate(P)@ry(rng.uniform(-.3,.3)).T+A(*c),I,62,k=2.5,keluar=A(*c))
 def peti(s,c,sz,col=0xc89a62): # peti kayu bilah
     x,y,z=sz; s.c('wood',col,.85)
     for q in (1,-1):
         for i in range(3): yy=c[1]+y*(i+.5)/3; s.kotak((c[0]+q*x/2,yy,c[2]),(.016,y/3*.78,z),.003,k=2.).kotak((c[0],yy,c[2]+q*z/2),(x,y/3*.78,.016),.003,k=2.)
     s.kotak((c[0],c[1]+.01,c[2]),(x,.016,z),.003,k=2.)
-def pickup():
+def pickup(isi=None):
     s=Rupa(); r=.30; K=kunci([(.42,.44,.72,.775,1.06,.765,1.72),(.43,.42,.735,.79,1.07,.775,1.80),(.50,.40,.74,.80,1.075,.785,1.86),(.95,.395,.74,.80,1.07,.785,1.875),(1.18,.395,.74,.80,1.06,.782,1.80),(1.42,.395,.74,.80,1.045,.778,1.46),(1.62,.395,.738,.798,1.02,.772,1.12),(1.74,.40,.73,.79,.99,.76,1.05),(1.90,.42,.70,.76,.94,.725,.98),(1.985,.45,.63,.69,.88,.65,.915),(2.01,.50,.52,.58,.83,.53,.86)])
     b,W=kabin(s,.42,K,dict(kaca=[(1.50,1.11),(.60,1.11),(.60,1.68),(1.10,1.68),(1.28,1.52)],depan=[(-.66,1.12),(.66,1.12),(.60,1.72),(-.60,1.72)],zd=1.10,blk=[(-.5,1.25),(.5,1.25),(.48,1.62),(-.48,1.62)])); sd=lambda P:np.abs(P[:,0])-.5; Rl=r*1.2; b.lubang(lambda P:np.minimum(Rl-np.hypot(P[:,1]-r,P[:,2]-1.32),np.abs(P[:,0])-.42))
     for zc in (.53,): b.garis(lambda P:P[:,2]-zc,lambda P:np.minimum(np.minimum(P[:,1]-.44,1.76-P[:,1]),sd(P)))
@@ -71,23 +73,26 @@ def pickup():
     s.c('white',0x1d1e21,.6).selongsong([(.47,1.96,.68,.10,.10,4),(.47,2.04,.70,.10,.10,4),(.47,2.065,.66,.085,.085,4)],22,8,miring=0.); plat(s,(0,.50,2.075),.40,.125,1,0); interior(s,.45,1.6,.74,.50); penumpang_kursi(s,.82,.66,.78,.50,2); s.c('white',0x2a2b2e,.7).kotak((0,1.0,1.42),(1.38,.18,.26),.05,seg=2)
     # rangka & bak
     s.c('white',0x1a1b1d,.7,.2).cermin(lambda q:s.kotak((q*.36,.50,-.70),(.07,.12,2.9),.01)); s.c(*CAT(.35)); z0,z1=-2.12,.36; 
-    s.kotak((0,.70,(z0+z1)/2),(1.62,.05,z1-z0),.006)
-    for q in (1,-1):
-        s.kotak((q*.80,.90,(z0+z1)/2),(.035,.36,z1-z0),.010); s.kotak((q*.80,1.085,(z0+z1)/2),(.060,.035,z1-z0),.012)
-        for i in range(6): s.kotak((q*.822,.89,z0+.22+i*(z1-z0-.44)/5),(.020,.30,.055),.007)
-    s.kotak((0,.90,z0),(1.60,.36,.035),.010).kotak((0,1.085,z0),(1.62,.035,.055),.012).kotak((0,.92,z1),(1.60,.42,.035),.01); s.c('white',0x1a1b1d,.5,.5); 
-    for q in (1,-1): s.pipa([(q*.74,1.08,z1+.02),(q*.74,1.86,z1+.02),(q*.60,1.93,z1+.02),(0,1.93,z1+.02)],.018,8,14); s.kotak((q*.83,1.05,z0+.05),(.02,.07,.05),.004); s.c('detail',0xd81c14,.12,2.7).kotak((q*.63,.52,z0-.03),(.16,.10,.05),.012); s.c('white',0xe88a18,.15,2.4).kotak((q*.76,.52,z0-.03),(.09,.10,.05),.012); s.c('white',0x1a1b1d,.5,.5)
+    if isi: isi(s,z0,z1)
+    else:
+        s.kotak((0,.70,(z0+z1)/2),(1.62,.05,z1-z0),.006)
+        for q in (1,-1):
+            s.kotak((q*.80,.90,(z0+z1)/2),(.035,.36,z1-z0),.010); s.kotak((q*.80,1.085,(z0+z1)/2),(.060,.035,z1-z0),.012)
+            for i in range(6): s.kotak((q*.822,.89,z0+.22+i*(z1-z0-.44)/5),(.020,.30,.055),.007)
+        s.kotak((0,.90,z0),(1.60,.36,.035),.010).kotak((0,1.085,z0),(1.62,.035,.055),.012).kotak((0,.92,z1),(1.60,.42,.035),.01); s.c('white',0x1a1b1d,.5,.5); 
+        for q in (1,-1): s.pipa([(q*.74,1.08,z1+.02),(q*.74,1.86,z1+.02),(q*.60,1.93,z1+.02),(0,1.93,z1+.02)],.018,8,14); s.kotak((q*.83,1.05,z0+.05),(.02,.07,.05),.004); s.c('detail',0xd81c14,.12,2.7).kotak((q*.63,.52,z0-.03),(.16,.10,.05),.012); s.c('white',0xe88a18,.15,2.4).kotak((q*.76,.52,z0-.03),(.09,.10,.05),.012); s.c('white',0x1a1b1d,.5,.5)
     plat(s,(0,.54,z0-.06),.40,.125,-1,0); s.kotak((0,.50,z0-.02),(1.5,.09,.07),.012)
-    rng=np.random.default_rng(5)
-    for x,z in ((-.52,-.05),(.0,-.05),(.52,-.05),(-.52,-.60),(.52,-.60)): peti(s,(x,.725,z),(.50,.30,.50)); sayur_pile(s,x,z,.48,.48,.98,.14,rng,11)
-    for x,y,z in ((-.50,.84,-1.20),(0,.84,-1.20),(.50,.84,-1.20),(-.50,.84,-1.78),(.02,.84,-1.78),(.52,.84,-1.78),(-.26,1.06,-1.22),(.28,1.06,-1.25),(-.24,1.06,-1.76),(.3,1.06,-1.74),(0,1.27,-1.5)): karung(s,(x,y,z),(.235,.115,.29),rng)
-    kol(s,(0,.86,-.60),.13,rng); [kol(s,(rng.uniform(-.2,.2),rng.uniform(.80,1.0),rng.uniform(-.8,-.4)),.11,rng) for _ in range(9)]
+    if not isi:
+        rng=np.random.default_rng(5)
+        for x,z in ((-.52,-.05),(.0,-.05),(.52,-.05),(-.52,-.60),(.52,-.60)): peti(s,(x,.725,z),(.50,.30,.50)); sayur_pile(s,x,z,.48,.48,.98,.14,rng,11)
+        for x,y,z in ((-.50,.84,-1.20),(0,.84,-1.20),(.50,.84,-1.20),(-.50,.84,-1.78),(.02,.84,-1.78),(.52,.84,-1.78),(-.26,1.06,-1.22),(.28,1.06,-1.25),(-.24,1.06,-1.76),(.3,1.06,-1.74),(0,1.27,-1.5)): karung(s,(x,y,z),(.235,.115,.29),rng)
+        kol(s,(0,.86,-.60),.13,rng); [kol(s,(rng.uniform(-.2,.2),rng.uniform(.80,1.0),rng.uniform(-.8,-.4)),.11,rng) for _ in range(9)]
     for z in (1.32,-1.30):
         for q in (1,-1):
             if z>0: s.c(*CAT()); spakbor(s,z,r,Rl,W-.004,q,.32)
             roda(s,q*.70,z,r,.18,col=0xc6c8ca,rr=r*.64,gaya='kaleng',q=q)
     s.c('white',0x17181a,.8).cermin(lambda q:s.kotak((q*.70,.34,-1.70),(.24,.34,.012),.003)); return s
-def truk():
+def truk(isi=None):
     s=Rupa(); r=.41; K=kunci([(1.52,.62,.94,1.0,1.42,.99,2.12),(1.53,.60,.955,1.02,1.43,1.005,2.24),(1.60,.58,.96,1.03,1.435,1.015,2.31),(2.2,.575,.96,1.03,1.43,1.015,2.33),(2.72,.575,.96,1.03,1.42,1.012,2.27),(2.90,.575,.958,1.028,1.41,1.008,2.10),(3.05,.58,.955,1.025,1.40,1.0,1.72),(3.15,.585,.95,1.02,1.38,.995,1.46),(3.20,.60,.935,1.005,1.34,.98,1.40),(3.235,.64,.88,.95,1.28,.92,1.33),(3.245,.70,.78,.85,1.22,.80,1.26)])
     b,W=kabin(s,1.52,K,dict(kaca=[(2.98,1.50),(1.76,1.50),(1.76,2.08),(2.62,2.08),(2.80,1.94)],depan=[(-.90,1.48),(.90,1.48),(.84,2.13),(-.84,2.13)],zd=2.55,blk=[(-.6,1.6),(.6,1.6),(.58,2.05),(-.58,2.05)],miring=.10,sudut=.10)); sd=lambda P:np.abs(P[:,0])-.7; Rl=r*1.17; b.lubang(lambda P:np.minimum(Rl-np.hypot(P[:,1]-r,P[:,2]-2.42),np.abs(P[:,0])-.55))
     b.garis(lambda P:P[:,2]-1.66,lambda P:np.minimum(np.minimum(P[:,1]-.62,2.18-P[:,1]),sd(P))); b.garis(lambda P:P[:,2]-(3.04-.16*sm(1.3,.8,P[:,1])),lambda P:np.minimum(np.minimum(P[:,1]-.62,1.5-P[:,1]),sd(P))); b.potong(lambda P:np.minimum(.045-np.abs(P[:,1]-1.30),np.minimum(3.12-P[:,2],sd(P))),('white',0xf4f2ea,.3,.02,0))
@@ -97,18 +102,21 @@ def truk():
     interior(s,1.55,3.05,.95,.80); penumpang_kursi(s,2.1,.85,1.12,.52,2); s.c('white',0x2a2b2e,.7).kotak((0,1.36,2.90),(1.8,.22,.26),.05,seg=2); s.c('white',0x17181a,.5).pipa([A(-.45,1.52,2.62)+A(np.cos(t)*.21,np.sin(t)*.09,-np.sin(t)*.19) for t in np.linspace(0,2*np.pi,24)],.014,6,40)
     # sasis, tangki, bak kayu bercat
     s.c('white',0x17181a,.75,.2).cermin(lambda q:s.kotak((q*.38,.66,-.70),(.08,.20,5.1),.012)); s.c('white',0x55585c,.45,.6).lathe((-.92,.55,.35),(-.92,.55,1.15),[(0,.17),(.03,.20),(.97,.20),(1,.17)],24); s.c('white',0x1c1d20,.6).kotak((.86,.56,.75),(.36,.34,.55),.03)
-    s.c('wood',0xb89468,.8); y0=.98; z0,z1=-3.28,1.34; [s.kotak((0,.90,z0+.35+i*.78),(2.1,.12,.10),.01,k=1.2) for i in range(6)]; s.kotak((0,y0,(z0+z1)/2),(2.18,.05,z1-z0),.006,k=.8); col=[0x2a64b0,0xe0b428,0xf2efe4,0xb82a22]; 
-    for q in (1,-1):
-        for i in range(6): c=[0x2a64b0,0x2a64b0,0xe0b428,0x2a64b0,0xf2efe4,0x2a64b0][i]; s.c('white',c,.6).kotak((q*1.08,1.10+i*.235,(z0+z1)/2),(.040,.215,z1-z0),.006,k=.9)
-        for i in range(7): s.c('white',0xb82a22 if i%2 else 0xe0b428,.6).kotak((q*1.118,1.66,z0+.12+i*(z1-z0-.24)/6),(.045,1.46,.085),.008,k=1.)
-        s.c('white',0xf2efe4,.6).kotak((q*1.09,2.42,(z0+z1)/2),(.085,.075,z1-z0+.06),.012,k=.9)
-        s.c('white',0x17181a,.5,.6); [s.kotak((q*1.142,1.25,z0+.12+i*(z1-z0-.24)/6),(.012,.07,.10),.003) for i in range(7)]
-    for i in range(8): s.c('white',0x2a64b0 if i%2 else 0x3a78c4,.62).kotak((0,1.10+i*.235,z1),(2.16,.215,.04),.006,k=.9)
-    s.c('white',0xb82a22,.6).kotak((0,2.96,z1+.02),(2.24,.09,.07),.01,k=1.); [s.c('white',0xe0b428,.6).kotak((x,2.0,z1+.045),(.085,2.0,.05),.008,k=1.) for x in (-1.0,-.35,.35,1.0)]
-    s.c('baktruk',0xffffff,.55).bidang((1.06,1.02,z0-.030),(-1.06,1.02,z0-.030),(-1.06,2.42,z0-.030),(1.06,2.42,z0-.030)); s.c('white',0x2a64b0,.6).kotak((0,1.72,z0),(2.16,1.42,.05),.006,k=.9).kotak((0,2.44,z0),(2.22,.075,.08),.012); [s.c('white',0xb82a22,.6).kotak((x,1.72,z0-.02),(.08,1.46,.045),.008) for x in (-1.09,1.09)]
-    # terpal bergelombang menutup muatan
-    nx,nz=23,31; X,Zz=np.meshgrid(np.linspace(-1.16,1.16,nx),np.linspace(z0-.03,z1-.02,nz)); u=X/1.16; rg=np.random.default_rng(3); H=2.50+.52*(1-np.abs(u)**2.6)+.045*np.sin(Zz*4.2+u*2)*(1-u**2)+.03*np.sin(Zz*9+u*5); H=np.where(np.abs(u)>.985,2.30,H); s.c('terpal',0xffffff,.8).add(np.c_[X.ravel(),H.ravel(),Zz.ravel()],grid(nx,nz),60,keluar=A(0,0,-1),k=.6)
-    s.c('white',0xd8c890,.8); [s.pipa([A(x*1.17,2.51+.54*(1-abs(x)**2.6),z) if abs(x)<.98 else A(x*1.17,1.9,z) for x in np.linspace(-1,1,13)],.010,5,25) for z in (-2.7,-1.7,-.7,.3,1.0)]
+    z0,z1=-3.28,1.34
+    if isi: isi(s,z0,z1)
+    else:
+        s.c('wood',0xb89468,.8); y0=.98; z0,z1=-3.28,1.34; [s.kotak((0,.90,z0+.35+i*.78),(2.1,.12,.10),.01,k=1.2) for i in range(6)]; s.kotak((0,y0,(z0+z1)/2),(2.18,.05,z1-z0),.006,k=.8); col=[0x2a64b0,0xe0b428,0xf2efe4,0xb82a22]; 
+        for q in (1,-1):
+            for i in range(6): c=[0x2a64b0,0x2a64b0,0xe0b428,0x2a64b0,0xf2efe4,0x2a64b0][i]; s.c('white',c,.6).kotak((q*1.08,1.10+i*.235,(z0+z1)/2),(.040,.215,z1-z0),.006,k=.9)
+            for i in range(7): s.c('white',0xb82a22 if i%2 else 0xe0b428,.6).kotak((q*1.118,1.66,z0+.12+i*(z1-z0-.24)/6),(.045,1.46,.085),.008,k=1.)
+            s.c('white',0xf2efe4,.6).kotak((q*1.09,2.42,(z0+z1)/2),(.085,.075,z1-z0+.06),.012,k=.9)
+            s.c('white',0x17181a,.5,.6); [s.kotak((q*1.142,1.25,z0+.12+i*(z1-z0-.24)/6),(.012,.07,.10),.003) for i in range(7)]
+        for i in range(8): s.c('white',0x2a64b0 if i%2 else 0x3a78c4,.62).kotak((0,1.10+i*.235,z1),(2.16,.215,.04),.006,k=.9)
+        s.c('white',0xb82a22,.6).kotak((0,2.96,z1+.02),(2.24,.09,.07),.01,k=1.); [s.c('white',0xe0b428,.6).kotak((x,2.0,z1+.045),(.085,2.0,.05),.008,k=1.) for x in (-1.0,-.35,.35,1.0)]
+        s.c('baktruk',0xffffff,.55).bidang((1.06,1.02,z0-.030),(-1.06,1.02,z0-.030),(-1.06,2.42,z0-.030),(1.06,2.42,z0-.030)); s.c('white',0x2a64b0,.6).kotak((0,1.72,z0),(2.16,1.42,.05),.006,k=.9).kotak((0,2.44,z0),(2.22,.075,.08),.012); [s.c('white',0xb82a22,.6).kotak((x,1.72,z0-.02),(.08,1.46,.045),.008) for x in (-1.09,1.09)]
+        # terpal bergelombang menutup muatan
+        nx,nz=23,31; X,Zz=np.meshgrid(np.linspace(-1.16,1.16,nx),np.linspace(z0-.03,z1-.02,nz)); u=X/1.16; rg=np.random.default_rng(3); H=2.50+.52*(1-np.abs(u)**2.6)+.045*np.sin(Zz*4.2+u*2)*(1-u**2)+.03*np.sin(Zz*9+u*5); H=np.where(np.abs(u)>.985,2.30,H); s.c('terpal',0xffffff,.8).add(np.c_[X.ravel(),H.ravel(),Zz.ravel()],grid(nx,nz),60,keluar=A(0,0,-1),k=.6)
+        s.c('white',0xd8c890,.8); [s.pipa([A(x*1.17,2.51+.54*(1-abs(x)**2.6),z) if abs(x)<.98 else A(x*1.17,1.9,z) for x in np.linspace(-1,1,13)],.010,5,25) for z in (-2.7,-1.7,-.7,.3,1.0)]
     for q in (1,-1): s.c('detail',0xd81c14,.12,2.7).kotak((q*.80,.80,z0-.04),(.20,.13,.06),.014); s.c('white',0xe88a18,.15,2.4).kotak((q*.965,.80,z0-.04),(.12,.13,.06),.014); s.c('white',0x17181a,.85).kotak((q*.80,.42,-2.72),(.50,.56,.014),.004); s.c('white',0xc8ccd0,.5).kotak((q*.80,.30,-2.729),(.36,.07,.004),.002)
     plat(s,(0,.80,z0-.05),.44,.14,-1,3); s.c('white',0x17181a,.6,.3).kotak((0,.60,z0+.02),(1.9,.10,.10),.012)
     for z in (2.42,-1.92):
