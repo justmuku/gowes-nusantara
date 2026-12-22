@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Pengaturan audio terpisah: utama, suasana, sepeda, kendaraan, dan efek menu
 - Kendaraan berbelok seperti aslinya: roda depan membelok, motor miring ke dalam tikungan, bodi mobil mengayun, bus dan truk mengambil haluan lebar, lampu sein menyala
 - Pengemudi lebih pintar: jaga jarak, mengerem halus, mengalah di simpang, tidak menerobos simpang yang macet, menyalip hanya kalau aman, motor menyelinap dan menghindari lubang
 - Pejalan kaki lebih pintar: menunggu celah sebelum menyeberang, menepi saat dibel, mengobrol, menghindari tiang, dan datang menolong kalau ada yang jatuh

@@ -20,7 +20,7 @@ const M = {
 };
 
 export class Audio {
-  constructor() { this.on = 1; this.c = null; this.buf = {}; this.L = {}; this.mesin = new Map(); this.amb = 1; this.fw = 0; this.nafas = 0; }
+  constructor() { this.on = 1; this.c = null; this.buf = {}; this.L = {}; this.mesin = new Map(); this.amb = 1; this.fw = 0; this.nafas = 0; this.vol = { utama: 1, alam: 1, sepeda: 1, jalan: 1, menu: 1 }; }
 
   init() {
     if (this.c) { if (this.c.state === 'suspended') this.c.resume(); return; }
@@ -28,7 +28,7 @@ export class Audio {
       const c = this.c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
       const G = (v, ke) => { const g = c.createGain(); g.gain.value = v; g.connect(ke); return g; };
       const cp = c.createDynamicsCompressor(); cp.threshold.value = -16; cp.ratio.value = 5; cp.attack.value = 0.004; cp.release.value = 0.18; cp.connect(c.destination);
-      this.m = G(+this.on || 0, cp); this.dunia = G(0, this.m); this.alam = G(0.8, this.dunia); this.jalan = G(1, this.dunia); this.dekat = G(1, this.dunia); this.antar = G(0.8, this.m);
+      this.m = G(this.vol.utama ** 1.6, cp); this.dunia = G(0, this.m); this.alam = G(0.8, this.dunia); this.jalan = G(1, this.dunia); this.dekat = G(1, this.dunia); this.antar = G(0.8, this.m); this.atVol();
       // gema pendek ruang luar: pantulan tembok & jalan
       const n = Math.floor(c.sampleRate * 0.42), ir = c.createBuffer(2, n, c.sampleRate); for (let q = 0; q < 2; q++) { const d = ir.getChannelData(q); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 6.5) * (i < 300 ? 0 : 1); }
       const cv = c.createConvolver(); cv.buffer = ir; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; this.gema = G(0.16, cv); cv.connect(lp); lp.connect(this.dunia); this.jalan.connect(this.gema);
@@ -41,7 +41,11 @@ export class Audio {
     for (const L of [['koin', 'bel_tua', 'bel_baru', 'freewheel', ...PUTAR.slice(0, 5)], MESIN, SEKALI, PUTAR]) await Promise.all(L.filter((n) => !this.buf[n]).map(ambil));
   }
 
-  set(v) { this.on = +v; if (this.c) this.m.gain.setTargetAtTime(this.on, this.c.currentTime, 0.05); }
+  // volume per kelompok, 0..1 dari Setelan; dibuat melengkung supaya geserannya terasa rata di telinga
+  set(v) { Object.assign(this.vol, v); this.atVol(); }
+  atVol() { if (!this.c) return; const T = this.c.currentTime, S = (g, x, k = 1) => g.gain.setTargetAtTime(x ** 1.6 * k, T, 0.04), v = this.vol; S(this.m, v.utama); S(this.alam, v.alam, 0.8); S(this.jalan, v.jalan); S(this.dekat, v.sepeda); S(this.antar, v.menu, 0.8); }
+  // contoh bunyi saat penggesernya digerakkan
+  contoh(k) { if (!this.c) return; const u = (n, v, ke, r = 1) => { const g = this.c.createGain(); g.gain.value = 1; g.connect(this.m); const x = this.vol[k] ** 1.6; this.main(n, { v: v * (k === 'utama' ? 1 : x), r, ke: g }); }; if (k === 'alam') u('burung1', 0.5); else if (k === 'sepeda') u('bel_baru', 0.55); else if (k === 'jalan') u('klakson_motor', 0.5); else u('koin', 0.5); }
 
   // ---- alat ----
   // bunyi sekali: v keras, r laju, pan -1..1, lp batas nada (Hz), at tunda (detik)
@@ -50,7 +54,7 @@ export class Audio {
     if (lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; u.connect(f); u = f; } u.connect(g); u = g; if (pan) { const p = c.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); u = p; } u.connect(ke); s.start(c.currentTime + at); if (d) s.stop(c.currentTime + at + d); return s;
   }
   // dari titik di dunia: jarak meredam dan menumpulkan suara
-  titik(n, q, o = {}) { const J = q.d ?? 0, R = o.R || 7; this.main(n, { ...o, v: (o.v ?? 1) / (1 + (J / R) ** 1.5), pan: (q.pan || 0) * clamp(J / 3), lp: 700 + 15000 * Math.exp(-J / 26), ke: this.jalan }); }
+  titik(n, q, o = {}) { const J = q.d ?? 0, R = o.R || 7; this.main(n, { ...o, v: (o.v ?? 1) / (1 + (J / R) ** 1.5), pan: (q.pan || 0) * clamp(J / 3), lp: 700 + 15000 * Math.exp(-J / 26), ke: o.ke || this.jalan }); }
   putar(n, ke) { let l = this.L[n]; if (l) return l; const b = this.buf[n]; if (!b) return null; const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; s.loop = true; f.type = 'lowpass'; f.frequency.value = 15000; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(ke); s.start(0, Math.random() * b.duration); l = this.L[n] = { s, f, g, v: 0 }; return l; }
   atur(n, v, r = 1, lp = 15000, ke = this.dekat, tc = 0.09) { if (v < 0.002 && !this.L[n]) return; const l = this.putar(n, ke); if (!l) return; const T = this.c.currentTime; if (Math.abs(v - l.v) > 0.002 || v === 0 && l.v) { l.g.gain.setTargetAtTime(v, T, tc); l.v = v; } if (v > 0.002) { l.s.playbackRate.setTargetAtTime(r, T, tc); l.f.frequency.setTargetAtTime(lp, T, tc); } }
   blip(f, d, v = 0.2, t = 'sine', f2 = f, at = 0) { if (!this.c) return; const c = this.c, o = c.createOscillator(), g = c.createGain(), T = c.currentTime + at; o.type = t; o.frequency.setValueAtTime(f, T); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), T + d); g.gain.setValueAtTime(0, T); g.gain.linearRampToValueAtTime(v, T + 0.006); g.gain.exponentialRampToValueAtTime(0.0004, T + d); o.connect(g); g.connect(this.antar); o.start(T); o.stop(T + d + 0.02); }
@@ -66,8 +70,8 @@ export class Audio {
   hitung(n) { this.blip(n ? 660 : 1320, n ? 0.16 : 0.5, 0.15, 'triangle', n ? 660 : 1320); }
   jatuh() { this.main('jatuh', { v: 0.68, r: 0.93 + Math.random() * 0.14 }); this.main('gedebuk', { v: 0.7, at: 0.05 }); this.main('gedebuk', { v: 0.55, r: 1.2, at: 0.3 }); }
   dug(q) { this.main('gedebuk', { v: 0.8 * q, r: 1.05 + Math.random() * 0.3 }); this.main('getar', { v: 0.75 * q, r: 0.9 + Math.random() * 0.25 }); }
-  terbang(q) { for (let i = 0; i < 9; i++) this.titik('langkah', q, { v: 0.22, r: 1.9 + Math.random() * 0.8, at: i * 0.045 + Math.random() * 0.03 }); this.titik('burung2', q, { v: 0.22, r: 1.1 }); }
-  petok(q) { this.titik('petok', q || {}, { v: 0.6, r: 0.95 + Math.random() * 0.2 }); }
+  terbang(q) { for (let i = 0; i < 9; i++) this.titik('langkah', q, { ke: this.alam, v: 0.22, r: 1.9 + Math.random() * 0.8, at: i * 0.045 + Math.random() * 0.03 }); this.titik('burung2', q, { ke: this.alam, v: 0.22, r: 1.1 }); }
+  petok(q) { this.titik('petok', q || {}, { ke: this.alam, v: 0.6, r: 0.95 + Math.random() * 0.2 }); }
 
   // ---- mesin kendaraan: tiap kendaraan terdekat punya suaranya sendiri ----
   mesinBaru(q) {
@@ -118,11 +122,11 @@ export class Audio {
     this.atur('jangkrik', mlm * alam * 0.34 * sepi, 1, 12000, K, tc); this.atur('kodok', (mlm * 0.75 + (o.basah || 0) * 0.5) * (o.sawah ? 0.4 : 0.05 * alam) * (1 - hj * 0.4), 1, 9000, K, tc);
     this.atur('tonggeret', siang * smooth(9, 11, jam) * (1 - smooth(17, 18, jam)) * clamp(a.hutan + a.gunung * 0.3 + a.kampung * 0.25) * 0.16 * sepi, 1, 12000, K, tc);
     const lt = SEA_Z - 40 - p.z; this.atur('ombak', lt < 420 ? 0.6 * (1 - smooth(10, 420, lt)) ** 1.6 : 0, 1, 1200 + 9000 * (1 - smooth(20, 260, lt)), K, tc); this.atur('hujan', hj * 0.62, 0.96, 3000 + hj * 10000, K, 0.5);
-    this.amb -= dt; if (!o.aktif || this.amb > 0) return; const R = Math.random, pan = R() * 1.8 - 0.9, J = 8 + R() * 40, T = (n, v, r = 1) => this.titik(n, { d: J, pan }, { v, r, R: 16 });
+    this.amb -= dt; if (!o.aktif || this.amb > 0) return; const R = Math.random, pan = R() * 1.8 - 0.9, J = 8 + R() * 40, T = (n, v, r = 1) => this.titik(n, { d: J, pan }, { v, r, R: 16, ke: K });
     if (siang > 0.5 && alam > 0.2 && hj < 0.4) { const pagi = 1 - smooth(8, 11, jam) + smooth(15.5, 17, jam) * 0.6; this.amb = lerp(4.2, 1.1, pagi) * (0.4 + R()) / (0.5 + rim); const u = R(); if (a.kampung > 0.3 && u < (jam < 8 ? 0.3 : 0.08)) T('ayam', 0.55, 0.95 + R() * 0.12); else if (u < 0.2 && (a.kampung > 0.2 || o.sawah)) T(R() < 0.5 ? 'tekukur' : 'perkutut', 0.4, 0.94 + R() * 0.1); else T('burung' + (1 + Math.floor(R() * 4)), 0.22 + R() * 0.16, 0.88 + R() * 0.26); if (a.hutan > 0.4 && R() < 0.4) T('burung3', 0.2, 0.7 + R() * 0.2); }
     else this.amb = 1.5 + R() * 2;
   }
   // pedagang keliling memanggil pembeli dengan mangkok atau kentongan
   dagang(q, malam) { this.titik(malam ? 'kentongan' : 'mangkok', q, { v: 0.62, R: 10, r: 0.98 + Math.random() * 0.05 }); }
-  petir(jauh) { this.main('guntur', { v: lerp(0.95, 0.35, jauh), r: lerp(1, 0.78, jauh), lp: lerp(9000, 500, jauh), at: jauh * 4, ke: this.dunia, pan: Math.random() - 0.5 }); }
+  petir(jauh) { this.main('guntur', { v: lerp(0.95, 0.35, jauh), r: lerp(1, 0.78, jauh), lp: lerp(9000, 500, jauh), at: jauh * 4, ke: this.alam, pan: Math.random() - 0.5 }); }
 }
