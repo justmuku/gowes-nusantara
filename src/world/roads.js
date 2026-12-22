@@ -3,13 +3,14 @@ import * as THREE from 'three';
 import { edges, nodes, pointAt, region, simpangR, zebraS } from './map.js';
 import { U, L, terang } from '../gfx/material.js';
 import { hash2 } from '../core/util.js';
+import { susunTrotoar, gambarTrotoar } from './trotoar.js';
 export const ruas = []; // tiap potong badan jalan + letaknya, supaya yang jauh tidak ikut digambar
 let giliran = 0;
 export function jalanTampak(p, R) { const n = Math.ceil(ruas.length / 12); for (let q = 0; q < n; q++) { const o = ruas[giliran = (giliran + 1) % ruas.length], d = Math.hypot(o.x - p.x, o.z - p.z) - o.r; o.m.visible = d < R; } }
 export function buildRoads(scene) {
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1.5, polygonOffsetUnits: -8 });
   mat.onBeforeCompile = (s) => {
-    terang(s);
+    terang(s, 1);
     Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uWet: U.uWet, uHujan: U.uHujan, uTime: U.uTime });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aR,aZ; varying vec4 vR,vZ; varying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vR=aR; vZ=aZ; vW=position;');
     // aR: x = meter melintang dr tengah, y = meter memanjang, z = setengah lebar, w = jenis
@@ -54,13 +55,8 @@ export function buildRoads(scene) {
   for (const n of Object.values(nodes)) { if (n.edges.length < 2) continue; const hard = n.edges.some((e) => e.t.id < 3 || e.t.id === 8), gang = n.edges.some((e) => e.t.id === 3), grav = n.edges.some((e) => e.t.id === 4), k = hard ? 7 : gang ? 3 : grav ? 4 : 5, R0 = simpangR(n), NS = 72, P = [n.x, n.y + 0.066, n.z], N = [0, 1, 0], R = [k === 4 || k === 5 ? 0.9 : 1, 1, 60, k], I = [];
     const ar = n.edges.map((e) => { const a = e.a === n.id, q = a ? Math.min(e.n, 3) : Math.max(0, e.n - 3); return [Math.atan2(e.z[q] - n.z, e.x[q] - n.x), e.t.hw + 0.05]; }), jr = Array.from({ length: NS }, (_, i) => { const a = i / NS * 6.2832; let b = 0.6; for (const [t, hw] of ar) { const c = Math.cos(a - t), s = Math.abs(Math.sin(a - t)); if (c > 0) b = Math.max(b, Math.min(R0, hw / Math.max(s, 1e-3))); else b = Math.max(b, Math.min(hw, R0)); } return b; }), W = 6;
     for (let i = 0; i <= NS; i++) { let q = 0; for (let j = -W; j <= W; j++) q += jr[(i + j + NS) % NS]; const a = i / NS * 6.2832, r = Math.max(jr[i % NS], q / (2 * W + 1)); P.push(n.x + Math.cos(a) * r, n.y + 0.056, n.z + Math.sin(a) * r); N.push(0, 1, 0); R.push(1, 1, 60, k); if (i) I.push(0, i + 1, i); } add(P, N, R, I); }
+  // aspal di balik pojok trotoar yang membulat
+  for (const o of susunTrotoar().pojok) { if (!o.tikung) continue; const n = o.n, P = [], N = [], R = [], I = [], l = Math.hypot(n.x - o.I[0], n.z - o.I[1]) || 1, put = (x, y, z) => { P.push(x, y, z); N.push(0, 1, 0); R.push(1, 1, 60, 7); }; put(o.I[0] + (n.x - o.I[0]) / l * 1.1, n.y + 0.06, o.I[1] + (n.z - o.I[1]) / l * 1.1); for (const q of o.K) { const m = Math.hypot(o.J[0] - q[0], o.J[2] - q[2]) || 1; put(q[0] + (o.J[0] - q[0]) / m * 0.12, q[1] + 0.05, q[2] + (o.J[2] - q[2]) / m * 0.12); } for (let i = 1; i < o.K.length; i++) { const ax = P[3 * i] - P[0], az = P[3 * i + 2] - P[2], bx = P[3 * i + 3] - P[0], bz = P[3 * i + 5] - P[2]; az * bx - ax * bz > 0 ? I.push(0, i, i + 1) : I.push(0, i + 1, i); } add(P, N, R, I); }
 }
-// trotoar kota & zebra memakai material uber: dikembalikan sebagai data ke Geo
-export function buildCurbs(Geo, mat, scene) {
-  for (const e of edges) { if (e.t.id > 1) continue; const g = new Geo(), hw = e.t.hw, A = nodes[e.a], B = nodes[e.b], s0 = A.r + 3.2, s1 = e.len - B.r - 3.2, W = 2.6; if (region(e.x[e.n >> 1], e.z[e.n >> 1]).kota < 0.6 || e.t.layang) continue;
-    for (const sd of [-1, 1]) for (let s = s0; s < s1 - 0.5; s += 1.5) { const q = Math.min(s + 1.5, s1), a = pointAt(e, s, sd * hw, {}), b = pointAt(e, q, sd * hw, {}), a2 = pointAt(e, s, sd * (hw + 0.22), {}), b2 = pointAt(e, q, sd * (hw + 0.22), {}), a3 = pointAt(e, s, sd * (hw + W), {}), b3 = pointAt(e, q, sd * (hw + W), {}), h = 0.17, dk = Math.round((s - s0) / 1.5) % 2;
-      const F = (p, y) => [p.x, p.y + y, p.z], Q = (w, x, y, z, uv) => { const n = new THREE.Vector3().subVectors(new THREE.Vector3(...x), new THREE.Vector3(...w)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...z), new THREE.Vector3(...w))); sd * 0 + n.y < 0 ? g.quad(w, z, y, x, uv) : g.quad(w, x, y, z, uv); };
-      g.s('concrete', dk ? 0x35332f : 0xe8e6dc, 0.8); const f0 = F(a, -0.05), f1 = F(b, -0.05), f2 = F(b, h), f3 = F(a, h); const ox = (a.x - a2.x), oz = (a.z - a2.z), nn = (f1[0] - f0[0]) * 0 + ((f3[1] - f0[1]) * (f1[2] - f0[2]) * ox - (f3[1] - f0[1]) * (f1[0] - f0[0]) * oz); nn > 0 ? g.quad(f0, f3, f2, f1) : g.quad(f0, f1, f2, f3); Q(f3, f2, F(b2, h), F(a2, h), [0, 0, 1, 0.2]); g.s('ubin', dk ? 0xd8b9a8 : 0xd8c2b4, 0.85); Q(F(a2, h), F(b2, h), F(b3, h), F(a3, h), [0, s / 3, 0.8, q / 3]); }
-    const gg = g.build(), b = gg.boundingSphere, m = new THREE.Mesh(gg, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; ruas.push({ m, x: b.center.x, z: b.center.z, r: b.radius }); scene.add(m);
-  }
-}
+// trotoar kota memakai material uber, potongannya ikut disembunyikan saat jauh
+export function buildCurbs(Geo, mat, scene) { gambarTrotoar(Geo, (g) => { if (!g.P.length) return; const gg = g.build(), b = gg.boundingSphere, m = new THREE.Mesh(gg, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; ruas.push({ m, x: b.center.x, z: b.center.z, r: b.radius }); scene.add(m); }); }

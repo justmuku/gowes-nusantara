@@ -101,7 +101,9 @@ def bangun_mobil(o):
     if 'bagasi' in o: g=poli(o['bagasi'],.05); b.garis(lambda P:g(P[:,0],P[:,1]),lambda P:o['zb']+.05-P[:,2])
     # lampu depan: bentuk di proyeksi samping-depan (|x|,y)
     g=poli(o['lampu'],.018); b.potong(lambda P:np.minimum(g(np.abs(P[:,0]),P[:,1]),P[:,2]-(Lf-.62)),('white',0x30353a,.06,.5,0)); j=len(s.L)-1; g3=poli(poli_susut(np.array(o['lampu']),.014),.012); s.bagi(j,lambda P:g3(np.abs(P[:,0]),P[:,1]),('detail',0xf2f4f2,.10,2.,0)); p=s.L[-1][0]; X=np.array(o['lampu']); x0,y0=X.min(0); x1,y1=X.max(0); U=tx.LAMPU; p.T=np.c_[U[0]+(U[2]-U[0])*np.clip((np.abs(p.P[:,0])-x0)/(x1-x0),0,1),U[1]+(U[3]-U[1])*np.clip((p.P[:,1]-y0)/(y1-y0),0,1)]
-    g=poli(o['lampub'],.018); b.potong(lambda P:np.minimum(g(np.abs(P[:,0]),P[:,1]),(Lb+.45)-P[:,2]),('detail',0xd81c14,.10,2.,0)); p=s.L[-1][0]; X=np.array(o['lampub']); x0,y0=X.min(0); x1,y1=X.max(0); U=tx.REM; p.T=np.c_[U[0]+(U[2]-U[0])*np.clip((np.abs(p.P[:,0])-x0)/(x1-x0),0,1),U[1]+(U[3]-U[1])*np.clip((p.P[:,1]-y0)/(y1-y0),0,1)]
+    s.bagi(len(s.L)-1,lambda P,x1=x1:np.abs(P[:,0])-(x1-.075),('white',0xe88a18,.12,2.4,0))
+    g=poli(o['lampub'],.018); b.potong(lambda P:np.minimum(g(np.abs(P[:,0]),P[:,1]),(Lb+.45)-P[:,2]),('detail',0xd81c14,.10,2.7,0)); p=s.L[-1][0]; X=np.array(o['lampub']); x0,y0=X.min(0); x1,y1=X.max(0); U=tx.REM; p.T=np.c_[U[0]+(U[2]-U[0])*np.clip((np.abs(p.P[:,0])-x0)/(x1-x0),0,1),U[1]+(U[3]-U[1])*np.clip((p.P[:,1]-y0)/(y1-y0),0,1)]
+    s.bagi(len(s.L)-1,lambda P,y0=y0,y1=y1:np.minimum(P[:,1]-(y0+(y1-y0)*.36),(y0+(y1-y0)*.62)-P[:,1]),('white',0xe88a18,.12,2.4,0))
     # gril
     for pts,uv,col in o['gril']: g=poli(pts,.02); b.potong(lambda P:np.minimum(g(P[:,0],P[:,1]),P[:,2]-(Lf-.4)),('detail',col,.45,0.,0)); p=s.L[-1][0]; p.T=np.c_[uv[0]+(uv[2]-uv[0])*((p.P[:,0]*4)%1.0*.96+.02)*0+(uv[0]+uv[2])/2*0+uv[0]+(uv[2]-uv[0])*(.5+.48*np.clip(p.P[:,0]/max(abs(np.array(pts)[:,0]).max(),.01),-1,1)),uv[1]+(uv[3]-uv[1])*(.02+.96*np.clip((p.P[:,1]-np.array(pts)[:,1].min())/(np.ptp(np.array(pts)[:,1])),0,1))]
     for z in ax:
@@ -110,7 +112,7 @@ def bangun_mobil(o):
     for q in (1,-1):
         spion(s,ym[5]-.02,ym[4]+.02,o['zs'],q)
         for z,y in o['gagang']: gagang(s,b.w(z,y),y,z,q)
-        s.c('white',0xe88a18,.15,2.).kotak((q*(b.w(o['zs']+.55,.8)-.001),.80,o['zs']+.55),(.008,.026,.055),.003) if o.get('sein',1) else 0
+        s.c('white',0xe88a18,.15,2.4).kotak((q*(b.w(o['zs']+.55,.8)-.001),.80,o['zs']+.55),(.008,.026,.055),.003) if o.get('sein',1) else 0
     plat(s,(0,o['yp'][0],Lf+.012),.40,.125,1,o.get('np',0)); plat(s,(0,o['yp'][1],o['zpb']),.40,.125,-1,o.get('np',0),o.get('mpb',0.)); s.c('white',0x8a8e92,.3,.8).cyl((-.42,.235,Lb+.14),(-.42,.232,Lb-.02),.026,.028,14,.004)
     return s,b
 

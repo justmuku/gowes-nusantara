@@ -1,16 +1,18 @@
 // Fisika sepeda + tubuh pesepeda (watt, detak jantung, tenaga).
 import { clamp, damp, lerp, smooth, wrapPi } from '../core/util.js';
 import { nearestRoad, region } from '../world/map.js';
+import { diTrotoar } from '../world/trotoar.js';
 const G = 9.81, UPG = 0.55, DNG = 0.8, BOOST = 1.35; // penyesuaian agar tempo permainan enak, watt yang tampil tetap wajar
 const ROUGH = { aspal: 0.0012, beton: 0.0025, trotoar: 0.003, kerikil: 0.011, tanah: 0.013, rumput: 0.02, pasir: 0.01, lumpur: 0.016 };
 export const SURFNAME = { aspal: 'Aspal', beton: 'Beton', trotoar: 'Trotoar', kerikil: 'Kerikil', tanah: 'Tanah', rumput: 'Rumput', pasir: 'Pasir', lumpur: 'Lumpur sawah' };
 const rd = { e: null, d: 0, edge: 0, s: 0, y: 0, side: 0 };
 export function ground(terr, x, z, o) {
   nearestRoad(x, z, rd); const t = terr.h(x, z); o.road = rd.e; o.edge = rd.edge; o.s = rd.s; o.side = rd.side;
+  if (rd.e && rd.e.t.id < 2 && rd.edge > -6 && rd.edge < 8) { const y = diTrotoar(x, z, rd, t); if (y) { o.y = y[0]; o.surf = y[1]; return o; } }
   if (rd.e && rd.edge < 0) { o.y = rd.y + 0.03; o.surf = rd.e.t.surf; return o; }
   if (rd.e && rd.edge < 0.7) { o.y = lerp(rd.y + 0.03, t, rd.edge / 0.7); o.surf = rd.e.t.id < 2 ? 'trotoar' : rd.e.t.surf === 'aspal' ? 'tanah' : rd.e.t.surf; }
   else { const g = region(x, z); o.y = t; o.surf = g.pantai > 0.75 ? 'pasir' : g.kota > 0.5 ? 'trotoar' : g.kampung > 0.45 || g.hutan > 0.5 ? 'tanah' : 'rumput'; }
-  if (rd.e && rd.e.t.id < 2 && rd.edge < 2.8 && rd.s > 12 && rd.s < rd.e.len - 12 && region(x, z).kota > 0.6) { o.y = rd.y + 0.17 * smooth(0, 0.35, rd.edge) + 0.02; o.surf = 'trotoar'; } return o;
+  return o;
 }
 export class Physics {
   constructor(world, terr) { this.w = world; this.terr = terr; this.o = {}; this.o2 = {}; this.reset(0, 0, 0); this.fit = { ftp: 190, hrMax: 190, wmax: 17000 }; this.energi = 1; this.hr = 72; this.wb = 1; this.massa = 68; this.muatan = 0; this.ev = []; }
