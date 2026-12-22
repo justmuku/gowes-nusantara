@@ -29,6 +29,7 @@ export class Sky {
        if(pl>0.01&&env<0.5){ float g=acos(clamp(dot(v,-d),-1.0,1.0)), x=(g-0.698)/0.045, x2=(0.925-g)/0.06; float f=smoothstep(0.0,0.12,v.y)*pl; if(x>0.0&&x<1.0) c+=hue(0.78-0.78*x)*sin(x*3.14159)*0.22*f; if(x2>0.0&&x2<1.0) c+=hue(0.78-0.78*x2)*sin(x2*3.14159)*0.06*f; c+=0.028*f*(1.0-smoothstep(0.66,0.70,g)); }
        c=mix(c,h,kb*(1.0-0.55*smoothstep(0.0,0.8,y)));
        if(v.y<0.0) c=mix(h,h*vec3(0.42,0.45,0.36),smoothstep(0.0,0.25,-v.y));
+       if(env>0.5) c=mix(vec3(dot(c,vec3(0.25,0.6,0.15))),c,0.55); // cahaya langit untuk benda lebih netral, supaya bayangan di aspal tidak biru
        gl_FragColor=vec4(c,1.0);
        #include <tonemapping_fragment>
        #include <colorspace_fragment>
