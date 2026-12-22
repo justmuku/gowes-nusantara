@@ -55,20 +55,27 @@ export class Terrain {
     const J = this.fj, M = N + 2; for (let q = 0; q < baris; q++) { if (J.r < M) { const r = J.r - 1; for (let i = -1; i <= N; i++) J.hs[J.r * M + i + 1] = terrainH(J.x0 + i * D, J.z0 + r * D); J.r++; continue; } const j = J.r - M; if (j < N) { for (let i = 0; i < N; i++) { const k = j * N + i, w = (j + 1) * M + i + 1, hs = J.hs, sx = (hs[w + 1] - hs[w - 1]) / (2 * D), sz = (hs[w + M] - hs[w - M]) / (2 * D), l = 1 / Math.sqrt(1 + sx * sx + sz * sz), X = J.x0 + i * D, Z = J.z0 + j * D; J.P[k * 3] = X; J.P[k * 3 + 1] = hs[w]; J.P[k * 3 + 2] = Z; J.No[k * 3] = -sx * l; J.No[k * 3 + 1] = l; J.No[k * 3 + 2] = -sz * l; J.S2.set(splat(X, Z, hs[w], Math.hypot(sx, sz), J.S, k * 4), k * 4); } J.r++; continue; }
       const g = new THREE.BufferGeometry(), at = (a, n) => new THREE.BufferAttribute(a, n); g.setAttribute('position', at(J.P, 3)); g.setAttribute('normal', at(J.No, 3)); g.setAttribute('aS', at(J.S, 4)); g.setAttribute('aS2', at(J.S2, 4)); if (!this.fI) { const n = this.fN, I = new Uint32Array(n * n * 6); let t = 0; for (let b = 0; b < n; b++) for (let i = 0; i < n; i++) { const a = b * N + i; I[t++] = a; I[t++] = a + N; I[t++] = a + 1; I[t++] = a + 1; I[t++] = a + N; I[t++] = a + N + 1; } this.fI = at(I, 1); } g.setIndex(this.fI); const lama = this.far.geometry; this.far.geometry = g; lama.setIndex(null); lama.dispose(); this.fc = [J.cx, J.cz]; this.fj = null; return true; } return false;
   }
-  grid(x0, z0, d, n, H) {
-    const N = n + 1, P = new Float32Array(N * N * 3), No = new Float32Array(N * N * 3), S = new Float32Array(N * N * 4), S2 = new Float32Array(N * N * 4), hs = new Float32Array((N + 2) * (N + 2));
-    for (let j = -1; j <= N; j++) for (let i = -1; i <= N; i++) hs[(j + 1) * (N + 2) + i + 1] = H(x0 + i * d, z0 + j * d);
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, q = (j + 1) * (N + 2) + i + 1, h = hs[q], sx = (hs[q + 1] - hs[q - 1]) / (2 * d), sz = (hs[q + N + 2] - hs[q - N - 2]) / (2 * d), l = 1 / Math.sqrt(1 + sx * sx + sz * sz), x = x0 + i * d, z = z0 + j * d; P.set([x, h, z], k * 3); No.set([-sx * l, l, -sz * l], k * 3); S2.set(splat(x, z, h, Math.hypot(sx, sz), S, k * 4), k * 4); }
-    const I = new Uint32Array(n * n * 6); let t = 0; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * N + i; I[t++] = a; I[t++] = a + N; I[t++] = a + 1; I[t++] = a + 1; I[t++] = a + N; I[t++] = a + N + 1; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(No, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 4)); g.setAttribute('aS2', new THREE.BufferAttribute(S2, 4)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
+  // satu potongan dibangun baris demi baris supaya tidak menahan bingkai
+  mulai(a, b) { const N = Q + 1, M = N + 2; return { a, b, r: 0, x0: a * CS, z0: b * CS, hs: new Float32Array(M * M), P: new Float32Array(N * N * 3), No: new Float32Array(N * N * 3), S: new Float32Array(N * N * 4), S2: new Float32Array(N * N * 4) }; }
+  baris(J) { // -> true bila selesai
+    const N = Q + 1, M = N + 2, { hs, x0, z0 } = J; if (J.r < M) { const j = J.r++ - 1; for (let i = -1; i <= N; i++) hs[(j + 1) * M + i + 1] = terrainH(x0 + i * D, z0 + j * D); return false; }
+    const j = J.r++ - M; for (let i = 0; i < N; i++) { const k = j * N + i, q = (j + 1) * M + i + 1, h = hs[q], sx = (hs[q + 1] - hs[q - 1]) / (2 * D), sz = (hs[q + M] - hs[q - M]) / (2 * D), l = 1 / Math.sqrt(1 + sx * sx + sz * sz), x = x0 + i * D, z = z0 + j * D; J.P.set([x, h, z], k * 3); J.No.set([-sx * l, l, -sz * l], k * 3); J.S2.set(splat(x, z, h, Math.hypot(sx, sz), J.S, k * 4), k * 4); } if (j < N - 1) return false;
+    if (!this.iQ) { const I = new Uint16Array(Q * Q * 6); let t = 0; for (let v = 0; v < Q; v++) for (let i = 0; i < Q; i++) { const a = v * N + i; I[t++] = a; I[t++] = a + N; I[t++] = a + 1; I[t++] = a + 1; I[t++] = a + N; I[t++] = a + N + 1; } this.iQ = new THREE.BufferAttribute(I, 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(J.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(J.No, 3)); g.setAttribute('aS', new THREE.BufferAttribute(J.S, 4)); g.setAttribute('aS2', new THREE.BufferAttribute(J.S2, 4)); g.setIndex(this.iQ);
+    const m = new THREE.Mesh(g, this.mNear); m.receiveShadow = true; m.matrixAutoUpdate = false; g.computeBoundingSphere(); this.scene.add(m); this.ch.set(key(J.a, J.b), { a: J.a, b: J.b, m, P: J.P }); return true;
   }
-  make(a, b) { const g = this.grid(a * CS, b * CS, D, Q, terrainH), m = new THREE.Mesh(g, this.mNear); m.receiveShadow = true; m.matrixAutoUpdate = false; g.computeBoundingSphere(); this.scene.add(m); this.ch.set(key(a, b), { a, b, m, P: g.attributes.position.array }); }
   // muat potongan di sekitar; budget potongan per frame
   update(x, z, budget = 1) {
-    const ca = Math.floor(x / CS), cb = Math.floor(z / CS), R = this.R, want = []; for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const k = key(ca + i, cb + j); if (!this.ch.has(k)) want.push([Math.hypot(i, j), ca + i, cb + j]); }
-    this.jauh(x, z, budget > 1 ? 9999 : 5); this.sea.position.x = Math.round(x / 300) * 300; want.sort((p, q) => p[0] - q[0]); for (let i = 0; i < Math.min(budget, want.length); i++) this.make(want[i][1], want[i][2]);
-    for (const [k, c] of this.ch) if (Math.abs(c.a - ca) > R + 1 || Math.abs(c.b - cb) > R + 1) { this.scene.remove(c.m); c.m.geometry.dispose(); this.ch.delete(k); }
-    const hole = want.length > budget ? want[budget][0] : R + 1; const cx = (ca + 0.5) * CS, cz = (cb + 0.5) * CS; U.uPl.value.set(cx, 0, cz); this.uR.value = Math.max(0, (hole > R ? R + 0.5 : Math.max(0.5, Math.floor(hole / 1.42) - 0.5)) * CS); return want.length - budget;
+    const ca = Math.floor(x / CS), cb = Math.floor(z / CS), R = this.R; let J = this.kj; if (J && (Math.abs(J.a - ca) > R || Math.abs(J.b - cb) > R)) J = this.kj = null;
+    if (J || this.pa !== ca || this.pb !== cb || budget > 1 || this.kurang) {
+      const want = []; for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const k = key(ca + i, cb + j); if (!this.ch.has(k)) want.push([Math.hypot(i, j), ca + i, cb + j]); } want.sort((p, q) => p[0] - q[0]); this.pa = ca; this.pb = cb;
+      if (budget > 1) { this.kj = null; for (let i = 0; i < Math.min(budget, want.length); i++) { const o = this.mulai(want[i][1], want[i][2]); while (!this.baris(o)); } }
+      else if (want.length) { const dekat = want[0][0] < 1.5; J ||= this.kj = this.mulai(want[0][1], want[0][2]); for (let q = 0; q < (dekat ? 44 : 6); q++) if (this.baris(J)) { this.kj = null; break; } }
+      const sisa = want.filter((w) => !this.ch.has(key(w[1], w[2]))); this.kurang = sisa.length;
+      for (const [k, c] of this.ch) if (Math.abs(c.a - ca) > R + 1 || Math.abs(c.b - cb) > R + 1) { this.scene.remove(c.m); c.m.geometry.setIndex(null); c.m.geometry.dispose(); this.ch.delete(k); }
+      const hole = sisa.length ? sisa[0][0] : R + 1; U.uPl.value.set((ca + 0.5) * CS, 0, (cb + 0.5) * CS); this.uR.value = Math.max(0, (hole > R ? R + 0.5 : Math.max(0.5, Math.floor(hole / 1.42) - 0.5)) * CS);
+    }
+    this.jauh(x, z, budget > 1 ? 9999 : 3); this.sea.position.x = Math.round(x / 300) * 300; return this.kurang;
   }
   h(x, z) { // tinggi persis seperti segitiga yang terlihat
     const c = this.ch.get(key(Math.floor(x / CS), Math.floor(z / CS))); if (!c) return terrainH(x, z);

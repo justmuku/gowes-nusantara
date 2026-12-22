@@ -7,5 +7,6 @@ Yang baru di versi ini:
 - Kendaraan baru: taksi, SUV, travel, ambulans, mobil boks, truk tangki, truk pasir, bus kota, motor trail, motor roda tiga, bentor, dan delman berkuda.
 - Roda dan tulisan kendaraan tetap rapi dari kejauhan.
 - Karung di boncengan petani sekarang tertutup, tidak bolong lagi.
+- Bersepeda lintas wilayah lebih mulus, tanpa sendat saat dunia dimuat.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
