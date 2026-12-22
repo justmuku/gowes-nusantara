@@ -3,7 +3,6 @@ package com.muku.gowesnusantara;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Build;
@@ -23,14 +22,16 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
 
-/** Pembungkus WebView Gowes Nusantara: layar penuh, potret/lanskap, tombol Back, getar. Main offline; internet hanya utk mengecek versi baru. */
+/** Pembungkus WebView Gowes Nusantara: layar penuh, potret/lanskap, tombol Back, getar. Main offline; internet hanya utk mengecek dan mengunduh versi baru. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private Pembaru baru;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        baru = new Pembaru(getApplicationContext());
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
@@ -124,14 +125,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String versi() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
         }
-        /** buka unduhan rilis di browser; hanya alamat rilis game ini yang diterima */
-        @JavascriptInterface public void buka(final String url) {
-            if (url == null || !url.startsWith("https://github.com/justmuku/gowes-nusantara/")) return;
-            runOnUiThread(() -> {
-                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
-            });
-        }
-        /** dipanggil dari menu Keluar (sudah dikonfirmasi di dalam game) */
+        /** unduh pembaruan di dalam aplikasi; hanya APK rilis game ini yang diterima */
+        @JavascriptInterface public void unduhMulai(final String url, final double besar, final String sidik, final String versi) { baru.mulai(url, (long) besar, sidik, versi); }
+        @JavascriptInterface public String unduhStatus() { return baru.status(); }
+        @JavascriptInterface public void unduhBatal() { baru.batal(); }
+        @JavascriptInterface public boolean bolehPasang() { return baru.boleh(); }
+        @JavascriptInterface public void mintaIzinPasang() { runOnUiThread(() -> baru.mintaIzin(MainActivity.this)); }
+        /** "ok" = pemasang Android dibuka, "izin" = izin memasang belum diberikan, "gagal" = berkas tidak sah */
+        @JavascriptInterface public String pasang() { return baru.pasang(MainActivity.this); }
         /** simpan foto kamera game (JPEG base64) ke Galeri: Pictures/Gowes Nusantara */
         @JavascriptInterface public String simpanFoto(final String b64, final String nama) {
             try {
@@ -158,6 +159,7 @@ public class MainActivity extends Activity {
                 return "ok";
             } catch (Exception e) { return "gagal"; }
         }
+        /** dipanggil dari menu Keluar (sudah dikonfirmasi di dalam game) */
         @JavascriptInterface public void keluar() { runOnUiThread(() -> finishAndRemoveTask()); }
         @JavascriptInterface public void vibrate(long ms) {
             try {
