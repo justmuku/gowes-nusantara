@@ -1,6 +1,6 @@
 // Satu material "uber" utk bangunan, kendaraan, orang: tekstur array + warna per instance + animasi roda/kaki di shader.
 import * as THREE from 'three';
-export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail'];
+export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null } };
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gagal memuat ' + src)); i.src = src; });
@@ -13,7 +13,7 @@ export async function loadTextures(renderer, size, prog) {
   const t = new THREE.DataArrayTexture(data, size, size, TEX.length); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; U.uArr.value = t;
   t.onUpdate = () => { t.image = { width: size, height: size, depth: TEX.length, data: null }; t.onUpdate = null; };
   const mk = async (s, srgb, rep) => { const x = new THREE.Texture(await img(s)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; x.needsUpdate = true; return x; };
-  leafTex = await mk('./tex/daun.png', true, false); U.uNoise.value = await mk('./tex/noise.png', false, true); waterN = await mk('./tex/air.png', false, true);
+  leafTex = await mk('./tex/daun.webp', true, false); U.uNoise.value = await mk('./tex/noise.png', false, true); waterN = await mk('./tex/air.png', false, true);
 }
 const VP = `
 attribute vec3 aCol; attribute vec4 aMat; attribute vec4 aSw;
@@ -22,7 +22,7 @@ attribute vec3 iTint; attribute float iPh;
 #else
 uniform vec3 iTint; uniform float iPh;
 #endif
-varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed;
+varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;
 uniform highp sampler2D uVP; uniform highp sampler2D uVN;
 ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
 // kaki dua ruas: 3/4 = paha/betis pesepeda, 5/6 = becak, 7/8 = pejalan. aSw.xy = pinggul (y,z), aSw.z = sisi
@@ -30,30 +30,34 @@ vec2 rt2(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y, s*p.
 vec3 legA(){ float L=0.42; float t,k; if(aSw.w<6.5){ float a=iPh*1.26+(aSw.z>0.0?0.0:3.14159); vec2 bb = aSw.w<4.5 ? vec2(-0.63,0.19) : vec2(-0.58,0.38); vec2 an=bb+vec2(-cos(a)*0.165+0.085,-sin(a)*0.165-0.07); float D=min(length(an),0.835); float f=atan(an.y,-an.x), al=acos(clamp(D/(2.0*L),-1.0,1.0)); t=f+al; vec2 kn=L*vec2(-cos(t),sin(t)); vec2 e=an-kn; k=atan(e.y,-e.x); }
  else { float a=iPh*0.5+(aSw.z>0.0?0.0:3.14159); t=0.44*sin(a)+0.05; k=t-(0.12+0.85*pow(max(0.0,sin(a+1.15)),1.5)); } return vec3(-t,-k,L); }
 mat2 swR(){ float a = aSw.w > 8.5 ? aSw.z*sin(iPh*0.5) : aSw.w < 1.5 ? aSw.z*sin(iPh) : aSw.z*iPh; float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }`;
+// dinding (plester, anyaman, bata, beton): percikan tanah di kaki dinding, lumut lembap, alur air hujan; tiap bangunan berbeda
+const KOTOR = `if(vM.x>0.5&&vM.x<7.5&&vM.w<1.05&&abs(vM.x-2.0)>0.6&&abs(vM.x-3.5)>1.0){ vec2 q=vLk+vec2(vSeed*37.0,0.0); vec3 n1=texture2D(uNoise,q*vec2(0.09,0.07)).rgb, n2=texture2D(uNoise,q*vec2(0.42,0.018)+0.3).rgb; float t=max(vLk.y-0.2,0.0);
+  float bw=smoothstep(0.55+n1.r*0.9,0.0,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.52,0.43,0.34)+vec3(0.035,0.022,0.012),bw*0.62*(0.35+vSeed*0.65)); float lm=smoothstep(0.5,0.72,n1.g+0.16*vSeed)*smoothstep(1.6,0.1,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.50,0.56,0.42),lm*0.55);
+  float al=smoothstep(0.52,0.78,n2.r)*(0.35+0.65*n1.b); diffuseColor.rgb*=1.0-0.26*al*(0.3+0.7*vSeed); diffuseColor.rgb*=0.93+0.12*n1.b; }`;
 export function uber(opts = {}) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, envMapIntensity: 1, ...opts });
   const own = { iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }; m.userData.u = own;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uArr: U.uArr, uNight: U.uNight, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
+    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uNight, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5){ objectNormal.yz = swR()*objectNormal.yz; }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; }
-        vC = aCol*mix(vec3(1.0), iTint, aMat.y); vM = aMat; vU = uv;
+        vC = aCol*mix(vec3(1.0), iTint, aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING
         vSeed = fract(instanceMatrix[3].x*0.137+instanceMatrix[3].z*0.071);
         #else
         vSeed = 0.3;
         #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform sampler2DArray uArr; uniform float uNight; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed;`)
-      .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC;')
+      uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight; varying vec3 vC; varying vec4 vM; varying vec2 vU; varying float vSeed; varying vec2 vLk;`)
+      .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC;\n' + KOTOR)
       .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float roughnessFactor = mix(vM.z, 0.12, glass);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vM.w>1.1 ? glass*0.35 : vM.w;')
       .replace('#include <emissivemap_fragment>', `
         if(vM.w>1.5 && vM.w<2.5) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;
-        else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(0.56,h)*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
+        else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.72:0.56,h)*(ly==16.0?0.5:1.0)*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*0.34; }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
   };
   m.customProgramCacheKey = () => 'uber'; return m;

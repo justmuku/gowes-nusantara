@@ -7,7 +7,7 @@ export const CS = 160, Q = 20, D = CS / Q; // potongan 160 m, petak 8 m
 const key = (a, b) => (a + 100) * 1000 + b + 100;
 function splat(x, z, h, slope, o, i) { // bobot: rumput, tanah, hutan, sawah | pasir, batu, paving, basah
   const r = region(x, z), n = fbm(x / 34, z / 34, 3), rd = nearestRoad(x, z), nr = rd.edge < 1e8 ? 1 - smooth(1, 7, rd.edge) : 0; const sw = isSawah(x, z, r) ? 1 : 0;
-  let pas = smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.5);
+  let pas = smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3);
   if (r.teh > 0.3 && !sawah && rd.edge > 3) { o.set([tn * 0.4, 0, -smooth(0.3, 0.6, r.teh), 0], i); return [bt * 0.5, 0]; } o.set([tn, ht, sawah, pas], i); return [bt, pav];
 }
 export class Terrain {
@@ -22,7 +22,7 @@ export class Terrain {
         .replace('#include <map_fragment>', `${far ? 'if(max(abs(vW.x-uPl.x),abs(vW.z-uPl.z))<uR) discard;' : ''}
         vec2 p=vW.xz; float d=smoothstep(12.0,90.0,length(vW-cameraPosition)); vec3 nz=texture2D(uNoise,p*0.0055).rgb; vec3 n2=texture2D(uNoise,p*0.043).rgb;
         vec3 c=T(${L.rumput}.0,p,d)*mix(vec3(0.80,0.95,0.62),vec3(1.22,1.12,0.8),nz.r)*(0.82+0.36*n2.g); wetK=0.0;
-        c=mix(c,T(${L.hutan}.0,p,d),clamp(vS.y,0.0,1.0)); c=mix(c,T(${L.tanah}.0,p,d),smoothstep(0.25,0.75,vS.x+(n2.r-0.5)*0.9));
+        c=mix(c,T(${L.hutan}.0,p,d),clamp(vS.y,0.0,1.0)); { float gt=smoothstep(0.30,0.72,vS.x*0.86+(n2.r-0.5)*0.9+(nz.g-0.5)*0.5); c=mix(c,T(${L.tanah}.0,p,d)*mix(vec3(0.86,0.90,0.92),vec3(1.04),n2.b),gt); }
         if(vS.z>0.02){ vec2 w=p+(nz.rg-0.5)*36.0; vec2 g=vec2(w.x*0.92+w.y*0.38,w.y*0.92-w.x*0.38)/vec2(38.0,24.0); vec2 id=floor(g), f=fract(g); float h=fract((fract(id.x*0.1031)+1.7)*(fract(id.y*0.2973)+2.3)*17.31); vec2 e=min(f,1.0-f)*vec2(38.0,24.0); float bund=1.0-smoothstep(0.35,0.9,min(e.x,e.y));
           float row=0.5+0.5*sin(w.x*18.0)*sin(w.y*18.0); row=mix(row,0.5,d); vec3 pd = h<0.42? vec3(0.17,0.33,0.045) : h<0.66? vec3(0.30,0.42,0.07) : h<0.84? vec3(0.52,0.42,0.12) : vec3(0.13,0.12,0.075); pd*=(0.62+0.6*row)*(0.8+0.4*n2.b); if(h>=0.84) wetK=(1.0-bund)*vS.z; pd=mix(pd,T(${L.tanah}.0,p,d)*vec3(0.62,0.85,0.45),bund); c=mix(c,pd,smoothstep(0.3,0.6,vS.z)); }
         if(vS.z<-0.02){ vec2 w=p+(nz.rg-0.5)*20.0; float q=abs(fract((w.y*0.94+w.x*0.34)/1.8)-0.5)*2.0; vec3 t=mix(vec3(0.045,0.095,0.02),vec3(0.13,0.24,0.045),smoothstep(0.15,0.8,q))*(0.75+0.5*n2.g); c=mix(c,mix(t,vec3(0.085,0.165,0.032)*(0.8+0.4*n2.g),d*0.7),smoothstep(0.2,0.6,-vS.z)); }

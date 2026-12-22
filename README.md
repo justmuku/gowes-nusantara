@@ -1,31 +1,29 @@
 # Gowes Nusantara
 
-Game bersepeda 3D dunia terbuka bertema jalanan kota dan desa Indonesia. Three.js, tanpa server, bisa dimainkan offline. Potret dan lanskap.
+Game bersepeda 3D dunia terbuka di jalanan kota dan desa Indonesia. Mulai dari sepeda butut berkarat, kumpulkan uang dari gowesan, lalu jadi Raja Puncak. Bisa dimainkan potret maupun lanskap.
 
-## Isi
-- Peta 5 x 4,5 km dengan 45 km jalan: kota, kampung, sawah berundak, kebun teh, hutan pinus, puncak, pantai.
-- 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, aero. Fisika, gir, ban, rem, dan suspensinya berbeda.
-- Rantai mata demi mata lewat kaset dan dua pulley RD, ikut pindah gigi.
-- Lalu lintas: motor sayur, galon, kerupuk, ojol, angkot, bajaj, becak, truk, bus telolet, dan lainnya.
-- Kamera orang pertama, belakang, jauh, samping. Grafik watt, detak jantung, kadens, kecepatan, ketinggian.
-- Jatuh dengan ragdoll fisika saat menabrak, selip, atau kena lubang. Pejalan, pesepeda, dan pemotor yang tertabrak ikut jatuh, lalu bangun lagi.
+## Dunia
+- Kota, kampung, sawah berundak, kebun teh, hutan pinus, jalan berkelok ke puncak, dan pantai dalam satu peta tanpa jeda.
+- Ruko, warung, rumah kampung, masjid, gapura, tiang listrik, jemuran, dan gerobak yang akrab di mata.
+- Pagi, siang, sore, dan malam berjalan sendiri. Lampu jalan dan jendela menyala saat gelap.
 
-## Cara dapat uang
-Order antar (7 jenis), 7 balapan, barang bekas di pinggir jalan, bonus 12 tempat wisata, tantangan harian. Angkanya ada di `src/game/jobs.js`, harga sepeda dan part di `src/bike/catalog.js`.
+## Sepeda
+- 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, dan aero. Tiap sepeda punya rasa, gir, ban, dan rem sendiri.
+- Ganti warna rangka, pelek, sadel, dan ban. Pasang ban, rem, roda, gir, pedal, keranjang, lampu, sampai pannier.
+- Rantai, pemindah gigi, engkol, dan jari di setang bergerak seperti aslinya.
 
-## Jalankan
-```
-npm install
-npm run dev
-```
+## Jalanan
+- Motor pembawa sayur, galon, dan kerupuk, ojol, angkot, bajaj, becak, truk, bus, anak sekolah bersepeda, dan pejalan kaki.
+- Tabrakan memakai fisika tubuh: pemain dan warga bisa sama-sama jatuh, dagangan berhamburan, lalu bangun lagi.
 
-## APK
-Setiap push ke `main`, GitHub Actions membuat APK dan menaruhnya di halaman Releases (`.github/workflows/android.yml`). Tidak perlu secret apa pun. Kunci tanda tangan ada di `android/app/gowes.keystore`; jangan diganti supaya APK baru bisa dipasang menimpa yang lama.
+## Yang bisa dilakukan
+- Antar makanan, koran, sayur, paket, es dawet, galon, dan dokumen kilat.
+- 7 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
+- Pungut barang bekas, kunjungi tempat wisata, dan selesaikan tantangan harian.
 
-## Versi baru
-Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan pop-up kalau ada versi lebih baru. Daftar "yang baru" diambil dari baris berpoin di `RELEASE_NOTES.md`, jadi tulis perubahan di sana sebelum push. Repo harus publik.
+## Data gowes
+- Kecepatan, watt, detak jantung, kadens, tanjakan, dan kalori, lengkap dengan grafiknya.
+- Kamera orang pertama, belakang, jauh, dan samping.
 
-## Tekstur dan karakter
-- Tekstur jalan, bangunan, dan kendaraan dibuat oleh `tools/gen_textures.py`.
-- Karakter manusia dibuat oleh `tools/karakter/pemain.py` (pemain) dan `tools/karakter/warga.py` (warga, pengendara). Tubuh dasar, kulit, rambut, sebagian pakaian dan sepatunya memakai aset inti [MakeHuman](http://www.makehumancommunity.org) (CC0, domain publik); jersey, helm, topi, kerudung, caping, kacamata, jam, dan pose jarinya dibuat sendiri.
-- Motor, mobil, angkot, pickup, truk, bus, bajaj, becak, dan gerobak dimodelkan sendiri di `tools/kendaraan` (Python), lalu disimpan ke `public/model` dengan bayangan sela dan tiga tingkat detail. Tidak ada merek sungguhan.
+## Kredit
+Tubuh dasar karakter, rambut, dan sebagian pakaian memakai aset inti [MakeHuman](http://www.makehumancommunity.org) (CC0). Semua kendaraan, bangunan, sepeda, dan nama toko adalah rekaan.
