@@ -23,7 +23,7 @@ def sayur():
     for z in (-.99,-.70,-.41):
         for i in range(7): kantong(s,(-.54+i*.18+g.uniform(-.02,.02),1.85,z),g.uniform(.13,.20),.062,g,(k*5+i)%6); k+=1
     s.c('white',0x7fae48,.6); [s.pipa([(x,1.10,-.55),(x+g.uniform(-.05,.05),1.38,-.52),(x+g.uniform(-.12,.12),1.60,-.45)],[.012,.010,.005],6,6) for x in np.linspace(-.5,.5,9)]
-    nx,nz=13,9; X,Z=np.meshgrid(np.linspace(-.70,.70,nx),np.linspace(-1.08,-.32,nz)); s.c('terpal',0xf0b070,.8).add(np.c_[X.ravel(),(1.90+.03*np.cos(X*9)*np.cos(Z*11)-.05*np.abs(X/.7)**4).ravel(),Z.ravel()],grid(nx,nz),70,keluar=A(0,0,-.7),k=1.2); return s
+    nx,nz=13,9; X,Z=np.meshgrid(np.linspace(-.70,.70,nx),np.linspace(-1.08,-.32,nz)); s.c('terpal',0xf0b070,.8).add(np.c_[X.ravel(),(1.90+.03*np.cos(X*9)*np.cos(Z*11)-.05*np.abs(X/.7)**4).ravel(),Z.ravel()],grid(nx,nz),70,keluar=A(0,0,-.7),k=1.2); dbl(s,.003); return s
 def galon():
     s=motor.bebek()
     for q in (1,-1):
@@ -62,7 +62,7 @@ def becak():
         # rangka tenda
         s.c('white',0xb8bcc0,.25,.9).pipa([(q*.455,.98,.24),(q*.48,1.60,.22),(q*.40,1.80,.24)],.011,8,14).pipa([(q*.455,.84,.80),(q*.50,1.50,.95),(q*.40,1.70,.98)],.011,8,14)
     C().kotak((0,.555,.62),(.88,.030,.86),.008).kotak((0,.78,.19),(.88,.48,.028),.01); C().lembar([(.60,1.04,.44,.02,0),(.50,1.12,.42,.02,0),(.42,1.14,.36,.01,0)],.02,13,8,balik=False); s.c('kain',0xb02828,.8).kotak((0,.70,.40),(.84,.13,.42),.045,seg=2).kotak((0,.95,.245),(.84,.44,.09),.04,R=rx(-.08),seg=2); s.c('wood',0xa87848,.8).kotak((0,.575,.86),(.84,.014,.34),.003,k=2.)
-    nx,nz=15,11; X,Zz=np.meshgrid(np.linspace(-.52,.52,nx),np.linspace(.12,1.08,nz)); u=np.abs(X/.52); Y=1.84-.17*u**3.2-.10*((Zz-.55)/.55)**2*np.sign(Zz-.55)*.6-.02*np.cos(Zz*18); s.c('terpal',0xffffff,.75).add(np.c_[X.ravel(),Y.ravel(),Zz.ravel()],grid(nx,nz),70,keluar=A(0,1.,.5),k=1.4); s.c('terpal',0xe0e0ff,.8).lembar([(1.80,.125,.46,-.0,0),(1.45,.13,.47,.0,0),(1.05,.15,.45,.0,0)],.004,11,8)
+    nx,nz=15,11; X,Zz=np.meshgrid(np.linspace(-.52,.52,nx),np.linspace(.12,1.08,nz)); u=np.abs(X/.52); Y=1.84-.17*u**3.2-.10*((Zz-.55)/.55)**2*np.sign(Zz-.55)*.6-.02*np.cos(Zz*18); s.c('terpal',0xffffff,.75).add(np.c_[X.ravel(),Y.ravel(),Zz.ravel()],grid(nx,nz),70,keluar=A(0,1.,.5),k=1.4); dbl(s,.003); s.c('terpal',0xe0e0ff,.8).lembar([(1.80,.125,.46,-.0,0),(1.45,.13,.47,.0,0),(1.05,.15,.45,.0,0)],.004,11,8)
     # rangka belakang + sadel + setang dorong
     RG().pipa([(0,.52,.20),(0,.46,-.10),(0,.42,-.26)],.022,10,12).pipa([(0,.42,-.26),(0,.94,-.50)],.020,10,2).pipa([(0,.80,.16),(0,.66,-.12),(0,.62,-.36)],.018,8,12).cermin(lambda q:s.pipa([(q*.03,.42,-.26),(q*.055,r,-.86)],.013,8,2).pipa([(q*.02,.80,-.44),(q*.055,r,-.86)],.011,8,2)); s.c('white',0x2a2018,.5).selongsong([(.965,-.66,.10,.025,.035,2.8),(.970,-.58,.105,.03,.04,2.8),(.960,-.46,.05,.022,.03,2.6),(.950,-.36,.025,.016,.02,2.4)],20,22); s.c('white',0xb8bcc0,.25,.9).pipa([(-.42,1.06,-.06),(-.40,1.06,.10),(-.20,1.05,.165),(.20,1.05,.165),(.40,1.06,.10),(.42,1.06,-.06)],.013,8,26); s.cermin(lambda q:s.c('ban',0x2a2a2c,.95).cyl((q*.418,1.06,.02),(q*.422,1.06,-.10),.0165,.0165,10,.003)); s.c('white',KRM,.2,.9).putar(.42,-.26); s.sw=(.42,-.26,1.26,2); s.lathe((-.045,.42,-.26),(-.039,.42,-.26),[(0,.06),(0,.088),(1,.088),(1,.06)],28,tutup=False); [s.pipa([(-.042,.42,-.26),(-.042,.42+np.cos(a)*.075,-.26+np.sin(a)*.075)],.006,5,2) for a in np.arange(5)*1.2566]; s.cermin(lambda q:s.pipa([(q*.05,.42,-.26),(q*.065,.42-q*.165,-.26)],.009,6,2)); s.diam(); return s
 def dbl(s,e=.0015): # lembar tipis: tambah sisi belakang

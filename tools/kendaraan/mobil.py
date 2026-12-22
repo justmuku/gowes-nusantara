@@ -21,7 +21,7 @@ def poli_susut(P,r): # geser tiap sisi ke dalam sejauh r
 CAT=lambda ro=.20:('white',0xffffff,ro,.06,1); KACA=('white',0x0e151a,.05,.42,0); KARET=('white',0x101113,.6,0.,0); HIT=('white',PLS,.55,0.,0)
 class Bodi:
     # K: (z, ybawah, wsill, wmaks, ybelt, wbelt, yatas) ; miring = kemiringan dinding kaca (m per m)
-    def __init__(b,s,K,miring=.26,sudut=.085,mahkota=.035,nz=170,cat=None,buka_bawah=False):
+    def __init__(b,s,K,miring=.26,sudut=.085,mahkota=.035,nz=170,cat=None,buka_bawah=False,cincin=0):
         b.s=s; b.miring=miring; K=np.array(K,float); 
         from scipy.interpolate import PchipInterpolator as PC
         o=np.argsort(K[:,0]); K=K[o]; b.K=K; d=np.r_[0,np.cumsum(np.hypot(np.diff(K[:,0]),np.diff(K[:,6])*.8+np.diff(K[:,3])*.5)+.012)]; Q=PC(d,K)(np.linspace(0,d[-1],nz)); b.f=PC(K[:,0]+np.arange(len(K))*1e-6,K)
@@ -38,7 +38,11 @@ class Bodi:
             x0=H[-1][0]
             for t in np.linspace(.2,1,6): H.append((x0*(1-t),ye+(yt-ye)*(1-(1-t)**2)))
             H=np.array(H); M=H[1:-1][::-1]*[-1,1]; P.append(np.c_[np.r_[H[:,0],M[:,0]],np.r_[H[:,1],M[:,1]],np.full(len(H)*2-2,z)])
-        nt=len(P[0]); b.nt=nt; P=np.concatenate(P); I=grid(nt,nz,True); s.c(*(cat or CAT())); k=len(P); P=np.vstack([P,P[:nt].mean(0),P[-nt:].mean(0)]); I=np.concatenate([I,[[k,i,(i+1)%nt] for i in range(nt)],[[k+1,(nz-1)*nt+(i+1)%nt,(nz-1)*nt+i] for i in range(nt)]]); t=P[I]; n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); c=t.mean(1); ctr=np.c_[np.zeros(len(c)),np.interp(c[:,2],Q[:,0],(Q[:,1]+Q[:,6])/2),c[:,2]]; g=((c-ctr)*n)[:len(grid(nt,nz,True))].sum()
+        nt=len(P[0])
+        if cincin: # tutup depan-belakang dibuat bercincin rapat supaya bayangan & potongannya rata
+            ujung=lambda R:[R.mean(0)+(R-R.mean(0))*k for k in np.linspace(.04,1,cincin,endpoint=False)]
+            P=ujung(P[0])+P+ujung(P[-1])[::-1]; nz=len(P)
+        b.nt=nt; P=np.concatenate(P); I=grid(nt,nz,True); s.c(*(cat or CAT())); k=len(P); P=np.vstack([P,P[:nt].mean(0),P[-nt:].mean(0)]); I=np.concatenate([I,[[k,i,(i+1)%nt] for i in range(nt)],[[k+1,(nz-1)*nt+(i+1)%nt,(nz-1)*nt+i] for i in range(nt)]]); t=P[I]; n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); c=t.mean(1); ctr=np.c_[np.zeros(len(c)),np.interp(c[:,2],Q[:,0],(Q[:,1]+Q[:,6])/2),c[:,2]]; g=((c-ctr)*n)[:len(grid(nt,nz,True))].sum()
         if g<0: I=I[:,::-1]
         t=P[I[-2*nt:]]; n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); f=n[:,2]*np.r_[-np.ones(nt),np.ones(nt)]<0; J=I[-2*nt:]; J[f]=J[f][:,::-1]; I[-2*nt:]=J
         s.add(P,I,34,keluar=False); b.i=len(s.L)-1
