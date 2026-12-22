@@ -4,7 +4,7 @@ import './warna.js';
 import { Padat } from './padat.js';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
 const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
   for(int i=0;i<10;i++){ if(i>=uKn) break; vec3 kl=uKl[i]-vCw; float d2=dot(kl,kl); kl*=inversesqrt(d2); float nl=dot(kn,kl); if(nl<=0.0) continue; vec3 kh=normalize(kl+kv); float nh=dot(kn,kh), q=nh*nh*(k2-1.0)+1.0, D=k2/(3.1416*q*q), F=0.03+0.97*pow(1.0-max(dot(kh,kv),0.0),5.0), G=0.5/(nl*sqrt(nv*nv*(1.0-k2)+k2)+nv*sqrt(nl*nl*(1.0-k2)+k2)); ks+=uKc[i]*min(D*F*G*nl/d2,3.0); }
@@ -121,10 +121,11 @@ export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacki
 export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
-    terang(s); s.uniforms.uTime = U.uTime; s.uniforms.uFs = U.uFs; s.uniforms.uAngin = U.uAngin; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin,uFs;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
+    terang(s); s.uniforms.uTime = U.uTime; s.uniforms.uFs = U.uFs; s.uniforms.uAngin = U.uAngin; s.uniforms.uGr = U.uGr; s.uniforms.uSunV = SUNV; s.uniforms.uSunC = SUNC;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec3 aCol; varying vec3 vC; uniform float uTime,uAngin,uFs; uniform vec3 uGr;\n#ifdef USE_INSTANCING\n attribute vec3 iTint;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
+       if(aCol.b>0.5) transformed*=1.0-smoothstep(uGr.z*0.72,uGr.z*1.02*aCol.b,distance(instanceMatrix[3].xz,uGr.xy)); // rumput mengecil halus di tepi jangkauan
        float ph = instanceMatrix[3].x*0.3+instanceMatrix[3].z*0.4; float k = aCol.g*0.035*position.y*(0.10+uAngin*1.7); k=min(k,0.03+0.5*uAngin); float gst=k*uAngin*(1.1+0.9*sin(uFs*0.45+ph*0.25)), hl=aCol.g*(0.004+0.022*uAngin); // dahan berayun pelan, daun bergetar halus; keduanya mengikuti kuat angin
        transformed.x += sin(uFs*1.1+ph+position.y*0.35)*k+gst+sin(uFs*3.7+position.y*5.0+position.z*7.0+ph)*hl; transformed.z += cos(uFs*0.9+ph*1.3+position.x*0.4)*k*0.6+cos(uFs*4.3+position.x*6.0+ph)*hl; vC = iTint*aCol.r;
       #else
