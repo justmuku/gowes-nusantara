@@ -9,8 +9,6 @@ const MAS = [3.2, 3.2, 1.2, 1.4, 1.5, 1.5, 0.7, 0.7, 0.45, 0.45, 2.2, 2.2, 1.1, 
 const BONE = [[0, 1], [1, 2], [2, 3], [1, 4], [1, 5], [4, 5], [2, 4], [2, 5], [0, 10], [0, 11], [10, 11], [0, 4], [0, 5], [10, 4], [11, 5], [10, 5], [11, 4], [1, 10], [1, 11], [4, 6], [5, 7], [6, 8], [7, 9], [10, 12], [11, 13], [12, 14], [13, 15], [1, 3]];
 // jarak minimum (mencegah lipatan mustahil)
 const MIN = [[4, 8, 0.2], [5, 9, 0.2], [10, 14, 0.3], [11, 15, 0.3], [3, 4, 0.2], [3, 5, 0.2], [12, 13, 0.13], [14, 15, 0.11], [1, 12, 0.3], [1, 13, 0.3], [6, 0, 0.2], [7, 0, 0.2], [8, 0, 0.16], [9, 0, 0.16], [3, 0, 0.5]];
-const STAND = [[0, 0.93, 0], [0, 1.2, 0.01], [0, 1.43, 0], [0, 1.6, 0.05], [-0.17, 1.37, 0], [0.17, 1.37, 0], [-0.24, 1.1, 0.02], [0.24, 1.1, 0.02], [-0.22, 0.87, 0.13], [0.22, 0.87, 0.13], [-0.09, 0.92, 0], [0.09, 0.92, 0], [-0.11, 0.5, 0.05], [0.11, 0.5, 0.03], [-0.12, 0.08, -0.02], [0.12, 0.08, -0.04]];
-const KNEEL = [[0, 0.5, -0.1], [0, 0.74, 0.04], [0, 0.93, 0.16], [0, 1.06, 0.28], [-0.17, 0.88, 0.12], [0.17, 0.88, 0.12], [-0.26, 0.64, 0.25], [0.24, 0.66, 0.28], [-0.22, 0.42, 0.4], [0.16, 0.56, 0.44], [-0.09, 0.49, -0.1], [0.09, 0.49, -0.1], [-0.13, 0.08, 0.1], [0.13, 0.5, 0.32], [-0.13, 0.08, -0.33], [0.13, 0.08, 0.26]];
 export class Ragdoll {
   constructor(terr, world) { this.terr = terr; this.w = world; this.on = false; this.go = {}; this.p = RAD.map(() => ({ x: V(), o: V(), g: 0 })); this.b = Array.from({ length: 7 }, () => ({ x: V(), o: V(), g: 0 })); this.hits = []; }
   // sambungan tubuh diambil dari pose terakhir, jadi transisinya mulus
@@ -36,23 +34,22 @@ export class Ragdoll {
   step(dt, vehicles) {
     if (!this.on) return; this.t += dt; this.acc = Math.min(this.acc + dt, 0.05); const h = this.h, P = this.p, B = this.B, sk = this.sk;
     while (this.acc >= h) { this.acc -= h; const gy = -9.81 * h * h; let mv = 0;
-      const drag = this.up > 0 ? 0.93 : 0.999; for (const q of P) { const dx = q.x.x - q.o.x, dy = q.x.y - q.o.y, dz = q.x.z - q.o.z; mv += dx * dx + dy * dy + dz * dz; q.o.copy(q.x); q.x.x += dx * drag; q.x.y += dy * drag + gy * (this.up > 0 ? 0.35 : 1); q.x.z += dz * drag; } for (const q of B) { const dx = q.x.x - q.o.x, dy = q.x.y - q.o.y, dz = q.x.z - q.o.z; q.o.copy(q.x); q.x.x += dx * 0.999; q.x.y += dy * 0.999 + gy; q.x.z += dz * 0.999; }
-      if (this.up > 0) { // otot aktif: rebah -> berlutut -> berdiri
-        const u = this.up += h, a = smooth(0, 0.9, u), k = 0.018 + 0.05 * a, st = smooth(0.95, 1.8, u), c = Math.cos(this.face), s = Math.sin(this.face); const gg = ground(this.terr, this.pel.x, this.pel.z, this.go).y; P.forEach((q, i) => { const A = KNEEL[i], C = STAND[i], x = lerp(A[0], C[0], st) * sk, y = lerp(A[1], C[1], st) * sk, z = lerp(A[2], C[2], st) * sk; q.x.x += (this.pel.x + x * c + z * s - q.x.x) * k; q.x.y += (gg + y - q.x.y) * k * 1.25; q.x.z += (this.pel.z - x * s + z * c - q.x.z) * k; }); }
+      for (const q of P) { const dx = q.x.x - q.o.x, dy = q.x.y - q.o.y, dz = q.x.z - q.o.z; mv += dx * dx + dy * dy + dz * dz; q.o.copy(q.x); q.x.x += dx * 0.999; q.x.y += dy * 0.999 + gy; q.x.z += dz * 0.999; } for (const q of B) { const dx = q.x.x - q.o.x, dy = q.x.y - q.o.y, dz = q.x.z - q.o.z; q.o.copy(q.x); q.x.x += dx * 0.999; q.x.y += dy * 0.999 + gy; q.x.z += dz * 0.999; }
       for (let it = 0; it < 9; it++) { BONE.forEach(([a, b], i) => this.con(P[a], P[b], this.len[i], 1 / MAS[a], 1 / MAS[b])); for (const [a, b, m0] of MIN) { const m = m0 * sk; if (P[a].x.distanceToSquared(P[b].x) < m * m) this.con(P[a], P[b], m, 1 / MAS[a], 1 / MAS[b], 0.6); }
         // lutut & siku menekuk ke arah alami
         if (it % 3 === 0) { const R = _r.subVectors(P[5].x, P[4].x).normalize(), U = _u.subVectors(P[1].x, P[0].x).normalize(), F = _f.crossVectors(R, U); for (const i of [0, 1]) { const hp = P[10 + i], kn = P[12 + i], an = P[14 + i], m = _m.addVectors(hp.x, an.x).multiplyScalar(0.5), b = _b.subVectors(kn.x, m).dot(F); if (b < 0.01) { kn.x.addScaledVector(F, (0.01 - b) * 0.3); an.x.addScaledVector(F, -(0.01 - b) * 0.12); } const sh = P[4 + i], el = P[6 + i], wr = P[8 + i]; m.addVectors(sh.x, wr.x).multiplyScalar(0.5); const e = _b.subVectors(el.x, m).dot(F); if (e > 0.0) el.x.addScaledVector(F, -e * 0.25); } }
         for (const [a, b, L] of this.bc) this.con(B[a], B[b], L, 1, 1);
         if (it === 4 || it === 8) { P.forEach((q, i) => this.point(q, RAD[i], h, i > 13 ? 0.5 : 0.34, 0.16, MAS[i] * 0.4)); B.forEach((q, i) => this.point(q, this.br[i] * (i < 2 ? this.wheelR() : 1), h, i < 2 ? 0.06 : 0.3, 0.28, 0.8)); } }
       // tubuh vs sepeda & kendaraan
-      for (const q of P) { if (this.up > 0) break; for (let i = 0; i < 2 && B.length; i++) { const d = _d.subVectors(q.x, B[i].x), l = d.length(); if (l < 0.24 && l > 0) { q.x.addScaledVector(d, (0.24 - l) / l * 0.25); B[i].x.addScaledVector(d, -(0.24 - l) / l * 0.12); } } }
+      for (const q of P) { for (let i = 0; i < 2 && B.length; i++) { const d = _d.subVectors(q.x, B[i].x), l = d.length(); if (l < 0.24 && l > 0) { q.x.addScaledVector(d, (0.24 - l) / l * 0.25); B[i].x.addScaledVector(d, -(0.24 - l) / l * 0.12); } } }
       if (vehicles && this.t > 0.05) for (const v of vehicles) { const hx = Math.sin(v.yaw), hz = Math.cos(v.yaw); for (const q of [...P, ...B]) { const dx = q.x.x - v.x, dz = q.x.z - v.z, a = dx * hx + dz * hz, l = dx * hz - dz * hx, L2 = v.HL + 0.08, W2 = v.HW + 0.08; if (Math.abs(a) < L2 && Math.abs(l) < W2 && q.x.y < v.y + v.H) { const pa = L2 - Math.abs(a), pl = W2 - Math.abs(l); if (pa < pl) { const s = Math.sign(a); q.x.x += hx * s * Math.min(pa, 0.05); q.x.z += hz * s * Math.min(pa, 0.05); } else { const s = Math.sign(l); q.x.x += hz * s * Math.min(pl, 0.05); q.x.z -= hx * s * Math.min(pl, 0.05); } } } }
       this.quiet = mv / P.length / (h * h) < 0.05 ? this.quiet + h : 0; }
-    if (!this.up && ((this.t > 2.3 && this.quiet > 0.3) || this.t > 4.2)) { this.up = 1e-4; this.pel.copy(P[0].x); const d = _d.subVectors(P[2].x, P[0].x); if (Math.hypot(d.x, d.z) > 0.2) this.face = Math.atan2(d.x, d.z); }
+    if (!this.up && ((this.t > 1.5 && this.quiet > 0.25) || this.t > 3.8)) { this.up = 1; // sudah diam: gerak bangkit diteruskan Bangun
+      this.pel.copy(P[0].x); const d = _d.subVectors(P[2].x, P[0].x); if (Math.hypot(d.x, d.z) > 0.2) this.face = Math.atan2(d.x, d.z); }
     this.pose();
   }
   wheelR() { const a = _r.subVectors(this.b[4].x, this.b[3].x).normalize(); return Math.max(0.12, Math.sqrt(Math.max(0, 1 - a.y * a.y))); } // roda rebah = tipis
-  get selesai() { return this.up > 1.95; }
+  get selesai() { return this.up > 0; }
   frame(m, o, R, U) { const F = V().crossVectors(R, U).normalize(), U2 = V().crossVectors(F, R).normalize(); m.position.copy(o); m.quaternion.setFromRotationMatrix(_M.makeBasis(R, U2, F)); }
   pose() {
     const P = this.p, R = this.R; const Rt = V().subVectors(P[5].x, P[4].x).add(V().subVectors(P[11].x, P[10].x)).normalize(), U = V().subVectors(P[2].x, P[0].x).normalize(); this.frame(R.torso, P[0].x, Rt, U); const F = V().crossVectors(Rt, U).normalize(); const Uh = V().subVectors(P[3].x, P[2].x).normalize().lerp(U, 0.25).normalize(); this.frame(R.head, V().copy(P[2].x).addScaledVector(Uh, 0.125).addScaledVector(F, 0.02), Rt, Uh); R.headQ = 1; R.lentur = 0.22; R.puntir = 0; R.nap = 0; R.rah = 0.16; R.mt = 0; R.batang(); const aim = (m, a, b, f) => R.aim(m, a, b, f), bk = V().copy(F).negate();
