@@ -139,10 +139,10 @@ export class Audio {
 
   // ---- suasana sekitar ----
   suasana(dt, p, near, o) {
-    const a = o.area, mlm = clamp(o.malam), siang = 1 - mlm, hj = o.hujan || 0, jam = o.jam ?? 12, alam = clamp(1 - a.kota * 1.2), rim = clamp(a.hutan + a.teh * 0.5 + a.kampung * 0.6 + 0.2 * alam), K = this.alam, tc = 0.8, sepi = 1 - hj * 0.85;
+    const a = o.area, mlm = clamp(o.malam), siang = 1 - mlm, hj = o.hujan || 0, jam = o.jam ?? 12, alam = clamp(1 - a.kota * 1.2), rim = clamp(a.hutan + (a.sawit || 0) * 0.8 + a.teh * 0.5 + a.kampung * 0.6 + 0.2 * alam), K = this.alam, tc = 0.8, sepi = 1 - hj * 0.85;
     this.atur('kota', a.kota * (0.13 - 0.07 * mlm), 1, 2600, K, tc); this.atur('daun', rim * (0.05 + 0.2 * (o.angin || 0.2)), 0.9 + (o.angin || 0) * 0.25, 9000, K, tc);
     this.atur('jangkrik', mlm * alam * 0.14 * sepi, 1, 12000, K, tc); this.atur('kodok', (mlm * 0.75 + (o.basah || 0) * 0.5) * (o.sawah ? 0.2 : 0.03 * alam) * (1 - hj * 0.4), 1, 9000, K, tc);
-    this.atur('tonggeret', siang * smooth(9, 11, jam) * (1 - smooth(17, 18, jam)) * clamp(a.hutan + a.gunung * 0.3 + a.kampung * 0.25) * 0.055 * sepi, 1, 12000, K, tc);
+    this.atur('tonggeret', siang * smooth(9, 11, jam) * (1 - smooth(17, 18, jam)) * clamp(a.hutan + (a.sawit || 0) * 0.5 + a.gunung * 0.3 + a.kampung * 0.25) * 0.055 * sepi, 1, 12000, K, tc);
     const lt = SEA_Z - 40 - p.z; this.atur('ombak', lt < 420 ? 0.6 * (1 - smooth(10, 420, lt)) ** 1.6 : 0, 1, 1200 + 9000 * (1 - smooth(20, 260, lt)), K, tc); { const bs = o.basah || 0, dlm = o.dalam ? 0.35 : 1; this.atur('talang', bs * smooth(0.12, 0.6, Math.max(hj, bs * 0.55)) * clamp(a.kota * 0.8 + a.kampung) * 0.13 * dlm, 1, 5200, K, 1.2); if (o.aktif && bs > 0.25 && hj < 0.12 && !o.dalam && (this.tsT = (this.tsT || 0) - dt) <= 0) { this.tsT = (0.12 + Math.random() * 1.3) / (0.35 + bs) / (0.4 + rim + a.kota * 0.5); this.titik('tetes' + (1 + Math.floor(Math.random() * 3)), { d: 2 + Math.random() * 9, pan: Math.random() * 1.8 - 0.9 }, { v: 0.10 + Math.random() * 0.12, r: 0.75 + Math.random() * 0.8, R: 6, ke: K }); } }
     this.atur('hujan', hj * 0.5, 0.96, 3000 + hj * 10000, K, 0.5);
     this.amb -= dt; if (!o.aktif || this.amb > 0) return; const R = Math.random, pan = R() * 1.8 - 0.9, J = 8 + R() * 40, T = (n, v, r = 1) => this.titik(n, { d: J, pan }, { v, r, R: 16, ke: K });

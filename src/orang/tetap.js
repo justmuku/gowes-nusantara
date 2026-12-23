@@ -11,6 +11,8 @@ export class Tetap {
     // dua atau tiga orang mengobrol berhadapan
     const obrol = (x, z, n = 2) => { const a0 = r() * 6.28; for (let i = 0; i < n; i++) { const a = a0 + i / n * 6.2832; add('orang' + Math.floor(r() * 4), x + Math.sin(a) * 0.52, z + Math.cos(a) * 0.52, a + Math.PI, i % 2 ? 0 : 1); } };
     for (const k of kedai.L) if (r() < 0.8) { const [x, z] = ke(k, (r() - 0.5) * 2, -0.35); add(r() < 0.5 ? 'orang3' : 'orang2', x, z, k.yaw + (r() - 0.5) * 0.7, r() < 0.4 ? 1 : 0); if (r() < 0.55) { const [a, b] = ke(k, (r() - 0.5) * 2.4, 0.75); add('orang' + Math.floor(r() * 2), a, b, k.yaw + Math.PI + (r() - 0.5) * 0.6, r() < 0.6 ? 1 : 0); } }
+    // koperasi desa: kasir, pembeli di antara rak, orang gudang, dan yang mengobrol di halaman
+    for (const q of world.kopdes || []) { const y = q.y + 0.16; let p = ke(q, 4.0, 6.7); add('orang1', p[0], p[1], q.yaw, 0, y); p = ke(q, -7.6, 8.3); add('orang2', p[0], p[1], q.yaw + 2.6, 1, y); p = ke(q, -0.6, 8.4); add('orang0', p[0], p[1], q.yaw + 3.3, 1, y); p = ke(q, 12.9, 6.2); add('orang3', p[0], p[1], q.yaw + 0.5, 0, y); p = ke(q, -3.5, 13.6); obrol(p[0], p[1], 2); }
     for (const q of world.lahan) {
       if (q.t === 'tokosepeda') { const T = { x: q.l[2], z: q.l[3], yaw: q.l[4] }, y = q.y + 0.07; let p = ke(T, 5.3, -4.4); add('orang0', p[0], p[1], T.yaw, 0, y); p = ke(T, 5.0, 1.2); add('orang8', p[0], p[1], T.yaw + 1.2, 0, y); p = ke(T, 0.4, 0.9); add('orang2', p[0], p[1], T.yaw + 0.3, 1, y); p = ke(T, 1.2, 1.5); add('orang1', p[0], p[1], T.yaw + 3.6, 0, y); }
       if (q.t === 'masjid') { for (const [a, b] of [[-3, 8], [5, 11], [-9, 13]]) { const p = ke(q, a, b); obrol(p[0], p[1], 2 + Math.floor(r() * 2)); } }

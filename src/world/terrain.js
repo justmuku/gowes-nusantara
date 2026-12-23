@@ -4,13 +4,13 @@ import * as THREE from 'three';
 import { terrainH, region, nearestRoad, SEA_Z, isSawah } from './map.js';
 import { DANAU, jarakPulau } from './wilayah.js';
 import { clamp, smooth, fbm } from '../core/util.js';
-import { U, L, terang, relief, MUTU } from '../gfx/material.js';
+import { U, L, terang, relief, MUTU, HJ } from '../gfx/material.js';
 import { bahanAir, Kedalaman } from './air.js';
 export const CS = 160, Q = 20, D = CS / Q; // potongan 160 m, petak 8 m
 const key = (a, b) => (a + 100) * 1000 + b + 100;
 function splat(x, z, h, slope, o, i) { // bobot: rumput, tanah, hutan, sawah | pasir, batu, paving, basah
   const r = region(x, z), n = fbm(x / 34, z / 34, 3), rd = nearestRoad(x, z), nr = rd.edge < 1e8 ? 1 - smooth(1, 7, rd.edge) : 0; const sw = isSawah(x, z, r) ? 1 : 0;
-  let pas = z > 2300 ? smooth(0.80, 0.90, jarakPulau(x, z) + n * 0.05) : smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3);
+  let pas = z > 2300 ? smooth(0.80, 0.90, jarakPulau(x, z) + n * 0.05) : smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = Math.max(r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), r.sawit * (0.34 + 0.4 * smooth(-0.1, 0.45, n))), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3 + r.sawit * 0.36);
   if (r.teh > 0.3 && !sawah && rd.edge > 3) { o.set([tn * 0.4, 0, -smooth(0.3, 0.6, r.teh), 0], i); return [bt * 0.5, 0, 0, 0]; } o.set([tn * (1 - r.sabana * 0.35), ht, sawah, pas], i); return [Math.max(bt, r.karst * smooth(0.42, 0.8, slope)), pav, r.sabana * (1 - pas), r.abu * (0.75 + 0.25 * smooth(-0.2, 0.3, n))];
 }
 // tinggi untuk jala kasar: titik di dekat jalan diturunkan ke bawah jalannya, supaya lereng yang disederhanakan tidak menelan jalan
@@ -47,12 +47,13 @@ export class Terrain {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; attribute vec4 aS2;' + (far < 2 ? ' attribute vec4 aK; uniform vec4 uPm;' : '') + ' varying vec4 vS; varying vec4 vS2; varying vec3 vW; varying float vNw;').replace('#include <beginnormal_vertex>', far < 2 ? 'float mf=smoothstep(uPm.z,uPm.w,max(abs(position.x-uPm.x),abs(position.z-uPm.y))); vec3 objectNormal=normalize(mix(normal,aK.yzw,mf));' : '#include <beginnormal_vertex>').replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (far < 2 ? ' transformed.y=mix(position.y,aK.x,mf);' : '') + ' vS=aS; vS2=aS2; vW=transformed; vNw=objectNormal.y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
         uniform highp sampler2DArray uArr; uniform sampler2D uNoise; uniform vec3 uPl,uTg; uniform float uR,uTime,uWet; varying vec4 vS; varying vec4 vS2; varying vec3 vW; varying float vNw; float wetK,rl,rs;
+        ${HJ}
         void Lp(inout vec3 c,vec3 k,float w,float l){ c=mix(c,k,w); if(w>0.5){ rl=l; rs=w*2.0-1.0; } else rs*=1.0-2.0*w; }
         vec3 T(float l, vec2 p, float d){ return mix(texture(uArr,vec3(p*0.42,l)).rgb, texture(uArr,vec3(p.yx*0.061,l)).rgb, 0.35+0.55*d); }`)
         .replace('#include <map_fragment>', `${['', 'if(max(abs(vW.x-uPl.x),abs(vW.z-uPl.z))<uR) discard;', 'if(max(abs(vW.x-uTg.x),abs(vW.z-uTg.y))<uTg.z) discard;'][far]}
         vec2 p=vW.xz; float d=smoothstep(12.0,90.0,length(vW-cameraPosition)); vec3 nz=texture2D(uNoise,p*0.0055).rgb; vec3 n2=texture2D(uNoise,p*0.043).rgb;
-        vec3 c=T(${L.rumput}.0,p,d)*mix(vec3(0.80,0.95,0.62),vec3(1.22,1.12,0.8),nz.r)*(0.82+0.36*n2.g); wetK=0.0; rl=${L.rumput}.0; rs=1.0;
-        if(vS2.z>0.02){ vec3 sv=T(${L.rumput}.0,p,d); float lu=dot(sv,vec3(0.35,0.5,0.15)); c=mix(c,mix(vec3(0.52,0.40,0.17),vec3(0.78,0.64,0.32),n2.g)*(lu*3.2+0.25),vS2.z*(0.72+0.28*smoothstep(0.3,0.7,nz.r))); } if(vS.y>0.01) Lp(c,T(${L.hutan}.0,p,d)*mix(vec3(0.62,0.70,0.68),vec3(0.80,0.86,0.80),nz.r),smoothstep(0.24,0.74,vS.y+(n2.g-0.5)*0.55+(nz.b-0.5)*0.45),${L.hutan}.0); { float gt=smoothstep(0.30,0.72,vS.x*0.86+(n2.r-0.5)*0.9+(nz.g-0.5)*0.5); Lp(c,T(${L.tanah}.0,p,d)*mix(vec3(0.86,0.90,0.92),vec3(1.04),n2.b),gt,${L.tanah}.0); }
+        vec3 c=T(${L.rumput}.0,p,d)*mix(vec3(0.80,0.95,0.62),vec3(1.22,1.12,0.8),nz.r)*(0.82+0.36*n2.g); c=hj(c); wetK=0.0; rl=${L.rumput}.0; rs=1.0;
+        if(vS2.z>0.02){ vec3 sv=T(${L.rumput}.0,p,d); float lu=dot(sv,vec3(0.35,0.5,0.15)); c=mix(c,mix(vec3(0.52,0.40,0.17),vec3(0.78,0.64,0.32),n2.g)*(lu*3.2+0.25),vS2.z*(0.72+0.28*smoothstep(0.3,0.7,nz.r))); } if(vS.y>0.01) Lp(c,T(${L.hutan}.0,p,d)*mix(vec3(0.62,0.70,0.68),vec3(0.80,0.86,0.80),nz.r),smoothstep(0.24,0.74,vS.y+(n2.g-0.5)*0.55+(nz.b-0.5)*0.45),${L.hutan}.0); { float gt=smoothstep(0.30,0.72,vS.x*0.86+(n2.r-0.5)*0.9+(nz.g-0.5)*0.5); Lp(c,T(${L.tanah}.0,p,d)*mix(vec3(0.88,0.79,0.71),vec3(1.06,0.92,0.80),n2.b),gt,${L.tanah}.0); }
         if(vS.z>0.02){ vec2 w=p+(nz.rg-0.5)*36.0; vec2 g=vec2(w.x*0.92+w.y*0.38,w.y*0.92-w.x*0.38)/vec2(38.0,24.0); vec2 id=floor(g), f=fract(g); float h=fract((fract(id.x*0.1031)+1.7)*(fract(id.y*0.2973)+2.3)*17.31); vec2 e=min(f,1.0-f)*vec2(38.0,24.0); float bund=1.0-smoothstep(0.35,0.9,min(e.x,e.y));
           float ar=(h*7.0-floor(h*7.0))*1.57; vec2 rq=vec2(p.x*cos(ar)+p.y*sin(ar),p.y*cos(ar)-p.x*sin(ar))*vec2(20.9,25.0); float rf=max(fwidth(rq.x),fwidth(rq.y)), row=0.5+0.5*sin(rq.x)*sin(rq.y); row=mix(row,0.5,h>=0.84?1.0:smoothstep(0.7,2.2,rf)); vec3 pd = h<0.42? vec3(0.17,0.33,0.045) : h<0.66? vec3(0.30,0.42,0.07) : h<0.84? vec3(0.52,0.42,0.12) : vec3(0.13,0.12,0.075); pd*=(0.62+0.6*row)*(0.8+0.4*n2.b); if(h<0.84) pd=mix(T(${L.tanah}.0,p,d)*vec3(0.50,0.46,0.36)*(0.7+0.5*row)+pd*0.22,pd,smoothstep(0.12,0.62,d)); if(h>=0.84) wetK=(1.0-bund)*vS.z; pd=mix(pd,T(${L.tanah}.0,p,d)*vec3(0.62,0.85,0.45),bund); Lp(c,pd,smoothstep(0.3,0.6,vS.z),${L.tanah}.0); rs*=1.0-wetK; }
         if(vS.z<-0.02){ float q=abs(fract((p.y*0.94+p.x*0.34)/1.8)-0.5)*2.0; q=mix(q,0.5,smoothstep(0.35,0.9,fwidth((p.y*0.94+p.x*0.34)/1.8))); vec3 t=mix(vec3(0.045,0.095,0.02),vec3(0.13,0.24,0.045),smoothstep(0.15,0.8,q))*(0.75+0.5*n2.g); c=mix(c,mix(t,vec3(0.085,0.165,0.032)*(0.8+0.4*n2.g),d*0.7),smoothstep(0.2,0.6,-vS.z)); }

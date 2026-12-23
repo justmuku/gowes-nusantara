@@ -55,11 +55,11 @@ def bugenvil():
         s.daun(p+V3(0,0,.012),V3(.3,.4,1.),.014,.008,((240,236,214),(250,248,236)),4,n=3)
     return s.render()
 def kelapa():
-    s=Sel(3); g=s.g; s.batang([V3(0,.5,0),V3(.3,.505,.02),V3(.7,.5,.0),V3(.995,.49,-.06)],[.012,.010,.006,.002],(142,136,74))
-    for i in range(74):
-        t=.03+.955*i/73; 
+    s=Sel(3); g=s.g; s.batang([V3(0,.5,0),V3(.3,.505,.02),V3(.7,.5,.0),V3(.95,.495,-.04)],[.012,.010,.006,.002],(142,136,74)) # anak daun memendek ke ujung supaya pelepahnya meruncing
+    for i in range(70):
+        t=.03+.91*i/69; 
         for q in (1,-1):
-            L=(.46*np.sin(np.pi*min(1,(.16+t*.86)))**.7+.03)*g.uniform(.9,1.03); a=(1.12-.72*t)+g.uniform(-.05,.05); c=[((58,86,26),(104,128,44)),((70,98,32),(126,144,56)),((48,74,24),(88,112,40)),((96,112,42),(158,152,74))][g.choice(4,p=[.34,.3,.26,.10])]; L=min(L,.485/max(np.sin(a),.3)); s.daun(V3(t,.5+q*.006,.02),V3(np.cos(a),q*np.sin(a),g.uniform(.02,.22)),L,g.uniform(.018,.026),c,0,.55,g.uniform(.25,.75),g.uniform(-.5,.5)*q,8,lambda u:np.clip(np.sin(np.pi*np.clip(.10+u*.90,0,1))**.6,0,1))
+            L=(.46*np.sin(np.pi*min(1,(.16+t*.86)))**.7+.03)*g.uniform(.9,1.03); a=(1.12-.72*t)+g.uniform(-.05,.05); c=[((58,86,26),(104,128,44)),((70,98,32),(126,144,56)),((48,74,24),(88,112,40)),((96,112,42),(158,152,74))][g.choice(4,p=[.34,.3,.26,.10])]; L=min(L,.485/max(np.sin(a),.3),(.80+.185*t*t-t+.012)/np.cos(a)*g.uniform(.88,1.06)); s.daun(V3(t,.5+q*.006,.02),V3(np.cos(a),q*np.sin(a),g.uniform(.02,.22)),L,g.uniform(.0155,.0225),c,0,.55,g.uniform(.25,.75),g.uniform(-.5,.5)*q,8,lambda u:np.clip(np.sin(np.pi*np.clip(.10+u*.90,0,1))**.6,0,1))
     return s.render()
 def pisang():
     s=Sel(4); g=s.g; prof=lambda t:.47*np.clip(np.sin(np.pi*np.clip(.05+t*.93,0,1))**.42,0,1); s.batang([V3(0,.5,.012),V3(.5,.5,.02),V3(.97,.5,.0)],[.013,.009,.003],(188,196,118)); sob=np.sort(np.r_[0,g.uniform(.06,.97,15),1.])

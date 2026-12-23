@@ -28,7 +28,7 @@ export class Rawat {
   lepas() { const G = this.G; if (G.B.lepas || G.balap) return; G.B.lepas = 1; G.hud.kunci(false); G.audio.dug(0.3); G.toast('Klotak! Rantai lepas. Berhenti lalu pasang lagi.', 'bad', 4500); G.save(); }
   // ---- aus ----
   step(dt) {
-    const G = this.G, p = G.p, B = G.B, w = this.w, su = p.surf, kotor = /tanah|kerikil|rumput|pasir|lumpur/.test(su) ? 1 : 0, bs = p.basah || 0;
+    const G = this.G, p = G.p, B = G.B, w = this.w, su = p.surf, kotor = /tanah|kerikil|rumput|pasir|lumpur/.test(su) ? 1 : 0, bs = Math.max(p.basah || 0, p.rendam > 0.05 ? 1 : 0);
     if (!G.kk.on && p.v > 0.4 && p.crash <= 0) {
       const d = p.v * dt * (G.ahl?.awet ?? 1); w.rantai = Math.max(0, w.rantai - d / 34000 * (1 + 1.6 * bs + 1.1 * kotor)); w.ban = Math.max(0, w.ban - d / 150000 * (1 + 0.8 * kotor) - (p.skid > 0.3 ? d * 1.3e-4 * p.skid : 0)); const br = p.remK || 0; w.angin = Math.max(0.06, w.angin - d / 72000 * (w.rembes ? 7 : 1)); if (w.rembes && w.angin < 0.1 && !B.bocor && !G.balap) { w.rembes = 0; this.bocor(); } if (w.aman > 0) w.aman -= d; if (br > 0.05 && UMUR_REM[B.part.rem]) w.rem = Math.max(0, w.rem - br * d / UMUR_REM[B.part.rem] * (1 + 0.8 * bs));
       if (!G.balap) { if (!B.bocor && !(w.aman > 0) && G.S.stat.m > 2500 && R() < d / 32000 * p.s.tyre.bocor * (1 + kotor)) this.bocor('paku'); if (!B.lepas && w.rantai < 0.14 && p.pedaling && R() < d / (400 + 9000 * w.rantai)) this.lepas(); }

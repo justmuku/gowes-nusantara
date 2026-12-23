@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { P, T } from './props.js';
 import { Batch, rgb } from '../gfx/geo.js';
 import { uber, foliage, U, TEBAL } from '../gfx/material.js';
-import { edges, nodes, nearestRoad, pointAt, region, terrainH, BATAS, SEA_Z, isSawah } from './map.js';
+import { tahapAwal, edges, nodes, nearestRoad, pointAt, region, terrainH, BATAS, SEA_Z, isSawah } from './map.js';
 import { jalanTampak } from './roads.js';
 import { isiLandmark, bangunKhusus, LM_BARU } from './tempat.js';
 import { hadapkan, isiLahan, TS } from './gedung.js';
@@ -12,11 +12,11 @@ import { diLantai } from './lantai.js';
 import { rng, smooth, fbm, clamp, hash2 } from '../core/util.js';
 import { DANAU } from './wilayah.js';
 const CELL = 80, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), HC = 24;
-const WALL = ['#f3ede0', '#e9d7b4', '#cfe0d0', '#bcd6dc', '#f0c9b0', '#e6b7a8', '#f5f3ee', '#d9e4b8', '#e8d2e0', '#a9cbb4', '#f2dc94', '#c5d2e4'].map(rgb), BRIGHT = ['#e03a2c', '#f2b41c', '#1c8a58', '#2560b8', '#f4f4ee', '#e8742a', '#7a3ca0'].map(rgb), W1 = [1, 1, 1];
+const WALL = ['#eee7d7', '#dfcfae', '#c6d1c4', '#b8cacd', '#e2c0a9', '#d9aea1', '#f1eee7', '#d0d6b6', '#dacbd3', '#a8bfae', '#e4d199', '#bfc9d7'].map(rgb), BRIGHT = ['#e03a2c', '#f2b41c', '#1c8a58', '#2560b8', '#f4f4ee', '#e8742a', '#7a3ca0'].map(rgb), W1 = [1, 1, 1];
 export class World {
   constructor(scene, renderer, q, terrain) {
     this.q = q; this.scene = scene; this.terr = terrain; this.cells = Array.from({ length: GNX * GN }, () => []); this.isi = new Uint8Array(GNX * GN); this.col = new Map(); this.mat = uber(); this.leafM = foliage(); this.B = {}; this.t = 0; this.last = new THREE.Vector3(1e9, 0, 0); this.lastYaw = 9; this.lamps = []; this.count = 0; this.wires = []; this.holes = []; this.bumps = [];
-    this.scatter(); isiSitus(this); this.rapikan(); this.papanNama(); for (const q of this.rumahku) if (q.tanah) { const d = (q.R.zb + 7) / 2; this.sapu(q.x + Math.sin(q.yaw) * d, q.z + Math.cos(q.yaw) * d, q.R.x + 1.2, (7 - q.R.zb) / 2 + 1, q.yaw); }
+    tahapAwal(true); this.scatter(); isiSitus(this); this.susulan(); this.rapikan(); this.papanNama(); for (const q of this.kopdes) this.sapu(q.x + Math.sin(q.yaw) * 5, q.z + Math.cos(q.yaw) * 5, 17, 17.2, q.yaw); for (const q of this.rumahku) if (q.tanah) { const d = (q.R.zb + 7) / 2; this.sapu(q.x + Math.sin(q.yaw) * d, q.z + Math.cos(q.yaw) * d, q.R.x + 1.2, (7 - q.R.zb) / 2 + 1, q.yaw); }
     // halaman warung singgah dan bengkel: tanpa semak, pohon, dan pagar pengaman di depannya
     for (const [q, hw, hd, dp] of [...(this.singgah || []).map((o) => [o, 3.3, 4.4, 1.5]), ...this.bengkel.filter((b) => !b.toko).map((b) => [b, 3, 3.6, 1.7])]) { const s = Math.sin(q.yaw), c = Math.cos(q.yaw); this.sapu(q.x + s * dp, q.z + c * dp, hw, hd, q.yaw); this.cabut(/^guard$/, q.x + s * 3.4, q.z + c * 3.4, hw + 1.6, 3.6, q.yaw); }
     isiLahan(this, this.lahan); this.batches(renderer);
@@ -34,7 +34,7 @@ export class World {
     for (const o of this.near(x, z)) if (Math.hypot(o.x - x, o.z - z) < o.r * 0.7 + Math.min(hw, hd) * 0.8) return false; return true;
   }
   build(t, x, z, yaw, tint, minEdge = 1.2, y = null, gap = 0.4) { const p = P[t]; if (!this.free(x, z, p.w, p.d, yaw, minEdge, gap)) return null; const c = Math.cos(yaw), s = Math.sin(yaw); if (y === null) { y = -1e9; for (const [a, b] of [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) y = Math.max(y, terrainH(x + c * a * p.w / 2 + s * b * p.d / 2, z - s * a * p.w / 2 + c * b * p.d / 2)); y -= 0.05; } this.hit(x, z, p.w / 2, p.d / 2, yaw, 9, 'bangunan'); return this.put(t, x, z, yaw, 1, tint, y); }
-  tree(t, x, z, r, min = 1.6) { if (this.muka?.some((f) => f({ t, x, z }))) return null; if (nearestRoad(x, z).edge < min || this.diRumah(x, z, JARAK[t] ?? 0.6)) return null; const big = T[t].h > 5; if (big) for (const o of this.near(x, z)) { if (o.kind !== 'bangunan' && Math.hypot(o.x - x, o.z - z) < o.r + 1) return null; } const s = 0.75 + r() * 0.55; const kena = big ? this.hit(x, z, 0.28 * s, 0.28 * s, 0, 5, 'pohon') : null; const g = 0.8 + r() * 0.35; const o = this.put(t, x, z, r() * 6.28, s, [g * (0.94 + r() * 0.16), g, g * (0.86 + r() * 0.12)]); if (o && kena) o.hit = kena; return o; }
+  tree(t, x, z, r, min = 1.6) { if (this.muka?.some((f) => f({ t, x, z }))) return null; if (nearestRoad(x, z).edge < min || this.diRumah(x, z, JARAK[t] ?? 0.6)) return null; const big = T[t].h > 5; if (big) for (const o of this.near(x, z)) { if (o.kind !== 'bangunan' && Math.hypot(o.x - x, o.z - z) < o.r + 1) return null; } const sw = t === 'sawit', s = sw ? 0.9 + r() * 0.22 : 0.75 + r() * 0.55, hb = (sw ? 0.44 : 0.28) * s; const kena = big ? this.hit(x, z, hb, hb, 0, 5, 'pohon') : null; const g = 0.8 + r() * 0.35; const o = this.put(t, x, z, r() * 6.28, s, [g * (0.94 + r() * 0.16), g, g * (0.86 + r() * 0.12)]); if (o && kena) o.hit = kena; return o; }
   scatter() {
     const r = rng(2024), wall = () => r.pick(WALL);
     // landmark dulu, supaya tempatnya terjamin
@@ -46,7 +46,7 @@ export class World {
     for (const q of this.lahan) q.kunci = this.hit(q.x, q.z, q.hw, q.hd, q.yaw, 0.1, 'bangunan');
     // sepanjang jalan
     for (const e of edges) {
-      if (e.t.layang || e.t.id === 8) continue; const A = nodes[e.a], B = nodes[e.b], hw = e.t.hw, S0 = A.r + 7, S1 = e.len - B.r - 7, main = e.t.id <= 2;
+      if (e.t.layang || e.t.id === 8 || e.t.id === 6) continue; const A = nodes[e.a], B = nodes[e.b], hw = e.t.hw, S0 = A.r + 7, S1 = e.len - B.r - 7, main = e.t.id <= 2;
       for (const sd of [-1, 1]) {
         let s = S0 + 2 + r() * 3; const at = (s, o) => { const p = pointAt(e, s, sd * o, {}); p.yaw = Math.atan2(-(-p.tz) * sd, -(p.tx) * sd); return p; };
         while (s < S1) {
@@ -105,27 +105,38 @@ export class World {
   // cabut benda jenis tertentu beserta badan padatnya di dalam sebuah persegi
   cabut(jenis, x, z, hw, hd, yaw) { const c = Math.cos(yaw), s = Math.sin(yaw), di = (o) => { const dx = o.x - x, dz = o.z - z; return Math.abs(dx * c - dz * s) < hw && Math.abs(dx * s + dz * c) < hd; }, i0 = Math.floor((x + OX) / CELL), j0 = Math.floor((z + OZ) / CELL); for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) { const q = this.cells[i * GN + j]; if (q) this.cells[i * GN + j] = q.filter((o) => { if (!jenis.test(o.t) || !di(o)) return true; const h = this.near(o.x, o.z).find((b) => b.kind === 'pagar' && Math.hypot(b.x - o.x, b.z - o.z) < 0.05); if (h) this.lepasHit(h); this.count--; return false; }); } }
   diRumah(x, z, m) { for (const b of this.near(x, z)) { if (b.kind !== 'bangunan') continue; const dx = x - b.x, dz = z - b.z; if (Math.abs(dx * b.c - dz * b.s) < b.hw + m && Math.abs(dx * b.s + dz * b.c) < b.hd + m) return true; } return false; }
+  // kebun sawit & jalannya dimunculkan: benda di sekitarnya mengikuti tanah yang baru, bangunan yang tertimpa jalan dicabut
+  susulan() {
+    const D = []; for (const c of this.cells) for (const o of c) if (o.x > -1150 && o.x < 260 && o.z > 150 && o.z < 1750) D.push([o, terrainH(o.x, o.z)]); tahapAwal(false); const cabut = new Set();
+    for (const [o, h] of D) { const n = nearestRoad(o.x, o.z), p = P[o.t]; if (n.e?.t.id === 6 && p?.w && !T[o.t] && n.edge < Math.max(p.w, p.d) / 2 + 0.4) { cabut.add(o); continue; } const d = terrainH(o.x, o.z) - h; if (Math.abs(d) > 0.005) o.y += d; }
+    if (!cabut.size) return; for (let i = 0; i < this.cells.length; i++) { const c = this.cells[i]; if (c.some((o) => cabut.has(o))) { this.cells[i] = c.filter((o) => !cabut.has(o)); this.count -= c.length - this.cells[i].length; } } for (const [k, l] of this.col) if (l.some((h) => [...cabut].some((o) => Math.abs(h.x - o.x) < 0.02 && Math.abs(h.z - o.z) < 0.02))) this.col.set(k, l.filter((h) => ![...cabut].some((o) => Math.abs(h.x - o.x) < 0.02 && Math.abs(h.z - o.z) < 0.02)));
+  }
   // buang tanaman & benda yang tumbuh di dalam bangunan atau berdiri di badan jalan
   rapikan() {
-    const LEWAT = /^(lubang|polisitidur|akar|gapura|lampumerah|rumah|ruko|warung|gedung|tokosepeda|masjid|pagarmasjid|gerbangmasjid|nama1|taman|bangku|lamputaman|papanalun|posronda|gubuk|tugu|menara|mercusuar|papanwisata|candi|pilon|kapal|crane|tribun|benteng|kerb|gerbangs|jamkota|menarajam|tambalban|papankos)/, buang = new Set();
+    const LEWAT = /^(lubang|polisitidur|akar|gapura|lampumerah|rumah|ruko|warung|gedung|tokosepeda|masjid|pagarmasjid|gerbangmasjid|nama1|taman|bangku|lamputaman|papanalun|posronda|gubuk|tugu|menara|mercusuar|papanwisata|candi|pilon|kapal|crane|tribun|benteng|kerb|gerbangs|jamkota|menarajam|tambalban|papankos|kopdes)/, buang = new Set();
     for (let i = 0; i < this.cells.length; i++) { const c = this.cells[i]; if (!c.length) continue; this.cells[i] = c.filter((o) => { if (LEWAT.test(o.t)) return true; const pl = !!T[o.t], m = JARAK[o.t] ?? 0; let x = this.diRumah(o.x, o.z, m); if (!x && !pl && nearestRoad(o.x, o.z).edge < (o.t === 'guard' ? -1 : 0.3)) x = true; if (x) { if (o.hit) buang.add(o.hit); this.count--; } return !x; }); }
-    for (const q of [...this.lahan, ...this.situs]) if (q.kunci) buang.add(q.kunci);
+    for (const q of [...this.lahan, ...this.situs, ...this.kopdes]) if (q.kunci) buang.add(q.kunci);
     if (buang.size) for (const [k, l] of this.col) if (l.some((h) => buang.has(h))) this.col.set(k, l.filter((h) => !buang.has(h)));
+    for (let i = 0; i < this.cells.length; i++) { const c = this.cells[i]; if (c.some((o) => o.t === 'umbul')) { this.cells[i] = c.filter((o) => o.t !== 'umbul' || !c.some((q) => T[q.t]?.h > 3 && Math.hypot(q.x - o.x, q.z - o.z) < 2.2)); this.count -= c.length - this.cells[i].length; } }
     const ada = new Set(); for (const c of this.cells) for (const o of c) if (o.t === 'tiang' || o.t === 'tiang2') ada.add(o); this.wires = this.wires.filter(([a, b]) => ada.has(a) && ada.has(b));
   }
 // alam liar tiap sel 80 m, dibuat saat pemain mendekat (selalu sama karena benihnya dari letak sel)
   alam(i, j) {
     const id = i * GN + j; if (this.isi[id]) return; this.isi[id] = 1; const r = rng(90001 + id * 7919), x0 = i * CELL - OX, z0 = j * CELL - OZ, n = 6, st = CELL / n;
+    this.sawit(x0, z0, r);
     for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
       const px = x0 + (a + r()) * st, pz = z0 + (b + r()) * st; if (px < BATAS.x0 || px > BATAS.x1 || pz < BATAS.z0 || pz > BATAS.z1) continue; const g = region(px, pz), u = r();
       if (pz > SEA_Z - 60 && (pz < 2700 || terrainH(px, pz) < 2.2)) continue; if (g.kota > 0.5) { if (u < 0.06) this.tree(r() < 0.6 ? 'mangga' : 'kelapa', px, pz, r, 8); continue; }
       if (terrainH(px, pz) < 1.4) continue; const dl = this.air(px, pz); if (dl) continue;
+      if (g.sawit > 0.5) continue; // ditanam berbaris, lihat di bawah
       if (g.abu > 0.4) { if (u < 0.05) this.rock(px, pz, r); else if (u < 0.075 && g.abu < 0.8) this.tree('perdu', px, pz, r, 2); continue; }
       if (g.karst > 0.3) { if (u < 0.55) this.tree(r.pick(['perdu', 'perdu', 'beringin', 'bambu', 'mangga', 'perdu']), px, pz, r, 1.8); else if (u < 0.66) this.rock(px, pz, r); continue; }
       if (g.sabana > 0.35) { if (u < 0.05) this.tree(r() < 0.6 ? 'mangga' : 'beringin', px, pz, r, 3); else if (u < 0.13) this.tree('perdu', px, pz, r, 2); else if (u < 0.155) this.rock(px, pz, r); else if (pz > 2600 && u < 0.22) this.tree('kelapa', px, pz, r, 2.5); continue; }
       if (g.hutan > 0.35) { if (u < 0.62) this.tree(g.gunung > 0.35 ? (u < 0.5 ? 'pinus' : 'perdu') : r.pick(['mangga', 'pinus', 'beringin', 'bambu', 'mangga', 'perdu', 'perdu']), px, pz, r, 1.8); else if (u < 0.65) this.rock(px, pz, r); } else if (g.kampung > 0.3) { if (u < 0.28) this.tree(r.pick(['kelapa', 'pisang', 'mangga', 'pisang', 'bambu', 'perdu']), px, pz, r, 4); } else if (g.pantai > 0.4) { if (u < 0.2 && (pz < SEA_Z - 90 || pz > 2600)) this.tree(r() < 0.85 ? 'kelapa' : 'perdu', px, pz, r, 3); } else if (g.teh > 0.3) { if (u < 0.018) this.tree('mangga', px, pz, r, 3); } else if (isSawah(px, pz, g)) { if (u < 0.007) this.tree('kelapa', px, pz, r, 4); else if (u < 0.0095 && nearestRoad(px, pz).edge > 9 && Math.abs(terrainH(px + 1.8, pz) - terrainH(px - 1.8, pz)) + Math.abs(terrainH(px, pz + 1.6) - terrainH(px, pz - 1.6)) < 0.5) this.build('gubuk', px, pz, r() * 6.28, W1); else if (u < 0.014 && nearestRoad(px, pz).edge > 1) this.put('orangsawah', px, pz, r() * 6.28); } else if (g.gunung > 0.5) { if (u < 0.2) this.tree(u < 0.09 ? 'pinus' : 'perdu', px, pz, r, 2.4); else if (u < 0.22) this.rock(px, pz, r); } else if (u < 0.3) this.tree(r.pick(['kelapa', 'mangga', 'pisang', 'bambu', 'perdu', 'mangga', 'kelapa', 'perdu']), px, pz, r, 2.4);
     }
   }
+  // kebun sawit: segitiga sama sisi berjarak 9 m seperti di kebun sungguhan
+  sawit(x0, z0, r) { if (x0 > -240 || x0 + CELL < -1040 || z0 > 1240 || z0 + CELL < 540) return; const dz = 7.8, dx = 9; for (let b = Math.ceil(z0 / dz); b * dz < z0 + CELL; b++) for (let a = Math.ceil((x0 - (b & 1) * dx / 2) / dx); a * dx + (b & 1) * dx / 2 < x0 + CELL; a++) { const x = a * dx + (b & 1) * dx / 2 + (hash2(a, b) - 0.5) * 0.7, z = b * dz + (hash2(b, a + 9) - 0.5) * 0.7; if (hash2(a + 41, b) < 0.035 || region(x, z).sawit < 0.5) continue; this.tree('sawit', x, z, r, 1.5); } }
   air(x, z) { for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r && terrainH(x, z) < d.y + 0.5) return true; return false; }
   // isi sel dalam jangkauan pandang, yang terdekat lebih dulu; budget sel per panggilan
   siapkan(x, z, budget) { const ci = Math.floor((x + OX) / CELL), cj = Math.floor((z + OZ) / CELL), n = Math.ceil(this.q.view / CELL); if (!this.urut || this.urutN !== n) { this.urutN = n; this.urut = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (i * i + j * j <= n * n) this.urut.push([i, j]); this.urut.sort((a, b) => a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2); } let k = 0; if (this.uK !== ci * 1000 + cj) { this.uK = ci * 1000 + cj; this.uI = 0; } for (; this.uI < this.urut.length && k < budget; this.uI++) { const i = ci + this.urut[this.uI][0], j = cj + this.urut[this.uI][1]; if (i < 0 || j < 0 || i >= GNX || j >= GN || this.isi[i * GN + j]) continue; this.alam(i, j); k++; } return k; }
@@ -174,7 +185,7 @@ export class World {
   }
   // isi satu petak: b = 0 rumput/pakis, 1 padi/semak; u = undian untuk menipis di tepi
   rumpun(i, j, s, lp) {
-    const h = hash2(i + lp * 911, j), h2 = hash2(j + 77, i - 31 + lp * 53), x = (i + h) * s, z = (j + h2) * s, Z = this.zn ||= new Map(), a = Math.floor(x / 12), b = Math.floor(z / 12), k = a * 5003 + b; let c = Z.get(k); if (!c) { const mx = (a + 0.5) * 12, mz = (b + 0.5) * 12, g = region(mx, mz); Z.set(k, (c = { sb: g.sabana, ht: g.hutan, gn: g.gunung, k: g.kota > 0.4 || g.pantai > 0.6 || g.abu > 0.45 ? 0 : g.teh > 0.45 ? 3 : isSawah(mx, mz, g) ? 2 : g.kampung > 0.4 ? 4 : g.hutan > 0.5 ? 5 : 1 })); } if (!c.k) return null;
+    const h = hash2(i + lp * 911, j), h2 = hash2(j + 77, i - 31 + lp * 53), x = (i + h) * s, z = (j + h2) * s, Z = this.zn ||= new Map(), a = Math.floor(x / 12), b = Math.floor(z / 12), k = a * 5003 + b; let c = Z.get(k); if (!c) { const mx = (a + 0.5) * 12, mz = (b + 0.5) * 12, g = region(mx, mz); Z.set(k, (c = { sb: g.sabana, ht: g.hutan, gn: g.gunung, k: g.kota > 0.4 || g.pantai > 0.6 || g.abu > 0.45 ? 0 : g.teh > 0.45 ? 3 : isSawah(mx, mz, g) ? 2 : g.kampung > 0.4 ? 4 : g.hutan > 0.5 || g.sawit > 0.5 ? 5 : 1, sw: g.sawit > 0.5 })); } if (!c.k) return null;
     const rd = nearestRoad(x, z).edge; if (rd < 0.25 || diLantai(x, z, 0.1)) return null; const y = this.terr.h(x, z); if (y < 0.5 && z > SEA_Z - 100) return null; for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r && y < d.y + 0.06) return null; const sw = c.k === 2 && rd > 5.5, u = hash2(i * 3 + 5, j * 7 + lp), nz = this.noiseAt(x * 0.0055, z * 0.0055, 0), n2 = this.noiseAt(x * 0.043, z * 0.043, 1), nr = this.noiseAt(x * 0.043, z * 0.043, 0), ng = this.noiseAt(x * 0.0055, z * 0.0055, 1);
     // warna mengikuti campuran warna tanah berumput di titik yang sama, supaya rumpun menyatu dengan alasnya
     const v = (0.80 + 0.42 * n2) * (0.88 + 0.24 * h), T1 = c.sb > 0.35 ? [1.62 * v, 1.12 * v, 0.62 * v] : [(0.60 + 0.40 * nz) * v, (0.76 + 0.15 * nz) * v, (0.62 + 0.20 * nz) * v], gundul = (c.k === 4 ? 0.28 : 0.12) + (rd < 4 ? 0.34 * (1 - rd / 4) : 0) + (nr - 0.5) * 0.9 + (ng - 0.5) * 0.5; // makin besar makin gundul
@@ -184,13 +195,13 @@ export class World {
       if (c.k === 3 && rd > 2.4 || gundul > 0.18 + 0.5 * u) return null; const tg = h > 0.86 && rd > 1.5; return [{ b: 0, x, y: y - 0.02, z, w: h * 6.28, s: 0.62 + h2 * 0.5, h: (0.42 + h * 0.5) * (rd < 1 ? 0.6 : 1) * (tg ? 1.7 : 1), t: tg ? [T1[0] * 1.25, T1[1] * 1.12, T1[2]] : T1, u }];
     }
     // pakis di tempat teduh, semak daun lebar di kampung & tepi kebun
-    if (sw || c.k === 3 || c.sb > 0.3 || rd < 0.9 || this.diRumah(x, z, 0.5)) return null; const P = c.ht > 0.3 ? 0.46 : c.gn > 0.4 ? 0.30 : 0.11; if (h > P) return null; const m = h2 > (c.ht > 0.3 ? 0.72 : 0.5) ? 1 : 0, q = 0.75 + 0.6 * hash2(i, j * 3), g = 0.8 + 0.35 * n2; return [{ b: m, x, y: y - 0.03, z, w: h2 * 6.28, s: q, h: q, t: m ? [0.95 * g, g, 0.8 * g] : [0.72 * g, 0.78 * g, 0.7 * g], u: 1 }];
+    if (sw || c.k === 3 || c.sb > 0.3 || rd < 0.9 || this.diRumah(x, z, 0.5)) return null; const P = c.sw ? 0.62 : c.ht > 0.3 ? 0.46 : c.gn > 0.4 ? 0.30 : 0.11; if (h > P) return null; const m = h2 > (c.ht > 0.3 ? 0.72 : 0.5) ? 1 : 0, q = 0.75 + 0.6 * hash2(i, j * 3), g = 0.8 + 0.35 * n2; return [{ b: m, x, y: y - 0.03, z, w: h2 * 6.28, s: q, h: q, t: m ? [0.95 * g, g, 0.8 * g] : [0.72 * g, 0.78 * g, 0.7 * g], u: 1 }];
   }
   tea(cx, cz) { const g = region(cx, cz); const E = this.B.gteh || (this.B.gteh = { leaf: new Batch(T.teh.leaf, this.leafM, this.q.grassR > 50 ? 5200 : 1500) }, this.scene.add(this.B.gteh.leaf.mesh), this.B.gteh), b = E.leaf; b.begin(); if (g.teh > 0.2) { const R = this.q.grassR * 1.35, c = 0.94, s = 0.34; const u0 = cx * c - cz * s, v0 = cz * c + cx * s; for (let v = Math.floor((v0 - R) / 1.8); v <= (v0 + R) / 1.8; v++) for (let u = Math.floor((u0 - R) / 3.8); u <= (u0 + R) / 3.8; u++) { const uu = u * 3.8, vv = (v + 0.0) * 1.8 + 0.9; const x = (uu * c + vv * s) / (c * c + s * s), z = (vv * c - uu * s) / (c * c + s * s); if (Math.hypot(x - cx, z - cz) > R || nearestRoad(x, z).edge < 3 || region(x, z).teh < 0.5 || this.muka?.some((f) => f({ x, z, m: 1.9 }))) continue; b.add(x, this.terr.h(x, z), z, Math.atan2(s, c), 0.96 + hash2(u, v) * 0.14, [0.72, 0.9, 0.5]); } } b.end(); }
 }
 const _d = new THREE.Vector3();
 // warna pohon jauh (gambar datar) disamakan dengan pohon aslinya yang punya bayangan sendiri
-const WJ = { kelapa: [0.73, 0.78, 0.95], pisang: [0.75, 0.79, 0.9], mangga: [0.7, 0.71, 0.8], beringin: [0.76, 0.75, 1], bugenvil: [0.53, 0.8, 0.53], perdu: [0.74, 0.74, 0.8], pinus: [1.1, 0.92, 1.12], bambu: [0.68, 0.75, 0.8], teh: [1, 0.95, 1] };
-const JARAK = { perdu: 1.1, bugenvil: 1, pisang: 0.9, mangga: 1.3, beringin: 1.8, bambu: 1.4, kelapa: 0.7, pinus: 1 }; // jarak tanaman dari dinding
+const WJ = { kelapa: [0.73, 0.78, 0.95], pisang: [0.75, 0.79, 0.9], mangga: [0.7, 0.71, 0.8], beringin: [0.76, 0.75, 1], bugenvil: [0.53, 0.8, 0.53], perdu: [0.74, 0.74, 0.8], pinus: [1.1, 0.92, 1.12], bambu: [0.68, 0.75, 0.8], sawit: [0.73, 0.78, 0.92], teh: [1, 0.95, 1] };
+const JARAK = { perdu: 1.1, bugenvil: 1, pisang: 0.9, mangga: 1.3, beringin: 1.8, bambu: 1.4, kelapa: 0.7, sawit: 1.2, pinus: 1 }; // jarak tanaman dari dinding
 // dua persegi berputar saling menimpa? (uji sumbu pemisah)
 function tumpang(x, z, hw, hd, c, s, o) { const dx = o.x - x, dz = o.z - z, cc = Math.abs(c * o.c + s * o.s), ss = Math.abs(s * o.c - c * o.s), A = o.hw - 0.05, B = o.hd - 0.05; return Math.abs(dx * c - dz * s) < hw + A * cc + B * ss && Math.abs(dx * s + dz * c) < hd + A * ss + B * cc && Math.abs(dx * o.c - dz * o.s) < A + hw * cc + hd * ss && Math.abs(dx * o.s + dz * o.c) < B + hw * ss + hd * cc; }

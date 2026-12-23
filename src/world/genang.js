@@ -1,6 +1,7 @@
 // Air di jalan: di mana genangannya (persis sama dengan yang digambar di roads.js), cipratan, kabut air, riak, jejak ban basah, dan percikan ke layar.
 import * as THREE from 'three';
-import { nearestRoad, nodes, simpangR } from './map.js';
+import { nearestRoad, nodes, simpangR, isSawah } from './map.js';
+import { mukaAir } from './wilayah.js';
 import { U } from '../gfx/material.js';
 import { clamp, lerp, smooth } from '../core/util.js';
 const R = Math.random, rr = {}, G0 = 9.8;
@@ -40,6 +41,12 @@ export class Genangan {
     let ax = r.d, hw = e.t.hw, k = e.t.id; for (const n of [nodes[e.a], nodes[e.b]]) if (n.edges.length > 1 && Math.hypot(x - n.x, z - n.z) < simpangR(n)) { ax = 1; hw = 60; }
     const kr = k > 3 && k < 7 ? 1 : 0, N = this.w, b = N.noiseAt(x * 0.021, z * 0.021, 2) * 0.42 + N.noiseAt(x * 0.034 + 0.37, z * 0.034 + 0.37, 1) * 0.4 + N.noiseAt(x * 0.13, z * 0.13, 0) * 0.18 + (kr ? 0.08 * (1 - smooth(0.2, 0.7, Math.abs(ax - 0.95))) : 0.07 * smooth(hw * 0.55, hw * 0.95, ax));
     o.g = smooth(0.57 - 0.05 * w, 0.705 - 0.06 * w, b) * smooth(0.15, 0.7, w) * (1 - smooth(hw - 0.15, hw + 0.1, ax)); o.kr = kr; return o;
+  }
+  // air di luar jalan: tepian laut & danau, dan petak sawah yang sedang digenangi. h = tinggi tanah; o.y = muka airnya
+  kolam(x, z, h, o) {
+    o.g = 0; const a = mukaAir(x, z); if (a > h + 0.004) { o.g = smooth(0, 0.09, a - h); o.y = a; o.kr = 0.22; return true; }
+    const k = Math.floor(x / 3) * 32768 + Math.floor(z / 3), S = (this.sw ||= new Map()); let s = S.get(k); if (s === undefined) { if (S.size > 1500) S.clear(); s = isSawah(x, z) && nearestRoad(x, z, rr).edge > 5; S.set(k, s); } if (!s) return false;
+    const p = this.w.plot(x, z); if (p.h < 0.84 || p.e < 0.7) return false; o.g = 0.6 * smooth(0.7, 1.2, p.e); o.y = h + 0.012; o.kr = 0.95; return true;
   }
   // lubang yang terisi air di titik ini (0..1)
   lubang(x, z, L) { if (this.basah < 0.3 || !L) return 0; for (const h of L) { if (!h) continue; const dx = h.x - x, dz = h.z - z; if (dx * dx + dz * dz < (0.42 * h.s) ** 2) return smooth(0.3, 0.7, this.basah); } return 0; }

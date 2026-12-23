@@ -4,6 +4,8 @@ import { clamp, smooth, lerp, fbm, hash2 } from '../core/util.js';
 export const BATAS = { x0: -5000, x1: 5400, z0: -5000, z1: 4500 };
 export const TELAGA = { x: 500, z: -3950, r: 430, y: 168 }, KAWAH = { x: 3800, z: -3300, r: 285, atas: 432, air: 338 }, PULAU = { x: 2150, z: 3560, a: 900, b: 640 };
 export const DANAU = [{ x: TELAGA.x, z: TELAGA.z, r: TELAGA.r + 60, y: TELAGA.y - 0.6, c: 0x1f6a78 }, { x: KAWAH.x, z: KAWAH.z, r: 205, y: KAWAH.air, c: 0x3fa69a }];
+// permukaan laut atau danau di titik ini, -1e9 kalau tidak ada; dalamnya = angka ini dikurangi tinggi tanah
+export const mukaAir = (x, z) => { if (z > 1740) return 0.35; for (const d of DANAU) if (Math.hypot(x - d.x, z - d.z) < d.r) return d.y; return -1e9; };
 const spot = (x, z, cx, cz, r) => 1 - smooth(r * 0.75, r * 1.1, Math.hypot(x - cx, z - cz));
 const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
 export const kota2 = (x, z) => (x > 3100 && x < 4800 && z > -600 && z < 1100 ? boxf(x, z, 3285, 4615, -415, 915, 60) : 0);

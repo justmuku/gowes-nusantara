@@ -12,4 +12,4 @@ export function lantai(x, z, t) {
   for (const q of L) { const dx = x - q.x, dz = z - q.z, a = Math.abs(dx * q.c - dz * q.s), b = dx * q.s + dz * q.c; if (a > q.hw || b < -q.hd || b > q.hd + q.landai) continue; const y = b <= q.hd ? q.y : q.y + (t - q.y) * (b - q.hd) / q.landai; if (y > t) return y; }
   return null;
 }
-export const diLantai = (x, z, m = 0) => !!M.get(id(Math.floor(x / K), Math.floor(z / K)))?.some((q) => { const dx = x - q.x, dz = z - q.z; return Math.abs(dx * q.c - dz * q.s) < q.hw + m && Math.abs(dx * q.s + dz * q.c) < q.hd + m; });
+export const diLantai = (x, z, m = 0) => !!M.get(id(Math.floor(x / K), Math.floor(z / K)))?.some((q) => { const dx = x - q.x, dz = z - q.z, b = dx * q.s + dz * q.c; return Math.abs(dx * q.c - dz * q.s) < q.hw + m && b > -q.hd - m && b < q.hd + (q.landai > 1 ? q.landai + 0.15 : 0) + m; });

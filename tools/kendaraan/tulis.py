@@ -36,10 +36,15 @@ def roda_ringan(p): # roda mobil utk jarak menengah & jauh: silinder rapi, bukan
                 pr=b
     if not V: return p,p.I,None
     m=sum(len(v[0]) for v in V); p.P=np.concatenate([p.P]+[v[0] for v in V]); p.N=np.concatenate([p.N]+[v[1] for v in V]); p.A=np.concatenate([p.A]+[v[2] for v in V]); p.W=np.concatenate([p.W]+[v[3] for v in V]); p.T=np.concatenate([p.T,np.zeros((m,p.T.shape[1]))]); return p,p.I[~tr],[np.concatenate(o) for o in out]
+def ringkas(p,q,I): # hanya titik yang dipakai: penyederhana mengunci titik yang letaknya kembar, termasuk milik model jauh
+    from copy import copy; u,inv=np.unique(I,return_inverse=True); c=copy(p); c.P=p.P[u]; c.I=inv.reshape(-1,3); c.K=p.K[u]; return c,q[u],u
 class Berkas:
     def __init__(s): s.b=bytearray(); s.m={}; s.t=[]
     def tambah(s,nama,R,target,**o): # target: daftar jumlah segitiga LOD setelah LOD0
-        p=rakit(R); s.t.append((nama,p,target,o)); print(f'{nama:10s} segitiga {len(p.I)}')
+        if isinstance(R,tuple): # (model dekat, model jauh): digabung, segitiganya ditandai
+            a,b=map(rakit,R); p=gabung(a,b); h=[np.zeros(len(x.I),bool) if x.hr is None else x.hr for x in (a,b)]; p.hr=np.concatenate(h) if any(x.any() for x in h) else None; p.kd=np.arange(len(p.I))<len(a.I)
+        else: p=rakit(R)
+        s.t.append((nama,p,target,o)); print(f'{nama:10s} segitiga {len(p.I)}')
     def mentah(s,nama,D,target,**o): # sepeda dari game: larik per titik; tambah barang (Rupa) bila ada
         P,N,T,C,M,S,I,m=D; p=Part(P,N,T,S,I); ao([p],[p],ray=24,jarak=.12); p.A=np.c_[.45+.55*p.A[:,0],C,M,np.zeros(len(P))]; ex=o.pop('tambah',None)
         if ex is not None: p=gabung(p,rakit(ex))
@@ -47,21 +52,34 @@ class Berkas:
     def put(s,x):
         while len(s.b)%4: s.b.append(0)
         k=len(s.b); s.b.extend(x.tobytes()); return k
+    def tulis_hd(s,path,T): # model paling halus untuk mutu Ultra (PC): satu tingkat saja, normal 16 bit supaya pantulan di cat tidak bergelombang. T: nama -> jumlah segitiga
+        tg=[]
+        for n,p,t,o in s.t:
+            hr=getattr(p,'hr',None); q=np.c_[p.N*1.6,p.A[:,1:4]*1.0,p.A[:,4:5]*3,p.A[:,5:6]*2,p.A[:,7:8]*.8,p.A[:,0:1]*.5,(p.W[:,3:4]>0)*4.,p.W[:,1:2]*2]; p.K=(p.A[:,8]>.5); bb=[.45]*3+[.8]*3+[1,1,.6,.35,2,1]
+            kd=getattr(p,'kd',None)
+            if kd is not None: p.I=p.I[kd]; hr=p.hr=None if hr is None else hr[kd]
+            p1,q1,p.uA=ringkas(p,q,p.I if hr is None else p.I[~hr]); tg.append((p1,q1,bb,[min(T.get(n,24000),len(p1.I))],s.galat))
+        for (n,p,t,o),L in zip(s.t,sederhana(tg,getattr(s,'kasar','kasar'))):
+            hr=getattr(p,'hr',None); I=p.uA[np.asarray(L[0]).reshape(-1,3)]; I=I if hr is None else np.concatenate([I,p.I[hr]]); uw,iw=np.unique(np.round(p.W,4),axis=0,return_inverse=True); iw=iw.reshape(-1)
+            u,inv=np.unique(I.reshape(-1),return_inverse=True); I=inv.reshape(-1,3); P,N,TT,Aa,W=p.P[u],p.N[u],p.T[u],p.A[u],iw[u]; lo=P.min(0); sc=np.maximum(P.max(0)-lo,1e-6); C=np.sqrt(np.clip(Aa[:,1:4]*(.30+.70*Aa[:,:1]),0,1)); mt=np.c_[Aa[:,4],Aa[:,5]*255,Aa[:,6]*255,Aa[:,7]*80]
+            s.m[n]=dict(sw=uw.round(4).tolist(),l=[dict(n=len(P),ni=int(I.size),lo=lo.round(5).tolist(),sc=sc.round(5).tolist(),p=s.put(np.round((P-lo)/sc*65535).astype('<u2')),n2=s.put(np.round(N*32767).astype('<i2')),uv=s.put(TT.astype('<f2')),c=s.put(np.c_[np.round(C*255),np.zeros(len(P))].astype('u1')),m=s.put(np.round(mt).astype('u1')),w=s.put(W.astype('u1')),ix=s.put(I.astype('<u2' if len(P)<65536 else '<u4')))]); print(n,len(I),len(P),flush=True)
+        os.makedirs(os.path.dirname(path),exist_ok=True); open(path+'.bin','wb').write(s.b); json.dump(s.m,open(path+'.json','w'),separators=(',',':')); print(path,len(s.b))
     def tulis(s,path,sebagian=False):
         tg=[]; from copy import copy
         for n,p,t,o in s.t:
             hr=getattr(p,'hr',None); p.rd=None
             if o.pop('ring',0): p,p.badan,p.rd=roda_ringan(p); p.hb=None if hr is None else hr[~roda_seg(p)]
             q=np.c_[p.N,p.A[:,1:4]*1.0,p.A[:,4:5]*3,p.A[:,5:6]*2,p.A[:,7:8]*.8,p.A[:,0:1]*.5,(p.W[:,3:4]>0)*4.,p.W[:,1:2]*2]; p.K=(p.A[:,8]>.5); bb=[.45]*3+[.8]*3+[1,1,.6,.35,2,1]; tl=-.06 if 'spd' in o else .06
-            if hr is None and p.rd is None: tg.append((p,q,bb,list(t),tl))
+            if hr is None and p.rd is None and getattr(p,'kd',None) is None: tg.append((p,q,bb,list(t),tl))
             else:
-                p1=copy(p); p1.I=p.I if hr is None else p.I[~hr]; p2=copy(p); p2.I=p.I if p.rd is None else p.badan; p2.I=p2.I if hr is None else p2.I[~hr[:len(p2.I)]] if p.rd is None else p.badan[~p.hb]; tg+=[(p1,q,bb,[t[0]],tl),(p2,q,bb,list(t[1:]),-abs(tl))] # tulisan tidak ikut disederhanakan di LOD terdekat
+                kd=getattr(p,'kd',None); kd=np.ones(len(p.I),bool) if kd is None else kd; jh=~kd if (~kd).any() else kd; h0=np.zeros(len(p.I),bool) if hr is None else hr; bd=np.ones(len(p.I),bool) if p.rd is None else ~roda_seg(p)
+                p1,q1,p.uA=ringkas(p,q,p.I[kd&~h0]); p2,q2,p.uB=ringkas(p,q,p.I[jh&bd&~h0]); p.hA=p.I[kd&h0]; p.hB=p.I[jh&h0]; tg+=[(p1,q1,bb,[t[0]],tl),(p2,q2,bb,list(t[1:]),-abs(tl))] # tulisan tidak ikut disederhanakan di LOD terdekat
         H=iter(sederhana(tg,getattr(s,'kasar','kasar')))
         for n,p,t,o in s.t:
             L=next(H); hr=getattr(p,'hr',None)
-            if hr is not None or p.rd is not None:
-                L=[np.asarray(L[0]).reshape(-1,3)]+[np.asarray(x).reshape(-1,3) for x in next(H)]
-                if hr is not None: L[0]=np.concatenate([L[0],p.I[hr]]); L[1]=np.concatenate([L[1],p.I[hr]]) if hr.sum()<2600 else L[1]; print('   tulisan',n,int(hr.sum()))
+            if hr is not None or p.rd is not None or getattr(p,'kd',None) is not None:
+                L=[p.uA[np.asarray(L[0]).reshape(-1,3)]]+[p.uB[np.asarray(x).reshape(-1,3)] for x in next(H)]
+                if hr is not None: L[0]=np.concatenate([L[0],p.hA]); L[1]=np.concatenate([L[1],p.hB]) if len(p.hB)<2600 else L[1]; print('   tulisan',n,len(p.hA))
                 if p.rd is not None: L[1:]=[np.concatenate([a,b]) for a,b in zip(L[1:],p.rd)]
             M=s.m[n]={**o,'l':[]}
             uw,iw=np.unique(np.round(p.W,4),axis=0,return_inverse=True); iw=iw.reshape(-1); M['sw']=uw.round(4).tolist()

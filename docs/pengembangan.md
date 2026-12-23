@@ -43,8 +43,17 @@ Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/g
 ## Medan dan mutu grafis
 - Medan punya tiga lapis: petak dekat 8 m, jala tengah 20 m, dan jala jauh 60 m (`src/world/terrain.js`). Peralihannya halus lewat atribut `aK`. Titik jala kasar diturunkan di dekat jalan supaya aspal tidak tertembus.
 - Angka tiap mutu ada di `QS` (`src/main.js`). Ultra hanya untuk PC; Otomatis memilihnya kalau kartu grafisnya kuat, lalu `ringankan()` menurunkannya kalau ternyata berat.
+- Efek Ultra: `src/gfx/pascaultra.js` (bloom, sinar matahari, kedalaman fokus, kabur gerak), `bayang.js` (bayangan lembut), `kubus.js` (pantulan sekitar). Tekstur 1024 dan model halusnya ada di `public/hd`, dibuat `tools/tekstur_hd.py`, `tools/karakter/warga.py`, dan `tools/kendaraan/bangun.py`. Folder itu dihapus dari APK oleh `scripts/postbuild.mjs` dan tidak ikut disimpan untuk main luring.
+- Kurva warna semua mutu ada di `src/gfx/warna.js` (`EV`, `JENUH`, `PEKAT`).
+- Debu, kerikil, dan lumpur: `src/world/debu.js`. Hilang sendiri kalau tanah basah atau di dekat air. Kedalaman air dibaca lewat `mukaAir()` di `src/world/wilayah.js`.
 - Genangan dihitung dengan rumus yang sama di dua tempat: `src/world/genang.js` (suara, cipratan, gesekan) dan shader jalan di `src/world/roads.js`. Ubah keduanya sekaligus.
 - Cermin rumah: `src/gfx/cermin.js`. Hanya cermin terdekat yang terlihat yang digambar.
+
+## Menambah tempat tanpa menggeser bangunan lama
+`scatter()` di `src/world/place.js` memakai satu deret acak untuk seluruh peta, jadi jalan baru bisa menggeser semua bangunan sesudahnya, termasuk rumah pemain. Kebun sawit karena itu disembunyikan dulu dengan `tahapAwal(true)`, lalu dimunculkan di `susulan()`. Koperasi desa (`src/world/kopdes.js`) ditaruh paling akhir di `situs.js`, dan masuk ke ujung daftar `LM` supaya nomor tempat di simpanan lama tetap cocok.
+
+## Jumlah kunjungan web
+`src/ui/kunjung.js` memakai Abacus, layanan penghitung gratis tanpa akun. Hanya jalan di `gowes-nusantara.vercel.app`, dan angkanya disembunyikan kalau layanannya mati.
 
 ## Kendali
 Joystick dan pilihan menu dengan tombol ada di `src/ui/kendali.js`. Di APK, joystick dibaca oleh `Joystick.java` lalu dikirim lewat `window.__pad`.

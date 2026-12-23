@@ -3,8 +3,9 @@ import * as THREE from 'three';
 import './warna.js';
 import { Padat } from './padat.js';
 import { SILUET, KAMAR } from './pantul.js';
+import { KB, KB_FN } from './kubus.js';
 import { RG, RG_FN, RG_KODE, peta } from './ruangan.js';
-export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5', 'papan6', 'papan7', 'papan8', 'jati', 'parket', 'tegel', 'rajut', 'sprei', 'rotan', 'batik', 'karpet', 'karpet2', 'benda1', 'benda2', 'daunrumah'];
+export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5', 'papan6', 'papan7', 'papan8', 'jati', 'parket', 'tegel', 'rajut', 'sprei', 'rotan', 'batik', 'karpet', 'karpet2', 'benda1', 'benda2', 'daunrumah', 'papan9', 'spandek'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uAwan: { value: new THREE.Vector4(0, 0, 0.4, 0) }, uRiak: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
@@ -13,7 +14,7 @@ const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,vie
   outgoingLight+=ks*smoothstep(0.1,0.7,uWet); } }`;
 // Cahaya lampu jalan: peta terang kecil (dilihat dari atas) di sekitar pemain, dibaca semua bahan. Aspal, dinding, motor, dan orang ikut terkena.
 // Sifat yang mengikuti mutu grafis; diisi sebelum bahan pertama dibuat
-export const MUTU = { awan: false, ao: true, relief: 256, dekat: 24, pantul: false, kamar: 45 };
+export const MUTU = { hd: false, kubus: false, awan: false, ao: true, relief: 256, dekat: 24, pantul: false, kamar: 45 };
 // bayangan lembut langit (lihat oklusi.js): cahaya langit berkurang dekat dinding & di bawah pohon, cahaya matahari hanya sedikit
 const TEDUH = `{ vec2 au=(vCw.xz-uAp.xy)*uAp.z; if(uAp.w>0.5&&au.x>0.0&&au.y>0.0&&au.x<1.0&&au.y<1.0){ vec2 ao=texture2D(uAo,au).rg; if(ao.r>0.004){ float ay=vCw.y-ao.g/ao.r, an=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz), ak=ao.r*(1.0-smoothstep(0.25,mix(3.4,1.5,max(an,0.0)),ay)); reflectedLight.indirectDiffuse*=1.0-0.78*ak; reflectedLight.indirectSpecular*=1.0-ak; reflectedLight.directDiffuse*=1.0-0.22*ak; } } }`;
 // Relief permukaan dekat kamera. Kerangka singgungnya dihitung dari turunan layar, jadi geometri tidak perlu data tambahan.
@@ -42,16 +43,19 @@ export class Lampu {
   // dihitung ulang hanya setelah pemain berpindah cukup jauh
   langkah(p, L, k) { U.uLp.value.w = k; if (k < 0.01 || Math.hypot(p.x - this.x, p.z - this.z) < 26) return; this.x = p.x; this.z = p.z; const F = this.f, ox = Math.round(p.x / LC) * LC - LN * LC / 2, oz = Math.round(p.z / LC) * LC - LN * LC / 2, R = 12.5, q = Math.ceil(R / LC); F.fill(0); for (const l of L) { const cx = (l.x - ox) / LC - 0.5, cz = (l.z - oz) / LC - 0.5; if (cx < -q || cz < -q || cx > LN + q || cz > LN + q) continue; for (let j = Math.max(1, Math.ceil(cz - q)); j <= Math.min(LN - 2, cz + q); j++) for (let i = Math.max(1, Math.ceil(cx - q)); i <= Math.min(LN - 2, cx + q); i++) { const d = Math.hypot(i - cx, j - cz) * LC / R; if (d >= 1) continue; const w = (1 - d) * (1 - d) * (1 + 1.6 * d) * (l.tr ?? 1), o = (j * LN + i) * 2; F[o] += w; F[o + 1] += w * (l.y - 7); } } const H = THREE.DataUtils.toHalfFloat; for (let i = 0; i < F.length; i++) this.d[i] = F[i] ? H(F[i]) : 0; this.t.needsUpdate = true; U.uLp.value.x = ox; U.uLp.value.y = oz; }
 }
+// mutu Ultra: pantulan sekitar yang sungguhan (kubus.js) untuk kaca, cat, dan logam; cat kendaraan & rangka sepeda punya lapisan bening mengilap di atas warnanya
+const KUBUS = 'if(uKUc.w>0.5&&roughnessFactor<0.55){ vec3 kr=inverseTransformDirection(reflect(-geometryViewDir,normal),viewMatrix); radiance=mix(radiance,kubus(vCw,kr,roughnessFactor),1.0-smoothstep(0.38,0.55,roughnessFactor)); }';
+const CAT = 'if(uKUc.w>0.5&&vM.z<0.36&&vM.w>0.015&&vM.w<0.36&&dlm<0.5){ float cv=clamp(dot(normal,geometryViewDir),0.0,1.0), cf=0.05+0.95*pow(1.0-cv,5.0); vec3 cr=inverseTransformDirection(reflect(-geometryViewDir,normal),viewMatrix); outgoingLight=mix(outgoingLight,kubus(vCw,cr,0.05),cf); }';
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gagal memuat ' + src)); i.src = src; });
 export let leafTex, waterN;
 // relief tiap tekstur: kuat, lalu bobot tinggi dari merah/hijau/biru (nat bata lebih pucat daripada batanya, jadi dihitung dari selisih merah-biru)
-const RELIEF = { plaster: [0.75], genteng: [1.5], wood: [0.8], woodold: [1], gedek: [1.25], brick: [1.1, [1.3, -0.2, -1.1]], concrete: [0.9], seng: [1.3], ijuk: [1.1], ubin: [1], paving: [1.3], jendela: [0.9], pintu: [1], rolling: [1.2], ruko2: [0.9], tower: [0.35], office: [0.4], warung: [0.35], terpal: [0.25], karung: [0.8], karat: [0.5], ban: [0.9], kulit: [0.8], kain: [0.7], rumput: [1.25], tanah: [1.35], batu: [1.7], pasir: [1.1], hutan: [1.35], kerikil: [1.6], aspal: [1.5], bulu: [0.5], sisik: [0.8], hide: [0.6], jati: [0.35], parket: [0.6], tegel: [0.3], rajut: [0.9], sprei: [1.1], rotan: [1.3], batik: [0.25], karpet: [0.6], karpet2: [0.6], benda1: [0.5], daunrumah: [0.6] };
+const RELIEF = { papan9: [0.6], spandek: [1.2], plaster: [0.75], genteng: [1.5], wood: [0.8], woodold: [1], gedek: [1.25], brick: [1.1, [1.3, -0.2, -1.1]], concrete: [0.9], seng: [1.3], ijuk: [1.1], ubin: [1], paving: [1.3], jendela: [0.9], pintu: [1], rolling: [1.2], ruko2: [0.9], tower: [0.35], office: [0.4], warung: [0.35], terpal: [0.25], karung: [0.8], karat: [0.5], ban: [0.9], kulit: [0.8], kain: [0.7], rumput: [1.25], tanah: [1.35], batu: [1.7], pasir: [1.1], hutan: [1.35], kerikil: [1.6], aspal: [1.5], bulu: [0.5], sisik: [0.8], hide: [0.6], jati: [0.35], parket: [0.6], tegel: [0.3], rajut: [0.9], sprei: [1.1], rotan: [1.3], batik: [0.25], karpet: [0.6], karpet2: [0.6], benda1: [0.5], daunrumah: [0.6] };
 export async function loadTextures(renderer, size, prog) {
-  let done = 0; const imgs = await Promise.all(TEX.map((n) => img(`./tex/${n}.webp`).then((i) => { prog(++done / TEX.length * 0.5); return i; }))), lum = [0.3, 0.5, 0.2];
+  let done = 0; const biasa = (n) => img(`./tex/${n}.webp`), besar = (i) => { if (!MUTU.hd || i.width >= size) return i; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = size; x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, size, size); return c; }, imgs = await Promise.all(TEX.map((n) => (MUTU.hd && n !== 'white' ? img(`./hd/tex/${n}.webp`).catch(() => biasa(n)) : biasa(n)).then((i) => { prog(++done / TEX.length * 0.5); return besar(i); }))), lum = [0.3, 0.5, 0.2];
   const pd = new Padat(renderer, TEX.length, size, MUTU.relief), isi = () => imgs.forEach((im, k) => { const r = RELIEF[TEX[k]]; pd.lapis(k, im, r?.[1] || lum, r ? r[0] : 0); });
   let ok = false; try { isi(); ok = pd.benar(); } catch (e) { if (!pd.etc) throw e; console.warn(e); } if (!ok && pd.etc) { console.warn('tekstur padat tidak cocok di perangkat ini', pd.galat); pd.etc = null; pd.buat(); isi(); } MUTU.padat = !!pd.etc; [U.uArr.value, U.uNrm.value] = pd.tutup();
-  const mk = async (s, srgb, rep) => { const x = new THREE.Texture(await img(s)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = MUTU.awan ? 8 : 4; x.needsUpdate = true; return x; };
-  leafTex = await mk('./tex/daun.webp', true, false); U.uNoise.value = await mk('./tex/noise.png', false, true); waterN = await mk('./tex/air.png', false, true);
+  const mk = async (s, srgb, rep) => { const x = new THREE.Texture(await img(s)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = MUTU.hd ? 16 : 4; x.needsUpdate = true; return x; };
+  leafTex = await (MUTU.hd ? mk('./hd/tex/daun.webp', true, false).catch(() => mk('./tex/daun.webp', true, false)) : mk('./tex/daun.webp', true, false)); U.uNoise.value = await mk('./tex/noise.png', false, true); waterN = await mk('./tex/air.png', false, true);
 }
 const VP = `
 attribute vec3 aCol; attribute vec4 aMat; attribute vec4 aSw;
@@ -117,12 +121,12 @@ export function uber(opts = {}) {
         if(vM.w<-0.1) totalEmissiveRadiance += diffuseColor.rgb*(vM.w<-1.0 ? vec3(1.05,1.1,1.15)*(1.0-uNight)+vec3(0.02,0.03,0.05) : mix(vec3(0.20,0.18,0.15),vec3(0.13,0.09,0.055),uNight)); // isi rumah: cahaya pantulan ruangan; jendela dilihat dari dalam: terang siang
         else if(vM.w>2.25 && vM.w<2.55) totalEmissiveRadiance += diffuseColor.rgb*(vLp*3.4+0.02); // sein: hanya menyala saat berkedip
         else if(vM.w>2.55 && vM.w<2.85) totalEmissiveRadiance += diffuseColor.rgb*(uNight*1.0+vLp*3.0); // lampu belakang + rem
-        else if(vM.w>1.5 && vM.w<2.25) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
+        else if(vM.w>1.5 && vM.w<2.25) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05)*(vM.w>2.1 ? smoothstep(0.30,0.55,max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))) : 1.0); // 2.15: hanya huruf terangnya yang menyala, alasnya tidak
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;
         else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*(${MUTU.kamar ? 'mix(vec3(0.34),kmr*1.05,kw)' : '0.34'}); ${MUTU.kamar ? 'totalEmissiveRadiance+=kmr*kw*(0.17*(1.0-uNight)+0.006);' : ''} }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
-    if (MUTU.kamar) { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + KAMAR(MUTU.kamar, L.tower, L.office)).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + SILUET); }
-    terang(s, 1); relief(s, 'normal=tegak(normal,-vViewPosition,vU,(texture(uNrm,vec3(vU,floor(vM.x+0.5))).rg*2.0-1.0)*dk*(1.0-glass)*(1.0-dlm)*(vM.w<-0.1?0.42:1.0));');
+    if (MUTU.kamar) { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + KAMAR(MUTU.kamar, L.tower, L.office)).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + (MUTU.kubus ? 'reflectedLight.indirectSpecular*=1.0+1.1*kcm+0.35*glass;' : SILUET)); }
+    terang(s, 1); if (MUTU.kubus) { Object.assign(s.uniforms, KB); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + KB_FN).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n' + KUBUS).replace('#include <opaque_fragment>', CAT + '\n#include <opaque_fragment>'); } relief(s, 'normal=tegak(normal,-vViewPosition,vU,(texture(uNrm,vec3(vU,floor(vM.x+0.5))).rg*2.0-1.0)*dk*(1.0-glass)*(1.0-dlm)*(vM.w<-0.1?0.42:1.0));');
     s.fragmentShader = s.fragmentShader.replace('rgD=1.0;', 'rgD=1.0; if(vM.w<-0.1&&vM.w>-1.0) totalEmissiveRadiance=vec3(0.0);'); // di ruangan aktif cahayanya dihitung sungguhan
   };
   m.customProgramCacheKey = () => 'uber'; return m;
@@ -132,6 +136,8 @@ export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacki
   if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5)transformed=vatK(uVP);`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
 // di kejauhan (tingkat mip tinggi) rata-rata tembus pandang tekstur daun turun; dinaikkan lagi supaya tajuk pohon tidak menipis
 export const TEBAL = 'vec2 tx=vMapUv*vec2(textureSize(map,0)); float lv=0.5*log2(max(max(dot(dFdx(tx),dFdx(tx)),dot(dFdy(tx),dFdy(tx))),1.0)); diffuseColor.a*=1.0+lv*0.22; ';
+// hijau daun & rumput yang lebih alami: tidak menyala, condong ke zaitun. Dipakai daun, rumpun, dan tanah berumput supaya warnanya tetap menyatu
+export const HJ = 'vec3 hj(vec3 c){ float l=dot(c,vec3(0.30,0.56,0.14)); return mix(c,l*vec3(0.90,0.98,0.68),0.32*clamp((c.g-max(c.r*0.82,c.b))*16.0,0.0,1.0)); }';
 export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
@@ -146,10 +152,10 @@ export function foliage(opts = {}) {
       #else
        vC = vec3(aCol.r);
       #endif`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec3 vC; varying float vKt; uniform vec3 uSunV, uSunC;')
-      .replace('#include <color_fragment>', TEBAL + 'diffuseColor.rgb *= vC; if(vKt>0.5){ vec3 gn=cross(dFdx(vViewPosition),dFdy(vViewPosition)); diffuseColor.a*=smoothstep(0.10,0.50,abs(dot(gn,normalize(vViewPosition)))/max(length(gn),1e-12)); } // lembar daun yang tepat menyamping tampak seperti garis: hilangkan')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n ' + HJ + ' varying vec3 vC; varying float vKt; uniform vec3 uSunV, uSunC;')
+      .replace('#include <color_fragment>', TEBAL + 'diffuseColor.rgb = hj(diffuseColor.rgb)*vC; if(vKt>0.5){ vec3 gn=cross(dFdx(vViewPosition),dFdy(vViewPosition)); diffuseColor.a*=smoothstep(0.10,0.50,abs(dot(gn,normalize(vViewPosition)))/max(length(gn),1e-12)); } // lembar daun yang tepat menyamping tampak seperti garis: hilangkan')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
-      .replace('#include <opaque_fragment>', 'float tr = pow(max(dot(normalize(-vViewPosition), uSunV),0.0),4.0); outgoingLight += diffuseColor.rgb*uSunC*tr*0.16;\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', 'float tr = pow(max(dot(normalize(-vViewPosition), uSunV),0.0),3.0); outgoingLight += diffuseColor.rgb*vec3(1.10,1.06,0.62)*uSunC*tr*0.25;\n#include <opaque_fragment>');
   };
   m.customProgramCacheKey = () => 'foliage'; return m;
 }

@@ -1,6 +1,7 @@
 // Pilihan saat game dibuka lewat web: pasang APK, pasang sebagai aplikasi (PWA), atau main langsung di browser. Juga mengurus berkas luring.
 import { WEB, android, ios, terpasang, meja } from '../core/alat.js';
 import { T } from '../i18n/bahasa.js';
+import { kunjungan } from './kunjung.js';
 const APK = 'https://github.com/justmuku/gowes-nusantara/releases/latest/download/GowesNusantara.apk', KUNCI = 'gowes-web', HARI = 864e5;
 const S = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IK = { apk: S('<path d="M12 3.500v11M7.500 10.500 12 15l4.500-4.500M4.500 19.500h15"/>'), pwa: S('<rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 8v7M8.500 11.500h7"/>'), main: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>') };
@@ -32,7 +33,7 @@ function tutup() { ttg?.tutupTentang(); const e = el; el = null; if (!e) return;
 // dipanggil paling awal, jadi pilihannya sudah tampil selagi dunia dimuat
 export function awalWeb() {
   if (!WEB) return; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ajakan = e; }); addEventListener('appinstalled', () => { ajakan = null; });
-  let t = 0; try { t = +localStorage.getItem(KUNCI) || 0; } catch {} if (!terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
+  kunjungan(); let t = 0; try { t = +localStorage.getItem(KUNCI) || 0; } catch {} if (!terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
 }
 // setelah dunia siap: simpan berkas supaya bisa dibuka tanpa internet, dan tawarkan versi baru bila ada
 export async function siapWeb(ui) {

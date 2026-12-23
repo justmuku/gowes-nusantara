@@ -6,6 +6,7 @@ import { bohlam, kursi } from './bagian.js';
 import { RM, UKURAN } from './rumah_model.js';
 import { edges, nodes, nearestRoad, pointAt, region, terrainH } from './map.js';
 import { pasangLantai } from './lantai.js';
+import { pasangKopdes } from './kopdes.js';
 import { rng, hash2 } from '../core/util.js';
 const cincin = (g, x, y, z, R, r, n = 22, m = 5, kv = 1) => g.push(x, y, z, Math.PI / 2).torus(0, 0, 0, R, r, n, m, 'x', 1, kv).pop(); // lingkaran menghadap +z
 const G = () => new Geo(), daftar = (n, g, w, d, far) => { if (!RC && P[n]) P[n].jauh = g.rapikan(0.022).build(); else P[n] = { geo: g.rapikan(0.007).build(), w, d, far, near: 0 }; }, W1 = [1, 1, 1];
@@ -91,6 +92,7 @@ export function isiSitus(w) {
   { const ADA = []; for (const c of w.cells) for (const o of c) if (/^(warung\d|ruko[12]|tenda)$/.test(o.t)) ADA.push(o); const jauh = (x, z, d) => ADA.every((o) => Math.hypot(o.x - x, o.z - z) > d), U = ['warung1', 'warung0', 'warung1', 'warung2'], K = []; let n = 0;
     for (const e of edges) { if (e.t.layang || e.t.id > 3) continue; for (let s = 16; s < e.len - 16; s += 9) for (const sd of [1, -1]) { const p = P.warung1, o = sd * (e.t.hw + 1.5 + p.d / 2), q = pointAt(e, s, o, {}); if (q.y < 2 || !jauh(q.x, q.z, 700)) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); let lo = 1e9, hi = -1e9; for (const [a, b] of [[-2.7, -2.7], [2.7, -2.7], [-2.7, 2.7], [2.7, 2.7], [0, 0]]) { const h = terrainH(...ke({ x: q.x, z: q.z, yaw }, a, b)); lo = Math.min(lo, h); hi = Math.max(hi, h); } const jl = pointAt(e, s, 0, {}).y; if (hi - lo > 1.25 || hi - jl > 0.75 || jl - hi > 0.5 || Math.abs(q.tx * 0 + (pointAt(e, s + 6, 0, {}).y - pointAt(e, s - 6, 0, {}).y) / 12) > 0.085) continue; K.push({ x: q.x, z: q.z, yaw, m: hi - lo + Math.abs(hi - jl) }); } }
     K.sort((a, b) => a.m - b.m); for (const k of K) { if (!jauh(k.x, k.z, 1000) || nearestRoad(k.x, k.z).edge < 1) continue; const t = U[n % 4], p = P[t]; if (!w.free(k.x, k.z, p.w, p.d, k.yaw, 1, 0.1)) continue; const o = w.build(t, k.x, k.z, k.yaw, w.warna('#e9d7b4'), 1, null, 0.1); if (!o) continue; ADA.push(o); n++; (w.singgah ||= []).push(o); } }
+  pasangKopdes(w, hapusBenda, hapusPadat);
   // toko sepeda juga melayani servis
   for (const l of w.LM) if (l[0] === 'tokosepeda') { const q = { x: l[2], z: l[3], yaw: l[4] }, [X, Z] = ke(q, 0, 8), n2 = nearestRoad(X, Z), a = n2.e ? pointAt(n2.e, n2.s, 0, {}) : { x: X, z: Z, y: 0 }; w.bengkel.push({ j: 'bengkel', toko: 1, nama: l[1], ...q, y: w.lahan.find((k) => k.l === l)?.y ?? 0, jx: a.x, jz: a.z, jy: a.y }); }
 }

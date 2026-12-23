@@ -2,10 +2,10 @@
 import { bin } from '../core/unduh.js';
 import * as THREE from 'three';
 import { Boneka, siapkan, V, Q, M4 } from './boneka.js';
-import { L as LY } from '../gfx/material.js';
+import { L as LY, MUTU } from '../gfx/material.js';
 export const W = {}; // nama -> { C, g }
 let J, B; const col = new THREE.Color(), half = (h) => THREE.DataUtils.fromHalfFloat(h);
-export async function muatWarga(ambil) { [J, B] = ambil ? await ambil() : await Promise.all([fetch('./char/warga.json').then((r) => r.json()), bin('./char/warga.bin')]); for (const [n, v] of Object.entries(J.v)) W[n] = { C: siapkan(v, J.tulang), g: v.g }; }
+export async function muatWarga(ambil) { [J, B] = ambil ? await ambil() : await Promise.all([fetch(MUTU.hd ? './hd/warga.json' : './char/warga.json').then((r) => r.json()), bin(MUTU.hd ? './hd/warga.bin' : './char/warga.bin')]); for (const [n, v] of Object.entries(J.v)) W[n] = { C: siapkan(v, J.tulang), g: v.g }; }
 const SKN = { sawo: '#a87450', gelap: '#7e5439', kuning: '#c39066' }, REF = [172 / 255, 135 / 255, 111 / 255].map((v) => v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 // gabung grup terpilih -> larik siap pakai material uber. Kulit di pangkal leher dirapatkan sedikit ke dalam supaya tidak menembus kerah saat menunduk. warna: { kulit, baju, celana, kepala, sepatu, rambut, aksen }; tint = slot yg diwarnai per instance
 export function susun(n, grup, lod, warna = {}, tint = null) {

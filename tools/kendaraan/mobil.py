@@ -1,5 +1,6 @@
 # Mobil: kulit bodi halus dari penampang, lalu jendela/pintu/lampu dipotong tepat dgn fungsi 2D.
 from rupa import *
+GARIS=True # False: tanpa celah panel, untuk model jarak menengah & jauh
 import tekstur as tx
 from motor import plat, HTM, PLS, KRM, ALU, KRT
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
@@ -54,7 +55,15 @@ class Bodi:
         return len(s.L)-1
     def jendela(b,f,karet=.014,masuk=.006,st=None): # f positif di dalam kaca; kaca menyelip di balik karet supaya tak ada celah
         s=b.s; g=s.L[b.i][0].cp(); g.potong(f(g.P)+karet*.8); g.P=g.P-g.N*masuk; b.potong(lambda P:f(P)+karet,KARET); s.L[-1][0].potong(-f(s.L[-1][0].P)); s.L.append([g,st or KACA,s.sw0,True])
-    def garis(b,g,batas,w=.0048): b.potong(lambda P:np.minimum(w-np.abs(g(P)),batas(P)),('white',0x0b0b0c,.8,0.,0),.002)
+    def garis(b,g,batas,w=.0048): # celah panel: dibelah satu sisi demi satu sisi, karena garisnya jauh lebih sempit daripada segitiga bodinya
+        if not GARIS: return
+        s=b.s; p,st,sw,ao=s.L[b.i]; sisa=[]; k=p.cp()
+        for f in (lambda P:g(P)+w,lambda P:w-g(P),batas):
+            d=f(p.P); q=p.cp(); q.potong(-d); p.potong(d); sisa.append(q)
+        s.L[b.i]=[gabung(*sisa),st,sw,ao]
+        for f in (lambda P:g(P)+w+.005,lambda P:w+.005-g(P),lambda P:batas(P)+.005): # alur gelapnya sedikit lebih lebar dan masuk ke bawah bodi, jadi tidak ada celah tembus
+            if len(k.I): k.potong(f(k.P))
+        if len(k.I): k.P=k.P-k.N*.0028; s.L.append([k,('white',0x0b0b0c,.8,0.,0),sw,ao])
     def lubang(b,f): b.s.lubangi(b.i,f)
 def spakbor(s,z,r,R,w,q,wd=.30,y=None,lis=True): # celung roda: tabung gelap + bibir
     y=r if y is None else y; a=np.linspace(-.28,np.pi+.28,26); X=[w*q-.0*q,(w-wd)*q]; P=np.concatenate([np.stack([np.full(26,x),y+R*np.sin(a),z+R*np.cos(a)],1) for x in X]); P=np.vstack([P,A((w-wd)*q,y,z)]); I=list(grid(26,2))+[[26+i,27+i,52] for i in range(25)]; s.c('white',0x0c0c0d,.95).add(P,np.array(I),60,keluar=False); p=s.L[-1][0]; t=p.P[p.I]; n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); c=t.mean(1); m=((A(0,y,z)-c)*n)[:,1:].sum(1)+((c[:,0]*q)<(w-wd+.01))*n[:,0]*q; p.I[m<0]=p.I[m<0][:,::-1]; p.N=vnormal(p.P,p.I)

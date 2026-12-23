@@ -1,6 +1,6 @@
 // Langit, matahari, awan, siang-malam, pencahayaan & pantulan.
 import * as THREE from 'three';
-import { clamp, lerp, smooth } from '../core/util.js';
+import { clamp, damp, lerp, smooth } from '../core/util.js';
 import { U, SUNV, SUNC } from '../gfx/material.js';
 import { Cuaca } from './cuaca.js';
 import { kabutLurus } from '../gfx/warna.js';
@@ -29,7 +29,7 @@ export class Sky {
        if(pl>0.01&&env<0.5){ float g=acos(clamp(dot(v,-d),-1.0,1.0)), x=(g-0.698)/0.045, x2=(0.925-g)/0.06; float f=smoothstep(0.0,0.12,v.y)*pl; if(x>0.0&&x<1.0) c+=hue(0.78-0.78*x)*sin(x*3.14159)*0.22*f; if(x2>0.0&&x2<1.0) c+=hue(0.78-0.78*x2)*sin(x2*3.14159)*0.06*f; c+=0.028*f*(1.0-smoothstep(0.66,0.70,g)); }
        c=mix(c,h,kb*(1.0-0.55*smoothstep(0.0,0.8,y)));
        if(v.y<0.0) c=mix(h,h*vec3(0.42,0.45,0.36),smoothstep(0.0,0.25,-v.y));
-       if(env>0.5) c=mix(vec3(dot(c,vec3(0.25,0.6,0.15))),c,0.55); // cahaya langit untuk benda lebih netral, supaya bayangan di aspal tidak biru
+       if(env>0.5) c=mix(vec3(dot(c,vec3(0.25,0.6,0.15))),c,0.36); // cahaya langit untuk benda lebih netral, supaya bayangan di aspal tidak biru
        gl_FragColor=vec4(c,1.0);
        #include <tonemapping_fragment>
        #include <colorspace_fragment>
@@ -46,12 +46,13 @@ export class Sky {
     this.c1.lerp(this.tmp.setRGB(0.20, 0.235, 0.28).multiplyScalar(terang * gw), gl * 0.95); this.c2.lerp(this.tmp.setRGB(0.36, 0.40, 0.435).multiplyScalar(terang * gw), gl * 0.93); u.aw.value = w.awan; u.gl.value = gl; u.pl.value = w.pelangi; u.kb.value = clamp((w.kabut - 3.6) / 5); this.sun.color.copy(this.cs); this.sun.intensity = lerp(a[4], b[4], t) * (1 - 0.95 * gl) * (1 - 0.18 * smooth(0.4, 0.7, w.awan)); const amb = lerp(a[5], b[5], t); this.renderer.toneMappingExposure = lerp(a[6], b[6], t) * (1.13 + 0.04 * gl); U.uLampu.value = 0;
     const day = hour > 5.4 && hour < 18.5, ph = day ? (hour - 5.4) / 13.1 : ((hour + 24 - 18.5) % 24) / 10.9, el = Math.sin(ph * Math.PI) * (day ? 1.18 : 0.9) + 0.045, az = lerp(-1.2, 1.35, ph) + (day ? 0 : 0.4);
     this.dir.set(-Math.sin(az) * Math.cos(el), Math.sin(el), -0.55 * Math.cos(az) * Math.cos(el)).normalize(); U.uNight.value = 1 - smooth(5.2, 6.3, hour) * (1 - smooth(17.7, 18.7, hour)); U.uLampu.value = Math.max(U.uNight.value, smooth(0.5, 0.85, gl) * 0.55);
-    this.hemi.color.copy(this.c1).lerp(this.c2, 0.45).lerp(this.tmp.setHex(0x7088b8), U.uNight.value * 0.75).lerp(this.tmp.setHex(0xfff4e4), 0.5 * (1 - U.uNight.value)); this.hemi.groundColor.setHex(0x6b6a4a).multiplyScalar(0.3 + 0.7 * amb); this.hemi.intensity = (1.02 * amb + 0.3) * (1 + 0.42 * gl * (1 - U.uNight.value)) + U.uNight.value * 2.5; this.hemiD = this.hemi.intensity; this.scene.fog.density = this.fogD * 0.84 * w.kabut * (1 + 0.5 * (this.gunung || 0)); this.cahaya.copy(this.c2).lerp(this.tmp.setRGB(1, 1, 1), 0.25).multiplyScalar(0.8); this.scene.environmentIntensity = 0.78 * amb + 0.14;
+    this.hemi.color.copy(this.c1).lerp(this.c2, 0.45).lerp(this.tmp.setHex(0x7088b8), U.uNight.value * 0.75).lerp(this.tmp.setHex(0xfff4e4), 0.6 * (1 - U.uNight.value)); this.hemi.groundColor.setHex(0x6b6a4a).multiplyScalar(0.3 + 0.7 * amb); this.hemi.intensity = (1.02 * amb + 0.3) * (1 + 0.42 * gl * (1 - U.uNight.value)) + U.uNight.value * 2.5; this.hemiD = this.hemi.intensity; this.scene.fog.density = this.fogD * 0.84 * w.kabut * (1 + 0.5 * (this.gunung || 0)) + (this.lembap || 0) * (0.00055 + 0.0011 * Math.max(1 - smooth(1.2, 3.6, Math.abs(hour - 7)), 0.8 * (1 - smooth(0.8, 2.4, Math.abs(hour - 17))))) * (1 - gl * 0.5); this.cahaya.copy(this.c2).lerp(this.tmp.setRGB(1, 1, 1), 0.25).multiplyScalar(0.8); this.scene.environmentIntensity = 0.78 * amb + 0.14;
     this.scene.fog.color.copy(this.c2).lerp(this.c1, 0.05); SUNC.value.copy(this.cs).multiplyScalar(this.sun.intensity);
     if (Math.abs(hour - this.lastEnv) > 0.35 || Math.abs(gl - this.envG) > 0.14) { this.lastEnv = hour; this.envG = gl; this.mat.uniforms.env.value = 1; const tm = this.renderer.toneMapping; this.renderer.toneMapping = THREE.NoToneMapping; const rt = this.pm.fromScene(this.envScene, 0, 0.1, 100); this.renderer.toneMapping = tm; this.mat.uniforms.env.value = 0; this.rt?.dispose(); this.rt = rt; this.scene.environment = rt.texture; }
   }
   // cuaca berjalan tiap langkah; warna langit diperbarui beberapa kali per detik
-  langkah(dt, gunung) { const w = this.cuaca; this.gunung = gunung; w.step(dt, this.hour, gunung); { const a = U.uAwan.value, v = 5 + 16 * (w.angin ?? 0.25); a.x = (a.x + v * dt) % 47619; a.y = (a.y + v * 0.35 * dt) % 47619; a.z = clamp(w.awan); a.w = 0.62 * (1 - w.gelap) * (1 - U.uNight.value) * smooth(0.05, 0.3, w.awan); } this.tS = (this.tS || 0) - dt; const k = w.kilat; this.mat.uniforms.kl.value = k; if (this.hemiD) this.hemi.intensity = this.hemiD + k * 3.2; if (this.tS <= 0) { this.tS = 0.12; const q = w.gelap + w.awan + w.kabut + w.pelangi; if (Math.abs(q - (this.lq ?? 9)) > 0.002) { this.lq = q; this.set(this.hour); } } }
+  // lembap 0..1: udara di kebun dan hutan lebih berkabut, paling terasa pagi dan sore, jadi barisan pohon tampak bertingkat
+  langkah(dt, gunung, lembap = 0) { const w = this.cuaca; this.gunung = gunung; this.lembap = damp(this.lembap ?? lembap, lembap, 0.5, dt); w.step(dt, this.hour, gunung); { const a = U.uAwan.value, v = 5 + 16 * (w.angin ?? 0.25); a.x = (a.x + v * dt) % 47619; a.y = (a.y + v * 0.35 * dt) % 47619; a.z = clamp(w.awan); a.w = 0.62 * (1 - w.gelap) * (1 - U.uNight.value) * smooth(0.05, 0.3, w.awan); } this.tS = (this.tS || 0) - dt; const k = w.kilat; this.mat.uniforms.kl.value = k; if (this.hemiD) this.hemi.intensity = this.hemiD + k * 3.2; if (this.tS <= 0) { this.tS = 0.12; const q = w.gelap + w.awan + w.kabut + w.pelangi + this.lembap; if (Math.abs(q - (this.lq ?? 9)) > 0.002) { this.lq = q; this.set(this.hour); } } }
   follow(p, cam) { // kunci bayangan ke texel supaya tidak berkedip
     const s = this.sun; if (this.R) { const tx = (this.R * 2) / s.shadow.mapSize.x, r = (v) => Math.round(v / tx) * tx; s.target.position.set(r(p.x), p.y, r(p.z)); } else s.target.position.copy(p); s.position.copy(s.target.position).addScaledVector(this.dir, this.Dj || 130); s.target.updateMatrixWorld(); SUNV.value.copy(this.dir).negate().transformDirection(cam.matrixWorldInverse).negate();
   }

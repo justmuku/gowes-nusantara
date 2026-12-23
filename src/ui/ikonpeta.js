@@ -6,6 +6,7 @@ const G = {
   sepeda: { b: KN, g: GL, w: 1.9, s: 'M9.700 15.800a3.900 3.900 0 1 1-7.800 0 3.900 3.900 0 0 1 7.800 0zM22.100 15.800a3.900 3.900 0 1 1-7.800 0 3.900 3.900 0 0 1 7.800 0zM5.800 15.800l3.500-7h6.200l2.700 7M9.300 8.800l3 7H5.800M12.300 15.800l3.200-7M15.500 8.800l-1-3h3M7.600 6.300h3.200' },
   warung: { b: MK, f: 'M4 3.800h16l1.900 5.400a2.500 2.500 0 0 1-4.900.7 2.600 2.600 0 0 1-5 0 2.600 2.600 0 0 1-5 0 2.500 2.500 0 0 1-4.900-.7zM4 13h2.200v2.600h11.600V13H20v8H4z' },
   kopi: { b: MK, f: 'M3.800 9.200h12.600v6.200a4.700 4.700 0 0 1-4.700 4.700H8.500a4.700 4.700 0 0 1-4.700-4.700z', w: 1.900, s: 'M16.400 11h1.700a2.600 2.600 0 0 1 0 5.200h-1.900M8 3.400c-1.200 1.300 1.200 2.200 0 3.600M12.200 3.400c-1.200 1.300 1.200 2.200 0 3.600' },
+  kopdes: { b: '#c9201c', g: '#fff', f: 'M12 2.600L1.800 10.700l1.900 2.300L12 6.400l8.300 6.600 1.900-2.300zM5 14.200V21h14v-6.800L12 8.700z', x: 'M9.700 21v-5.600h4.600V21z' },
   sembako: { b: MK, f: 'M2.800 10h18.400l-2 9.200a2.200 2.200 0 0 1-2.200 1.800H7a2.200 2.200 0 0 1-2.200-1.800z', w: 2, s: 'M7.300 9.600l3.200-5.800M16.700 9.600l-3.200-5.800', c: 'M9 13v4.600M12 13v4.600M15 13v4.600' },
   mangkok: { b: MK, f: 'M2.600 12h18.800c0 3.700-2.200 6.700-5.500 8.100v1.100H8.100v-1.100C4.800 18.700 2.600 15.700 2.600 12z', e: [[7.700, 9.300, 2.300, 2.300, 0], [12.400, 8.200, 2.700, 2.700, 0], [17, 9.500, 2, 2, 0]] },
   piring: { b: MK, w: 2, s: 'M7.500 9.800v11M4.900 3.400v3.900a2.600 2.600 0 0 0 5.200 0V3.400M7.500 3.400v6M16.700 11v9.800', e: [[16.700, 7.300, 3, 4.100, 0]] },
@@ -45,7 +46,7 @@ const G = {
 const NAMA = [[/pantai/i, 'pantai'], [/kebun teh/i, 'daun'], [/hutan|pinus/i, 'pinus'], [/sawah/i, 'sawah'], [/pelabuhan/i, 'kapal'], [/kawah/i, 'kawah'], [/telaga/i, 'telaga'], [/sabana/i, 'sabana'], [/pasir/i, 'pasir'], [/karst/i, 'karst'], [/jembatan/i, 'jembatan'], [/sirkuit/i, 'sirkuit']], JENIS = { tokosepeda: 'sepeda', menarajam: 'jam' };
 // ikon untuk tempat wisata [jenis, nama, …]: yang jenisnya khas dulu, sisanya dari namanya
 export const ikonLM = (l) => (l[0] !== 'papanwisata' && l[0] !== 'menara' && l[0] !== 'tribun' && G[JENIS[l[0]] || l[0]] ? JENIS[l[0]] || l[0] : NAMA.find(([r]) => r.test(l[1]))?.[1] || (l[0] === 'menara' ? 'menara' : 'tujuan'));
-export const ikonKedai = (k) => (k.bengkel || k.j === 'bengkel' ? 'bengkel' : k.obat ? 'apotek' : /kopi/i.test(k.nama) ? 'kopi' : /sembako/i.test(k.nama) ? 'sembako' : /soto|bakso/i.test(k.nama) ? 'mangkok' : /padang/i.test(k.nama) ? 'piring' : 'warung');
+export const ikonKedai = (k) => (k.bengkel || k.j === 'bengkel' ? 'bengkel' : k.kopdes ? 'kopdes' : k.obat ? 'apotek' : /kopi/i.test(k.nama) ? 'kopi' : /sembako/i.test(k.nama) ? 'sembako' : /soto|bakso/i.test(k.nama) ? 'mangkok' : /padang/i.test(k.nama) ? 'piring' : 'warung');
 const simpan = new Map(), P = (d) => (P.m ||= new Map()).get(d) || (P.m.set(d, new Path2D(d)), P.m.get(d));
 // px = garis tengah lencana dalam piksel kanvas; tanda: 1 = sudah dikunjungi (cincin emas + centang)
 export function lencana(n, px, tanda = 0) {

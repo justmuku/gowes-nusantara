@@ -3,7 +3,8 @@
 import sys, numpy as np, json, mh, wajah, aksesori as ak
 from busana import *
 from PIL import Image
-HERE=os.path.dirname(os.path.abspath(__file__)); TEX=HERE+'/../../public/tex/'; CH=HERE+'/../../public/char/'; D=mh.DATA; S=512
+HERE=os.path.dirname(os.path.abspath(__file__)); TEX=HERE+'/../../public/tex/'; CH=HERE+'/../../public/char/'; D=mh.DATA; HD='hd' in sys.argv; Z=2 if HD else 1; S=512*Z; CO=CH # 'hd' = badan & tekstur lebih halus untuk mutu Ultra -> public/hd
+if HD: TEX=HERE+'/../../public/hd/tex/'; CO=HERE+'/../../public/hd/'
 rd=lambda p,s=None:np.asarray((lambda im:im.resize((s,s),Image.LANCZOS) if s else im)(Image.open(D+p).convert('RGB'))).astype(np.float32)
 im8=lambda x:Image.fromarray(np.clip(x,0,255).astype(np.uint8)); rs=lambda x,w,h:np.asarray(im8(x).resize((w,h),Image.LANCZOS)).astype(np.float32)
 RAS={'asian':.72,'african':.18,'caucasian':.10}
@@ -28,12 +29,12 @@ spek=dict(
  gowes=dict(sex='male',age={'young':1},race=RAS,muscle=.62,weight=.45))
 TB={k:Tubuh(kaki=.87 if k=='gowes' else None,**v) for k,v in spek.items()}
 m1,f1=kulit('young_lightskinned_male_diffuse3.png','young_darkskinned_male_diffuse.png',.32,'male','eyebrow012',TB['pria'].V); m2,_=kulit('old_lightskinned_male_diffuse.png','middleage_darkskinned_male_diffuse.png',.40,'male','eyebrow009',TB['bapak'].V); m3,_=kulit('young_lightskinned_female_diffuse.png','young_darkskinned_female_diffuse.png',.20,'female','eyebrow010',TB['mbak'].V,(34,25,20)); m4,_=kulit('middleage_lightskinned_female_diffuse.png','middleage_darkskinned_female_diffuse.png',.25,'female','eyebrow011',TB['ibu'].V,(34,25,20))
-W2,H2=256,476
-for L,x,m in ((org1,0,m1),(org1,256,m2),(org2,0,m3),(org2,256,m4)): tempel(L,x,0,W2,H2,crop(m))
+W2,H2=256*Z,476*Z
+for L,x,m in ((org1,0,m1),(org1,256,m2),(org2,0,m3),(org2,256,m4)): tempel(L,x*Z,0,W2,H2,crop(m))
 # pita bawah: tangan (dari uv dasar) & kulit polos & mata
 hu=(.355,.79,.42,.21); hb=m1[int(hu[1]*2048):int((hu[1]+hu[3])*2048),int(hu[0]*2048):int((hu[0]+hu[2])*2048)]
-ey=np.full((36,36,3),238.); yy,xx=np.mgrid[0:36,0:36]-17.5; rr=np.hypot(xx,yy); ey[rr<8.5]=(46,30,22); ey[rr<3.8]=(8,7,7); ey=gf(ey,(.7,.7,0)); org1[476:512,0:36]=ey
-org1[476:512,40:512]=REF
+ey=np.full((36*Z,36*Z,3),238.); yy,xx=np.mgrid[0:36*Z,0:36*Z]/Z-17.5; rr=np.hypot(xx,yy); ey[rr<8.5]=(46,30,22); ey[rr<3.8]=(8,7,7); ey=gf(ey,(.7,.7,0)); org1[476*Z:512*Z,0:36*Z]=ey
+org1[476*Z:512*Z,40*Z:512*Z]=REF
 def rongga(nm): # bayangan lipatan dari peta normal (konkaf = gelap)
     n=nm/127.5-1; d=np.gradient(n[...,0],axis=1)-np.gradient(n[...,1],axis=0); s=nm.shape[0]/1024; return np.clip(gf(d,2.2*s)*s*7+gf(n[...,1],1.5*s)*.22,-.4,.4)
 def netral(p,tn=205,sig=60,mask=None): # kain jadi abu-abu ternormalisasi supaya bisa diberi warna
@@ -62,7 +63,7 @@ def kemas(v,b,G): # G: {grup:[(part,lapis,slot,kasar)]}
         out[n]=gabung(*ps)
     return out
 def mata(b): 
-    p=b.prox('eyes','low-poly'); p.W[:]=0; p.W[:,IX['head']]=1; k=p.P[:,2]>np.median(p.P[:,2])-.004*b.k; p.I=p.I[k[p.I].all(1)]; p.rapikan(); c=np.where(p.P[:,0]>0,p.P[p.P[:,0]>0,0].mean(),p.P[p.P[:,0]<0,0].mean()); yc=p.P[:,1].mean(); r=.0155*b.k; p.T=np.c_[(18+(p.P[:,0]-c)/r*17)/S,(18+(p.P[:,1]-yc)/r*17)/S]; return p
+    p=b.prox('eyes','low-poly'); p.W[:]=0; p.W[:,IX['head']]=1; k=p.P[:,2]>np.median(p.P[:,2])-.004*b.k; p.I=p.I[k[p.I].all(1)]; p.rapikan(); c=np.where(p.P[:,0]>0,p.P[p.P[:,0]>0,0].mean(),p.P[p.P[:,0]<0,0].mean()); yc=p.P[:,1].mean(); r=.0155*b.k; p.T=np.c_[(18+(p.P[:,0]-c)/r*17)/512,(18+(p.P[:,1]-yc)/r*17)/512]; return p
 def sepatu(b,warna=True):
     p=b.prox('clothes','shoes02'); so=(p.T[:,0]>.78)&(p.T[:,1]<.15); s=p.cp(); s.buang(so); k=p.cp(); k.buang(~so); s.T=s.P[:,[0,2]]*3; k.T=k.P[:,[0,1]]*3; y=s.P[:,1]-s.P[:,1].min(); sol=s.cp(); sol.potong(.024*b.k-y); s.potong(y-.024*b.k); return [(s,'kain','sepatu',.6),(sol,'white','putih',.7),(k,'kain','putih',.9)]
 def rambutp(b,n='short02'): p=b.prox('hair',n); p.W[:]=0; p.W[:,IX['head']]=1; p.T=p.P[:,[0,1]]*4; return p
@@ -124,13 +125,14 @@ import inspect
 for n in spek: buat(n)
 # ---------- sederhanakan & tulis ----------
 TARGET=dict(badan=(3000,620),rambut=(420,70),helm=(520,90),kaca=(150,24),topi=(420,70),tas=(330,60),caping=(220,60),hijab=(1300,190))
+if HD: TARGET={k:(int(a*(2.3 if k in ('badan','hijab') else 3)),b) for k,(a,b) in TARGET.items()}
 tg=[]; kn=[]
 for n,(T,b,G) in V.items():
     for g,p in G.items():
         q=np.c_[p.N*1.0,p.T*1.5,p.A[:,1:3]*2.]; w=[.35,.35,.35,.5,.5,1,1]; 
         fokus=np.ones(len(p.P)); tg.append((p,q,w,list(TARGET[g]),.08 if g!='badan' else .06)); kn.append((n,g))
 for i,(n,g) in enumerate(kn):
-    if n in ('gowes','petani') and g=='badan': tg[i]=tg[i][:3]+([3700,680],.05)
+    if n in ('gowes','petani') and g=='badan': tg[i]=tg[i][:3]+([3700*(2 if HD else 1),680],.05)
 R=sederhana(tg); buf=bytearray(); meta={}
 def put(x):
     while len(buf)%4: buf.append(0)
@@ -147,4 +149,4 @@ for n,(T,b,G) in V.items():
     H=Tangan(T); r=.0165; C=H.mc-H.m*.010*b.k+H.p*(H.tp+r); Q=H.genggam(C,H.k,r,tk=dict(a=-2.7,z=-.03,w=1.5)); F=bingkai(H,H.k); f4=lambda Q:[[round(float(v),4) for v in Q[i][j].as_quat()] for i in range(1,6) for j in range(3)]
     lem={i:[Rt.from_rotvec(np.cross((H.K[i][1]-H.K[i][0])/np.linalg.norm(H.K[i][1]-H.K[i][0]),H.p)*q) for q in ((.05,.1,.1) if i==1 else (.22,.32,.2))] for i in range(1,6)}
     meta[n].update(sendi=T.sendi(),genggam=[dict(q=f4(Q),f=F.T.round(5).tolist(),c=C.round(5).tolist())],lemas=dict(q=f4(lem),f=F.T.round(5).tolist(),c=C.round(5).tolist()))
-open(CH+'warga.bin','wb').write(buf); json.dump({'tulang':TULANG,'lapis':LAP,'slot':SLOT,'v':meta},open(CH+'warga.json','w'),separators=(',',':')); print('warga',len(buf),os.path.getsize(CH+'warga.json'))
+open(CO+'warga.bin','wb').write(buf); json.dump({'tulang':TULANG,'lapis':LAP,'slot':SLOT,'v':meta},open(CO+'warga.json','w'),separators=(',',':')); print('warga',len(buf),os.path.getsize(CO+'warga.json'))

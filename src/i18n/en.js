@@ -164,6 +164,9 @@ Kaki Gunung|Foothills
 Lereng Puncak|Puncak Slopes
 Puncak|The Summit
 Kebun Teh|Tea Plantation
+Koperasi|Co-op
+Kebun Sawit|Oil Palm Plantation
+Jalan Kebun Sawit|Oil Palm Road
 Hutan Rimba|Rimba Forest
 Hutan Lindung|Protected Forest
 Persimpangan Barat|West Junction
@@ -201,6 +204,15 @@ Pantai Barat|West Beach
 Tugu Merdeka|Merdeka Monument
 Masjid Agung|Grand Mosque
 Toko Sepeda Maju Jaya|Maju Jaya Bike Shop
+Koperasi Merah Putih|Merah Putih Village Co-op
+Kopdes Pematang Sawah|Rice Field Village Co-op
+Kopdes Kampung Rawa|Kampung Rawa Village Co-op
+Kopdes Jalur Kebun|Farm Trail Village Co-op
+Kopdes Lintas Barat|West Road Village Co-op
+Kopdes Sabana Timur|East Savanna Village Co-op
+Kopdes Jalur Bambu|Bamboo Trail Village Co-op
+Kopdes Pantai Lawas|Lawas Coast Village Co-op
+Kopdes Pulau Karang|Karang Island Village Co-op
 Menara Pandang Puncak|Summit Lookout
 Mercusuar Pantai Selatan|South Beach Lighthouse
 Kebun Teh Lembah Hijau|Green Valley Tea Plantation
@@ -2355,6 +2367,7 @@ Tolong warga * kali|Help locals $1 times
 Wheelie total * meter|Wheelie $1 metres in total
 Bakar * kkal|Burn $1 kcal
 Kit tambalnya masih bisa dipakai lagi.|The puncture kit can be used again.
+Airnya makin dalam. Putar balik, ya.|The water is getting deep. Turn back.
 Napas kedua! Tenagamu kembali.|Second wind! Your stamina is back.
 Nyaris jatuh. Untung masih seimbang!|That was close. You kept your balance!
 Naik level *! FTP * watt, +1 poin keahlian|Level $1! FTP $2 watts, +1 skill point

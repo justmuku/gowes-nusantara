@@ -1,9 +1,9 @@
 // Lalu lintas. Indonesia: jalan di kiri. Titik acuan kendaraan = as depan yang menyusuri jalur; as belakang mengikuti seperti
 // kendaraan sungguhan, jadi belokan, pindah lajur, dan ekor truk bergerak wajar dengan sendirinya.
 import * as THREE from 'three';
-import { V, turunKaki } from './models.js';
+import { V, turunKaki, rakitHalus } from './models.js';
 import { MIRING } from '../orang/warga.js';
-import { K } from './muat.js';
+import { K, muatHalus } from './muat.js';
 import { Korban, bisaJatuh } from './korban.js';
 import { Pejalan } from '../orang/pejalan.js';
 import { Batch, rgb } from '../gfx/geo.js';
@@ -25,15 +25,17 @@ const kubik = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u
 export class Traffic {
   constructor(scene, mat, world, terr, q) {
     this.world = world; this.terr = terr; this.q = q; this.B = {}; this.list = []; this.dens = 1; this.T = 0; this.time = 0;
-    const mK = uberKend(); for (const [k, v] of Object.entries(V)) this.B[k] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, v.eng && !v.motor ? mK : mat, k === 'goweser' ? 16 : v.ped ? 30 : 12, l < 2); if (v.ped || v.kayuh || v.dorong || v.kuda || turunKaki(v)) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); scene.add(b.mesh); return b; }));
+    const mK = this.mK = uberKend(); this.mat = mat; this.sc = scene; for (const [k, v] of Object.entries(V)) this.B[k] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, v.eng && !v.motor ? mK : mat, k === 'goweser' ? 16 : v.ped ? 30 : 12, l < 2); if (v.ped || v.kayuh || v.dorong || v.kuda || turunKaki(v)) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); scene.add(b.mesh); return b; }));
     this.nd = new Noda(scene, 80); this.kb = new Korban(scene, mat, terr, world); this.kb.jalur = (e, v) => this.lane(e, v); this.kb.tempat = (v) => { v.s = clamp(v.s + as(v.t).f * v.dir, 1, v.e.len - 1); v.nx = v.turn = null; v.shv = 0; v.st = v.rl = v.rlv = 0; this.place(v, 0, true); };
     this.kinds = Object.keys(V).filter((k) => V[k].w); this.near = []; this.ev = []; this.glow = []; this.pj = new Pejalan(this); this.asal = null; this.tamu = []; // main bareng: asal = pengikut lalu lintas teman, tamu = teman yang menonton lalu lintas ini
   }
   // benar bila titik ini tidak terlihat kamera (di belakang) atau lebih jauh dari D
   luarPandang(v, D) { for (const t of this.tamu) { const dx = v.x - t.k.x, dz = v.z - t.k.z, d = Math.hypot(dx, dz); if (d < Math.min(D, 125) && !(dx * Math.sin(t.k.yaw) + dz * Math.cos(t.k.yaw) < d * 0.1 && d > 32)) return false; } const c = this.kam; if (!c) return true; const dx = v.x - c.position.x, dz = v.z - c.position.z, d = Math.hypot(dx, dz), e = c.matrixWorld.elements, f = -(dx * e[8] + dz * e[10]) / (Math.hypot(e[8], e[10]) || 1); return d > D || (f < d * 0.35 && d > 28); }
+  // mutu Ultra: model yang jauh lebih halus untuk kendaraan di dekat kamera. Dipasang satu per satu supaya permainan tidak tersendat
+  async haluskan() { try { const amb = await muatHalus(); for (const L of rakitHalus(amb)) { L.forEach(([v, g], i) => { const b = new Batch(g, v.eng && !v.motor ? this.mK : this.mat, 10, true); if (v.kayuh || v.dorong || v.kuda || turunKaki(v)) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); this.sc.add(b.mesh); b.end(); this.B[v.n][i][3] = b; }); await new Promise((ok) => setTimeout(ok, 50)); } this.halus = 1; } catch (e) { console.warn('model halus tidak dimuat', e); } }
   get peds() { return this.pj.list; }
   clear() { this.kb.bersih(); this.list.length = 0; this.pj.list.length = 0; }
-  ok(t, e) { const v = V[t], id = e.t.id; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && !v.dorong; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
+  ok(t, e) { const v = V[t], id = e.t.id; if (id === 6) return (v.motor && t !== 'becak' && !v.dorong && !v.kuda) || t === 'pickup' || t === 'pasir'; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && !v.dorong; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
   // gerobak, becak, delman, dan sepeda selalu menyusuri tepi jalan
   lane(e, v) { const m = V[v.t], big = !m.motor; if (m.dorong || m.dagang || m.kayuh || m.kuda) return Math.max(e.t.hw - m.W / 2 - (e.t.hw < 3 ? 0.12 : 0.3), 0.9); if (e.t.lanes === 2) return v.fast ? 1.9 : big ? 5.1 : 5.7; return big ? Math.max(e.t.hw * 0.47, 1.3) : Math.min(e.t.hw - 0.9, e.t.hw * 0.62); }
   vmax(v) { return Math.max(1.1, v.e.t.speed * V[v.t].sp * v.k * (this.malam ? 1.05 : 1) * (1 - 0.2 * (this.hujan || 0))); }
@@ -145,7 +147,7 @@ export class Traffic {
     const aman = (sh, D, vl) => { let u = v.v, s = 0, T = 0; const top = Math.max(v0, 3); while (s - vl * T < D) { u = Math.min(top, u + w.a * 0.75 * 0.25); s += u * 0.25; T += 0.25; if (T > 12) return false; } T += 1.4; s += u * 1.4; if (s + 7 > sisa) return false; const x = sh - v.sh; for (const q of S) { if (q.rel > -0.4 || q.f < -2 || q.o.player || q.o.orang) continue; if (Math.abs(q.l + x + clamp((q.o.want || 0) - (q.o.sh || 0), -2.5, 2.5)) > (m.W + q.W) / 2 + 0.3) continue; if (q.f - (m.L + q.L) / 2 < s + Math.max(3, -q.vf) * T + 6) return false; } return true; };
     const halang = lead && (lead.player || lead.orang || pelan(lead)), antre = lead && !halang && (lead.v || 0) < 2.2, lambat = lead && (lead.v || 0) < v0 * 0.78 && lg < 9 + v.v * 1.7 && !(antre && !m.motor), L2 = lead ? (lead.L || V[lead.t]?.L || 2) : 0, W2 = lead ? (lead.W || V[lead.t]?.W || 1) : 0;
     v.tl = lead && halang && lambat && v.v < 2.5 ? (v.tl || 0) + 0.26 : Math.max(0, (v.tl || 0) - 0.12);
-    if (lambat && !(lead.orang && !(lead.diam > 0)) && !m.dorong && (sisa > (m.motor ? 14 : v.v < 2.5 && halang ? 18 : 30) || (m.motor && lead.v < 1)) && e.t.id !== 4) {
+    if (lambat && !(lead.orang && !(lead.diam > 0)) && !m.dorong && (sisa > (m.motor ? 14 : v.v < 2.5 && halang ? 18 : 30) || (m.motor && lead.v < 1)) && e.t.id !== 4 && e.t.id !== 6) {
       const dx = lead.x - v.x, dz = lead.z - v.z, l = S.find((q) => q.o === lead)?.l ?? dx * Math.cos(v.yaw) - dz * Math.sin(v.yaw), sempit = e.t.hw < 3 || v.tl > 3, nd = (W2 + m.W) / 2 + (lead.player ? (v.mc > 2.5 ? 0.42 : 0.9) : m.motor ? 0.32 : sempit ? 0.34 : 0.6), kn = Math.min(v.sh + nd - l, Math.max(batKn, v.sh + (W2 + m.W) / 2 + 0.24 - l)), kr = v.sh - nd - l, dv = Math.max(1.4, v0 * 0.85 - (lead.v || 0)), wk = Math.min(9, (Math.max(0, lg) + L2 + m.L + 3) / dv) * (1 - Math.min(0.4, v.tl * 0.04)); let pil = null; // makin lama tertahan, makin berani memakai celah
       if (kn <= batKn + 0.02 && kosong(kn, lg + L2 + 2.5, 1, sempit || m.motor ? 0.2 : 0.38) && (kn <= tengah + 0.05 || dua && kn <= v.off - m.W / 2 - 0.12 || !antre && (halang && (lead.v || 0) < v0 * 0.5 || m.motor) && aman(kn, Math.max(0, lg) + L2 + m.L + 2.5, lead.v || 0))) pil = kn; else if (m.motor && kr >= batKr && (lead.v || 0) < 5 && kosong(kr, lg + L2 + 2, 0.6)) pil = kr;
       if (pil !== null) { v.want = pil; v.slip = 1.6; v.sal = lead; return; }
@@ -170,8 +172,8 @@ export class Traffic {
   }
 
   // ---- gambar: jarak -> LOD; opsi = pilihan pengendara ----
-  lod(d) { const k = this.q.lod || 1; return d < 24 * k ? 0 : d < 72 * k ? 1 : 2; }
-  taruh(t, op, x, y, z, yaw, s, tint, ph, pitch, roll, bl = 0, lm = -1, film = 0) { const b = this.B[t], c = this.C, d = Math.hypot(x - c.x, z - c.z), bt = b[op % b.length][film && d < 60 ? 0 : this.lod(d)]; if (bt.add(x, y, z, yaw, s, tint, ph, pitch, roll, s, bl) !== -1 && lm >= 0) bt.lampu(lm); if (d < 70) { const v = V[t], two = v.L < 2.3 && !v.ped && !v.dorong; this.nd.add(x, y, z, yaw, v.ped ? 0.62 : two ? Math.min(v.W, 0.95) * 0.9 : v.W * 1.12, v.ped ? 0.62 : v.L * 1.06, (v.ped ? 0.5 : two ? 0.55 : 0.82) * Math.min(1, (70 - d) / 25), pitch); } }
+  lod(d) { const r = this.q.rinci; if (r) return d < r[0] ? 3 : d < r[1] ? 0 : d < r[2] ? 1 : 2; const k = this.q.lod || 1; return d < 24 * k ? 0 : d < 72 * k ? 1 : 2; }
+  taruh(t, op, x, y, z, yaw, s, tint, ph, pitch, roll, bl = 0, lm = -1, film = 0) { const b = this.B[t], c = this.C, d = Math.hypot(x - c.x, z - c.z), bo = b[op % b.length], bt = bo[film && d < 60 ? 0 : this.lod(d)] || bo[0]; if (bt.add(x, y, z, yaw, s, tint, ph, pitch, roll, s, bl) !== -1 && lm >= 0) bt.lampu(lm); if (d < 70) { const v = V[t], two = v.L < 2.3 && !v.ped && !v.dorong; this.nd.add(x, y, z, yaw, v.ped ? 0.62 : two ? Math.min(v.W, 0.95) * 0.9 : v.W * 1.12, v.ped ? 0.62 : v.L * 1.06, (v.ped ? 0.5 : two ? 0.55 : 0.82) * Math.min(1, (70 - d) / 25), pitch); } }
   // bobot kaki turun: 1 = berhenti dengan satu kaki di tanah
   kakiTurun(o) { return (o.kt = damp(o.kt ?? ((o.v || 0) < 0.4 ? 1 : 0), (o.v || 0) < 0.4 ? 1 : 0, (o.v || 0) < 0.4 ? 6 : 9, this.dtG || 0)); }
   draw(cam, extra) {

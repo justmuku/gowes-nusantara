@@ -15,11 +15,12 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 | ![Mbah Karyo di tambal ban](docs/gambar/cerita.jpg) | ![Agustusan di Kampung Rawa](docs/gambar/agustusan.jpg) |
 | ![Rumah dengan perabot pilihan sendiri](docs/gambar/rumah.jpg) | ![Kios Gowes Ekspres di alun-alun](docs/gambar/usaha.jpg) |
 | ![Memompa ban setelah ditambal sendiri](docs/gambar/servis.jpg) | ![Toko sepeda](docs/gambar/toko.jpg) |
+| ![Jalan tanah di kebun sawit](docs/gambar/sawit.jpg) | ![Koperasi desa di pinggir jalan kampung](docs/gambar/kopdes.jpg) |
 
 ## Dunia
-- Tiga kota, kampung, sawah, kebun teh, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
-- 30 tempat wisata: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, dan lainnya.
-- Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan. Saat hujan jalan jadi basah, genangan muncrat dilindas, dan sebagian warga membuka payung.
+- Tiga kota, kampung, sawah, kebun teh, kebun sawit, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
+- 38 tempat untuk disinggahi: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, sampai delapan koperasi desa di pelosok.
+- Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan. Saat hujan jalan jadi basah, genangan muncrat dilindas, dan sebagian warga membuka payung. Saat kering, jalan tanah berdebu.
 - Acara musiman sesuai tanggalnya: bendera dan lomba Agustusan, takjil Ramadan, dan silaturahmi Lebaran. Bisa juga dinyalakan kapan saja lewat Setelan.
 - Hewan lokal di tempatnya: kerbau di sawah, sapi bali dan kambing di kampung, monyet dan rusa di hutan, komodo dan kuda di sabana.
 
@@ -49,13 +50,13 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Yang bisa dilakukan
 - Terima order dari HP di dalam game: antar makanan, koran, sayur, paket, galon, dan dokumen kilat.
 - 14 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
-- Jaga tenaga dan perut dengan mampir ke warung atau membawa bekal.
+- Jaga tenaga dan perut dengan mampir ke warung, belanja lebih murah di koperasi desa, atau membawa bekal.
 - Foto dan selfie dengan kamera HP.
 - Rumah untuk tidur, ganti baju, menyimpan sepeda, memajang foto, dan memamerkan piala. Enam rumah lain bisa dibeli, dari kos sampai rumah besar di kota pelabuhan.
 - Perabot yang bisa dibeli dan ditata sendiri: kasur, sofa, TV, dapur, akuarium, sampai roller untuk latihan di dalam rumah.
 - Usaha kurir Gowes Ekspres bareng Sari: rekrut kurir, jaga semangat mereka, dan buka cabang.
 - Poin keahlian tiap naik level: kaki, napas, tanjakan, keseimbangan, angkut, dan mekanik.
-- Buku Nusantara: kumpulkan 30 tempat, hewan lokal, kendaraan, jajanan, dan momen langka seperti pelangi atau kabut pagi.
+- Buku Nusantara: kumpulkan 38 tempat, hewan lokal, kendaraan, jajanan, dan momen langka seperti pelangi atau kabut pagi.
 - Target mingguan dengan jalur hadiah. Yang belum beres tetap tersimpan.
 - Tantangan harian dan barang bekas yang bisa dipungut.
 - Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain. Permainan baru dan adegan pembuka bisa diputar kapan saja dari menu Simpanan.
