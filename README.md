@@ -12,12 +12,14 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 |---|---|
 | ![Kerbau di tepi sawah](docs/gambar/sawah.jpg) | ![Gowes malam di kota](docs/gambar/malam.jpg) |
 | ![Tanjakan pegunungan](docs/gambar/pegunungan.jpg) | ![Main bareng teman](docs/gambar/bareng.jpg) |
+| ![Mbah Karyo di tambal ban](docs/gambar/cerita.jpg) | ![Agustusan di Kampung Rawa](docs/gambar/agustusan.jpg) |
 | ![Peta dengan ikon tempat](docs/gambar/peta.jpg) | ![Toko sepeda](docs/gambar/toko.jpg) |
 
 ## Dunia
 - Tiga kota, kampung, sawah, kebun teh, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
 - 30 tempat wisata: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, dan lainnya.
 - Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan.
+- Acara musiman sesuai tanggalnya: bendera dan lomba Agustusan, takjil Ramadan, dan silaturahmi Lebaran. Bisa juga dinyalakan kapan saja lewat Setelan.
 - Hewan lokal di tempatnya: kerbau di sawah, sapi bali dan kambing di kampung, monyet dan rusa di hutan, komodo dan kuda di sabana.
 
 ## Jalanan yang hidup
@@ -26,9 +28,15 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Tabrakan memakai fisika tubuh: kamu dan warga bisa sama-sama jatuh, lalu bangun lagi.
 - Kejadian di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet, atau ditantang adu sprint.
 
+## Cerita Sepeda Bapak
+- Sembilan bab, dari surat di meja rumah sampai garis finis Raja Puncak.
+- Mbah Karyo, Bu Tini, Sari, Bang Togar, dan Bapak punya tempatnya sendiri di peta dan bisa disapa kapan saja.
+
 ## Sepeda dan karakter
 - 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, dan aero. Tiap sepeda punya rasa, gir, ban, dan rem sendiri.
 - Ganti warna dan part, dari ban sampai pannier. Beli sepeda baru langsung di toko sepeda.
+- Ban, rantai, dan kampas rem aus dipakai. Perbaiki sendiri di pinggir jalan, atau pilih servis di bengkel dan tambal ban.
+- Ban bocor jauh dari rumah? Tuntun sepedanya ke bengkel terdekat, atau bayar ojek atau pickup.
 - Pilih karakter, rambut, baju, sepatu, dan helm sendiri.
 - Wheelie, lompat, mundur, atau turun dan jalan kaki.
 
@@ -37,11 +45,14 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - 14 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
 - Jaga tenaga dan perut dengan mampir ke warung atau membawa bekal.
 - Foto dan selfie dengan kamera HP.
+- Rumah untuk tidur, ganti baju, menyimpan sepeda, memajang foto, dan memamerkan piala. Ada kos dan rumah kebun teh yang bisa dibeli.
 - Tantangan harian dan barang bekas yang bisa dipungut.
 
 ## Main bareng
 - Buat ruang atau gabung dengan kode 6 huruf, sampai 6 orang. Tidak perlu akun, cukup tulis nama.
 - Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.
+- Gerakan untuk menyapa: lambai, tepuk tangan, hormat, sampai joget.
+- Foto bareng dengan hitung mundur, dan papan peringkat ruang untuk jarak, order, elevasi, sampai kecepatan tertinggi.
 - Teman terlihat di peta, lengkap dengan penunjuk arah untuk menyusul.
 - Pemain APK dan pemain browser bisa masuk ruang yang sama.
 
@@ -61,6 +72,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 | <kbd>G</kbd> | Turun atau naik sepeda |
 | <kbd>F</kbd> | Aksi: ambil order, jajan, membantu |
 | <kbd>H</kbd> / <kbd>M</kbd> / <kbd>T</kbd> | HP / peta / obrolan |
+| <kbd>V</kbd> | Gerakan dan foto bareng |
 | <kbd>C</kbd> / <kbd>P</kbd> | Ganti kamera / jeda |
 
 ## Kredit
