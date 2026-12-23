@@ -243,3 +243,4 @@ kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
 @keyframes kata{from{opacity:0;transform:translateY(5px)}}
 .crb{display:grid;gap:5px;margin-top:4px}.crb>div{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.05);font-size:16px;color:#8f9a94}.crb i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:14px}.crb .ok{color:#d7dfda}.crb .ok i{background:#1f8a5a;color:#fff}.crb .kini{background:rgba(246,194,26,.16);color:#fff;font-weight:600}.crb .kini i{background:#f6c21a;color:#20190a}
 .ik-buku{background:#7a3f9c}
+.ik-buku{background:#7a3f9c!important}.ik-acara{background:#c8321e!important}.hpk .bar{height:7px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;margin:7px 0}.hpk .bar i{display:block;height:100%;background:#f6c21a}
