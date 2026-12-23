@@ -1979,4 +1979,319 @@ Semua slot terisi. Progres sekarang akan hilang, kecuali diekspor dulu atau sala
 Salin lalu mulai baru|Copy, then start new
 Tetap mulai baru|Start new anyway
 Progres sekarang disalin ke slot *, jadi bisa dilanjutkan lagi kapan saja.|Your current progress is copied to slot $1, so you can pick it up again any time.
+Sepuluh tahun tidak naik sepeda. Keliling kampung dulu, deh. Jangan sampai jatuh di depan tetangga.|Ten years without riding. A lap around the village first, then. Just do not fall in front of the neighbours.
+Biasakan kaki lagi: gowes 700 meter.|Get your legs back: ride 700 metres.
+Isi perut: jajan sekali di warung mana saja.|Fill your belly: buy one snack at any stall.
+Kembali ke rumah. Rasanya ada tulisan di balik surat itu.|Go back home. You think there was something written behind that letter.
+Baca balik surat|Read the back of the letter
+Dia pasti menggerutu dulu. Biarkan saja, nanti juga cerita sendiri.|He will grumble first. Let him, he always ends up telling it anyway.
+Coba rantainya: gowes 1,2 km tanpa jatuh.|Test the chain: ride 1.2 km without falling.
+Jangan percaya rantai yang baru dilumasi. Coba dulu, satu kilometer lebih sedikit. Kalau jatuh, hitung dari awal.|Never trust a freshly oiled chain. Test it first, a little over a kilometre. If you fall, start counting again.
+Sabar. Cerita bagus itu tidak dihabiskan sekali duduk.|Patience. A good story is not finished in one sitting.
+Antar dulu ban dalam ini ke warung Bu Tini. Sepeda belanjanya sudah seminggu menganggur.|First take this inner tube to Bu Tini's stall. Her shopping bike has been idle for a week.
+Antar ban dalam ke warung Bu Tini.|Deliver the inner tube to Bu Tini's stall.
+Bu Tini keburu belanja jalan kaki. Mbah Karyo menyiapkan ban dalam satu lagi.|Bu Tini already went shopping on foot. Mbah Karyo is getting another tube ready.
+Taruh di situ, ya! Lagi ramai, maaf. Dua kopi, tiga nasi, satu lagi apa tadi?|Just leave it there! It is busy, sorry. Two coffees, three rice, and what was the other one?
+Eh, sebentar. Mukamu kok seperti saya kenal. Nanti kembali lagi, ya. Saya penasaran.|Hey, wait. Your face looks familiar. Come back later, will you? Now I am curious.
+Lapor ke Mbah Karyo dan tagih ceritanya.|Report to Mbah Karyo and claim your story.
+Sudah sampai? Bagus. Sekarang lanjutannya.|Delivered? Good. Now, where was I.
+Ban saya bocor waktu itu. Bapakmu turun, menambalnya, lalu naik lagi. Masih dapat juara dua!|I had a flat that day. Your dad got off, patched it, and rode on. Still took second!
+Jadi Bapak berhenti karena Mbah?|So Dad stopped because of you?
+Jangan melihat saya begitu. Saya sudah minta maaf dua puluh kali.|Do not look at me like that. I have apologised twenty times.
+Tiga bungkus? Mbah makan sendiri?|Three packs? All for you, Mbah?
+Satu untuk sekarang, satu untuk nanti, satu untuk jaga-jaga.|One for now, one for later, one just in case.
+Pungut 3 barang bekas untuk Bu Tini.|Pick up 3 pieces of scrap for Bu Tini.
+Nak, kalau di jalan ketemu botol atau kardus, tolong dipungut ya. Bisa saya tukar minyak goreng. Tiga saja cukup.|Kid, if you spot bottles or cardboard on the road, please pick them up. I can trade them for cooking oil. Three is plenty.
+Serahkan barang bekasnya ke Bu Tini.|Hand the scrap to Bu Tini.
+Tiga! Lumayan, setengah liter minyak.|Three! Not bad, that is half a litre of oil.
+Bapakmu juga begitu dulu. Tiap berangkat latihan, tasnya kosong. Pulangnya penuh botol.|Your dad was the same. He left for training with an empty bag and came home with it full of bottles.
+Dijual juga, Bu?|Did he sell them too?
+Buat beli ban. Kamu pikir dari mana dia dapat ban lomba?|To buy tyres. Where did you think his race tyres came from?
+Sebelum lomba, dia selalu berfoto di Gapura Sukamaju. Katanya biar ada bukti pernah sampai situ. Coba kamu foto juga.|Before every race he took a photo at Sukamaju Gate. He said it proved he had made it that far. You should take one too.
+Foto Gapura Sukamaju dengan kamera HP.|Photograph Sukamaju Gate with the phone camera.
+Tunjukkan fotonya ke Mbah Karyo.|Show the photo to Mbah Karyo.
+Persis. Bapakmu berdiri di situ, sepedanya sama, celananya lebih pendek.|Exactly the spot. Your dad stood right there, same bike, shorter shorts.
+Aku ingin tahu rasanya naik ke puncak, Mbah.|I want to know what it feels like to reach the summit.
+Mau ikut lomba perlu uang dan kaki. Dua-duanya bisa dicari sambil jalan.|Racing takes money and legs. You can earn both on the road.
+Tapi itu order gampang. Sekarang yang bikin kurir baru menyerah: toples kaca.|But those were the easy ones. Now for the thing that makes new couriers quit: glass jars.
+Punya Bu Tini. Kurir sebelumnya cuma berhasil mengantar tutupnya.|They are for Bu Tini. The last courier only managed to deliver the lids.
+Antar toples kaca ke warung Bu Tini.|Deliver the glass jars to Bu Tini's stall.
+Kelamaan, Bu Tini sudah menelepon Sari. Ambil toples yang baru.|Too slow, Bu Tini has already called Sari. Pick up new jars.
+Toplesnya utuh! Lengkap dengan tutupnya!|The jars are in one piece! With their lids!
+Kerupuk saya akhirnya punya rumah.|My crackers finally have a home.
+Dapat nilai 5 dari 5 pada satu order.|Get a rating of 5 out of 5 on one order.
+Bu Tini barusan menelepon sambil teriak-teriak senang. Satu lagi: tunjukkan kamu bisa dapat nilai penuh. Tepat waktu, barangnya mulus.|Bu Tini just called, shouting with joy. One more thing: show me you can get a perfect rating. On time, goods in one piece.
+Temui Sari untuk mendaftar Raja Puncak.|Meet Sari to sign up for King of the Summit.
+Nilai lima! Pelanggannya sampai minta namamu.|Five stars! The customer even asked for your name.
+Temui Bang Togar di jalan timur.|Meet Bang Togar on the east road.
+Sepeda Bapak saya. Saya mau adu cepat.|It is my dad's bike. I want to race you.
+Ha! Aku tidak menunggu orang di garis finis. Capek berdiri.|Ha! I do not wait for people at the finish line. Standing around is tiring.
+Bawa jemuranmu sampai 35 km/jam dulu. Kalau rangkanya tidak lepas, baru kembali.|Get that clothes rack up to 35 km/h first. If the frame holds together, come back.
+Capai kecepatan 35 km/jam.|Reach a speed of 35 km/h.
+Capai kecepatan 42 km/jam.|Reach a speed of 42 km/h.
+Kudengar kamu ditantang ngebut? Tahan tombol sprint di jalan rata, atau cari turunan. Jangan di gang, ya.|I hear you got a speed challenge? Hold sprint on a flat road, or find a descent. Not in the alleys, please.
+Tiga puluh lima? Dengan ban itu? Aku jadi kasihan sama bannya.|Thirty-five? On those tyres? Now I feel sorry for the tyres.
+Baiklah. Adu cepat sampai ujung jalan. Kalau kalah, kamu pulang naik pickup.|Fine. A race to the end of the road. If you lose, you go home in a pickup.
+Bicara dengan Bang Togar.|Talk to Bang Togar.
+Hhh… Kakimu boleh juga.|Phew… Your legs are not bad.
+Tiga kali juara, masih mau ikut lagi?|Three-time champion, and you still want to race?
+Kalau berhenti, aku jadi orang yang dulu pernah juara. Itu gelar paling membosankan.|If I stop, I become the guy who used to be champion. That is the dullest title there is.
+Tahun ini gelarnya pindah|The title moves this year
+Nah! Begitu dong. Aku mulai suka.|Ha! That is more like it. I am starting to like you.
+Aku cuma mau sampai puncak|I just want to reach the top
+Semua juga bilang begitu di kilometer nol.|Everyone says that at kilometre zero.
+Sampai ketemu di Raja Puncak. Di sana tidak ada jalan datar.|See you at King of the Summit. There are no flat roads there.
+Antar satu order lagi untuk tabungan lomba.|Deliver one more order for the race fund.
+Satu kota sudah tahu kamu mengalahkan Bang Togar. Jangan terbang dulu. Uang pendaftaran lomba belum lunas, ambil satu order lagi.|The whole city knows you beat Bang Togar. Do not float away yet. The race fee is not paid off, so take one more order.
+Tanjakannya… curang.|That climb… is cheating.
+Naik itu urusan kaki. Turun itu urusan kepala. Kebanyakan orang jatuh waktu sudah merasa menang.|Going up is about legs. Going down is about your head. Most people crash when they think they have already won.
+Gowes tiga kilometer tanpa jatuh. Di mana saja, asal jangan di tempat parkir.|Ride three kilometres without falling. Anywhere, just not in a car park.
+Gowes 3 km tanpa jatuh.|Ride 3 km without falling.
+Latihan keseimbangan: wheelie sejauh 8 meter.|Balance practice: wheelie for 8 metres.
+Tiga kilometer mulus! Terakhir, latihan keseimbangan. Angkat roda depan dan tahan delapan meter. Iya, aku serius. Bukan, ini bukan cuma supaya aku tertawa.|Three clean kilometres! Last one, balance practice. Lift the front wheel and hold it for eight metres. Yes, I am serious. No, it is not just to make me laugh.
+Kembali ke Sari di kaki gunung.|Go back to Sari at the foot of the mountain.
+Aku merekam wheelie-mu. Untuk arsip.|I filmed your wheelie. For the archive.
+Hapus.|Delete it.
+Cari 3 kunci pas Mbah Karyo di jalan.|Find Mbah Karyo's 3 spanners on the road.
+Sepedamu sudah sehat. Giliran Mbah yang repot: kotak perkakas jatuh dari gerobak tadi pagi, tiga kunci pas tercecer di jalan dekat sini. Tolong carikan. Ada yang mau Mbah buka.|Your bike is healthy. Now I am the one in trouble: my toolbox fell off the cart this morning and three spanners are scattered along the road nearby. Please find them. There is something I need to open.
+Kembalikan kunci pasnya ke Mbah Karyo.|Return the spanners to Mbah Karyo.
+Lengkap! Kunci ini lebih tua daripada kamu.|All of them! These spanners are older than you.
+Nah, sekarang petinya bisa dibuka. Ini, titipan bapakmu.|There, now the chest can be opened. Here, your dad left this.
+Kunci pas|Spanner
+Kunci pas * dari *|Spanner $1 of $2
+kunci pas terdekat|the nearest spanner
+Mampir ke Bu Tini sebelum menengok Bapak.|Stop by Bu Tini before visiting Dad.
+Mau menengok bapakmu? Tangan kosong? Aduh.|Off to see your dad? Empty-handed? Oh dear.
+Tunggu, saya bungkuskan yang kesukaannya. Sambalnya dipisah, jangan ditumpuk.|Wait, I will pack his favourite. The sambal is separate, do not stack it.
+Bilang, utangnya yang kedua puluh satu belum lunas. Dia pasti pulang.|Tell him debt number twenty-one is still open. That will bring him home.
+Antar nasi bungkus ke Bapak di Kebun Teh Lembah Hijau.|Bring the packed rice to Dad at the Green Valley Tea Plantation.
+Nasinya sudah basi di jalan. Bu Tini membungkuskan yang baru.|The rice went off on the way. Bu Tini is packing a fresh one.
+Iya, Pak. Mbah Karyo titip salam. Bu Tini titip nasi, dan tagihan.|Yes, Dad. Mbah Karyo says hi. Bu Tini sends rice, and a bill.
+Yang kedua puluh satu? Dia masih ingat juga.|Number twenty-one? She still remembers.
+Bapak makan dulu. Kamu lihat-lihat kebunnya. Fotokan sekalian, Bapak kerja di sini lima tahun tidak punya satu foto pun.|Let me eat first. Have a look around the fields. Take a photo too, I have worked here five years and do not own a single one.
+Foto Kebun Teh Lembah Hijau untuk Bapak.|Photograph the Green Valley Tea Plantation for Dad.
+Tunjukkan fotonya ke Bapak.|Show the photo to Dad.
+Bagus. Ternyata kalau dilihat dari jauh, kebunnya cantik juga.|Nice. From far away the place is actually pretty.
+Pak, soal lomba itu…|Dad, about that race…
+Karyo sudah cerita, ya? Bapak tidak menyesal berhenti di tanjakan itu. Yang Bapak sesali, tidak pernah mencobanya lagi.|Karyo told you, did he? I do not regret stopping on that climb. What I regret is never trying again.
+Istirahat dulu: tidur di rumah sebelum lomba.|Rest first: sleep at home before the race.
+Lomba sebentar lagi! Jangan begadang. Tidur di rumah, isi perut, baru kita bicara soal menang.|The race is almost here! No late nights. Sleep at home, eat well, then we can talk about winning.
+Bawa bekal: simpan 2 makanan atau minuman di tas.|Pack supplies: keep 2 snacks or drinks in your bag.
+Jalannya jauh, jangan berangkat dengan tas kosong. Siapkan dulu, lalu pamit ke Karyo.|It is a long road, do not leave with an empty bag. Pack first, then say goodbye to Karyo.
+Siapkan tas: 2 bekal dan 1 kit tambal ban.|Pack your bag: 2 snacks and 1 puncture kit.
+Pamit ke Mbah Karyo.|Say goodbye to Mbah Karyo.
+Rute Darma dan Salim? Hampir tiga puluh tahun saya tidak dengar nama itu.|Darma and Salim's route? I have not heard those names in almost thirty years.
+Mbah kenal Om Salim?|You know Om Salim?
+Yang satu keras kepala, yang satu tukang bercanda. Kalau digabung, tidak pernah sampai tepat waktu.|One was stubborn, the other a joker. Together they never arrived on time.
+Ini oli dan kampas rem. Jalan ke barat banyak turunannya.|Here, oil and brake pads. The road west has a lot of descents.
+Mulai dari Kota Lawas. Dekat menara jam ada kedai kopi Bu Ningsih. Kalau dia masih ingat bapakmu.|Start in Old Town. Near the clock tower is Bu Ningsih's coffee house. If she still remembers your dad.
+Foto Menara Jam Lawas untuk Bapak.|Photograph the Old Clock Tower for Dad.
+Sudah sampai Kota Lawas? Coba foto menara jamnya. Dulu Bapak dan Salim bertaruh, jam itu telat berapa menit. Belum ada yang menang.|In Old Town yet? Take a photo of the clock tower. Salim and I once bet on how many minutes late it runs. Nobody has won yet.
+Kembali ke Bu Ningsih.|Go back to Bu Ningsih.
+Tujuh menit. Telatnya tujuh menit, dari dulu.|Seven minutes. It has always been seven minutes late.
+Berarti siapa yang menang?|So who won?
+Salim menebak tujuh. Ayahmu menebak lima, lalu bilang jamnya yang salah.|Salim guessed seven. Your father guessed five, then said the clock was wrong.
+Lembah Karst itu jalannya berbatu. Ini kit tambal, dulu ketinggalan di meja mereka.|The road in Karst Valley is rocky. Here is a puncture kit, they left it on their table back then.
+Kenali dulu jalan sini. Tiga kilometer tanpa jatuh. Aku tidak mau menang dari orang yang masih diperban.|Get to know the roads here first. Three kilometres without a fall. I do not want to beat someone in bandages.
+Gowes 3 km tanpa jatuh di mana saja.|Ride 3 km without falling, anywhere.
+Potret 2 hewan dengan kamera HP.|Photograph 2 animals with the phone camera.
+Sebelum pergi, Mbok boleh minta tolong? Mata Mbok sudah kabur, hewan di sekitar sini cuma kelihatan seperti awan. Potret dua ekor, nanti Mbok lihat besar-besar di HP.|Before you go, may I ask a favour? My eyes are blurry and the animals around here just look like clouds. Photograph two of them, so I can see them nice and big on the phone.
+Perlihatkan fotonya ke Mbok Sri.|Show the photos to Mbok Sri.
+Oh… jadi begini mukanya sekarang. Galak.|Oh… so that is what they look like these days. Grumpy.
+Salim juga suka memotret. Filmnya habis, tapi tetap jepret-jepret. Katanya yang penting melihatnya pelan-pelan.|Salim liked taking photos too. He ran out of film and kept on clicking. He said the point was to look slowly.
+Bawa pisang dan air ini. Di sabana, warungnya lebih jarang daripada kudanya.|Take this banana and water. On the savanna, stalls are rarer than horses.
+Satu lagi sebelum pergi. Kuda saya larinya empat puluh satu. Sepedamu berapa? Turunan boleh, angin boleh. Kuda saya juga curang.|One more thing before you go. My horse runs at forty-one. How about your bike? Descents are fine, wind is fine. My horse cheats too.
+Laporkan kecepatanmu ke Umbu.|Tell Umbu how fast you went.
+Empat puluh dua! Kudanya tersinggung. Lihat, dia tidak mau menoleh.|Forty-two! You offended the horse. Look, he will not even turn his head.
+Bilang padanya, itu turunan.|Tell him it was downhill.
+Sudah. Dia bilang tidak ada hubungannya.|I did. He says that is beside the point.
+Di pelabuhan, cari kapten kapal putih. Kalau dia galak, bawakan sesuatu yang manis.|At the harbour, look for the captain of the white ship. If she is grumpy, bring something sweet.
+Jajan sekali sebelum menyeberang.|Buy a snack before the crossing.
+Saudara saya di pelabuhan bilang ombaknya sedang jelek. Jangan naik kapal dengan perut kosong. Percayalah. Saya pernah.|My cousin at the harbour says the waves are bad. Do not board on an empty stomach. Trust me. I have done it.
+Foto Mercusuar Pulau Karang untuk Bapak.|Photograph Coral Island Lighthouse for Dad.
+Oh ya, fotokan mercusuarnya dari bawah. Ayahmu pasti tidak percaya Om bangun pagi tiap hari untuk mematikan lampu.|Oh, and take a photo of the lighthouse from below. Your father will never believe I get up early every day to switch off the lamp.
+Latihan yang benar. Tiga ratus meter naik. Aku sudah selesai tadi pagi. Setengahnya.|Train properly. Three hundred metres of climbing. I finished mine this morning. Half of it.
+Latihan terakhir: kumpulkan elevasi 300 m.|Final training: climb 300 m in total.
+Periksa sepeda di Mbah Karyo sebelum lomba.|Have Mbah Karyo check the bike before the race.
+Gran Fondo? Salim ikut? Saya harus tutup bengkel hari itu.|Gran Fondo? Salim is coming? I have to close the shop that day.
+Sepedamu biar saya lihat… Masih utuh. Heran juga.|Let me see your bike… Still in one piece. I am surprised.
+Mbah mau ikut menonton?|Will you come and watch?
+Saya pernah membuat bapakmu kehilangan juara satu. Kali ini saya bawa ban cadangan sepuluh.|I once cost your dad first place. This time I am bringing ten spare tubes.
+Tidur di rumah sebelum hari lomba.|Sleep at home before race day.
+Besok lombanya. Bapak tidak bisa tidur, jadi kamu saja yang tidur. Pulang dulu, Nak.|The race is tomorrow. I cannot sleep, so you do it for me. Come home first, kid.
+Misi * dari *|Mission $1 of $2
+Misi * dari * selesai. +*|Mission $1 of $2 done. +{3}
+Misi berikutnya: *|Next mission: {1}
+Cerita, misi *|Story, mission $1
+Jatuh! Hitungannya mulai lagi dari nol.|You fell! The count starts again from zero.
+Ada * poin keahlian yang belum dipakai. Buka Menu, lalu Perjalanan.|You have $1 unspent skill points. Open Menu, then Journey.
+Perjalanan|Journey
+Keahlian|Skills
+Buku Nusantara|Nusantara Album
+Target mingguan|Weekly goals
+Poin keahlian|Skill points
+Satu poin tiap naik level. Poin tambahan dari Buku dan target mingguan. FTP sekarang * watt.|One point per level up. Extra points from the Album and weekly goals. Your FTP is $1 watts.
+* poin keahlian|$1 skill points
+1 poin keahlian|1 skill point
+Tingkat *|Level $1
+Tingkat *: * poin|Level $1: cost $2
+Tingkat * dari *|Level $1 of $2
+Tingkatkan|Upgrade
+Atur ulang poin|Reset points
+Semua poin kembali, gratis. Berguna kalau ingin mencoba gaya lain.|Get every point back for free. Handy for trying another style.
+Atur ulang|Reset
+Kaki|Legs
+Watt +2% dan sprint tahan 5% lebih lama per tingkat|Power +2% and sprints last 5% longer per level
+Sprint tahan 20% lebih lama lagi|Sprints last another 20% longer
+Napas|Breath
+Tenaga pulih 8% lebih cepat, perut 6% lebih awet per tingkat|Stamina recovers 8% faster and hunger is 6% slower per level
+Napas kedua|Second wind
+Saat tenaga habis, sepertiganya langsung kembali. Sekali tiap tiga menit|When stamina runs out, a third comes straight back. Once every three minutes
+Watt di tanjakan +3% per tingkat|Climbing power +3% per level
+Kambing gunung|Mountain goat
+Tambahan watt 6% di tanjakan curam|An extra 6% power on steep climbs
+Cengkeram ban +2,5%, lebih tahan guncangan per tingkat|Tyre grip +2.5% and better against bumps per level
+Kucing aspal|Tarmac cat
+Separuh lubang yang mestinya menjatuhkanmu cuma bikin oleng|Half the potholes that would throw you off only make you wobble
+Angkut|Hauling
+Upah order +4%, bawaan terasa 9% lebih ringan per tingkat|Order pay +4% and loads feel 9% lighter per level
+Kurir andalan|Trusted courier
+Kargo semua sepeda bertambah 1|Every bike carries 1 more cargo
+Mekanik|Mechanic
+Sepeda 8% lebih awet, jasa bengkel 5% lebih murah per tingkat|Bikes wear 8% slower and repairs cost 5% less per level
+Tangan dingin|Magic touch
+Kit tambal kadang bisa dipakai lagi|Puncture kits can sometimes be reused
+Sawah|Rice paddies
+Kerbau|Water buffalo
+Sapi bali|Bali cattle
+Sabana dan sawah|Savanna and rice paddies
+Kambing|Goat
+Kampung dan kebun teh|Villages and tea fields
+Kuda|Horse
+Rusa|Deer
+Sabana dan hutan|Savanna and forest
+Kucing|Cat
+Kota dan kampung|City and villages
+Anjing kampung|Village dog
+Kampung dan pantai|Villages and beaches
+Monyet ekor panjang|Long-tailed macaque
+Hutan dan Lembah Karst|Forest and Karst Valley
+Komodo|Komodo dragon
+Biawak|Monitor lizard
+Ayam jago|Rooster
+Ayam betina|Hen
+Anak ayam|Chick
+Selalu dekat induknya|Always near its mother
+Bebek|Duck
+Kuntul|Egret
+Sawah, sering menumpang kerbau|Rice paddies, often riding a buffalo
+Merpati|Pigeon
+Merak|Peafowl
+Sabana, jarang muncul|Savanna, rarely seen
+Angkot|Angkot minibus
+Kota dan desa|City and countryside
+Bajaj|Bajaj three-wheeler
+Becak|Becak pedicab
+Bentor|Bentor motor rickshaw
+Delman|Horse cart
+Ojek online|App motorbike taxi
+Tukang bakso|Meatball seller
+Pinggir jalan|Roadside
+Tukang mie ayam|Chicken noodle seller
+Tukang sayur|Vegetable seller
+Pagi di kampung|Mornings in the villages
+Tukang kerupuk|Cracker seller
+Jalan desa|Country roads
+Pengantar galon|Water gallon courier
+Petani bersepeda|Farmer on a bike
+Anak sekolah|School kids
+Pesepeda balap|Road cyclist
+Jalan raya|Main roads
+Bus antarkota|Intercity bus
+Bus desa|Village bus
+Jalan antardesa|Roads between villages
+Truk barang|Cargo truck
+Truk pasir|Sand truck
+Truk tangki|Tanker truck
+Ambulans|Ambulance
+Jarang lewat|Rarely passes by
+Pikap|Pickup truck
+Motor roda tiga|Three-wheeled motorbike
+Matahari terbit|Sunrise
+Hadapkan kamera ke timur sekitar pukul enam pagi|Point the camera east around six in the morning
+Matahari terbenam|Sunset
+Hadapkan kamera ke barat sekitar pukul setengah enam sore|Point the camera west around half past five
+Pelangi|Rainbow
+Muncul setelah hujan, di seberang matahari|Appears after rain, opposite the sun
+Hujan deras|Heavy rain
+Potret jalan saat hujan sedang deras|Photograph the road in a downpour
+Kabut pagi|Morning mist
+Dataran tinggi atau kebun teh, pagi hari|Highlands or tea fields, in the morning
+Lampu kota|City lights
+Potret kota di malam hari|Photograph the city at night
+Langit berbintang|Starry sky
+Arahkan ke atas, malam cerah, jauh dari kota|Look up, on a clear night, far from the city
+Swafoto di puncak|Summit selfie
+Kamera depan di Menara Pandang Puncak|Front camera at the Summit Lookout
+Tempat|Places
+Satwa|Animals
+Jalanan|On the road
+Kuliner|Food
+Momen|Moments
+Tempat */*|Places $1/$2
+Satwa */*|Animals $1/$2
+Jalanan */*|On the road $1/$2
+Kuliner */*|Food $1/$2
+Momen */*|Moments $1/$2
+Penjelajah Nusantara|Nusantara Explorer
+Sahabat Satwa|Friend of Animals
+Pengamat Jalanan|Street Watcher
+Raja Kuliner|Food King
+Pemburu Momen|Moment Hunter
+Setia Gowes|Faithful Rider
+* masuk Buku Nusantara. +*|{1} added to the Nusantara Album. +{2}
+* masuk Buku Nusantara!|{1} added to the Nusantara Album!
+Halaman * lengkap! Gelar baru: *|{1} page complete! New title: {2}
+Halaman *: * dari *. +* poin keahlian|{1} page: $2 of $3. +$4 skill points
+Halaman *: * dari *. +1 poin keahlian|{1} page: $2 of $3. +1 skill point
+Gelar *|Title: {1}
+Gelar:|Title:
+Datangi tempatnya, lalu tercatat sendiri. Berikutnya: * di * isi.|Go there and it is recorded for you. Next: {1} at $2 entries.
+Potret dengan kamera HP di dalam game. Namanya muncul saat dibidik. Berikutnya: * di * isi.|Photograph them with the in-game phone camera. The name appears when you aim. Next: {1} at $2 entries.
+Potret dari dekat dengan kamera HP di dalam game. Berikutnya: * di * isi.|Photograph them up close with the in-game phone camera. Next: {1} at $2 entries.
+Cicipi di warung, dari pedagang keliling, atau pemberian orang. Berikutnya: * di * isi.|Taste it at a stall, from a street vendor, or as a gift. Next: {1} at $2 entries.
+Tunggu saat yang tepat, lalu potret. Berikutnya: * di * isi.|Wait for the right moment, then take the shot. Next: {1} at $2 entries.
+Datangi tempatnya, lalu tercatat sendiri. Lengkap. Gelar * sudah milikmu.|Go there and it is recorded for you. Complete. The title {1} is yours.
+Potret dengan kamera HP di dalam game. Namanya muncul saat dibidik. Lengkap. Gelar * sudah milikmu.|Photograph them with the in-game phone camera. Complete. The title {1} is yours.
+Potret dari dekat dengan kamera HP di dalam game. Lengkap. Gelar * sudah milikmu.|Photograph them up close with the in-game phone camera. Complete. The title {1} is yours.
+Cicipi di warung, dari pedagang keliling, atau pemberian orang. Lengkap. Gelar * sudah milikmu.|Taste it at a stall, from a street vendor, or as a gift. Complete. The title {1} is yours.
+Tunggu saat yang tepat, lalu potret. Lengkap. Gelar * sudah milikmu.|Wait for the right moment, then take the shot. Complete. The title {1} is yours.
+Belum ketemu|Not found yet
+Tercatat|Recorded
+Sudah difoto|Photographed
+Ketuk untuk petunjuk arah|Tap for directions
+Dijual di warung|Sold at stalls
+Pemberian orang yang kamu kenal|A gift from someone you know
+Hadiah berikutnya: * bintang|Next reward: $1 stars
+Jalur hadiah|Reward track
+Minggu ini|This week
+Minggu lalu|Last week
+Target baru datang tiap Senin. Yang belum beres tetap tersimpan, sampai tiga minggu sekaligus, jadi tidak perlu terburu-buru.|New goals arrive every Monday. Unfinished ones are kept, up to three weeks at once, so there is no rush.
+Hadiah diambil: *|Reward claimed: {1}
+Target minggu beres: *. +1 bintang, +*|Weekly goal done: {1}. +1 star, +{2}
+Target minggu ini * dari 3|Weekly goals $1 of 3
+* minuman isotonik|$1 isotonic drinks
+Jajan * kali|Buy snacks $1 times
+Ambil * foto|Take $1 photos
+Tolong warga * kali|Help locals $1 times
+Wheelie total * meter|Wheelie $1 metres in total
+Bakar * kkal|Burn $1 kcal
+Kit tambalnya masih bisa dipakai lagi.|The puncture kit can be used again.
+Napas kedua! Tenagamu kembali.|Second wind! Your stamina is back.
+Nyaris jatuh. Untung masih seimbang!|That was close. You kept your balance!
+Naik level *! FTP * watt, +1 poin keahlian|Level $1! FTP $2 watts, +1 skill point
+Keseimbangan|Balance
+Kampung|Villages
+* km/jam|$1 km/h
+* poin keahlian belum dipakai|$1 skill points to spend
 `;

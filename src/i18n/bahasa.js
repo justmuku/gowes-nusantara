@@ -10,7 +10,7 @@ const lari = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // angka: 1,5 km -> 1.5 km; Rp 20.000 -> Rp 20,000; pukul 7.06 -> 7:06
 const angka = (s) => s.replace(/(Rp\s?-?)(\d[\d.]*)|(\d),(?=\d)/g, (m, r, n, d) => (r ? r + n.replace(/\./g, ',') : d + '.')).replace(/^\d{1,2}\.\d\d$/, (m) => m.replace('.', ':'));
 function terjemah(s) {
-  const k = kamus.get(s); if (k !== undefined) return k; if (!/[a-z]{2}/i.test(s)) return angka(s); if (s === s.toLowerCase()) { const q = kecil.get(s); if (q) return q.toLowerCase(); }
+  const k = kamus.get(s); if (k !== undefined) return k; const kt = kamus.get(s + '.'); if (kt) return kt.replace(/\.$/, ''); if (s.endsWith('.')) { const ks = kamus.get(s.slice(0, -1)); if (ks) return ks + '.'; } if (!/[a-z]{2}/i.test(s)) return angka(s); if (s === s.toLowerCase()) { const q = kecil.get(s); if (q) return q.toLowerCase(); }
   for (const [r, t] of pola) { const m = r.exec(s); if (m) return t.replace(/\{(\d)\}|\$(\d)|%(\d)/g, (_, a, b, c) => (a ? T(m[+a]) : c ? m[+c] : angka(m[+b] ?? ''))); }
   tak?.add(s); return angka(s);
 }

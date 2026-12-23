@@ -7,7 +7,7 @@ export const CABANG = {
   kaki: { nama: 'Kaki', ikon: 'petir', tiap: 'Watt +2% dan sprint tahan 5% lebih lama', puncak: ['Betis baja', 'Sprint tahan 20% lebih lama lagi'] },
   napas: { nama: 'Napas', ikon: 'hati', tiap: 'Tenaga pulih 8% lebih cepat, perut 6% lebih awet', puncak: ['Napas kedua', 'Saat tenaga habis, sepertiganya langsung kembali. Sekali tiap tiga menit'] },
   tanjak: { nama: 'Tanjakan', ikon: 'gunung', tiap: 'Watt di tanjakan +3%', puncak: ['Kambing gunung', 'Tambahan watt 6% di tanjakan curam'] },
-  kendali: { nama: 'Kendali', ikon: 'sepeda', tiap: 'Cengkeram ban +2,5%, lebih tahan guncangan', puncak: ['Kucing aspal', 'Separuh lubang yang mestinya menjatuhkanmu cuma bikin oleng'] },
+  kendali: { nama: 'Keseimbangan', ikon: 'sepeda', tiap: 'Cengkeram ban +2,5%, lebih tahan guncangan', puncak: ['Kucing aspal', 'Separuh lubang yang mestinya menjatuhkanmu cuma bikin oleng'] },
   angkut: { nama: 'Angkut', ikon: 'kerja', tiap: 'Upah order +4%, bawaan terasa 9% lebih ringan', puncak: ['Kurir andalan', 'Kargo semua sepeda bertambah 1'] },
   mekanik: { nama: 'Mekanik', ikon: 'atur', tiap: 'Sepeda 8% lebih awet, jasa bengkel 5% lebih murah', puncak: ['Tangan dingin', 'Kit tambal kadang bisa dipakai lagi'] },
 };

@@ -39,7 +39,7 @@ export class Ui {
   close() { if (this.coba) { this.coba = null; this.G.gantiGaya(); } this.isOpen = false; this.menu.classList.remove('on'); this.sel = null; this.G.preview(null); this.G.studio(false); if (!this.G.jalan) this.root.querySelector('#judul').style.display = ''; else this.G.pause(false); }
   go(t) { this.tab = t; this.sel = null; const li = t === 'garasi' || t === 'toko' || t === 'karakter'; if (this.coba) { this.coba = null; this.G.gantiGaya(); } this.menu.classList.toggle('lihat', li); this.G.studio(li); if (!li || t !== 'toko') this.G.preview(null); this.menu.querySelectorAll('.rel button').forEach((b) => b.classList.toggle('on', b.dataset.a === 'tab:' + t || (this.pot() && b.dataset.a === 'tab:' + UTAMA[t]))); this.isi.className = 'isi2 t-' + t; this.isi.scrollTop = 0; this.draw(); }
   pot() { return innerHeight > innerWidth; }
-  draw() { const y = this.isi.scrollTop; this.isi.innerHTML = this['t_' + this.tab](); this.isi.scrollTop = y; this['p_' + this.tab]?.(); }
+  draw() { const y = this.isi.scrollTop; this.isi.innerHTML = this['t_' + this.tab](); this.isi.scrollTop = y; const br = adaBaru(this.G.S); for (const b of this.menu.querySelectorAll('[data-a="tab:jalur"],[data-a="tab:jeda"]')) b.classList.toggle('bdg', br && (!b.dataset.a.endsWith('jeda') || (this.pot() && this.tab !== 'jeda' && this.tab !== 'jalur'))); this['p_' + this.tab]?.(); }
   atas(t) { return `<div class="atas"><h2>${t}</h2><span class="saldo">${rupiah(this.G.S.uang)}</span><button class="keluarm" data-a="tutup">${I.arah}Gowes</button></div>`; }
   act(a, v, b) {
     const G = this.G, S = G.S; const bk = S.sepeda[S.aktif]; switch (a) {
