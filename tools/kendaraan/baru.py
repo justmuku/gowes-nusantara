@@ -1,4 +1,4 @@
-# Kendaraan tambahan: sedan taksi, SUV, minibus travel & ambulans, mobil boks, truk tangki, truk pasir, bus kota, motor trail, motor roda tiga, bentor, delman.
+# Kendaraan tambahan: sedan taksi, SUV, minibus travel & ambulans, mobil boks, truk tangki, truk pasir, bus kota, motor trail, motor roda tiga, delman.
 from besar import *
 import kecil
 from motor import *
@@ -143,8 +143,6 @@ def roda3(): # motor roda tiga pengangkut barang
     C().kotak((0,.80,z0),(1.24,.38,.03),.008).kotak((0,.80,z1),(1.24,.38,.03),.008); plat(s,(0,.50,z0-.035),.30,.10,-1,2); s.c('white',PT,.5); huruf(s,'SIAP ANGKUT',(0,.82,z0-.018),(-1,0,0),(0,1,0),.13)
     s.c('white',0x26282c,.4,.6); [s.pipa([(q*.56,.98,z1),(q*.56,1.25,z1),(-q*.0,1.28,z1)],.014,7,14) for q in (1,-1)]
     rg=np.random.default_rng(8); [peti(s,(x,.625,z),(.40,.28,.40)) for x,z in ((-.38,-.86),(.38,-.86))]; sayur_pile(s,-.38,-.86,.38,.38,.86,.12,rg,9); sayur_pile(s,.38,-.86,.38,.38,.86,.12,rg,9); [karung(s,(x,y,z),(.20,.105,.27),rg,0xe0d8bc) for x,y,z in ((-.38,.74,-1.36),(.03,.74,-1.36),(.40,.74,-1.36),(-.30,.74,-1.80),(.16,.74,-1.80),(-.12,.94,-1.52),(.26,.94,-1.56))]; [kol(s,(rg.uniform(-.12,.12),.70,rg.uniform(-1.0,-.72)),.10,rg) for _ in range(5)]; return geser(s,.64)
-def bentor(): # becak motor: kabin penumpang di depan, motor mendorong dari belakang
-    s=Rupa(); K=kecil.becak(); ambil(s,K,lambda c,p:c[2]>.12 and p.P[:,2].min()>-.06,(0,0,.62)); B=bebek(); ambil(s,B,lambda c,p:c[2]<.36 and p.P[:,2].max()<.52,(0,0,-.50)); s.c('white',0x1c5a9a,.4,.3).cermin(lambda q:s.pipa([(q*.10,.50,-.40),(q*.30,.52,.30),(q*.44,.55,.95)],.022,8,14)).pipa([(-.34,1.06,-.10),(-.30,1.03,.22),(.30,1.03,.22),(.34,1.06,-.10)],.016,8,20); s.cermin(lambda q:s.c('ban',0x2a2a2c,.95).cyl((q*.342,1.062,-.09),(q*.35,1.066,-.22),.018,.018,10,.003)); lampu(s,(0,.62,1.80),(.075,.060),.03,tx.LAMPU,2.,0xf6f7f2,n=2.2); s.cermin(lambda q:sein(s,(q*.46,.80,1.60),1,q)); return s
 def delman(): # badan delman; kudanya dipasang di game (bergerak sendiri)
     s=Rupa(); r=.60; KY=lambda c=0x8a5a30:s.c('wood',c,.6)
     for q in (1,-1):
