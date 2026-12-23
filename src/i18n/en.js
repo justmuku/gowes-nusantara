@@ -2294,4 +2294,75 @@ Keseimbangan|Balance
 Kampung|Villages
 * km/jam|$1 km/h
 * poin keahlian belum dipakai|$1 skill points to spend
+Tambal ban|Patch the tyre
+Pompa ban|Pump the tyre
+Ketuk tiga kali untuk mencungkil bibir ban dari pelek.|Tap three times to lever the tyre bead off the rim.
+Cungkil|Lever
+Tahan untuk menarik ban dalamnya keluar.|Hold to pull the inner tube out.
+Tarik|Pull
+Geser jari di sepanjang ban dalam, lalu lepas tepat di tempat desisnya paling keras.|Slide along the inner tube and let go right where the hiss is loudest.
+Belum di situ. Cari yang desisnya paling keras.|Not there yet. Find the loudest hiss.
+Ketemu!|Found it!
+Geser bolak-balik untuk mengamplas sekitar lubangnya.|Slide back and forth to sand around the hole.
+Gosok|Sand
+Bersih!|Clean!
+Tahan supaya tambalannya rekat. Lepas saat masuk bagian hijau.|Hold to press the patch. Let go in the green.
+Tekan|Press
+Lemnya belum rekat. Tahan sedikit lagi.|The glue has not set. Hold a little longer.
+Pas!|Just right!
+Kelamaan, lemnya melebar|Too long, the glue spread
+Ketuk untuk memasukkan ban ke pelek lagi.|Tap to work the tyre back onto the rim.
+Dorong|Push
+Menyiapkan pompa.|Getting the pump ready.
+Tekan lalu lepas untuk memompa. Berhenti di bagian hijau.|Press and release to pump. Stop in the green.
+Pompa|Pump
+Dicek dulu, sudah keras atau belum.|Checking if it is firm enough.
+Dor! Kebanyakan angin|Bang! Too much air
+Tambalannya lepas. Ulangi dari menempel.|The patch came off. Press it on again.
+Pas sekali!|Perfect!
+Masih agak kempes|Still a bit soft
+Agak kekerasan|A bit too hard
+Dikerjakan otomatis.|Working automatically.
+Lap dulu rantainya. Geser bolak-balik sampai bersih.|Wipe the chain first. Slide back and forth until it is clean.
+Lap|Wipe
+Tahan untuk memutar pedal sambil meneteskan oli. Lepas saat rata.|Hold to turn the pedal while dripping oil. Let go when it is even.
+Putar pedal|Turn the pedal
+Rantainya licin lagi.|The chain runs smoothly again.
+Belum rata. Putar lagi pedalnya.|Not even yet. Keep turning the pedal.
+Rata!|Even!
+Kebanyakan oli, gampang menempel debu|Too much oil, it will collect dust
+Geser ke kanan untuk mengangkat rantai ke giginya.|Slide right to lift the chain onto the teeth.
+Kena!|Got it!
+Tahan untuk memutar pedal sampai rantainya masuk.|Hold to turn the pedal until the chain seats.
+Masuk!|It is on!
+Rantainya sudah masuk.|The chain is back on.
+Ketuk untuk mengendurkan baut kampas lama.|Tap to loosen the old pad's bolt.
+Kendurkan|Loosen
+Lepas!|It is off!
+Geser kampas baru sampai sejajar pelek, lalu lepas.|Slide the new pad level with the rim, then let go.
+Sejajar!|Aligned!
+Agak miring|Slightly crooked
+Tahan untuk mengencangkan. Lepas sebelum terlalu kencang.|Hold to tighten. Let go before it gets too tight.
+Kencangkan|Tighten
+Masih goyang. Kencangkan lagi.|Still loose. Tighten it more.
+Terlalu kencang, bautnya hampir dol|Too tight, the bolt nearly stripped
+Remnya dicoba dulu.|Testing the brake.
+Ketuk dua kali untuk melepas tutup rantainya.|Tap twice to take off the chain cover.
+Tambalanmu rapi sekali! Aman dari bocor sampai 8 km ke depan.|Beautiful patch! No punctures for the next 8 km.
+Ban sudah bisa dipakai, tapi tambalannya kurang rapat. Anginnya bisa rembes pelan-pelan.|The tyre works, but the patch is not tight. Air may leak out slowly.
+Ban sudah ditambal, tapi masih kurang angin.|The tyre is patched but still needs air.
+Bannya agak terlalu keras. Hati-hati di jalan licin.|The tyre is a little too hard. Careful on slippery roads.
+Lumayan, tapi masih kurang angin.|Better, but it still needs air.
+Tekanannya pas. Gowesan jadi ringan!|The pressure is right. Pedalling feels light!
+Rantainya bersih dan licin merata.|The chain is clean and evenly oiled.
+Rem pakem, setelannya pas sekali.|The brakes bite, perfectly set up.
+Dor! Kebanyakan angin, bannya meletus.|Bang! Too much air, the tyre burst.
+Ban mulai kurang angin, gowesan jadi berat.|The tyres are getting soft and pedalling feels heavy.
+Ban hampir kempes. Berhenti dan pompa dulu.|The tyre is almost flat. Stop and pump it first.
+Ban kurang angin|Low tyre pressure
+Angin ban|Tyre pressure
+Isi angin *|Add air {1}
+Ban kurang angin bikin gowesan berat dan gampang bocor.|Low pressure makes pedalling heavy and punctures likely.
+Habis|Empty
+"Rapi sekali, kayak di bengkel!" +*|"So neat, like a real workshop!" +{1}
 `;
