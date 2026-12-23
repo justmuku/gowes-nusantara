@@ -273,3 +273,7 @@ kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
 .hpi h5{grid-column:1/-1;margin:8px 2px 0;font-size:16px;font-weight:700;color:#cfd8d2}
 
 .ik-toko{background:#d8961a!important}.hpk .deret{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.hpk.lebar{grid-column:1/-1;background:none;padding:0}.hpk em.smg{font-size:15px;color:#cfe8d8}.hpi .lgn{box-shadow:inset 3px 0 0 #e0568a}
+
+/* adegan pembuka */
+#pembuka{position:fixed;inset:0;z-index:30;display:none;pointer-events:none}#pembuka.on{display:block}#pembuka u{position:absolute;inset:0;background:linear-gradient(#000 0 9%,transparent 9% 91%,#000 91%)}#pembuka p{position:absolute;left:0;right:0;bottom:calc(9% + 16px + var(--sb));margin:0 auto;max-width:21em;padding:0 20px;text-align:center;font-size:25px;line-height:1.2;font-weight:600;color:#fff;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.75);opacity:0;transition:opacity .5s}#pembuka p.on{opacity:1}#pembuka .tbl{position:absolute;right:calc(14px + var(--sr));top:calc(9% + 12px + var(--st));pointer-events:auto;opacity:.85}#pembuka i{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s}#pembuka.gelap i{opacity:1}#pembuka.gelap .tbl{visibility:hidden}
+body.sinema #hud,body.sinema #toast,body.sinema #aksi,body.sinema #orderm{visibility:hidden!important}@media (orientation:landscape){#pembuka p{font-size:23px;max-width:34em}}

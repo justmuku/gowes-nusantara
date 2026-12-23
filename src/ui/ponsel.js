@@ -30,7 +30,7 @@ export class Ponsel {
   // ---- order masuk ----
   step(dt) {
     const G = this.G, S = G.S; if (this.tw) { this.tT -= dt; const b = this.om.querySelector('s'); if (b) b.style.transform = `scaleX(${Math.max(0, this.tT / 16).toFixed(3)})`; if ((this.dT -= dt) < 0) { this.dT = 1.7; this.dering(); } if (this.tT <= 0 || G.misi || G.balap) this.tolak(this.tT <= 0); return; }
-    if (S.set.online === false || G.misi || G.balap || G.p.crash > 0 || this.on || G.jajan.on || G.bengkel.on || G.rawat.pindah || G.kk.tt || G.cerita.bc || G.cerita.bawaan || G.kamera?.on || G.mampir || G.acak.e) return; if ((this.tn -= dt) < 0) this.tawar();
+    if (S.set.online === false || G.tutN || G.pembuka?.on || G.misi || G.balap || G.p.crash > 0 || this.on || G.jajan.on || G.bengkel.on || G.rawat.pindah || G.kk.tt || G.cerita.bc || G.cerita.bawaan || G.kamera?.on || G.mampir || G.acak.e) return; if ((this.tn -= dt) < 0) this.tawar();
   }
   dering() { const a = this.G.audio; for (const [i, f] of [784, 988, 784, 1175].entries()) a.blip(f, 0.12, 0.1, 'triangle', f, i * 0.13); window.AndroidBridge?.vibrate?.(90); }
   tawar() { const G = this.G, S = G.S, L = G.jobs.refresh(G.p, S.lv, kargo(G.B), true).filter((o) => !o.kunci); this.tn = 40 + Math.random() * 60; const lg = G.langganan.siap(); if (!L.length && !lg.length) return; const o = lg.length && (!L.length || Math.random() < 0.45) ? G.langganan.order(acak(lg)) : acak(L), d = Math.hypot(o.dari.x - G.p.x, o.dari.z - G.p.z); this.tawaran({ judul: 'Order masuk', harga: rupiah(o.bayar), isi: o.isi, kecil: `Ambil di ${o.dari.nama}, ${jr(d)}<br>Antar ke ${o.untuk}, ${o.ke[o.ke.length - 1].area}, ${jr(o.L)}`, ya: 'Terima', tidak: 'Tolak', order: 1, cb: () => this.terima(o) }); }

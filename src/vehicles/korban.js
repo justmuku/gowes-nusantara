@@ -19,7 +19,7 @@ function geoKulit(o, tint) { const g = new THREE.BufferGeometry(), f = (k, a, n,
 // badan kendaraan & orang yang berdiri sendiri (di luar kerumunan instance)
 export function buatKend(v, tint, mat) {
   const g = geoDari(kendaraanDari(v, 0)), C = g.attributes.aCol, Mt = g.attributes.aMat; if (tint) for (let i = 0; i < C.count; i++) if (Mt.getY(i)) { C.setXYZ(i, C.getX(i) * tint[0], C.getY(i) * tint[1], C.getZ(i) * tint[2]); Mt.setY(i, 0); } const mesh = new THREE.Mesh(g, mat); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
-  const s = K[v.m].spd, r = s ? { r: s.R, f: s.fa[2], b: s.ra[2], lb: 0.13 } : RK[v.m]; return { mesh, bike: { fa: V3(0, r.r, r.f), ra: V3(0, r.r, r.b), sad: s ? V3(...s.sad) : V3(0, 0.8, -0.35), C: s ? V3(0, s.hb[1] + s.grips[0].p[1], s.hb[2]) : V3(0, 1, 0.34), bb: V3(0, 0.3, 0), R: r.r, lb: r.lb, axis: V3(0, 1, 0) } };
+  const s = K[v.m].spd, r = s ? { r: s.R, f: s.fa[2], b: s.ra[2], lb: 0.13 } : RK[v.m]; if (!r) return { mesh }; return { mesh, bike: { fa: V3(0, r.r, r.f), ra: V3(0, r.r, r.b), sad: s ? V3(...s.sad) : V3(0, 0.8, -0.35), C: s ? V3(0, s.hb[1] + s.grips[0].p[1], s.hb[2]) : V3(0, 1, 0.34), bb: V3(0, 0.3, 0), R: r.r, lb: r.lb, axis: V3(0, 1, 0) } };
 }
 export function buatOrang(o, tint, mat) { const [n, g, wr, , , ti] = o, b = new Boneka(W[n].C), rk = b.rk = new Rangka(65, b.m4), m = rk.mesh(geoKulit(susun(n, g, 0, wr, ti), tint), mat, n); b.kul.add(m); return { b, m }; }
 // titik pegangan untuk Bangun: setang, sadel, pijakan
