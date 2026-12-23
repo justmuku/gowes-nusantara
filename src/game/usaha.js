@@ -27,8 +27,8 @@ export class Usaha {
   constructor(G) { this.G = G; this.t = 5; this.kT = 260; this.sT = 90; this.kr = []; const q = this.cari(); if (q) this.q = q; }
   get s() { return this.G.S.ush; }
   get siap() { const c = this.G.S.crt; return !!c && (c.usai || c.b >= 9); }
-  // tempat kosong yang cukup lebar di tepi alun-alun, dekat Sari
-  cari() { const C = this.G.cerita, p = C.P.sari; for (let g = 5; g < 80; g += 3) for (const a of [g, -g]) for (const sd of [1, -1]) { const q = C.tepi(p.x, p.z, sd, a, 2.3); if (C.bebas(q, 1.6) && Math.hypot(q.x - C.P.bapakA.x, q.z - C.P.bapakA.z) > 7) return q; } return null; }
+  // sejajar dengan tenda-tenda di tepi alun-alun, di celah antara papan nama dan tenda, supaya tulisan alun-alun tetap terlihat utuh
+  cari() { const l = this.G.world.LM.find((q) => q[1] === 'Tugu Merdeka'), x = l[2] + 10.6, z = l[3] + 40.4, j = this.G.cerita.tepi(x, z + 4); return { x, z, yaw: 0, jx: j.jx, jz: j.jz, jy: j.jy }; }
   // ---- hitungan ----
   get slot() { const u = this.s.up; return 4 + (u.samudra ? 2 : 0) + (u.lawas ? 2 : 0); }
   get muat() { const s = this.s; return bulat((200000 + 60000 * s.k.length) * (s.up.brankas ? 2.5 : 1)); }
@@ -53,7 +53,7 @@ export class Usaha {
     if (!this.g) { const y = G.kk.tanah(q.x, q.z), m = new THREE.Mesh(kios(), G.mat), g = (this.g = new THREE.Group()); m.castShadow = m.receiveShadow = true; g.add(m); for (const [x, z, r] of [[-2.7, 0.3, 0.25], [-3.35, 0.2, 0.18]]) { const b = buatKend(V.goweser, rgb(KUNING), G.mat); b.mesh.position.set(x, 0, z); b.mesh.rotation.set(0, r, -0.13, 'YXZ'); g.add(b.mesh); } g.position.set(q.x, y, q.z); g.rotation.y = q.yaw; G.sc.add(g); this.h = G.world.hit(q.x, q.z, 1.35, 0.95, q.yaw, 2.6, 'bangunan'); }
     this.d = Math.hypot(q.x - p.x, q.z - p.z); this.g.visible = this.d < 260; if (this.s.k.length && !this.tk) { const c = Math.cos(q.yaw), s = Math.sin(q.yaw), x = 1.5, z = 1.5; this.tk = new Tokoh(G, { org: ['pria', ['badan', 'helm'], { baju: KUNING, celana: '#2a2e34', kepala: '#22262c', kulit: 'sawo' }], x: q.x + x * c + z * s, z: q.z - x * s + z * c, yaw: q.yaw + 0.3, lihat: 9 }); } this.tk?.step(dt);
   }
-  aksi(L) { const s = this.s, G = this.G, p = G.p; if (!s || !this.q || this.d > 9 || p.v > 2 || (G.kk.on && G.kk.fase !== 'jalan')) return; if (this.d < 5 || Math.hypot(this.q.jx - p.x, this.q.jz - p.z) < 4) { if (s.kas >= 5000) L.push({ t: `Ambil kas ${rupiah(bulat(s.kas))}`, k: L.length ? 'dua' : '', f: () => this.ambil() }); L.push({ t: 'Buka buku usaha', k: 'dua', f: () => G.ponsel.buka('usaha') }); } }
+  aksi(L) { const s = this.s, G = this.G, p = G.p; if (!s || !this.q || this.d > 12 || p.v > 2 || (G.kk.on && G.kk.fase !== 'jalan')) return; if (this.d < 5 || Math.hypot(this.q.jx - p.x, this.q.jz - p.z) < 5) { if (s.kas >= 5000) L.push({ t: `Ambil kas ${rupiah(bulat(s.kas))}`, k: L.length ? 'dua' : '', f: () => this.ambil() }); L.push({ t: 'Buka buku usaha', k: 'dua', f: () => G.ponsel.buka('usaha') }); } }
   ambil() { const s = this.s, n = bulat(s.kas); if (n < 500) return; s.kas = 0; this.G.uang(n); this.G.toast(`Kas diambil. +${rupiah(n)}`, 'ok'); }
   // ---- kabar dari kurir: tiap jawaban mengubah semangat atau nama baik ----
   semangat(q, v) { q.m = clamp(q.m + v); if (q.m > 0.12) return; const s = this.s; s.k = s.k.filter((o) => o !== q); if (!s.k.length) { this.tk?.hapus(); this.tk = null; } this.G.ponsel.pesan(q.n, 'Maaf, Bos. Saya cari kerja yang ada payungnya. Terima kasih untuk semuanya.'); this.G.toast(`${q.n} berhenti jadi kurir.`, 'bad', 4600); }
