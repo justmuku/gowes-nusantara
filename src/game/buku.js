@@ -30,8 +30,8 @@ export class Buku {
   // ---- kamera: apa yang sedang dibidik ----
   bidik(depan) {
     const G = this.G, c = G.cam, S = G.S, tb = Math.tan(c.fov * 0.00873); c.updateMatrixWorld(); c.getWorldDirection(_d); let b = null, bd = 0.045; const coba = (jn, k, o, H) => { const L = Math.hypot(o.x - c.position.x, o.z - c.position.z); if (L > 45 || L < 0.6) return; _p.set(o.x, o.y + H * 0.5, o.z).project(c); if (_p.z > 1 || Math.abs(_p.x) > 0.85 || Math.abs(_p.y) > 0.9) return; const u = H / (2 * L * tb) * (1 - 0.45 * Math.hypot(_p.x, _p.y)) * (punya(S, jn, k) ? 0.6 : 1); if (u > bd && this.tampak(o)) { bd = u; b = [jn, k]; } };
-    if (!depan) { for (const h of G.satwa.L) if (SATWA[h.t]) coba('satwa', h.t, h, Math.max(V[h.t].H, V[h.t].L * 0.45) * (h.s || 1)); for (const v of G.traffic.near) if (JALAN[v.t]) coba('jalan', v.t, v, V[v.t].H); }
-    if (b && !punya(S, ...b)) return b; const m = this.momen(depan); return m && !punya(S, 'momen', m) ? ['momen', m] : b || (m && ['momen', m]);
+    this.hewan = 0; if (!depan) { for (const h of G.satwa.L) if (SATWA[h.t]) coba('satwa', h.t, h, Math.max(V[h.t].H, V[h.t].L * 0.45) * (h.s || 1)); for (const v of G.traffic.near) if (JALAN[v.t]) coba('jalan', v.t, v, V[v.t].H); }
+    this.hewan = b?.[0] === 'satwa' ? 1 : 0; if (b && !punya(S, ...b)) return b; const m = this.momen(depan); return m && !punya(S, 'momen', m) ? ['momen', m] : b || (m && ['momen', m]);
   }
   // tidak terhalang bangunan
   tampak(o) { const w = this.G.world, c = this.G.cam.position, L = Math.hypot(o.x - c.x, o.z - c.z), n = Math.floor(L / 1.5); for (let i = 1; i < n; i++) { const t = i / n; if (w.diRumah(c.x + (o.x - c.x) * t, c.z + (o.z - c.z) * t, 0)) return false; } return true; }
