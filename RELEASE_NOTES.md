@@ -1,23 +1,29 @@
 Yang baru di versi ini:
 
-- Cerita Sepeda Bapak: sembilan bab, dari surat di meja rumah sampai garis finis Raja Puncak. Mbah Karyo, Bu Tini, Sari, dan Bang Togar bisa ditemui di tempatnya.
-- Perawatan sepeda: ban, rantai, dan kampas rem aus dipakai. Perbaiki sendiri di pinggir jalan, atau servis di puluhan bengkel dan tambal ban.
-- Ban bocor jauh dari bengkel? Tuntun sepedanya sambil jalan kaki, atau bayar ojek atau pickup supaya cepat sampai.
-- Rumah Bapak bisa dimasuki: tidur, ganti baju, simpan sepeda, pajang foto, dan lihat piala. Ada kos dan rumah kebun teh yang bisa dibeli.
-- Main bareng: enam gerakan mulai dari lambai sampai joget, foto bareng dengan hitung mundur, dan papan peringkat ruang.
-- Acara musiman: kibarkan bendera saat Agustusan, cari takjil saat Ramadan, dan silaturahmi saat Lebaran. Bisa juga dinyalakan kapan saja di Setelan, bagian Dunia.
-- Penunjuk FPS di Setelan, bagian Layar.
-- Lipatan kaus di ketiak tidak lagi terlihat robek saat tangan diangkat.
+- Babak dua: Rute Bapak. Sembilan bab baru untuk melengkapi enam cap di kartu jalan Bapak, sampai garis finis Gran Fondo Nusantara. Tujuh tokoh baru menunggu di sepanjang rute.
+- Tokoh bisa jadi akrab, dan beberapa jawabanmu diingat sampai bab berikutnya. Lihat aplikasi Kenalan di HP.
+- Lima pelanggan langganan dengan cerita bersambung. Tiap order membuka kelanjutannya.
+- Usaha kurir Gowes Ekspres bareng Sari di alun-alun: rekrut kurir, jaga semangatnya, buka cabang, dan ambil kiriman antarkota.
+- Rumah baru di Kota Lawas, Pantai Selatan, Telaga Sunyi, dan Samudra, ditambah perabot yang bisa dibeli dan ditata sendiri.
+- Tombol dan menu menyesuaikan ukuran layar, jadi tidak lagi bertumpuk di HP dengan layar pendek.
+- Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain.
+- Bang Togar jadi rival tetap: dia bisa muncul di jalan dan menantang adu sprint. Saat balapan, pesepeda lain bisa jatuh, dan kamu yang memilih menolong atau terus melaju.
+- Adegan pembuka saat memulai permainan baru: pulang kampung naik bus.
+- Kacamata pas di wajah, bertumpu di hidung dan telinga.
+- Papan nama tempat wisata terbaca dari jalan, dan Rumah Kebun Teh sekarang benar-benar ada di tepi kebunnya.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
-• Dad's Bike story: nine chapters, from a letter on the table to the King of the Summit finish line. Meet Mbah Karyo, Bu Tini, Sari and Bang Togar where they live and work.
-• Bike maintenance: tyres, chain and brake pads wear with use. Fix them yourself at the roadside, or stop at dozens of workshops and tyre repair stalls.
-• Flat tyre far from a workshop? Push the bike on foot, or pay for an ojek or a pickup to get there fast.
-• Dad's House is open: sleep, change clothes, store bikes, hang photos and see your trophies. A boarding room and a tea garden house are for sale.
-• Playing together: six gestures from waving to dancing, group photos with a countdown, and a room leaderboard.
-• Seasonal events: raise flags on Independence Day, collect iftar snacks in Ramadan, and visit relatives at Eid. You can also turn them on any time in Settings, under World.
-• FPS readout in Settings, under Screen.
-• Shirt folds under the arm no longer look torn when an arm is raised.
+• Act two: Dad's Route. Nine new chapters to complete the six stamps on Dad's road card, all the way to the Gran Fondo Nusantara finish line. Seven new characters are waiting along the route.
+• Characters can become your friends, and some of your answers are remembered in later chapters. See the Friends app on your phone.
+• Five regular customers with ongoing stories. Each order reveals the next part.
+• Gowes Ekspres, a courier business with Sari on the town square: hire couriers, keep their spirits up, open branches and take intercity deliveries.
+• New houses in Old Town, on South Beach, at Silent Lake and in Samudra, plus furniture you can buy and arrange yourself.
+• Buttons and menus adapt to your screen size, so they no longer overlap on phones with short screens.
+• Export your save to a single file, then import it on another phone or browser.
+• Bang Togar is now a regular rival: he can show up on the road and challenge you to a sprint. In races other riders can fall, and you choose whether to help or keep going.
+• An opening scene for new games: the bus ride home.
+• Glasses now fit the face and rest on the nose and ears.
+• Tourist signs can be read from the road, and the Tea Garden House now really stands beside its fields.

@@ -13,6 +13,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 | ![Kerbau di tepi sawah](docs/gambar/sawah.jpg) | ![Gowes malam di kota](docs/gambar/malam.jpg) |
 | ![Tanjakan pegunungan](docs/gambar/pegunungan.jpg) | ![Main bareng teman](docs/gambar/bareng.jpg) |
 | ![Mbah Karyo di tambal ban](docs/gambar/cerita.jpg) | ![Agustusan di Kampung Rawa](docs/gambar/agustusan.jpg) |
+| ![Rumah dengan perabot pilihan sendiri](docs/gambar/rumah.jpg) | ![Kios Gowes Ekspres di alun-alun](docs/gambar/usaha.jpg) |
 | ![Peta dengan ikon tempat](docs/gambar/peta.jpg) | ![Toko sepeda](docs/gambar/toko.jpg) |
 
 ## Dunia
@@ -29,8 +30,12 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Kejadian di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet, atau ditantang adu sprint.
 
 ## Cerita Sepeda Bapak
-- Sembilan bab, dari surat di meja rumah sampai garis finis Raja Puncak.
-- Mbah Karyo, Bu Tini, Sari, Bang Togar, dan Bapak punya tempatnya sendiri di peta dan bisa disapa kapan saja.
+- Babak satu, *Sepeda Bapak*: sembilan bab, dari surat di meja rumah sampai garis finis Raja Puncak.
+- Babak dua, *Rute Bapak*: sembilan bab mengumpulkan enam cap di kartu jalan yang belum lengkap, sampai Gran Fondo Nusantara.
+- Dua belas tokoh punya tempatnya sendiri di peta. Sering menyapa dan membantu membuat mereka makin akrab, dan yang akrab suka membalas.
+- Beberapa jawabanmu diingat, dan muncul lagi di bab berikutnya.
+- Lima pelanggan langganan dengan cerita bersambung lewat order mereka.
+- Bang Togar bisa muncul di jalan kapan saja untuk menantang adu sprint.
 
 ## Sepeda dan karakter
 - 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, dan aero. Tiap sepeda punya rasa, gir, ban, dan rem sendiri.
@@ -45,8 +50,11 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - 14 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
 - Jaga tenaga dan perut dengan mampir ke warung atau membawa bekal.
 - Foto dan selfie dengan kamera HP.
-- Rumah untuk tidur, ganti baju, menyimpan sepeda, memajang foto, dan memamerkan piala. Ada kos dan rumah kebun teh yang bisa dibeli.
+- Rumah untuk tidur, ganti baju, menyimpan sepeda, memajang foto, dan memamerkan piala. Enam rumah lain bisa dibeli, dari kos sampai rumah besar di kota pelabuhan.
+- Perabot yang bisa dibeli dan ditata sendiri: kasur, sofa, TV, dapur, akuarium, sampai roller untuk latihan di dalam rumah.
+- Usaha kurir Gowes Ekspres bareng Sari: rekrut kurir, jaga semangat mereka, dan buka cabang.
 - Tantangan harian dan barang bekas yang bisa dipungut.
+- Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain.
 
 ## Main bareng
 - Buat ruang atau gabung dengan kode 6 huruf, sampai 6 orang. Tidak perlu akun, cukup tulis nama.
