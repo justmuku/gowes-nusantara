@@ -58,6 +58,7 @@ dua(() => {
   g.s('ubin', 0xffeed4, 0.35, -0.5); g.quad([-x1, f + 0.004, z1], [x1, f + 0.004, z1], [x1, f + 0.004, z0], [-x1, f + 0.004, z0], [0, 0, x1, (z1 - z0) / 2]);
   // tikar, meja pendek, teko
   g.s('kain', 0x9a3a2a, 0.95, -0.5).box(-0.75, f + 0.006, 0.0, 2.3, 0.012, 1.7, 1.1); g.s('kain', 0xe8c878, 0.95, -0.5).box(-0.75, f + 0.007, 0.0, 2.06, 0.0135, 1.46, 0.9); g.s('kain', 0x9a3a2a, 0.95, -0.5).box(-0.75, f + 0.008, 0.0, 1.9, 0.015, 1.3, 1.1); g.s('wood', 0xe0a870, 0.5, -0.5).box(-0.75, f + 0.3, 0, 0.95, 0.045, 0.6, 0.8); for (const a of [-1.15, -0.35]) for (const b of [-0.23, 0.23]) g.box(a, f, b, 0.05, 0.3, 0.05, 0.5); g.s('white', 0xe8e6e0, 0.3, -0.5).cyl([-0.9, f + 0.345, 0], [-0.9, f + 0.46, 0], 0.06, 0.045, 12).cyl([-0.9, f + 0.46, 0], [-0.9, f + 0.475, 0], 0.03, 0.02, 9).cyl([-0.85, f + 0.4, 0], [-0.78, f + 0.45, 0], 0.012, 0.009, 6); for (const [a, b] of [[-0.62, 0.12], [-0.6, -0.14]]) g.s('white', 0xf4f2ec, 0.3, -0.5).cyl([a, f + 0.345, b], [a, f + 0.4, b], 0.028, 0.034, 10, false);
+  g.push(-1.02, f + 0.346, 0.14, 0.3); g.s('white', 0xf6ecd2, 0.85, -0.5).box(0, 0, 0, 0.21, 0.003, 0.15); g.s('white', 0xd8c69a, 0.85, -0.5).box(0.02, 0.003, -0.02, 0.17, 0.003, 0.11); g.pop();
   // rak sepeda di kanan belakang: alur roda di lantai & tiang dinding
   { const [a, b, s] = RM.rak; g.s('white', 0x3a4046, 0.4, 0.6); for (const q of [a - 0.62, a + 0.62]) g.box(q, f, b + s * 2, 0.06, 0.05, s * 4 + 0.5); for (let i = 0; i < 5; i++) for (const d of [-0.045, 0.045]) for (const q of [a - 0.62, a + 0.62]) { g.cyl([q - 0.15, f + 0.05, b + i * s + d], [q - 0.15, f + 0.24, b + i * s + d], 0.007, 0.007, 5, false).cyl([q + 0.15, f + 0.05, b + i * s + d], [q + 0.15, f + 0.24, b + i * s + d], 0.007, 0.007, 5, false).cyl([q - 0.15, f + 0.24, b + i * s + d], [q + 0.15, f + 0.24, b + i * s + d], 0.007, 0.007, 5, false); } }
   // rak piala, galon, kipas, jam, kalender, lampu
@@ -78,7 +79,7 @@ export const RUMAH = [
   { id: 'kos', nama: 'Kos Bu Retno', dekat: [250, 330], harga: 1500000, tint: '#cfe0d0', ket: 'Dekat pusat kota, dekat order.' },
   { id: 'puncak', nama: 'Rumah Kebun Teh', dekat: [1250, -1450], harga: 7500000, tint: '#f5f3ee', ket: 'Udara dingin, tanjakan di depan pintu.' },
 ];
-const NB = ['Tambal Ban Mbah Karyo', 'Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
+const NB = ['Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
 export const ke = (q, a, b) => { const c = Math.cos(q.yaw), s = Math.sin(q.yaw); return [q.x + c * a + s * b, q.z - s * a + c * b]; };
 function hapusBenda(w, uji) { const buang = []; for (let i = 0; i < w.cells.length; i++) { const c = w.cells[i]; if (c.length && c.some(uji)) w.cells[i] = c.filter((o) => { if (!uji(o)) return true; buang.push(o); w.count--; return false; }); } return buang; }
 function hapusPadat(w, uji) { for (const [k, l] of w.col) if (l.some(uji)) w.col.set(k, l.filter((h) => !uji(h))); }
@@ -104,6 +105,10 @@ export function isiSitus(w) {
         const y = hi - 0.02, t = { j: 'bengkel', nama: NB[n++ % NB.length], x: q.x, z: q.z, yaw, y }; w.put('tambalban', q.x, q.z, yaw, 1, W1, y); const [hx, hz] = ke(t, 0, -1.15); w.hit(hx, hz, 2.15, 0.5, yaw, 2.3, 'bangunan'); const [ax, az] = ke(t, 1.72, 0.55); w.hit(ax, az, 0.32, 0.32, yaw, 0.5, 'pagar'); t.kunci = w.hit(q.x, q.z, p.w / 2, p.d / 2, yaw, 0.1, 'bangunan'); pasangLantai({ x: q.x, z: q.z, yaw, hw: 2.25, hd: 1.7, y: y + 0.05, landai: 0.5 }); const j = pointAt(e, s, sd * (hw - 0.7), {}); t.jx = j.x; t.jz = j.z; t.jy = j.y; { const [X, Z] = ke(t, 0, 0.3); w.lamps.push({ x: X, z: Z, y: y + 2.2, tr: 0.4 }); } S.push(t); w.bengkel.push(t); break; }
     }
   }
+  // yang terdekat dari Rumah Bapak milik Mbah Karyo, tokoh cerita
+  { const h = w.rumahku.find((q) => q.id === 'bapak') || { x: 780, z: 960 }, b = [...w.bengkel].sort((a, c) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(c.x - h.x, c.z - h.z))[0]; if (b) { b.nama = 'Tambal Ban Mbah Karyo'; b.karyo = 1; } }
+  // warung Bu Tini di Kampung Rawa, sejalan antara rumah dan tambal ban
+  { const h = w.rumahku.find((q) => q.id === 'bapak'), k = w.bengkel.find((q) => q.karyo), p0 = P.warung0; if (h && k) { let b = null, bs = 1e9; for (const e of edges) { if (e.t.layang || e.t.id > 4) continue; for (let s = 14; s < e.len - 14; s += 7) for (const sd of [1, -1]) { const q = pointAt(e, s, sd * (e.t.hw + 1.4 + p0.d / 2), {}), dk = Math.hypot(q.x - k.x, q.z - k.z), dh = Math.hypot(q.x - h.x, q.z - h.z), nilai = Math.abs(dk - 170) + Math.abs(dh - 110) * 0.7; if (dk < 100 || dk > 330 || dh > 330 || nilai > bs) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); if (Math.abs(terrainH(q.x, q.z) - q.y) > 0.8 || !w.free(q.x, q.z, p0.w, p0.d, yaw, 1, 0.2)) continue; bs = nilai; b = { x: q.x, z: q.z, yaw }; } } if (b && w.build('warung0', b.x, b.z, b.yaw, w.warna('#e9d7b4'), 1, null, 0.2)) w.tini = b; } }
   // toko sepeda juga melayani servis
   for (const l of w.LM) if (l[0] === 'tokosepeda') { const q = { x: l[2], z: l[3], yaw: l[4] }, [X, Z] = ke(q, 0, 8), n2 = nearestRoad(X, Z), a = n2.e ? pointAt(n2.e, n2.s, 0, {}) : { x: X, z: Z, y: 0 }; w.bengkel.push({ j: 'bengkel', toko: 1, nama: l[1], ...q, y: w.lahan.find((k) => k.l === l)?.y ?? 0, jx: a.x, jz: a.z, jy: a.y }); }
 }
