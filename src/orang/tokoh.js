@@ -32,6 +32,6 @@ export class Tokoh {
     this.lk.isi(S, this.x, this.z, this.yaw, this.yaw, w, this.tanah, diam);
     if (this.sp > 0.02) { const k = this.sp * this.sp * (3 - 2 * this.sp), H = this.b.C.R['upperarm01.L'].y, yw = this.yaw + this.lh * 0.5, c = Math.cos(yw), s = Math.sin(yw), lb = [-0.36 + Math.sin(this.t * 9) * 0.1, H + 0.25, 0.2], y = this.tanah(this.x, this.z); S[19] = lerp(S[19], this.x + lb[0] * c + lb[2] * s, k); S[20] = lerp(S[20], y + lb[1], k); S[21] = lerp(S[21], this.z - lb[0] * s + lb[2] * c, k); S[25] = 0; }
     if (this.lb > 0) { this.lb -= dt; const k = smooth(0, 1, 1 - Math.max(0, this.lb) / this.lT), B = this.B; for (let i = 0; i < NS; i++) S[i] = i === 3 ? B[3] + wrapPi(S[3] - B[3]) * k : B[i] + (S[i] - B[i]) * k; }
-    this.kd -= dt; if (this.kd < 0) this.kd = 2.2 + Math.random() * 3; this.ps.kedip = Math.max(0, 1 - Math.abs(this.kd - 0.09) / 0.09); this.ps.rah = this.bicara ? 0.05 + 0.05 * Math.abs(Math.sin(this.t * 8.5)) * (Math.sin(this.t * 2.1) > -0.6 ? 1 : 0) : 0; this.ps.pasang(S);
+    this.kd -= dt; if (this.kd < 0) this.kd = 2.2 + Math.random() * 3; this.ps.kedip = Math.max(0, 1 - Math.abs(this.kd - 0.09) / 0.09); this.ps.rah = this.bicara ? 0.05 + 0.05 * Math.abs(Math.sin(this.t * 8.5)) * (Math.sin(this.t * 2.1) > -0.6 ? 1 : 0) : 0; this.ps.tn = diam.tn; this.ps.dt = dt; this.ps.pasang(S);
   }
 }

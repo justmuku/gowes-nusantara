@@ -52,11 +52,21 @@ export class Boneka {
   genggam(i, s, g, G, sq, sh) { const gm = this.gg[G.t] || this.gg[1] || this.gg[0], m = this.tgn[i], A = V(G.a.x * s, G.a.y, G.a.z).applyQuaternion(sq), d = V().subVectors(sh, g).normalize(); (this.gp ||= [])[i] = gm; let X, Y, Z; const f = Math.atan2(d.y, Math.hypot(d.x, d.z)); if (G.t) { Z = A; X = V(1, 0, 0).applyQuaternion(sq); X.addScaledVector(Z, -X.dot(Z)).normalize(); Y = V().crossVectors(Z, X); const w = Math.max(0, Math.min(0.2, (f - 0.35) * 0.3)); Z.applyAxisAngle(X, w); Y.crossVectors(Z, X); } else { X = A.multiplyScalar(s); Z = V(0, 0, 1).applyQuaternion(sq); Z.addScaledVector(X, -Z.dot(X)).normalize(); if (G.d) { // pegangan bawah dropbar: tangan searah lengan bawah, diputar pada sumbu setang
         const e = V(-d.x * 0.6, -d.y, -d.z); e.addScaledVector(X, -e.dot(X)).normalize(); const a = Math.atan2(V().crossVectors(Z, e).dot(X), Z.dot(e)); Z.applyAxisAngle(X, Math.max(-0.9, Math.min(0.9, a))); } else Z.applyAxisAngle(X, Math.max(0.05, Math.min(0.75, f * 0.72))); Y = V().crossVectors(Z, X); } m.position.copy(g); m.quaternion.setFromRotationMatrix(_m2.makeBasis(X, Y, Z)); this.wr = V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion).add(g); }
   // menggenggam tongkat: X = arah tongkat di sisi jempol, telapak melingkar penuh; pergelangan dan siku menyesuaikan. serong = tongkat menyilang telapak (rad)
-  pegang(i, g, X, pole, serong = 0.15) {
-    const gm = this.gg[0], s = i ? 1 : -1, m = this.tgn[i], el = this.arms[i][1].position.clone(), Z = V(), Y = V(), H = V(), w = V(); (this.gp ||= [])[i] = gm; let sh = this.bahu(i, g);
+  pegang(i, g, X, pole, serong = 0.15, r = 0) {
+    const gm = r ? this.longgar(r) : this.gg[0], s = i ? 1 : -1, m = this.tgn[i], el = this.arms[i][1].position.clone(), Z = V(), Y = V(), H = V(), w = V(); (this.gp ||= [])[i] = gm; let sh = this.bahu(i, g);
     for (let n = 0; n < 4; n++) { Z.subVectors(g, el).normalize(); H.copy(X).addScaledVector(Z, -Math.tan(serong) * 0.98).normalize(); if (i) H.negate(); Z.addScaledVector(H, -Z.dot(H)).normalize(); Y.crossVectors(Z, H); m.quaternion.setFromRotationMatrix(_m2.makeBasis(H, Y, Z)); w.set(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion).add(g); sh = this.bahu(i, w); el.copy(this.ik(sh, w, this.UA, this.FA, pole, ...this.arms[i])); }
     m.position.copy(g).add(this.end).sub(w); // kalau lengan kurang panjang, tangan ikut pergelangan
   }
+  // tangan di hood dari samping sepeda: telapak tetap di hood, berputar secukupnya mengikuti lengan bawah
+  pegangHood(i, g, G, sq, pole) {
+    const s = i ? 1 : -1, m = this.tgn[i], X = V(), Y = V(), Z = V(), F = V(); let sh = this.bahu(i, g), a = 0, b = 0;
+    for (let n = 0; n < 4; n++) {
+      this.genggam(i, s, g, G, sq, sh); const gm = this.gp[i]; X.set(1, 0, 0).applyQuaternion(m.quaternion); Y.set(0, 1, 0).applyQuaternion(m.quaternion); m.quaternion.premultiply(_q.setFromAxisAngle(X, b)).premultiply(_q.setFromAxisAngle(Y, a)); this.wr = V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion).add(g); sh = this.bahu(i, this.wr); const el = this.ik(sh, this.wr, this.UA, this.FA, pole, ...this.arms[i]); if (n > 2) break;
+      F.subVectors(this.end, el).normalize(); X.set(1, 0, 0).applyQuaternion(m.quaternion); Y.set(0, 1, 0).applyQuaternion(m.quaternion); Z.set(0, 0, 1).applyQuaternion(m.quaternion); const c = Math.max(0.35, F.dot(Z)), k = (v, x) => Math.max(-x, Math.min(x, v)); a = k(a + Math.atan2(F.dot(X), c) * 0.7, 0.42); b = k(b + Math.max(0, Math.atan2(-F.dot(Y), c) - 0.55) * 0.7, 0.5);
+    } m.position.add(this.end).sub(this.wr);
+  }
+  // genggaman setang untuk batang yang lebih gemuk (sadel, stem): poros menjauh dari telapak, jari sedikit lebih terbuka
+  longgar(r) { const g = this.gg[0], C = (this.lg ||= new Map()); let p = C.get(r); if (!p) { const d = r - 0.0168, k = Math.pow(0.0168 / r, 0.55); p = { m: M4().makeTranslation(0, d, 0).multiply(g.m), w: V(g.w.x, g.w.y + d, g.w.z), q: g.q.map((q, n) => Q().slerpQuaternions(ID, q, n < 3 ? Math.sqrt(k) : k)) }; C.set(r, p); } return p; }
   // telapak terbuka menghadap ke depan (melambai): jari lurus sedikit renggang
   get buka() { return (this.bk1 ||= { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => Q().slerpQuaternions(q, ID, n < 3 ? 0.4 : 0.85)) }); }
   // telapak rapat: jari lurus sejajar jari tengah (hormat, terima kasih)

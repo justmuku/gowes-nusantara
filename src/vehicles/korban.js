@@ -23,7 +23,7 @@ export function buatKend(v, tint, mat) {
 }
 export function buatOrang(o, tint, mat) { const [n, g, wr, , , ti] = o, b = new Boneka(W[n].C), rk = b.rk = new Rangka(65, b.m4), m = rk.mesh(geoKulit(susun(n, g, 0, wr, ti), tint), mat, n); b.kul.add(m); return { b, m }; }
 // titik pegangan untuk Bangun: setang, sadel, pijakan
-export function pegangan(v, bk) { const s = K[v.m].spd, g0 = s && s.grips[0].p; return { grip: s ? [Math.abs(g0[0]), s.hb[1] + g0[1], s.hb[2] + g0[2]] : [0.31, 1.0, 0.33], sad: [0, bk.sad.y, bk.sad.z], ped: [-0.2, 0.3, 0.05], berat: s ? 1 : 1.35 }; }
+export function pegangan(v, bk) { const s = K[v.m].spd, g0 = s && s.grips[0].p; return { grip: s ? [Math.abs(g0[0]), s.hb[1] + g0[1], s.hb[2] + g0[2]] : [0.31, 1.0, 0.33], sad: [0, bk.sad.y, bk.sad.z], ped: [-0.2, 0.3, 0.05], berat: s ? 1 : 1.35, b: s ? { grips: s.grips.map((g) => ({ p: V3(...g.p), a: V3(...g.a), t: g.t })), hb: V3(...s.hb), sad: bk.sad, C: bk.C, axis: V3(0, 1, 0), sadL: /ontel|city/.test(v.m) ? 1.45 : 1 } : null }; }
 export class Korban {
   constructor(scene, mat, terr, world) { this.sc = scene; this.mat = mat; this.terr = terr; this.w = world; this.list = []; this.hits = []; this.butir = []; // pemanasan shader kulit supaya tabrakan pertama tidak tersendat
     const o = susun('pria', ['badan'], 1), rk = new Rangka(65); this.hangat = rk.mesh(geoKulit(o), mat, 'hangat'); this.hangat.scale.setScalar(0.001); this.hangat.position.y = -50; scene.add(this.hangat);

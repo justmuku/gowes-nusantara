@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { BIKES, BAN, spec, rwt } from '../bike/catalog.js';
-import { Bocor } from './ban.js';
+import { Tambal, MUNDUR } from './tambal.js';
 import { Tokoh } from '../orang/tokoh.js';
 import { ke } from '../world/situs.js';
 import { route } from '../world/map.js';
@@ -53,14 +53,14 @@ export class Rawat {
   lokal(x, z) { const k = this.G.kk.park, c = Math.cos(k.yaw), s = Math.sin(k.yaw); return { x: k.x + x * c + z * s, z: k.z - x * s + z * c }; }
   sendiri(k) {
     const G = this.G; this.turunDulu(() => {
-      const kk = G.kk, bk = G.bk, P = kk.park, kiri = k === 'ban' || k === 'rem', tx = kiri ? 0.6 : -0.64, tz = k === 'ban' ? bk.ra.z - 0.02 : k === 'rem' ? bk.fa.z - 0.06 : (bk.bb.z + bk.ra.z) / 2; if (kk.jarakSepeda() > 4) return;
+      const kk = G.kk, bk = G.bk, P = kk.park, kiri = k === 'ban' || k === 'rem', tx = kiri ? 0.6 : -0.64, tz = k === 'ban' ? bk.ra.z - MUNDUR : k === 'rem' ? bk.fa.z - 0.06 : (bk.bb.z + bk.ra.z) / 2; if (kk.jarakSepeda() > 4) return;
       kk.dekati(kk.jalur(tx, tz), P.yaw + (kiri ? -1 : 1) * Math.PI / 2, () => this.mulai(k, tz), null);
     });
   }
   mulai(k, tz) {
     const G = this.G, kk = G.kk, bk = G.bk, P = kk.park, B = G.B, S = G.S; this.u = 0; this.tz = tz; kk.lebur0(0.55);
-    if (k === 'ban') { // memakai gerakan menambal yang sama dengan saat menolong orang
-      const o = Object.create(Bocor.prototype); Object.assign(o, { G, x: P.x, z: P.z, yaw: P.yaw, bk, t0: 0, bn: 0, f: 'tambal', tanah: kk.tanah, kempes: 1 }); o.rebah = () => { this.kpP = o.kempes; }; o.cb = () => { this.kpP = undefined; S.tambal--; this.beres('ban'); }; this.o = o; o.alat(true); kk.kerja = (dt) => o.pose(dt); G.toast('Menambal ban...', '', 3600); return;
+    if (k === 'ban') { // gerakan menambal yang sama dengan saat menolong orang
+      const o = (this.o = new Tambal(G, { obj: bk.root, bk, x: G.p.x, z: G.p.z, yaw: kk.yaw, tanah: kk.tanah })); let pm = 0; G.toast('Menambal ban...', '', 3600); kk.kerja = (dt) => { const d = o.pose(dt); this.kpP = o.kempes; if (o.u > 5 && !pm) { pm = 1; G.toast('Memompa...', '', 2600); } if (d) return d; kk.kerja = null; kk.lebur0(0.5); o.buang(); this.o = null; this.kpP = undefined; S.tambal--; this.beres('ban'); return {}; }; return;
     }
     if (k === 'rantai' || k === 'rem') this.botol(k); G.toast({ rantai: 'Melumasi rantai...', rem: 'Memasang kampas baru...', lepas: 'Memasang rantai...' }[k], '', 3000); const T = { rantai: 5.6, rem: 5.4, lepas: 4.2 }[k]; let bn = 0;
     kk.kerja = (dt) => {
@@ -84,7 +84,7 @@ export class Rawat {
     S.stat.rawat = (S.stat.rawat || 0) + 1; G.xp(k === 'ban' ? 25 : 15); this.segar(); G.save();
   }
   // berhenti di tengah pekerjaan (pindah tempat, jatuh)
-  batal() { this.buangBotol(); this.o?.alat(false); this.o = null; this.kpP = undefined; this.nanti = null; }
+  batal() { this.buangBotol(); this.o?.buang(); this.o = null; this.kpP = undefined; this.nanti = null; }
   // ---- menuju bengkel: dituntun, naik ojek, atau pickup ----
   keBengkel() {
     const G = this.G, p = G.p, n = this.terdekat(); if (!n) return; const b = n.b, R0 = route(p, { x: b.jx, y: b.jy, z: b.jz }); let m = 0; for (let i = 1; i < (R0?.length || 0); i++) m += Math.hypot(R0[i].x - R0[i - 1].x, R0[i].z - R0[i - 1].z); m = Math.max(m, n.d); const jr = m > 950 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(m / 10) * 10 + ' m', oj = Math.max(7000, bulat(5000 + m * 6)), pk = Math.max(14000, bulat(10000 + m * 9)), st = this.status();
@@ -103,9 +103,9 @@ export class Rawat {
   // k: daftar pekerjaan; dibayar & dicatat saat itu juga, lalu montir mengerjakannya di sepeda
   servis(b, K) {
     const G = this.G, B = G.B, w = this.w, bcr = !!B.bocor; for (const k of K) { if (k === 'tambal' || k === 'ban') { B.bocor = 0; if (k === 'ban') w.ban = 1; } if (k === 'rantai') { w.rantai = 1; B.lepas = 0; } if (k === 'rem') w.rem = 1; if (k === 'setel') B.kondisi = 1; } this.segar(); this.kpP = bcr ? 1 : undefined; G.p.bocor = false; G.save();
-    this.turunDulu(() => { const T = this.mt.get(b), P = G.kk.park; if (!T || !P) return this.selesai(b); const zb = G.bk.ra.z, dpn = K.length === 1 && K[0] === 'rem', kr = !K.includes('tambal') && !K.includes('ban') && K.includes('rantai'), tz = dpn ? G.bk.fa.z - 0.05 : kr ? (G.bk.bb.z + zb) / 2 : zb - 0.02, jl = G.kk.jalur(kr ? -0.64 : 0.62, tz, T); this.kerja = { b, T, t: 0, f: 'jalan', K, tz, kr, dpn }; T.pergi(jl, P.yaw + (kr ? 1 : -1) * Math.PI / 2, () => { this.kerja.f = 'garap'; this.kerja.t = 0; T.lebur(0.5); T.kerja = (d) => this.poseMontir(d); }); G.toast(`"Sebentar ya, saya kerjakan."`, '', 2600); }); if (!this.nanti && !this.kerja) this.selesai(b);
+    this.turunDulu(() => { const T = this.mt.get(b), P = G.kk.park; if (!T || !P) return this.selesai(b); const zb = G.bk.ra.z, dpn = K.length === 1 && K[0] === 'rem', kr = !K.includes('tambal') && !K.includes('ban') && K.includes('rantai'), tz = dpn ? G.bk.fa.z - 0.05 : kr ? (G.bk.bb.z + zb) / 2 : zb - MUNDUR, jl = G.kk.jalur(kr ? -0.64 : 0.62, tz, T); this.kerja = { b, T, t: 0, f: 'jalan', K, tz, kr, dpn }; T.pergi(jl, P.yaw + (kr ? 1 : -1) * Math.PI / 2, () => { this.kerja.f = 'garap'; this.kerja.t = 0; T.lebur(0.5); if (K.includes('tambal') || K.includes('ban')) this.kerja.o = new Tambal(G, { obj: G.bk.root, bk: G.bk, x: T.x, z: T.z, yaw: T.yaw, tanah: T.tanah, cepat: 1.35 }); T.kerja = (d) => this.poseMontir(d); }); G.toast(`"Sebentar ya, saya kerjakan."`, '', 2600); }); if (!this.nanti && !this.kerja) this.selesai(b);
   }
-  poseMontir(dt) { const E = this.kerja, G = this.G, u = E.t, b = G.bk, a = u * 3.4, y = (E.kr ? b.ra.y + 0.1 : b.ra.y + 0.2); if (E.K.includes('tambal') || E.K.includes('ban')) this.kpP = 1 - smooth(3.2, 4.6, u); if (E.K.includes('rantai') && !G.kk.kerja) this.putarEngkol(-dt * 4 * smooth(0.5, 1, u), dt); return { jongkok: 1, L: 0.5, lentur: 0.52, lebar: 0.02, angguk: 0.36 + 0.03 * Math.sin(a), tg: [{ d: 1, p: [-0.12 + 0.05 * Math.sin(a * 0.7), y + 0.05 * Math.sin(a), 0.48], el: [-0.8, -0.35, -0.2], f: [0.5, 0.1, 0.8] }, { d: 1, p: [0.13 - 0.04 * Math.sin(a * 0.9), y - 0.03 + 0.05 * Math.sin(a + 2), 0.48], el: [0.8, -0.35, -0.2], f: [-0.5, 0.1, 0.8] }] }; }
-  garap(dt) { const E = this.kerja, G = this.G, p = G.p, jauh = Math.hypot(p.x - E.b.x, p.z - E.b.z) > 40; E.t += dt; if (E.f === 'garap') { if (E.t > (E.bn || 0)) { E.bn = E.t + 0.45 + R() * 0.4; G.audio.langkah(0.14); } if (E.K.some((k) => k === 'tambal' || k === 'ban') && E.t > 3.1 && !E.pm) { E.pm = 1; for (let i = 0; i < 4; i++) setTimeout(() => G.audio.pompa?.(), i * 330); } } if (jauh || !G.kk.on && E.t > 1.5 || (E.f === 'garap' && E.t > 4.8) || E.t > 14) this.selesai(E.b); }
-  selesai(b) { const E = this.kerja, G = this.G; this.kpP = undefined; this.kerja = null; if (E) { const T = E.T; T.kerja = null; T.lebur(0.5); const P = G.kk.park, c = Math.cos(P.yaw), s = Math.sin(P.yaw), dx = T.o.x - P.x, dz = T.o.z - P.z; T.pergi(G.kk.jalur(dx * c - dz * s, dx * s + dz * c, T), T.o.yaw); } G.audio.duit(); G.toast('"Beres. Hati-hati di jalan!"', 'ok', 3200); }
+  poseMontir(dt) { const E = this.kerja, G = this.G; if (E.o) { const d = E.o.pose(dt); this.kpP = E.o.kempes; if (E.K.includes('rantai') && !G.kk.kerja) this.putarEngkol(0, dt); if (d) return d; E.tamat = 1; E.o.buang(); E.o = null; return {}; } const u = E.t, b = G.bk, a = u * 3.4, y = (E.kr ? b.ra.y + 0.1 : b.ra.y + 0.2); if (E.K.includes('tambal') || E.K.includes('ban')) this.kpP = 1 - smooth(3.2, 4.6, u); if (E.K.includes('rantai') && !G.kk.kerja) this.putarEngkol(-dt * 4 * smooth(0.5, 1, u), dt); return { jongkok: 1, L: 0.5, lentur: 0.52, lebar: 0.02, angguk: 0.36 + 0.03 * Math.sin(a), tg: [{ d: 1, p: [-0.12 + 0.05 * Math.sin(a * 0.7), y + 0.05 * Math.sin(a), 0.48], el: [-0.8, -0.35, -0.2], f: [0.5, 0.1, 0.8] }, { d: 1, p: [0.13 - 0.04 * Math.sin(a * 0.9), y - 0.03 + 0.05 * Math.sin(a + 2), 0.48], el: [0.8, -0.35, -0.2], f: [-0.5, 0.1, 0.8] }] }; }
+  garap(dt) { const E = this.kerja, G = this.G, p = G.p, jauh = Math.hypot(p.x - E.b.x, p.z - E.b.z) > 40; E.t += dt; if (E.f === 'garap') { if (!E.o && E.t > (E.bn || 0)) { E.bn = E.t + 0.45 + R() * 0.4; G.audio.langkah(0.14); } } if (jauh || !G.kk.on && E.t > 1.5 || (E.f === 'garap' && (E.tamat || (!E.o && E.t > 4.8))) || E.t > 24) this.selesai(E.b); }
+  selesai(b) { const E = this.kerja, G = this.G; this.kpP = undefined; this.kerja = null; if (E) { E.o?.buang(); const T = E.T; T.kerja = null; T.lebur(0.5); const P = G.kk.park, c = Math.cos(P.yaw), s = Math.sin(P.yaw), dx = T.o.x - P.x, dz = T.o.z - P.z; T.pergi(G.kk.jalur(dx * c - dz * s, dx * s + dz * c, T), T.o.yaw); } G.audio.duit(); G.toast('"Beres. Hati-hati di jalan!"', 'ok', 3200); }
 }
