@@ -1306,4 +1306,661 @@ Kebun teh|The tea plantation
 "Alhamdulillah, pas sebelum magrib. Terima kasih banyak." +*|"Alhamdulillah, just before sunset. Thank you so much." +{1}
 "Sudah magrib, tapi tetap bermanfaat. Terima kasih." +*|"Sunset has passed, but it still helps. Thank you." +{1}
 * ×*|{1} ×{2}
+Kartu jalan|Road card
+Temui Bapak di depan rumahnya di Kampung Rawa.|Meet Dad in front of his house in Kampung Rawa.
+Nak, mampir ke rumah kalau sempat. Ada yang mau Bapak tunjukkan. Sudah lama Bapak simpan.|Kid, drop by the house when you can. There is something I want to show you. I have kept it a long time.
+Duduk dulu. Ini Bapak simpan sejak sebelum kamu lahir.|Sit down first. I have kept this since before you were born.
+Kartu jalan? Kotaknya enam, capnya baru satu.|A road card? Six boxes, and only one stamp.
+Dulu Bapak mau keliling Nusantara, berdua dengan sahabat Bapak. Namanya Salim.|I once set out to ride around Nusantara, with my best friend. His name was Salim.
+Baru sampai Kota Lawas, ada kabar dari kampung. Kamu lahir, dua minggu lebih cepat.|We had only reached Old Town when word came from home. You were born, two weeks early.
+Jadi Bapak pulang.|So you went home.
+Naik truk sayur, semalaman. Salim lanjut sendiri. Sejak itu Bapak tidak pernah dengar kabarnya.|In a vegetable truck, all night. Salim rode on alone. I never heard from him again.
+Aku yang selesaikan rutenya|I will finish the route
+Aku yang selesaikan rutenya.|I will finish the route.
+Bapak tidak menyuruh, ya. Tapi… Bapak senang mendengarnya.|I am not asking you to. But… I am glad to hear it.
+Kenapa Bapak tidak mencarinya?|Why did you never look for him?
+Malu. Makin lama didiamkan, makin susah memulainya.|Ashamed. The longer you leave it, the harder it is to begin.
+Jangan ditiru.|Do not copy that.
+Mulai dari Kota Lawas. Dekat menara jam ada kedai kopi Bu Ningsih. Kalau dia masih ingat Bapak.|Start in Old Town. Bu Ningsih has a coffee stall near the clock tower. If she still remembers me.
+Kopi yang belum dibayar|The unpaid coffee
+Temui Bu Ningsih dekat Menara Jam Lawas.|Meet Bu Ningsih near the Old Clock Tower.
+Kartu itu… capnya dari kedai saya! Kamu siapanya Darma?|That card… the stamp is from my stall! Who are you to Darma?
+Anaknya, Bu.|His kid, ma'am.
+Waktu itu dia pulang buru-buru sampai lupa bayar kopi. Temannya menunggu tiga hari di sini.|He left in such a hurry he forgot to pay for his coffee. His friend waited here for three days.
+Om Salim?|Om Salim?
+Dia menitipkan surat untuk ayahmu. Saya simpan di tempat paling aman di kota ini, di benteng.|He left a letter for your father. I put it in the safest place in town, the fort.
+Sekalian antar kopi ini ke Pak Dirman, penjaganya. Jangan sampai dingin.|Take this coffee to Pak Dirman, the guard, while you are at it. Do not let it go cold.
+Antar kopi ke Pak Dirman di Benteng Kota Lawas.|Bring the coffee to Pak Dirman at the Old Town Fort.
+Kopinya keburu dingin. Minta yang baru ke Bu Ningsih.|The coffee went cold. Ask Bu Ningsih for a fresh one.
+Kopi Bu Ningsih! Sebentar, kotak suratnya ada di gudang mesiu.|Bu Ningsih's coffee! One moment, the letter box is in the powder room.
+Ini. Dua puluh lima tahun, baru sekarang ada yang mengambil.|Here. Twenty-five years, and only now someone comes for it.
+Kopinya berapa? Biar saya bayar.|How much is the coffee? Let me pay.
+Tidak usah, Pak. Sekalian lewat|No need, sir. I was passing by
+Tidak usah, Pak. Sekalian lewat.|No need, sir. I was passing by.
+Persis ayahmu. Dia juga begitu, padahal dompetnya kosong.|Just like your father. He said the same, with an empty wallet.
+Lima belas ribu, Pak|Fifteen thousand, sir
+Lima belas ribu, Pak.|Fifteen thousand, sir.
+Naik lagi harganya? Ya sudah, ini.|The price went up again? Fine, here.
+Darma, aku tidak marah. Anakmu lebih penting daripada rute mana pun.|Darma, I am not angry. Your child matters more than any route.
+Aku lanjut ke Lembah Karst. Di tiap pemberhentian aku tinggalkan surat. Kalau nanti kamu menyusul, kamu tahu aku lewat mana.|I am riding on to Karst Valley. I will leave a letter at every stop. If you ever follow, you will know which way I went.
+Gema di Lembah Karst|Echo in Karst Valley
+Cari orang yang menyimpan surat Salim di Lembah Karst.|Find whoever is keeping Salim's letter in Karst Valley.
+Cari siapa? Di sini cuma ada batu dan kelelawar.|Looking for someone? There is only rock and bats here.
+Surat dari Om Salim. Sudah lama sekali.|A letter from Om Salim. From a long time ago.
+Oh, orang yang berteriak ke tebing! Kata bapak saya, gemanya terdengar sampai sore.|Oh, the man who shouted at the cliffs! My dad said you could hear the echo until evening.
+Suratnya ada. Tapi tukar dengan satu balapan. Saya sudah lama tidak punya lawan.|I have the letter. But it costs one race. I have not had a rival in a long time.
+Kamu pembalap?|You are a racer?
+Dulu. Jatuh sekali, lalu berhenti. Sekarang cuma memandu turis.|I was. One crash, then I quit. Now I just guide tourists.
+Adu cepat dengan Jaya|Race Jaya
+Menangkan adu sprint melawan Jaya.|Win a sprint against Jaya.
+Sampai ujung jalan itu. Kalau aku menang, kamu dengar cerita jatuhku sampai habis. Panjang.|To the end of that road. If I win, you listen to my whole crash story. It is long.
+Sekali lagi? Kakiku baru panas, nih.|Once more? My legs are just warming up.
+Bicara lagi dengan Jaya.|Talk to Jaya again.
+Kakiku gemetar. Tapi rasanya… kangen.|My legs are shaking. But it feels… I missed this.
+Menurutmu aku harus balapan lagi?|Do you think I should race again?
+Coba saja, yang penting senang|Try it, as long as it is fun
+Coba saja, yang penting senang.|Try it, as long as it is fun.
+Yang penting senang… Tidak pernah ada yang bilang begitu ke aku.|As long as it is fun… Nobody ever told me that.
+Jangan dipaksa. Memandu juga bagus|Do not force it. Guiding is good too
+Jangan dipaksa. Memandu juga bagus.|Do not force it. Guiding is good too.
+Hm. Kamu orang pertama yang tidak menyuruhku kembali. Terima kasih.|Hm. You are the first person who did not tell me to go back. Thank you.
+Ini suratnya. Bapak saya menyimpannya di kaleng biskuit.|Here is the letter. My dad kept it in a biscuit tin.
+Darma, di sini aku berteriak namamu ke tebing. Tebingnya menjawab, kamu tidak.|Darma, I shouted your name at the cliffs here. The cliffs answered. You did not.
+Berikutnya Telaga Sunyi. Katanya airnya begitu tenang sampai orang lupa pulang.|Next is Silent Lake. They say the water is so calm that people forget to go home.
+Kabut Telaga Sunyi|Mist over Silent Lake
+Temui Mbok Sri di tepi Telaga Sunyi.|Meet Mbok Sri on the shore of Silent Lake.
+Mau naik perahu? Hari ini gratis. Kabutnya tebal, tidak kelihatan apa-apa.|Want a boat ride? It is free today. The mist is thick, you cannot see a thing.
+Saya mencari surat dari Om Salim, Mbok.|I am looking for a letter from Om Salim, Mbok.
+Salim… Dia tinggal di sini sebulan, membantu Mbok memperbaiki perahu.|Salim… He stayed a month and helped me fix the boats.
+Suratnya Mbok simpan di candi. Minggu lalu angin kencang, lembarannya beterbangan. Tiga lembar, masih di sekitar jalan candi.|I kept his letter in the temple. Last week the wind scattered the pages. Three of them, still somewhere along the temple road.
+Lembar surat|Letter pages
+Kumpulkan 3 lembar surat di sekitar Candi Arga Sunyi.|Collect 3 letter pages around Arga Sunyi Temple.
+Kumpulkan 3 lembar surat di sekitar Candi Arga Sunyi|Collect 3 letter pages around Arga Sunyi Temple
+Kembali ke Mbok Sri.|Go back to Mbok Sri.
+Lengkap? Syukurlah. Mbok mau mengaku. Surat itu pernah Mbok baca. Maaf, ya.|All there? Thank goodness. I have a confession. I once read that letter. I am sorry.
+Tidak apa-apa, Mbok|It is all right, Mbok
+Tidak apa-apa, Mbok.|It is all right, Mbok.
+Dua puluh lima tahun Mbok menahan rasa bersalah. Terima kasih, Nak.|Twenty-five years I carried that guilt. Thank you, child.
+Mestinya jangan dibuka, Mbok|You should not have opened it, Mbok
+Mestinya jangan dibuka, Mbok.|You should not have opened it, Mbok.
+Kamu benar. Mbok cuma takut isinya kabar buruk.|You are right. I was only afraid it held bad news.
+Darma, aku betah di sini, jadi aku harus pergi. Kalau tidak, aku tidak akan pernah sampai.|Darma, I feel at home here, so I have to leave. Otherwise I will never arrive.
+Aku mulai batuk-batuk. Mungkin dinginnya. Berikutnya sabana, katanya hangat.|I have started coughing. Maybe it is the cold. Next is the savanna, they say it is warm.
+Angin sabana|Savanna wind
+Temui Umbu di Sabana Timur.|Meet Umbu in East Savanna.
+Pelan-pelan, kudanya kaget melihat sepeda.|Slowly, the horses are nervous around bikes.
+Om Salim pernah ke sini?|Did Om Salim ever come here?
+Dia yang mengajari saya naik sepeda. Saya mengajari dia naik kuda. Dia jatuh lima kali.|He taught me to ride a bike. I taught him to ride a horse. He fell off five times.
+Suratnya saya kasih. Tapi tolong satu hal. Ibu saya belum pernah melihat kawah, dan kakinya sudah tidak kuat menanjak.|I will give you the letter. But do one thing for me. My mother has never seen the crater, and her legs cannot climb any more.
+Fotokan Bibir Kawah Candra untuk beliau, ya.|Take a photo of Candra Crater Rim for her, please.
+Foto Bibir Kawah Candra dengan kamera HP.|Photograph Candra Crater Rim with your phone camera.
+Foto Bibir Kawah Candra dengan kamera HP|Photograph Candra Crater Rim with your phone camera
+Tunjukkan fotonya ke Umbu.|Show the photo to Umbu.
+Hijau sekali… Ibu pasti menangis melihat ini.|So green… Mother will cry when she sees this.
+Ini suratnya. Bau kuda sedikit, maaf.|Here is the letter. It smells a little of horse, sorry.
+Darma, di sini langit lebih besar daripada semua masalahku.|Darma, the sky here is bigger than all my problems.
+Dokter bilang paru-paruku harus dekat laut. Jadi aku ke pelabuhan. Rutenya belum selesai, tapi aku mulai tahu di mana garis finisnya.|The doctor says my lungs need the sea. So I am heading to the harbour. The route is not finished, but I am starting to see where the finish line is.
+Kapal terakhir|The last boat
+Temui Kapten Melati di Pelabuhan Samudra.|Meet Captain Melati at Samudra Harbour.
+Kapal terakhir jam lima. Mau menyeberang?|Last boat is at five. Want to cross?
+Saya mencari orang. Namanya Salim, pesepeda, dulu sering batuk.|I am looking for someone. His name is Salim, a cyclist, he used to cough a lot.
+Om Salim? Dulu ibu saya yang menyeberangkannya. Sepedanya ikut, orangnya mabuk laut.|Om Salim? My mother took him across. The bike was fine, he got seasick.
+Beliau… masih ada?|Is he… still with us?
+Masih! Tiap malam saya lihat lampunya dari laut. Dia penjaga mercusuar di Pulau Karang.|He is! I see his light from the sea every night. He keeps the lighthouse on Coral Island.
+Tolong bawakan obatnya sekalian. Kapal obat batal berangkat karena ombak. Lewat jembatan masih bisa.|Take him his medicine, please. The supply boat was cancelled because of the waves. The bridge is still open.
+Antar obat ke penjaga Mercusuar Pulau Karang.|Bring the medicine to the keeper of Coral Island Lighthouse.
+Obatnya sudah ditunggu terlalu lama. Kapten Melati menyiapkan kiriman baru.|The medicine took too long. Captain Melati is preparing a new package.
+Obat dari Melati? Taruh saja di… Tunggu.|Medicine from Melati? Just leave it on… Wait.
+Kartu di setangmu itu. Itu kartu Darma.|That card on your handlebar. That is Darma's card.
+Saya anaknya, Om.|I am his kid, Om.
+Penjaga mercusuar|The lighthouse keeper
+Bicara dengan Om Salim.|Talk to Om Salim.
+Jadi kamu yang lahir dua minggu lebih cepat. Gara-gara kamu rutenya gagal, tahu tidak?|So you are the one born two weeks early. You ruined our route, you know that?
+Bercanda. Sini, duduk.|I am joking. Come, sit.
+Di surat pertama Om bilang tidak marah. Itu bohong. Om marah, setahun penuh. Sesudah itu malu.|In the first letter I said I was not angry. That was a lie. I was angry for a whole year. After that, ashamed.
+Ayahmu… masih ingat Om?|Your father… does he still remember me?
+Beliau malu memulai lebih dulu|He was too ashamed to go first
+Beliau malu memulai lebih dulu.|He was too ashamed to go first.
+Dua orang tua sama-sama malu. Bodoh sekali kami ini.|Two old men, both ashamed. What fools we are.
+Beliau menyimpan kartunya sejak dulu|He kept the card all this time
+Beliau menyimpan kartunya sejak dulu.|He kept the card all this time.
+Kartu usang begini… disimpan juga.|A worn old card like this… and he kept it.
+Ikut saya pulang saja, Om.|Come home with me, Om.
+Gowes ke rumahmu, dengan paru-paru begini? … Kecuali pelan-pelan. Dan lewat jalan yang banyak warungnya.|Ride to your house, with lungs like these? … Unless we go slowly. And take the road with lots of food stalls.
+Duluan saja. Berikan ini ke ayahmu. Surat terakhir. Yang ini jujur.|You go ahead. Give this to your father. The last letter. This one is honest.
+Antar surat terakhir ke Bapak di Kampung Rawa.|Bring the last letter to Dad in Kampung Rawa.
+Tulisannya masih jelek.|His handwriting is still terrible.
+Darma. Aku marah setahun, lalu malu dua puluh empat tahun. Cukup, ya?|Darma. I was angry for one year, then ashamed for twenty-four. That is enough, right?
+Gran Fondo Nusantara mulai dari alun-alun. Aku ada di garis start. Kalau kamu datang, kita anggap rutenya selesai.|Gran Fondo Nusantara starts at the town square. I will be at the start line. If you come, we call the route finished.
+Menurutmu Bapak harus datang?|Do you think I should go?
+Harus. Om Salim sudah menunggu|You must. Om Salim is waiting
+Harus. Om Salim sudah menunggu.|You must. Om Salim is waiting.
+Galak sekali. Persis ibumu.|So strict. Just like your mother.
+Baiklah. Bapak cari baju yang masih muat dulu.|All right. Let me find a shirt that still fits.
+Terserah Bapak. Aku tetap ikut lombanya|Up to you. I am racing either way
+Terserah Bapak. Aku tetap ikut lombanya.|Up to you. I am racing either way.
+Kamu berangkat sendiri, Bapak di rumah? Tidak lucu.|You go alone while I stay home? Not funny.
+Baiklah. Bapak ikut.|All right. I am coming.
+Lomba terakhir Bang Togar|Bang Togar's last race
+Daftar Gran Fondo ke Sari di alun-alun.|Sign up for the Gran Fondo with Sari at the square.
+Gran Fondo Nusantara? Bareng separuh pesepeda pulau ini? Kamu serius?|Gran Fondo Nusantara? With half the cyclists on this island? Are you serious?
+Ada pendaftar dari Lembah Karst juga. Namanya Jaya. Katanya gara-gara kamu.|Someone from Karst Valley signed up too. Jaya. He says it is your fault.
+Biaya pendaftaran biasanya dibayar pakai keringat. Dua order, lalu namamu aku tulis.|The entry fee is paid in sweat. Two orders, then I will write your name down.
+Selesaikan 2 order untuk biaya pendaftaran.|Finish 2 orders to pay the entry fee.
+Selesaikan 2 order untuk biaya pendaftaran|Finish 2 orders to pay the entry fee
+Bang Togar ingin bicara di jalan timur.|Bang Togar wants to talk, on the east road.
+Namamu sudah aku tulis! Bang Togar mencarimu, katanya penting. Dia di jalan timur.|Your name is on the list! Bang Togar is looking for you, he says it matters. He is on the east road.
+Dulu kupikir kamu cuma bocah dengan sepeda karatan.|I used to think you were just a kid on a rusty bike.
+Sekarang masih begitu. Tapi bocah yang kuat.|You still are. But a strong kid.
+Berapa kali kamu mengalahkanku di jalan? Jangan dijawab.|How many times have you beaten me on the road? Do not answer.
+Ini lomba terakhirku. Lututku sudah minta pensiun. Jangan mengalah, ya. Aku pasti tahu.|This is my last race. My knees want to retire. Do not let me win. I will know.
+Mulai Gran Fondo Nusantara|Start Gran Fondo Nusantara
+Mulai Gran Fondo Nusantara dari alun-alun.|Start Gran Fondo Nusantara from the town square.
+Semua sudah di garis start. Lihat siapa yang berdiri di bawah tugu.|Everyone is at the start line. Look who is standing under the monument.
+Kamu tambah gemuk, Darma.|You got fatter, Darma.
+Kamu tambah pendek, Salim.|You got shorter, Salim.
+Sudah, sudah. Nanti saja menangisnya.|All right, all right. Save the crying for later.
+Jaya di barisan kedua, dadah-dadah terus.|Jaya is in the second row, he will not stop waving.
+Jaya titip isotonik untukmu. Katanya dia menonton di tikungan.|Jaya sent you a sports drink. He says he will be watching at the bend.
+Siap?|Ready?
+Belum tiga besar. Mereka masih mau menunggu satu putaran lagi. Coba lagi?|Not the top three yet. They are happy to wait one more round. Try again?
+Temui Bapak dan Om Salim di bawah tugu alun-alun.|Meet Dad and Om Salim under the monument at the square.
+Bapak lihat kamu berhenti tadi.|I saw you stop back there.
+Bang Togar jatuh, Pak.|Bang Togar fell, Dad.
+Dulu Bapak juga berhenti di tanjakan, untuk Mbah Karyo. Tidak pernah menyesal.|I once stopped on a climb too, for Mbah Karyo. Never regretted it.
+Lututku pensiun duluan. Tapi aku finis. Gara-gara kamu.|My knee retired early. But I finished. Because of you.
+Juara satu! Cepat sekali kamu tadi.|First place! You were so fast.
+Naik podium! Bapak sampai serak.|On the podium! I shouted myself hoarse.
+Tadi aku melambai dari pinggir jalan, lho. Tidak apa-apa. Namanya juga lomba.|I waved from the roadside, you know. It is fine. A race is a race.
+Maaf, Bang.|Sorry, Bang.
+Traktir bakso. Impas.|Buy me meatballs. We are even.
+Kartunya mana? Sini, Om yang cap.|Where is the card? Here, let me stamp it.
+Enam cap. Rutenya selesai.|Six stamps. The route is finished.
+Belum.|Not yet.
+Belum?|Not yet?
+Masih ada jalan pulang. Kali ini jangan sendiri-sendiri.|There is still the road home. This time, nobody rides alone.
+Tunggu. Foto dulu.|Wait. A photo first.
+Kopi di sini tidak pernah berubah. Harganya saja yang jalan-jalan.|The coffee here never changes. Only the price goes travelling.
+Menara jam itu telat tujuh menit. Orang sini sudah terbiasa.|That clock tower runs seven minutes late. People here are used to it.
+Kata Dirman kamu menolak dibayar. Kopimu hari ini saya yang traktir.|Dirman says you refused his money. Your coffee is on me today.
+Kata Dirman kopinya lima belas ribu. Saya jual delapan ribu, lho!|Dirman says the coffee cost fifteen thousand. I sell it for eight!
+Benteng ini kuat dari meriam. Dari anak-anak main bola, belum tentu.|This fort can withstand cannons. Kids playing football, not so sure.
+Sore hari angin di atas tembok enak sekali.|The breeze on top of the wall is lovely in the afternoon.
+Lima belas ribu… saya masih memikirkan harga kopi itu.|Fifteen thousand… I still think about the price of that coffee.
+Di turunan, lihat ke tempat yang kamu tuju. Bukan ke jurangnya.|On descents, look where you want to go. Not at the cliff edge.
+Batu basah itu lebih licin daripada janji.|Wet rock is more slippery than a promise.
+Aku sudah daftar lomba lagi. Tidurku jadi susah, tapi enak.|I signed up for another race. I sleep badly now, in a good way.
+Hari ini aku memandu tiga turis. Satu takut kelelawar.|I guided three tourists today. One was afraid of bats.
+Airnya tenang karena tidak ada yang buru-buru.|The water is calm because nobody here is in a hurry.
+Kalau kabut turun, tunggu saja. Kabut juga capek.|When the mist comes down, just wait. Mist gets tired too.
+Sejak kamu datang, Mbok tidur nyenyak.|Since you came, I sleep soundly.
+Kuda dan sepeda sama saja. Kalau dipukul, dia marah.|Horses and bikes are the same. Hit them and they get angry.
+Rumput di sini setinggi pinggang kalau musim hujan.|The grass is waist-high here in the rainy season.
+Ibu memajang fotomu di dapur. Yang foto kawah, maksudnya.|Mother hung your photo in the kitchen. The crater one, I mean.
+Laut tenang itu menipu. Lautnya sedang berpikir.|A calm sea is a trick. The sea is thinking.
+Kalau dengar klakson panjang, itu saya. Sengaja.|If you hear a long horn, that is me. On purpose.
+Om Salim pernah menyalakan lampu mercusuar siang-siang. Lupa, katanya.|Om Salim once lit the lighthouse at noon. He says he forgot.
+Lampu mercusuar tidak pernah bertanya siapa yang lewat.|A lighthouse never asks who is passing by.
+Batuknya sudah jarang. Mungkin karena sudah tidak ada yang dipendam.|I hardly cough now. Maybe because there is nothing left to hold in.
+Ayahmu kalah main catur lagi. Jangan bilang siapa-siapa.|Your father lost at chess again. Do not tell anyone.
+Bulan depan kami gowes ke pantai. Pelan-pelan. Kamu jangan ikut, nanti kami malu.|Next month we are riding to the beach. Slowly. You stay home, or we will be embarrassed.
+Dompet orang kemarin kembali utuh, isinya lengkap. Itu kamu, kan? Ibu tahu dari ibu-ibu pengajian.|Someone's lost wallet came back with everything in it. That was you, right? The ladies at prayer group told me.
+Ada yang kehilangan dompet. Katanya yang menemukan naik sepeda. Kamu tidak tahu apa-apa, kan?|Someone lost a wallet. They say whoever found it was on a bike. You would not know anything about it, right?
+Salim menumpang di sini dulu. Katanya seminggu. Sudah sebulan.|Salim is staying here for now. He said one week. It has been a month.
+Capnya sudah berapa? Coba Bapak lihat.|How many stamps now? Let me see.
+Kalau ada yang tanya, aku jatuh karena kucing. Sepakat?|If anyone asks, I crashed because of a cat. Agreed?
+Baksonya kapan?|So when are those meatballs?
+Kudengar kamu berhenti menolong orang di lomba. Bodoh. Tapi bodoh yang benar.|I heard you stopped to help someone in a race. Foolish. But the right kind of foolish.
+Pensiun itu enak. Tidak ada yang mengukur wattku lagi.|Retirement is nice. Nobody measures my watts any more.
+Kamu berhenti di tengah lomba buat menolong orang? Satu kota membicarakanmu. Yang bagus-bagus.|You stopped mid-race to help someone? The whole town is talking about you. Good things.
+Katanya ada yang jatuh waktu lombamu kemarin. Dia sudah sembuh, kok. Cuma mau bilang.|I heard someone crashed in your last race. They are fine now. Just saying.
+Kamu jarang di kota sekarang. Jangan lupa pulang, ya.|You are hardly in town these days. Do not forget to come home.
+Salim ke sini kemarin. Rantainya lebih kering daripada rantaimu dulu.|Salim came by yesterday. His chain was drier than yours used to be.
+Kapten Melati|Captain Melati
+Obat Nenek Asih|Nenek Asih's medicine
+Nak kurir, bisa ambilkan obat Nenek di apotek? Kaki Nenek sedang malas diajak jalan.|Dear courier, could you fetch my medicine from the pharmacy? My legs do not feel like walking today.
+Cepat sekali! Dulu cucu Nenek juga suka sepedaan. Namanya Dimas.|So quick! My grandson loved cycling too. His name is Dimas.
+Sekarang dia kerja di Kota Samudra. Sibuk. Tidak apa-apa, anak muda memang harus sibuk.|He works in Samudra City now. Busy. That is fine, young people should be busy.
+Vitamin dan minyak kayu putih|Vitamins and eucalyptus oil
+Vitamin Nenek habis, Nak. Minyak kayu putihnya sekalian, ya.|I ran out of vitamins, dear. And eucalyptus oil too, please.
+Nenek sudah telepon Dimas. Yang menjawab kotak suara. Suaranya masih sama.|I called Dimas. The voicemail answered. His voice is still the same.
+Mau saya bantu kirim pesan, Nek?|Shall I help you send a message?
+Bilang apa, ya? Jangan sampai dia mengira Nenek sakit.|What should I say? He must not think I am ill.
+Bilang saja Nenek kangen|Just say you miss him
+Bilang saja Nenek kangen.|Just say you miss him.
+Kangen… Ya. Itu pendek. Tulis itu saja.|I miss you… Yes. That is short. Write that.
+Bilang Nenek mau masak opor|Say you are cooking chicken opor
+Bilang Nenek mau masak opor.|Say you are cooking chicken opor.
+Ha! Licik juga kamu. Dia tidak pernah bisa menolak opor.|Ha! Sly one. He could never say no to opor.
+Santan, ayam, dan bumbu opor|Coconut milk, chicken, and opor spices
+Nak, tolong belikan bahan opor. Ada kabar baik. Nanti Nenek cerita.|Dear, please buy the ingredients for opor. There is good news. I will tell you later.
+Dimas membalas! Katanya dia juga kangen. Tulisannya pakai huruf besar semua.|Dimas replied! He says he misses me too. All in capital letters.
+Dimas membalas! Tanyanya cuma satu: opornya pakai telur, tidak?|Dimas replied! He had only one question: will there be eggs in the opor?
+Minggu ini dia pulang naik bus. Nenek mau masak dari subuh.|He is coming home by bus this week. I will start cooking at dawn.
+Kue untuk menyambut Dimas|Cake to welcome Dimas
+Hari ini Dimas pulang! Tolong ambilkan kue pesanan Nenek, ya.|Dimas comes home today! Please pick up the cake I ordered.
+Busnya terlambat dua jam. Nenek sudah ganti baju tiga kali.|The bus is two hours late. I have changed clothes three times.
+Itu ada yang turun di ujung jalan, Nek.|Someone is getting off at the end of the road.
+Dimas! Ya ampun, kurus sekali!|Dimas! Goodness, you are so thin!
+Kamu juga ikut makan, jangan alasan ada order. Kursi rotan itu bawa pulang. Dimas sudah belikan yang baru.|You are eating with us too, no excuses about orders. Take that rattan chair home. Dimas bought me a new one.
+Satu dus buku bekas|A box of used books
+Selamat siang. Saya Pak Hadi, guru SD. Bisa antar satu dus buku ke rumah saya?|Good afternoon. I am Pak Hadi, a primary school teacher. Could you bring a box of books to my house?
+Buku ini untuk anak-anak. Perpustakaan sekolah cuma punya satu rak, dan raknya dimakan rayap.|These books are for the children. The school library has one shelf, and termites are eating it.
+Saya mau bikin taman baca di teras rumah. Istri saya belum tahu.|I want to open a reading corner on our porch. My wife does not know yet.
+Papan dan paku untuk rak|Boards and nails for a shelf
+Mas Kurir, papan raknya sudah siap diambil. Hati-hati, ujungnya tajam.|The shelf boards are ready for pickup. Careful, the edges are sharp.
+Istri saya sudah tahu. Dia yang menggambar raknya. Gambar saya miring.|My wife knows now. She drew the shelf. My drawing was crooked.
+Anak-anak sudah mengantre, padahal bukunya baru tiga belas.|The children are already queuing, and there are only thirteen books.
+Saya sumbang Rp 50.000 untuk buku|I will donate Rp 50,000 for books
+Saya sumbang Rp 50.000 untuk buku.|I will donate Rp 50,000 for books.
+Serius? Nama kamu saya tulis di halaman pertama semua buku.|Really? I will write your name on the first page of every book.
+Saya bantu sebarkan kabarnya|I will help spread the word
+Saya bantu sebarkan kabarnya.|I will help spread the word.
+Kurir memang paling tahu semua alamat. Terima kasih banyak.|A courier knows every address. Thank you so much.
+Dus komik dan atlas|A box of comics and an atlas
+Ada kiriman buku lagi! Kali ini satu dus komik dan satu atlas besar.|More books are coming! This time a box of comics and one big atlas.
+Uang darimu jadi dua puluh buku. Yang paling laku, buku tentang hiu.|Your money became twenty books. The most popular one is about sharks.
+Gara-gara kabar darimu, orang Karanganyar mengirim dua dus!|Thanks to you spreading the word, people in Karanganyar sent two boxes!
+Kata Dek Nisa, atlasnya salah. Kampung kita tidak ada di situ. Jadi dia gambar sendiri, pakai krayon.|Little Nisa says the atlas is wrong. Our village is not in it. So she drew it in herself, with crayons.
+Lampu baca|Reading lamp
+Anak-anak minta taman bacanya buka sampai malam. Bisa antar lampu baca?|The children want the reading corner open until night. Could you bring a reading lamp?
+Anak-anak sudah memberi nama. Coba lihat papannya.|The children gave it a name. Look at the sign.
+Taman Baca Gowes?|Gowes Reading Corner?
+Katanya karena semua bukunya datang naik sepeda.|They say it is because every book arrived by bike.
+Ini rak pertama yang saya buat. Miring, tapi sudah saya ganjal. Untuk rumahmu.|This is the first shelf I made. It leans, but I wedged it. For your house.
+Nasi padang dua bungkus|Two parcels of Padang rice
+Bang, nasi padang dua ya. Yang satu jangan pedas. Bukan untuk saya.|Two Padang rice parcels, please. One not spicy. It is not for me.
+Sebenarnya saya mau mengajak Rina makan. Sudah saya latih di depan cermin. Cerminnya menolak.|I actually want to ask Rina to dinner. I practised in the mirror. The mirror said no.
+Ajak gowes saja, lebih santai|Ask her for a ride, it is more relaxed
+Ajak gowes saja, lebih santai.|Ask her for a ride, it is more relaxed.
+Gowes. Betul juga. Kalau diam-diaman, bisa pura-pura ngos-ngosan.|A ride. Good point. If it gets quiet, I can pretend to be out of breath.
+Langsung bilang saja, jujur|Just tell her, honestly
+Langsung bilang saja, jujur.|Just tell her, honestly.
+Jujur? Itu gerakan tingkat lanjut, Bang.|Honestly? That is an advanced move.
+Seikat bunga sedap malam|A bunch of tuberoses
+Bang! Berhasil! Sekarang saya butuh bunga. Cepat, sebelum saya berubah pikiran.|It worked! Now I need flowers. Quick, before I change my mind.
+Kami gowes ke pantai. Rantai saya putus. Rina yang memperbaiki.|We rode to the beach. My chain snapped. Rina fixed it.
+Saya bilang langsung. Rina cuma menjawab, "Akhirnya."|I told her. All Rina said was, "Finally."
+Bunga ini untuk ibunya. Kata orang, restu itu lewat ibunya dulu.|These flowers are for her mother. They say the blessing goes through the mother first.
+Kotak kecil, jangan dibuka|A small box, do not open
+Bang, ini penting. Kotaknya kecil. Jangan dibuka. Jangan hilang. Jangan ngebut juga.|This one matters. It is a small box. Do not open it. Do not lose it. Do not speed either.
+Kotaknya tidak dibuka, kan? Saya juga belum berani.|You did not open it, right? I have not dared to either.
+Besok, di bawah tugu alun-alun. Kalau saya pingsan, tolong fotokan.|Tomorrow, under the monument at the square. If I faint, please take a photo.
+Nasi kotak 20 bungkus|20 boxed meals
+BANG! Nasi kotak dua puluh! Ada syukuran! Nanti saya ceritakan!|HEY! Twenty boxed meals! We are celebrating! I will explain later!
+Dia bilang iya! Dua kali, soalnya yang pertama saya tidak dengar.|She said yes! Twice, because I did not hear the first one.
+Nikahannya bulan depan. Kamu wajib datang. Naik sepeda juga boleh.|The wedding is next month. You have to come. By bike is fine.
+Selamat, Mas.|Congratulations!
+Ini dari saya dan Rina. Katanya kurir kami harus kebagian yang paling banyak.|This is from Rina and me. She says our courier should get the biggest share.
+Kain batik dua gulung|Two rolls of batik cloth
+Halo! Aku Wulan, penjahit. Kainku sudah datang, bisa diambilkan?|Hi! I am Wulan, a tailor. My cloth has arrived, could you pick it up?
+Mesin jahitku bunyinya seperti motor dua tak, tapi masih jalan.|My sewing machine sounds like a two-stroke motorbike, but it still runs.
+Aku mau bikin baju gowes dari batik. Semua orang bilang aneh.|I want to make cycling shirts out of batik. Everyone says it is odd.
+Aneh, tapi aku mau pakai|Odd, but I would wear one
+Aneh, tapi aku mau pakai.|Odd, but I would wear one.
+Pelanggan pertama! Aku ukur bahumu pakai mata saja, ya.|My first customer! I will just measure your shoulders by eye.
+Coba tanya pesepeda yang lain|Try asking other cyclists
+Coba tanya pesepeda yang lain.|Try asking other cyclists.
+Benar juga. Besok aku berdiri di tanjakan. Mereka pasti berhenti.|Good point. Tomorrow I will stand on a climb. They are bound to stop.
+Benang dan ritsleting|Thread and zips
+Benangku habis tengah malam. Tolong, ya. Ini darurat menurut ukuranku.|I ran out of thread at midnight. Please help. By my standards this is an emergency.
+Punyamu hampir jadi. Kantong belakangnya kupasang di depan. Jangan tanya.|Yours is almost done. I put the back pockets on the front. Do not ask.
+Dua belas pesepeda berhenti di tanjakan. Sembilan memesan, tiga cuma kehabisan napas.|Twelve cyclists stopped on the climb. Nine ordered one, three were just out of breath.
+Yang kedua sudah benar. Yang pertama kubilang model baru.|The second one is right. I call the first one a new design.
+Label jahit 100 lembar|100 sew-on labels
+Label jahitnya sudah jadi! Seratus lembar. Iya, seratus!|The labels are ready! A hundred of them. Yes, a hundred!
+Seratus pesanan! Dari klub sepeda di Kota Samudra.|A hundred orders! From a cycling club in Samudra City.
+Aku menangis sambil menjahit. Jangan bilang siapa-siapa, kainnya jadi asin.|I cried while sewing. Do not tell anyone the cloth is salty.
+Kancing dan kain furing|Buttons and lining
+Mesin keduaku datang! Tinggal kancing dan furing. Bisa diantar?|My second machine is here! I just need buttons and lining. Can you deliver?
+Sekarang aku punya pegawai. Satu orang. Adikku.|I have staff now. One person. My sister.
+Ini untukmu. Batik gowes pertama yang kujahit, kantongnya di depan. Cuma ada satu di dunia.|This is for you. The first batik cycling shirt I made, pockets on the front. The only one in the world.
+Benang nilon 500 meter|500 metres of nylon line
+Om kurir, benang nilonnya lima ratus meter ya. Bukan untuk memancing.|Five hundred metres of nylon line, please. It is not for fishing.
+Ini untuk layangan. Nanti lebarnya delapan meter.|It is for a kite. It will be eight metres wide.
+Istri saya mengingatkan, rumah kita cuma enam meter.|My wife reminded me that our house is only six.
+Kertas dan lem|Paper and glue
+Om, layangannya terbang bagus sekali. Terlalu bagus. Saya butuh kertas lagi.|The kite flew very well. Too well. I need more paper.
+Percobaan pertama ikut anginnya sampai ke laut. Nelayan mengira ada pesawat jatuh.|The first one followed the wind out to sea. The fishermen thought a plane had crashed.
+Bikin lagi, lebih besar|Make another, even bigger
+Bikin lagi, lebih besar.|Make another, even bigger.
+Saya suka cara berpikirmu. Istri saya tidak akan.|I like how you think. My wife will not.
+Bikin yang lebih kecil dulu|Make a smaller one first
+Bikin yang lebih kecil dulu.|Make a smaller one first.
+Bijak. Itu juga kata istri saya. Kalian sekongkol?|Wise. My wife said the same. Are you two in on this together?
+Kain merah putih satu gulung|A roll of red and white cloth
+Om, tolong kain untuk ekornya. Panjang. Pokoknya panjang.|I need cloth for the tail, please. Long. Really long.
+Sekarang sembilan meter! Kami harus membongkar pagar.|It is nine metres now! We had to take the fence down.
+Enam meter. Pas di ruang tamu, asal sofanya di luar.|Six metres. It fits in the living room, as long as the sofa is outside.
+Ekornya dijahit istri saya. Dia tidak mau mengaku kalau dia suka.|My wife sewed the tail. She will not admit she likes it.
+Kopi untuk kru layangan|Coffee for the kite crew
+Hari ini terbang, Om! Tolong kopi untuk krunya. Krunya sekampung.|It flies today! Coffee for the crew, please. The crew is the whole village.
+Tadi pagi terbang satu jam penuh! Kata anak saya, kelihatan dari sekolahnya.|It flew for a full hour this morning! My son says he could see it from school.
+Ini layangan kecil untukmu. Jangan diterbangkan dekat tiang listrik.|Here is a small kite for you. Do not fly it near power lines.
+Pesan dari *. Ordernya ada di HP.|Message from {1}. The order is on your phone.
+Lima langganan setia! Itu rekor kantor. Kantornya memang cuma aku. Ada bonus untukmu.|Five loyal customers! That is an office record. The office is just me, but still. Here is a bonus.
+masuk gudang rumah|now in your home storage
+masuk lemari|now in your wardrobe
+Langganan, antaran * dari *. Ambil di *, *.|Regular, delivery $1 of $2. Pick up at {3}, {4}.
+Hafal semua gang, lupa semua janji.|Knows every alley, forgets every appointment.
+Mantan atlet voli. Lemparannya tepat sasaran.|Former volleyball player. Never misses a throw.
+Tidak pernah telat, kecuali kalau ada bakso.|Never late, unless there are meatballs.
+Bisa membaca peta terbalik.|Can read a map upside down.
+Diam, cepat, dan selalu basah kehujanan.|Quiet, quick, and always soaked by the rain.
+Pelanggan minta diantar dia terus.|Customers keep asking for her.
+Sepedanya lebih wangi daripada orangnya.|His bike smells better than he does.
+Pernah mengejar truk demi satu paket.|Once chased a truck for a single parcel.
+Motor listrik untuk sepeda|Electric motors for the bikes
+Penghasilan semua kurir naik 40%|Every courier earns 40% more
+Brankas besar|Big safe
+Kas muat dua setengah kali lebih banyak|The till holds two and a half times more
+Cabang Kota Samudra|Samudra City branch
+Dua kurir lagi dan kiriman ke Samudra|Two more couriers and deliveries to Samudra
+Cabang Kota Lawas|Old Town branch
+Dua kurir lagi dan kiriman ke Kota Lawas|Two more couriers and deliveries to Old Town
+Dokumen tender|Tender documents
+Kain batik pesanan|Ordered batik cloth
+Suku cadang mesin|Machine parts
+Oleh-oleh satu dus|A box of gifts
+Obat untuk klinik|Medicine for a clinic
+Kamera servis|Repaired camera
+Aku nemu kios kosong di alun-alun. Bagaimana kalau kita buka usaha kurir sendiri? Modalnya *. Sapa aku kalau tertarik.|I found an empty kiosk at the square. How about we start our own courier business? It takes {1}. Come and see me if you are interested.
+Pesan dari Sari soal usaha kurir.|A message from Sari about a courier business.
+Soal usaha kurir…|About the courier business…
+Modalnya *. Kumpulkan dulu, kiosnya aku tahan.|It takes {1}. Save up first, I will hold the kiosk.
+Patungan usaha kurir, *|Go halves on a courier business, {1}
+Sah! Kiosnya di sana, catnya masih basah.|Deal! The kiosk is over there, the paint is still wet.
+Namanya Gowes Ekspres. Maaf, papannya sudah terlanjur aku pesan.|It is called Gowes Ekspres. Sorry, I already ordered the sign.
+Kurir pertama kita Ucok. Jaga semangatnya, nanti uangnya ikut.|Our first courier is Ucok. Keep his spirits up and the money will follow.
+Gowes Ekspres dibuka! Kelola lewat aplikasi Usaha di HP.|Gowes Ekspres is open! Run it from the Business app on your phone.
+Kasnya penuh! Ambil dulu, aku deg-degan menyimpannya.|The till is full! Come and empty it, I am nervous holding this much.
+Selama kamu istirahat, kurir kita mengumpulkan *. Uangnya di kas.|While you were resting, our couriers earned {1}. It is in the till.
+Kurir|Courier
+Pagi, Bos! Paketnya aman.|Morning, boss! The parcel is safe.
+Bos! Remnya sudah saya setel sendiri.|Boss! I adjusted the brakes myself.
+Satu antaran lagi, lalu makan.|One more delivery, then food.
+Ambil kas *|Empty the till, {1}
+Ambil kas|Empty the till
+Buka buku usaha|Open the business book
+Kas diambil. +*|Till emptied. +{1}
+Maaf, Bos. Saya cari kerja yang ada payungnya. Terima kasih untuk semuanya.|Sorry, boss. I am looking for a job that comes with an umbrella. Thanks for everything.
+* berhenti jadi kurir.|{1} quit the job.
+Kabar dari kurir|News from a courier
+* bocor ban di *.|{1} has a flat tyre in {2}.
+Kirim uang servis, atau dia menuntun sepedanya pulang.|Send repair money, or let the bike be pushed home.
+Kirim uang|Send money
+Biarkan|Leave it
+Terima kasih, Bos! Sudah jalan lagi.|Thanks, boss! Back on the road.
+Sampai juga, Bos. Enam kilometer. Jalan kaki.|Made it, boss. Six kilometres. On foot.
+Hujan deras. * minta izin berteduh dulu.|Heavy rain. {1} asks to take shelter for a while.
+Kalau berteduh, antarannya telat sedikit.|Taking shelter means a slightly late delivery.
+Berteduhlah|Take shelter
+Jalan terus|Keep going
+Siap, Bos. Di sini ada gorengan juga.|Got it, boss. There are fritters here too.
+Paketnya basah, Bos. Saya juga.|The parcel is wet, boss. So am I.
+Sampai, Bos. Sepatunya jadi akuarium.|Delivered, boss. My shoes are now an aquarium.
+Pelanggan bilang paketnya penyok.|A customer says the parcel was dented.
+Ganti rugi menjaga nama baik Gowes Ekspres.|Paying up protects Gowes Ekspres's good name.
+Ganti rugi|Pay up
+Pelanggan|Customer
+Cepat sekali ditanggapi. Besok saya kirim lewat sini lagi.|That was a quick response. I will use you again tomorrow.
+Baik. Saya ceritakan ke grup RT, ya.|Fine. I will tell the neighbourhood group chat.
+Hari ini * ulang tahun.|It is {1}'s birthday today.
+Belikan kue untuk semua kurir?|Buy cake for all the couriers?
+Belikan kue|Buy cake
+Bos! Lilinnya ditiup Ucok duluan. Terima kasih!|Boss! Ucok blew out the candles first. Thank you!
+Tidak apa-apa, Bos. Saya juga hampir lupa.|It is fine, boss. I almost forgot too.
+Toko besar minta 50 paket diantar hari ini.|A big shop wants 50 parcels delivered today.
+Kas bertambah *, tapi semua kurir lembur.|The till gains {1}, but every courier works late.
+Beres semua, Bos. Kaki saya sudah tidak terasa.|All done, boss. I cannot feel my legs.
+Terima kasih, Bos. Hari ini bisa makan malam di rumah.|Thanks, boss. I get to have dinner at home today.
+Nama baik Gowes Ekspres naik.|Gowes Ekspres's reputation went up.
+* bergabung dengan Gowes Ekspres.|{1} joined Gowes Ekspres.
+Semua kurir dapat bakso. Semangat naik!|Meatballs for every courier. Spirits are up!
+* siap dipakai.|{1}: ready to use.
+Usaha kurir|Courier business
+Sari ingin membuka usaha kurir di alun-alun. Modalnya *.|Sari wants to open a courier business at the square. It takes {1}.
+Tunjukkan jalan ke Sari|Show the way to Sari
+Kas Gowes Ekspres|Gowes Ekspres till
+Muat sampai *. Masuk sekitar * per menit. Nama baik *.|Holds up to {1}. Earns about {2} per minute. Reputation {3}.
+Ke kios|Go to the kiosk
+Kurir, * dari *|Couriers, {1} of {2}
+Penuh semangat|In high spirits
+Biasa saja|Doing fine
+Lesu|In low spirits
+Sudah ditraktir hari ini|Already treated today
+Traktir bakso *|Treat to meatballs {1}
+Rekrut * Rp *|Hire {1} Rp $2
+Rekrut *|Hire {1}
+Kiriman antarkota|Intercity deliveries
+Dari kios ke *. * km.|From the kiosk to {1}. $2 km.
+Antar sendiri|Deliver it yourself
+Kembangkan usaha|Grow the business
+Usaha|Business
+Baru|New
+Kenalan|Friends
+Bu Camat|Bu Camat
+Jasa di tambal ban Mbah Karyo lebih murah 15%|15% off at Mbah Karyo's repair stall
+Potongan jadi 35%, dan oli gratis sekali sehari|35% off instead, plus free oil once a day
+Nasi bungkus gratis sekali sehari|A free rice parcel once a day
+Ditambah pisang dan air mineral|Plus a banana and mineral water
+Upah semua order naik 10%|All orders pay 10% more
+Upah semua order naik 20%|All orders pay 20% more
+Mau diajak gowes bareng|Will ride with you
+XP gowes bareng jadi dua kali lipat|Double XP while riding together
+Sepedamu dibersihkan dan diminyaki tiap kamu tidur di Rumah Bapak|Your bike is cleaned and oiled whenever you sleep at Dad's House
+Kopi hangat gratis sekali sehari, tenaga langsung penuh|Free hot coffee once a day, full stamina at once
+Barang bekas yang kamu pungut dibayar 50% lebih mahal|Scrap you pick up sells for 50% more
+Kampas rem cadangan gratis sekali sehari|A free spare brake pad once a day
+Ikan asap untuk bekal sekali sehari|Smoked fish for the road once a day
+Madu sabana untuk bekal sekali sehari|Savanna honey for the road once a day
+Naik pickup dari peta jadi gratis|Pickup rides from the map are free
+Order yang selesai malam hari dibayar 20% lebih|Orders finished at night pay 20% more
+Barang bekas yang kamu pungut dibayar 50% lebih mahal.|Scrap you pick up sells for 50% more.
+Ini oli, masih baru. Jangan dipakai menggoreng.|Here is some oil, brand new. Do not fry with it.
+Bawa nasi bungkus ini. Jangan ditolak, nanti Ibu tersinggung.|Take this rice parcel. Do not refuse, or I will be offended.
+Duduk sebentar, kopinya baru diseduh.|Sit a moment, the coffee is fresh.
+Kampas rem cadangan. Turunan itu tidak bisa ditawar.|A spare brake pad. You cannot argue with a descent.
+Ikan asap, pagi tadi masih berenang.|Smoked fish. It was still swimming this morning.
+Madu sabana. Lebahnya galak, madunya manis.|Savanna honey. Fierce bees, sweet honey.
+Makin akrab dengan *: * hati.|Closer to {1}: {2} hearts.
+Bapak membersihkan dan meminyaki sepedamu.|Dad cleaned and oiled your bike.
+Kopi hangat. Tenaga penuh lagi.|Hot coffee. Full stamina again.
+Dapat oli rantai.|You got chain oil.
+Dapat kampas rem cadangan.|You got a spare brake pad.
+* masuk tas.|{1} added to your bag.
+Beri *|Give {1}
+Wah, ini kesukaanku! Kok tahu?|Oh, my favourite! How did you know?
+Terima kasih, ya. Nanti kumakan.|Thank you. I will have it later.
+Sampai nanti|See you later
+Belum ada kenalan. Ikuti ceritanya, lalu sapa orang-orang yang kamu temui.|No friends yet. Follow the story, then greet the people you meet.
+Sapa tiap hari, beri bekal, dan bantu mereka supaya makin akrab.|Greet them daily, share your snacks, and help them out to grow closer.
+* dari 5 hati|{1} of 5 hearts
+* hati|{1} hearts
+1 hati|1 heart
+Masih naik jemuran itu?|Still riding that clothes rack?
+Kukira tadi truk sayur. Ternyata kamu.|I thought it was a vegetable truck. It was you.
+Pelan sekali. Kamu gowes atau parkir?|So slow. Are you riding or parking?
+Kakimu lumayan. Sekarang buktikan.|Your legs are decent. Now prove it.
+Aku sengaja lewat jalan ini. Tahu kenapa?|I took this road on purpose. Know why?
+Kemarin aku cuma salah makan. Ulangi.|I just ate something bad last time. Again.
+Ayo, sekali saja. Dokter bilang jangan, jadi cepat.|Come on, just once. The doctor said no, so be quick.
+Kamu bikin aku rajin latihan lagi. Menyebalkan.|You got me training hard again. How annoying.
+Yang kalah beli es teh.|Loser buys the iced tea.
+Anginnya dari depan. Itu tidak dihitung.|There was a headwind. That does not count.
+Tali sepatuku lepas. Lain kali tidak.|My shoelace came undone. It will not next time.
+Oke. Yang itu sah.|Okay. That one was fair.
+Baiklah, besok aku latihan tanjakan.|Fine, I am training on climbs tomorrow.
+Bagus. Aku yang mengajari, kan?|Good. I taught you that, right?
+Lututku titip salam. Dia menyerah.|My knee says hello. It gives up.
+Sampai ketemu minggu depan. Kalau kamu sudah sampai rumah.|See you next week. If you have made it home by then.
+Jemuranmu ketinggalan di jalan.|You left your clothes rack on the road.
+Hampir. Hampir itu tetap kalah, ya.|Close. Close is still losing.
+Kamu habis di akhir. Simpan tenaga.|You faded at the end. Save some energy.
+Tenang, es tehnya yang murah saja.|Relax, the cheap iced tea is fine.
+Sengaja aku percepat di akhir. Biar kamu kesal.|I sped up at the end on purpose. To annoy you.
+Jaga jarak satu ban saja. Anginnya hilang.|Stay one wheel behind. The wind disappears.
+Bahu jangan tegang. Itu setang, bukan jemuran.|Relax your shoulders. That is a handlebar, not a clothes rack.
+Kalau masih kuat ngobrol, berarti masih kuat gowes.|If you can still chat, you can still ride.
+Dulu aku jatuh di tikungan seperti itu. Dua kali.|I crashed on a bend like that. Twice.
+Lihat ujung tikungannya, bukan lubangnya.|Look at the end of the bend, not the pothole.
+Dulu aku benci pemandangan. Kecepatan bikin semuanya buram.|I used to hate scenery. Speed blurs everything.
+Kalau lelah bilang saja. Aku pura-pura tidak dengar.|If you are tired, say so. I will pretend not to hear.
+* pamit pulang. Gowes bareng * km.|{1} heads home. You rode $2 km together.
+Ada yang menyusul dari belakang…|Someone is catching up behind you…
+Adu sprint *. Skor sejauh ini: kamu *, dia *.|{1} sprint. Score so far: you {2}, him {3}.
+Capek jadi musuh terus. Kapan-kapan gowes bareng saja. Cari aku di jalan timur.|I am tired of being enemies. Let us ride together sometime. Find me on the east road.
+Oke, kamu bukan anak kemarin sore. Aku catat.|Okay, you are no beginner. Noted.
+Adu sprint, Bang|Sprint against me
+Sekarang? Boleh. Jangan menangis, ya.|Now? Sure. No crying.
+Gowes bareng, yuk|Ride with me
+Ayo. Naik sepedamu, aku ikut di samping.|Let us go. Get on your bike, I will ride beside you.
+Naik sepeda dulu, lalu jalan.|Get on your bike first, then set off.
+*: “*”|{1}: “{2}”
+“*”|“{1}”
+Duh, lututku. Rantainya nyangkut di tikungan.|Ow, my knee. The chain jammed in the bend.
+Kamu berhenti? Ini kan lomba!|You stopped? This is a race!
+Aku tidak apa-apa. Setangnya saja yang miring.|I am all right. It is just the handlebar that is crooked.
+Eh, serius kamu berhenti demi aku?|Wait, you really stopped for me?
+Ada kerikil, langsung selip. Aduh.|There was gravel, I slid right out. Ouch.
+Podiummu bagaimana?|What about your podium?
+Lomba bisa diulang. Ayo, pelan-pelan berdiri.|There will be other races. Come on, get up slowly.
+Pegang bahuku. Setangnya biar aku luruskan.|Hold my shoulder. I will straighten the handlebar.
+Podium masih ada minggu depan.|The podium will still be there next week.
+Terima kasih sudah berhenti tadi. Ini ongkos bakso, jangan ditolak.|Thank you for stopping. Here is some meatball money, do not refuse.
+Dokternya bilang cuma lecet. Terima kasih, ya. Ini ada sedikit titipan.|The doctor says it is just scrapes. Thank you. Here is a little something.
+Aku cerita ke semua orang soal tadi. Ini buat jajan.|I told everyone about today. Here is some snack money.
+* jatuh di depan! Berhenti menolong, atau terus?|{1} fell ahead! Stop to help, or keep going?
+Bang Togar melambai dari pinggir jalan.|Bang Togar waves from the roadside.
+* tertinggal di belakang.|{1} is left behind.
+Berhenti, tolong *|Stop and help {1}
+Lututku… bunyi krek tadi. Kamu kenapa berhenti?!|My knee… it went crack. Why did you stop?!
+Abang jatuh.|You fell.
+Ini Gran Fondo! Bapakmu menunggu di garis finis!|This is the Gran Fondo! Your dad is waiting at the finish line!
+Bapak pasti juga berhenti. Pegang bahuku, Bang.|Dad would have stopped too. Hold my shoulder.
+Keluarga aneh. Terima kasih.|Strange family. Thank you.
+Masih bisa dikejar. Ayo!|You can still catch them. Go!
+Penghargaan sportivitas|Sportsmanship award
+Sepuluh tahun aku kerja di kota. Kemarin tokonya tutup.|Ten years I worked in the city. Yesterday the shop closed.
+Sisa tabungan: dua puluh ribu rupiah.|Savings left: twenty thousand rupiah.
+Kampung Rawa. Tidak ada yang berubah, kecuali aku.|Kampung Rawa. Nothing has changed, except me.
+Sepeda Bapak. Karatan, tapi masih berdiri.|Dad's bike. Rusty, but still standing.
+Geser di kiri untuk berjalan. Masuk ke rumah, ada surat di meja.|Slide on the left to walk. Go inside, there is a letter on the table.
+cap *|{1} stamp
+Rutenya selesai|The route is finished
+Enam cap, dua sahabat, dan satu jalan pulang. Kamu sudah mengayuh sejauh * km.|Six stamps, two friends, and one road home. You have pedalled $1 km.
+Babak satu selesai. Dari sepeda butut di gudang sampai puncak gunung, kamu mengayuh sejauh * km.|End of act one. From a rusty bike in the shed to the top of a mountain, you pedalled $1 km.
+Bapak pulang ke Kampung Rawa. Ada yang ingin dia tunjukkan.|Dad has gone back to Kampung Rawa. There is something he wants to show you.
+lembar surat terdekat|the nearest letter page
+Babak dua dimulai: Rute Bapak. Ada pesan dari Bapak.|Act two begins: Dad's Route. There is a message from Dad.
+Lembar surat * dari *|Letter page {1} of {2}
+Surat Om Salim|Om Salim's letter
+Rute Bapak sudah lengkap. Tokoh-tokohnya masih bisa disapa di tempat mereka.|Dad's route is complete. You can still greet everyone at their usual spots.
+Babak satu: Sepeda Bapak|Act one: Dad's Bike
+Babak dua: Rute Bapak|Act two: Dad's Route
+Ikan asap|Smoked fish
+Madu sabana|Savanna honey
+Berkasnya terlalu besar.|The file is too large.
+Berkasnya tidak bisa dibuka.|The file could not be opened.
+Perbarui APK dulu untuk memakai fitur ini.|Update the APK first to use this feature.
+Ini bukan berkas simpanan Gowes Nusantara.|This is not a Gowes Nusantara save file.
+Berkas ini dari versi yang lebih baru. Perbarui gamenya dulu.|This file comes from a newer version. Update the game first.
+Isi berkasnya rusak atau pernah diubah.|The file is damaged or has been altered.
+Pindah perangkat|Move to another device
+Simpan progres ke satu berkas, lalu buka lagi di HP lain, di APK, atau di browser.|Save your progress to one file, then open it on another phone, in the APK, or in a browser.
+Ekspor|Export
+Impor|Import
+Berisi uang, sepeda, rumah, cerita, dan catatan gowes.|Includes money, bikes, houses, story, and ride logs.
+Sertakan foto|Include photos
+Berkasnya jadi lebih besar|Makes the file larger
+Menyiapkan berkas…|Preparing the file…
+Simpanan sudah diekspor.|Save exported.
+Ekspor dibatalkan.|Export cancelled.
+Berkasnya terlalu besar. Coba tanpa foto.|The file is too large. Try without photos.
+Berkasnya gagal disimpan.|The file could not be saved.
+Pakai simpanan ini?|Use this save?
+Dibuat *|Created {1}
+Progres sekarang disalin dulu ke slot *.|Your current progress will be copied to slot {1} first.
+Semua slot terisi, jadi progres sekarang akan diganti.|All slots are full, so your current progress will be replaced.
+Pakai sekarang|Use it now
+Simpan ke slot *|Save to slot {1}
+Pickup gratis|Free pickup
+Tidak muat di situ.|It does not fit there.
+Ketuk lagi: beli|Tap again: buy
+Tidak cukup ruang untuk memutarnya.|Not enough room to turn it.
+* masuk gudang.|{1} moved to storage.
+* terjual, *.|{1} sold, {2}.
+Ruangan sudah penuh, barangnya masuk gudang.|The room is full, so it went to storage.
+Ruangan sudah penuh. Pindahkan atau simpan barang lain dulu.|The room is full. Move or store something else first.
+* sudah datang. Geser ke tempat yang kamu mau.|{1} has arrived. Drag it where you want it.
+* keluar dari gudang.|{1} taken out of storage.
+Nyaman|Comfort
+Nyaman +*|Comfort +{1}
+Putar|Turn
+Simpan|Store
+Jual *|Sell {1}
+Punya *|You have {1}
+Gudang|Storage
+Gudang *|Storage {1}
+Gudang masih kosong. Barang yang kamu simpan muncul di sini.|Storage is empty. Items you store will show up here.
+Ambil minuman dingin|Take a cold drink
+Masak mi rebus, *|Cook noodle soup, {1}
+Matikan TV|Turn off the TV
+Nyalakan TV|Turn on the TV
+Matikan radio|Turn off the radio
+Putar radio|Turn on the radio
+Latihan di roller|Train on the roller
+Atur perabot|Arrange furniture
+Memasak mi rebus…|Cooking noodle soup…
+Mi rebus telur, hangat dan mengenyangkan.|Noodle soup with egg, hot and filling.
+Badan masih lelah. Istirahat atau makan dulu.|You are still tired. Rest or eat first.
+Mengayuh 20 menit di roller…|Pedalling 20 minutes on the roller…
+Latihan hari ini selesai. +* XP|Training done for today. +{1} XP
+Bisa dipakai tidur supaya tenaga pulih, menyimpan sepeda, dan memajang foto. Perabotnya bisa kamu beli dan tata sendiri. Sekali bayar, jadi milikmu.|Sleep here to recover, store your bikes, and hang photos. Buy furniture and arrange it yourself. Pay once and it is yours.
+Tidurnya nyenyak. Tenaga lebih awet selama * menit gowes.|You slept well. Your stamina lasts longer for {1} minutes of riding.
+Rumah Kota Lawas|Old Town House
+Kawasan kota tua yang tenang, tidak jauh dari benteng.|A quiet corner of the old town, not far from the fort.
+Rumah Pantai Selatan|South Beach House
+Angin laut masuk dari jendela, jalan pantai di depan pagar.|Sea breeze through the windows, the beach road at your gate.
+Vila Telaga Sunyi|Silent Lake Villa
+Rumah besar di dataran tinggi. Pagi berkabut, malam dingin.|A large house in the highlands. Misty mornings, cold nights.
+Rumah Besar Samudra|Samudra Manor
+Rumah besar di kota pelabuhan, dekat order bayaran tinggi.|A large house in the port city, close to well-paid orders.
+Kasur lantai|Floor mattress
+Ranjang kayu|Wooden bed
+Ranjang jati ukir|Carved teak bed
+Nakas dan lampu|Nightstand and lamp
+Lemari baju|Wardrobe
+Rak buku|Bookshelf
+Meja lesehan|Low table
+Sofa|Sofa
+Kursi rotan|Rattan chair
+Kursi plastik|Plastic chair
+Meja makan dan 4 kursi|Dining table and 4 chairs
+Meja kerja dan komputer|Desk and computer
+Dapur kecil|Small kitchen
+Kulkas|Fridge
+Layangan Bli Made|Bli Made's kite
+Galon air|Water dispenser
+TV dan bufet|TV and cabinet
+Radio tua|Old radio
+Akuarium|Aquarium
+Gitar|Guitar
+Roller latihan|Training roller
+Karpet merah|Red rug
+Karpet bulat|Round rug
+Tikar pandan|Pandan mat
+Monstera|Monstera
+Lidah mertua|Snake plant
+Lampu berdiri|Floor lamp
+Kipas angin|Fan
+Duduk|Seating
+Dapur|Kitchen
+Hiburan|Leisure
+Hiasan|Decor
+Ekspor ke berkas|Export to file
+Isi berkas ditampilkan dulu sebelum dipakai. Progres sekarang tidak langsung hilang.|You see what is in the file before using it. Your current progress is not lost right away.
+Pilih berkas|Choose a file
+Toko Makmur|Makmur Store
+Klinik Sehat|Sehat Clinic
 `;
