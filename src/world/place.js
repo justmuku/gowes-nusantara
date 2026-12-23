@@ -16,7 +16,7 @@ const WALL = ['#f3ede0', '#e9d7b4', '#cfe0d0', '#bcd6dc', '#f0c9b0', '#e6b7a8', 
 export class World {
   constructor(scene, renderer, q, terrain) {
     this.q = q; this.scene = scene; this.terr = terrain; this.cells = Array.from({ length: GNX * GN }, () => []); this.isi = new Uint8Array(GNX * GN); this.col = new Map(); this.mat = uber(); this.leafM = foliage(); this.B = {}; this.t = 0; this.last = new THREE.Vector3(1e9, 0, 0); this.lastYaw = 9; this.lamps = []; this.count = 0; this.wires = []; this.holes = []; this.bumps = [];
-    this.scatter(); isiSitus(this); this.rapikan(); this.papanNama(); isiLahan(this, this.lahan); this.batches(renderer);
+    this.scatter(); isiSitus(this); this.rapikan(); this.papanNama(); for (const q of this.rumahku) if (q.tanah) { const d = (q.R.zb + 7) / 2; this.sapu(q.x + Math.sin(q.yaw) * d, q.z + Math.cos(q.yaw) * d, q.R.x + 1.2, (7 - q.R.zb) / 2 + 1, q.yaw); } isiLahan(this, this.lahan); this.batches(renderer);
   }
   // toko sepeda bisa dimasuki: yang padat hanya dinding, meja kasir, dan sepeda pajangan
   badanToko(l) { const c = Math.cos(l[4]), s = Math.sin(l[4]), T = (a, b, hw, hd, h, k, y = 0) => this.hit(l[2] + c * a + s * b, l[3] - s * a + c * b, hw, hd, l[4] + y, h, k); for (const a of [-7.9, 7.9]) T(a, 0, 0.12, 6, 7, 'bangunan'); T(0, -5.75, 8, 0.4, 7, 'bangunan'); T(5.6, -3.6, 1.8, 0.45, 1.1, 'pagar'); T(7.4, 1.4, 0.4, 1.5, 1, 'pagar'); for (const [, a, b, y] of TS.pajang) T(a, b, 0.25, 0.8, 1, 'pagar', y); }
