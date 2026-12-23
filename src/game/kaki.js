@@ -14,8 +14,8 @@ export class Kaki {
   opsi() { const G = this.G, k = G.bk, g = k.grips[0].p; return { g: G.pl, grip: [Math.abs(g.x), k.hb.y + g.y, k.hb.z + g.z], sad: [0, k.sad.y, k.sad.z], ped: [-0.12, k.peds[0].position.y, k.peds[0].position.z], tanah: this.tanah, miring: MIRING, setir: (q) => k.steer.quaternion.setFromAxisAngle(k.axis, 0.42 * q) }; }
   standar(on) { const G = this.G; this.st?.geometry.dispose(); this.st?.removeFromParent(); this.st = null; if (!on) return; const k = G.bk, z = k.ra.z * 0.45; this.st = new THREE.Mesh(new Geo().s('white', 0x8a9298, 0.35, 0.7).cyl([0.05, k.bb.y - 0.02, z], [0.19, 0.035, z - 0.05], 0.009, 0.009, 7).cyl([0.19, 0.035, z - 0.05], [0.225, 0.03, z - 0.035], 0.01, 0.009, 7).build(), G.mat); this.st.castShadow = true; k.root.add(this.st); }
   // ---- turun & naik ----
-  turun() {
-    const G = this.G, p = G.p; if (this.on || p.crash > 0 || G.balap || p.v > 1.4 || p.air) return false; this.on = true; this.fase = 'turun'; p.v = p.bk = p.cad = p.P = p.lean = p.om = 0; p.pedaling = false; p.kaki = true; G.hud.kunci(false); G.hud.eff = 0; G.pl.updateMatrixWorld(true); this.park = { x: p.x, y: p.y, z: p.z, yaw: p.yaw }; p.parkir = this.park; G.rider.rekam(G.pl.matrixWorld.clone()); G.sc.add(G.rider.g); G.rider.g.position.set(0, 0, 0); G.rider.g.quaternion.identity();
+  turun(paksa) {
+    const G = this.G, p = G.p; if (this.on || p.crash > 0 || (G.balap && !paksa) || p.v > 1.4 || p.air) return false; this.on = true; this.fase = 'turun'; p.v = p.bk = p.cad = p.P = p.lean = p.om = 0; p.pedaling = false; p.kaki = true; G.hud.kunci(false); G.hud.eff = 0; G.pl.updateMatrixWorld(true); this.park = { x: p.x, y: p.y, z: p.z, yaw: p.yaw }; p.parkir = this.park; G.rider.rekam(G.pl.matrixWorld.clone()); G.sc.add(G.rider.g); G.rider.g.position.set(0, 0, 0); G.rider.g.quaternion.identity();
     this.bg = new Bangun(G.rider, null, { ...this.opsi(), dari: this.S.fill(0), turun: 1, akhir: { x: p.x, y: p.y, z: p.z, yaw: p.yaw, pitch: p.pitch } }); this.lk = new Langkah(G.rider.C); this.v = 0; this.yaw = p.yaw; this.cy = G.ck.yaw ?? p.yaw; this.cp = 0.14; this.standar(true); this.kelas(); return true;
   }
   // langsung berdiri di suatu tempat tanpa gerakan turun (keluar dari menu di dalam rumah)
@@ -34,7 +34,7 @@ export class Kaki {
   // berjalan sendiri lewat titik-titik jl, lalu menghadap yaw. Joystick membatalkan
   dekati(jl, yaw, f, batal) { this.tj = { jl: [...jl], yaw, f, batal, t: 0, m: 0 }; this.cp = 0.2; }
   otomatis(dt) { // -> [arah, laju], atau null
-    const T = this.tj, p = this.G.p; let q = T.jl[0], d = Math.hypot(q.x - p.x, q.z - p.z); T.t += dt; T.m = this.v < 0.15 && d > 0.1 ? T.m + dt : Math.max(0, T.m - dt); if (T.jl.length > 1 && d < 0.22) { T.jl.shift(); q = T.jl[0]; d = Math.hypot(q.x - p.x, q.z - p.z); } if (T.jl.length === 1 && d < 0.05) { const a = wrapPi(T.yaw - this.yaw); this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 8))); if (Math.abs(a) < 0.06) { this.tj = null; this.v = 0; T.f(); } return [this.yaw, 0]; } return [Math.atan2(q.x - p.x, q.z - p.z), Math.min(1.45, (T.jl.length > 1 ? 0.7 : 0.12) + d * 2.4)];
+    const T = this.tj, p = this.G.p; let q = T.jl[0], d = Math.hypot(q.x - p.x, q.z - p.z); T.t += dt; T.m = this.v < 0.15 && d > 0.1 ? T.m + dt : Math.max(0, T.m - dt); if (T.jl.length > 1 && d < 0.22) { T.jl.shift(); q = T.jl[0]; d = Math.hypot(q.x - p.x, q.z - p.z); } if (T.jl.length === 1 && d < 0.05) { const a = wrapPi(T.yaw - this.yaw); this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 8))); if (Math.abs(a) < 0.06) { this.tj = null; this.v = 0; T.f(); } return [this.yaw, 0]; } return [Math.atan2(q.x - p.x, q.z - p.z), Math.min(T.laju || 1.45, (T.jl.length > 1 ? 0.7 : 0.12) + d * 2.4)];
   }
   // ---- satu langkah simulasi ----
   step(dt, inp) {

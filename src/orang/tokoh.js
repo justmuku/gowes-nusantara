@@ -11,7 +11,7 @@ export class Tokoh {
   // o: { org: [varian, grup, warna], x, z, yaw, lihat (jarak menoleh), gaya, tint }
   constructor(G, o) { this.G = G; this.o = o; this.x = o.x; this.z = o.z; this.yaw = this.y0 = o.yaw || 0; this.S = new Float32Array(NS); this.B = new Float32Array(NS); this.b = null; this.v = 0; this.t = Math.random() * 9; this.lh = this.la = 0; this.sp = 0; this.bicara = 0; this.kd = 2; this.lb = 0; this.jl = null; this.kerja = null; this.d = 1e9; this.tanah = (x, z) => G.kk.tanah(x, z); }
   get y() { return this.tanah(this.x, this.z); }
-  buat() { const { b, m } = buatOrang(this.o.org, this.o.tint ? rgb(this.o.tint) : null, this.G.traffic.kb.mat); this.b = b; this.m = m; m.castShadow = true; this.G.sc.add(b.g); this.lk = new Langkah(b.C, this.o.gaya); this.ps = new Bangun.Pasang(); this.ps.R = b; }
+  buat() { const { b, m } = buatOrang(this.o.org, Array.isArray(this.o.tint) ? this.o.tint : this.o.tint ? rgb(this.o.tint) : null, this.G.traffic.kb.mat); this.b = b; this.m = m; m.castShadow = true; this.G.sc.add(b.g); this.lk = new Langkah(b.C, this.o.gaya); this.ps = new Bangun.Pasang(); this.ps.R = b; }
   buang() { if (!this.b) return; this.b.g.removeFromParent(); this.b.g.traverse((q) => q.geometry?.dispose()); this.b = null; this.lb = 0; }
   hapus() { this.buang(); this.mati = 1; }
   // berjalan lewat titik-titik, lalu menghadap yaw dan memanggil f

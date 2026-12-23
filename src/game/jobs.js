@@ -30,6 +30,8 @@ export class Jobs {
 }
 // ---- balapan ----
 const chain = (...n) => { let l = []; for (let i = 1; i < n.length; i++) l = l.concat(routeNodes(n[i - 1], n[i], (e) => true)); return l; };
+// lomba penutup cerita: dari alun-alun lewat Sukamaju dan Kampung Rawa, lalu pulang ke alun-alun
+export const RUTE_FONDO = () => chain('k12', 'gerbangT', 'sukamaju', 'sm1', 'rw5', 'rw4', 'rw1', 'k43', 'k23', 'k22');
 export const BALAP = [
   { id: 'agustusan', nama: 'Lomba Agustusan Sepeda Butut', ket: 'Tujuh belasan keliling Kampung Rawa. Khusus sepeda tua, hadiahnya bukan panci.', jenis: ['butut', 'ontel', 'city'], jenisKet: 'Butut, ontel, city', fee: 5000, had: [150000, 90000, 50000], pw: [120, 185], n: 6, path: () => chain('rw3', 'rw2', 'rw5', 'rw4', 'rw1', 'rw2', 'rw3'), cda: 0.56, jam: 8, lv: 1, tutup: 1, lap: 1 },
   { id: 'kriterium', nama: 'Kriterium Alun-Alun', ket: 'Dua putaran jalan kota yang ditutup. Tikungan sempit, jaga ban.', jenisKet: 'Semua sepeda', fee: 25000, had: [320000, 190000, 100000], pw: [150, 238], n: 8, path: () => { const l = chain('k12', 'k22', 'k32', 'k31', 'k21', 'k11', 'k12'); return l.concat(l); }, cda: 0.4, jam: 6.6, lv: 2, tutup: 1 },
