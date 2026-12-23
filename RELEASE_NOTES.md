@@ -1,29 +1,29 @@
 Yang baru di versi ini:
 
-- Babak dua: Rute Bapak. Sembilan bab baru untuk melengkapi enam cap di kartu jalan Bapak, sampai garis finis Gran Fondo Nusantara. Tujuh tokoh baru menunggu di sepanjang rute.
-- Tokoh bisa jadi akrab, dan beberapa jawabanmu diingat sampai bab berikutnya. Lihat aplikasi Kenalan di HP.
-- Lima pelanggan langganan dengan cerita bersambung. Tiap order membuka kelanjutannya.
-- Usaha kurir Gowes Ekspres bareng Sari di alun-alun: rekrut kurir, jaga semangatnya, buka cabang, dan ambil kiriman antarkota.
-- Rumah baru di Kota Lawas, Pantai Selatan, Telaga Sunyi, dan Samudra, ditambah perabot yang bisa dibeli dan ditata sendiri.
-- Tombol dan menu menyesuaikan ukuran layar, jadi tidak lagi bertumpuk di HP dengan layar pendek.
-- Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain.
-- Bang Togar jadi rival tetap: dia bisa muncul di jalan dan menantang adu sprint. Saat balapan, pesepeda lain bisa jatuh, dan kamu yang memilih menolong atau terus melaju.
-- Adegan pembuka saat memulai permainan baru: pulang kampung naik bus.
-- Kacamata pas di wajah, bertumpu di hidung dan telinga.
-- Papan nama tempat wisata terbaca dari jalan, dan Rumah Kebun Teh sekarang benar-benar ada di tepi kebunnya.
+- Cerita lebih panjang: tiap bab sekarang berisi 3 sampai 6 misi, total 79 misi. Progresmu tetap di tempatnya, dan bab yang sudah selesai tidak diulang.
+- Servis sepeda dengan tangan sendiri: cungkil ban, cari lubangnya dari bunyi desis, amplas, tempel, lalu pompa sampai pas. Lumasi rantai dan ganti kampas rem juga begitu. Hasil yang rapi bikin sepeda lebih awet. Ada tombol Otomatis kalau sedang malas.
+- Ban sekarang punya tekanan angin. Sesekali perlu dipompa, dan kalau kebanyakan bisa meletus.
+- Menu Perjalanan: poin keahlian tiap naik level, Buku Nusantara untuk mengoleksi tempat, hewan, kendaraan, jajanan, dan momen langka, serta target mingguan berhadiah.
+- Isi rumah dirombak: 28 perabot baru, jendela tembus dengan gorden, lantai kayu dan tegel, dan cahaya lampu yang benar-benar menerangi ruangan.
+- Lalu lintas lebih pintar: kendaraan menyalip gerobak bakso, becak, dan delman, jadi tidak lagi macet di belakangnya.
+- Adegan pembuka bisa ditonton ulang, dan permainan baru bisa dimulai dari menu Simpanan. Progres lama disalin dulu ke slot.
+- Gerakan lebih natural saat bangun setelah jatuh, menuntun sepeda, dan membonceng lagi di motor.
+- Bentor dibuat ulang mengikuti bentor aslinya, dan pedal sepeda warga tidak lagi menyentuh tanah.
+- Lubang jalan terlihat dari jauh, dengan tanda di jalurnya.
+- Kucing tidak lagi tenggelam di lantai warung, baju tidak menutupi layar di kamera orang pertama, dan jalan kaki tidak tersangkut di samping kendaraan yang berhenti.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
-• Act two: Dad's Route. Nine new chapters to complete the six stamps on Dad's road card, all the way to the Gran Fondo Nusantara finish line. Seven new characters are waiting along the route.
-• Characters can become your friends, and some of your answers are remembered in later chapters. See the Friends app on your phone.
-• Five regular customers with ongoing stories. Each order reveals the next part.
-• Gowes Ekspres, a courier business with Sari on the town square: hire couriers, keep their spirits up, open branches and take intercity deliveries.
-• New houses in Old Town, on South Beach, at Silent Lake and in Samudra, plus furniture you can buy and arrange yourself.
-• Buttons and menus adapt to your screen size, so they no longer overlap on phones with short screens.
-• Export your save to a single file, then import it on another phone or browser.
-• Bang Togar is now a regular rival: he can show up on the road and challenge you to a sprint. In races other riders can fall, and you choose whether to help or keep going.
-• An opening scene for new games: the bus ride home.
-• Glasses now fit the face and rest on the nose and ears.
-• Tourist signs can be read from the road, and the Tea Garden House now really stands beside its fields.
+• A longer story: each chapter now has 3 to 6 missions, 79 in total. Your progress stays where it is and finished chapters are not repeated.
+• Fix your bike with your own hands: lever off the tyre, find the hole by its hiss, sand it, press on the patch, then pump it just right. Oiling the chain and changing brake pads work the same way. Neat work makes the bike last longer. There is an Automatic button for lazy days.
+• Tyres now have air pressure. Pump them now and then, and mind that too much air can burst them.
+• The Journey menu: skill points every level, the Nusantara Album for collecting places, animals, vehicles, street food and rare moments, and weekly goals with rewards.
+• Houses redone inside: 28 new pieces of furniture, see-through windows with curtains, wood and tile floors, and lamps that really light the room.
+• Smarter traffic: vehicles overtake meatball carts, becak and horse carts instead of queueing behind them.
+• Watch the opening scene again or start a new game from the Saves menu. Your old progress is copied to a slot first.
+• More natural movement when getting up after a fall, walking the bike, and climbing back on a motorbike.
+• The bentor was rebuilt after the real thing, and the pedals on other people's bikes no longer touch the ground.
+• Potholes can be seen from far away, with a mark in their lane.
+• Cats no longer sink into the stall floor, your shirt no longer blocks the first-person camera, and walking no longer gets stuck beside parked vehicles.

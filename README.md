@@ -14,7 +14,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 | ![Tanjakan pegunungan](docs/gambar/pegunungan.jpg) | ![Main bareng teman](docs/gambar/bareng.jpg) |
 | ![Mbah Karyo di tambal ban](docs/gambar/cerita.jpg) | ![Agustusan di Kampung Rawa](docs/gambar/agustusan.jpg) |
 | ![Rumah dengan perabot pilihan sendiri](docs/gambar/rumah.jpg) | ![Kios Gowes Ekspres di alun-alun](docs/gambar/usaha.jpg) |
-| ![Peta dengan ikon tempat](docs/gambar/peta.jpg) | ![Toko sepeda](docs/gambar/toko.jpg) |
+| ![Memompa ban setelah ditambal sendiri](docs/gambar/servis.jpg) | ![Toko sepeda](docs/gambar/toko.jpg) |
 
 ## Dunia
 - Tiga kota, kampung, sawah, kebun teh, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
@@ -30,6 +30,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Kejadian di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet, atau ditantang adu sprint.
 
 ## Cerita Sepeda Bapak
+- 18 bab dengan 79 misi: kenalan, latihan, membantu orang, mengantar titipan, sampai lomba di ujung babnya.
 - Babak satu, *Sepeda Bapak*: sembilan bab, dari surat di meja rumah sampai garis finis Raja Puncak.
 - Babak dua, *Rute Bapak*: sembilan bab mengumpulkan enam cap di kartu jalan yang belum lengkap, sampai Gran Fondo Nusantara.
 - Dua belas tokoh punya tempatnya sendiri di peta. Sering menyapa dan membantu membuat mereka makin akrab, dan yang akrab suka membalas.
@@ -40,7 +41,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Sepeda dan karakter
 - 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, dan aero. Tiap sepeda punya rasa, gir, ban, dan rem sendiri.
 - Ganti warna dan part, dari ban sampai pannier. Beli sepeda baru langsung di toko sepeda.
-- Ban, rantai, dan kampas rem aus dipakai. Perbaiki sendiri di pinggir jalan, atau pilih servis di bengkel dan tambal ban.
+- Ban, angin ban, rantai, dan kampas rem berkurang karena dipakai. Kerjakan sendiri di pinggir jalan: cari lubang di ban dalam, tempel tambalan, pompa, lumasi rantai, atau setel kampas. Bisa juga otomatis, atau diserahkan ke bengkel.
 - Ban bocor jauh dari rumah? Tuntun sepedanya ke bengkel terdekat, atau bayar ojek atau pickup.
 - Pilih karakter, rambut, baju, sepatu, dan helm sendiri.
 - Wheelie, lompat, mundur, atau turun dan jalan kaki.
@@ -53,8 +54,11 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Rumah untuk tidur, ganti baju, menyimpan sepeda, memajang foto, dan memamerkan piala. Enam rumah lain bisa dibeli, dari kos sampai rumah besar di kota pelabuhan.
 - Perabot yang bisa dibeli dan ditata sendiri: kasur, sofa, TV, dapur, akuarium, sampai roller untuk latihan di dalam rumah.
 - Usaha kurir Gowes Ekspres bareng Sari: rekrut kurir, jaga semangat mereka, dan buka cabang.
+- Poin keahlian tiap naik level: kaki, napas, tanjakan, keseimbangan, angkut, dan mekanik.
+- Buku Nusantara: kumpulkan 30 tempat, hewan lokal, kendaraan, jajanan, dan momen langka seperti pelangi atau kabut pagi.
+- Target mingguan dengan jalur hadiah. Yang belum beres tetap tersimpan.
 - Tantangan harian dan barang bekas yang bisa dipungut.
-- Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain.
+- Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain. Permainan baru dan adegan pembuka bisa diputar kapan saja dari menu Simpanan.
 
 ## Main bareng
 - Buat ruang atau gabung dengan kode 6 huruf, sampai 6 orang. Tidak perlu akun, cukup tulis nama.

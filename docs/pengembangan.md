@@ -20,8 +20,15 @@ Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan po
 - Karakter manusia dibuat oleh `tools/karakter/pemain.py` (pemain) dan `tools/karakter/warga.py` (warga, pengendara). Tubuh dasar, kulit, rambut, sebagian pakaian dan sepatunya memakai aset inti [MakeHuman](http://www.makehumancommunity.org) (CC0, domain publik); jersey, helm, topi, kerudung, caping, kacamata, jam, dan pose jarinya dibuat sendiri.
 - Motor, mobil, angkot, pickup, truk, bus, bajaj, becak, dan gerobak dimodelkan sendiri di `tools/kendaraan` (Python), lalu disimpan ke `public/model` dengan bayangan sela dan tiga tingkat detail. Tidak ada merek sungguhan.
 - Tanah, aspal, rumput, dan kerikil: `tools/tanah.py`. Genteng, bata, pintu, kaca, jendela, isi warung: `tools/bangunan.py`. Dedaunan: `tools/daun.py`. Jalankan setelah `gen_textures.py`, karena berkasnya menimpa versi lama.
+- Perabot rumah: `python3 tools/perabot/bangun.py` menulis tekstur dan model ke `public/model/perabot.*`. Dimuat hanya saat masuk rumah atau membuka toko perabot.
 - Bentuk bangunan rinci (dekat) dan ringan (jauh) ada di `src/world/props.js` dan `src/world/bagian.js`.
 
 ## Suara
 
 `python3 tools/suara.py [mesin jalan sepeda klakson alam orang]` menyintesis semua bunyi ke `public/snd/*.ogg` (butuh numpy, scipy, ffmpeg). `src/audio.js` memutar dan menempatkannya di ruang: tiap kendaraan dekat punya mesin sendiri dengan gigi, beban, jarak, dan doppler.
+
+## Cerita
+Bab ada di `src/game/cerita.js` (babak satu) dan `src/game/babak2.js` (babak dua). Tiap bab berisi larik misi `L`. Angka `o` pada misi menandai nomor misi yang sama di versi lama, dipakai sekali untuk memindahkan simpanan. Kalau menambah misi di tengah bab, jangan mengubah `o`.
+
+## Servis sendiri
+Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/game/tambal.js` (ban) dan `src/game/urus.js` (rantai dan rem): masukan pemain memajukan waktu gerakan, jadi tangan hanya bergerak karena jari pemain.
