@@ -5,6 +5,7 @@ import { buatKend } from '../vehicles/korban.js';
 import { rgb } from '../gfx/geo.js';
 import { ke } from '../world/situs.js';
 import { route } from '../world/map.js';
+import { menonton } from '../core/save.js';
 import { clamp, lerp, smooth, wrapPi } from '../core/util.js';
 const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = v3(), T = [0, 6.2, 11.6, 17.4, 24.4];
 const TEKS = [[0.8, 5.6, 'Sepuluh tahun aku kerja di kota. Kemarin tokonya tutup.'], [6.6, 11.2, 'Sisa tabungan: dua puluh ribu rupiah.'], [12.4, 16.8, 'Kampung Rawa. Tidak ada yang berubah, kecuali aku.'], [18.2, 23.6, 'Sepeda Bapak. Karatan, tapi masih berdiri.']];
@@ -41,7 +42,7 @@ export class Pembuka {
   batal() { this.on = false; this.bus?.removeFromParent(); this.el.classList.remove('on', 'gelap'); document.body.classList.remove('sinema'); this.G.traffic.dens = 1; }
   lewati() { if (!this.on || this.akh) return; this.selesai(); }
   selesai() {
-    if (this.akh) return; this.akh = 1; const G = this.G; this.el.classList.add('gelap'); setTimeout(() => {
+    if (this.akh) return; this.akh = 1; const G = this.G; this.el.classList.add('gelap'); if (menonton.on) return void setTimeout(() => location.reload(), 450); setTimeout(() => {
       const h = this.rumah, pk = this.parkir(), [x, z] = ke(h, -0.35, 7.3); this.bus.traverse((q) => q.geometry?.dispose()); this.bus.removeFromParent(); this.bus = null; this.on = false; this.akh = 0; G.kk.tj = null; G.traffic.dens = this.dens ?? 1; G.sky.cuaca.atur(G.S.set.cuaca); if (G.S.jam < 6.4) G.S.jam = 6.4; G.sky.set(G.S.jam); G.kk.muncul({ x, z, yaw: wrapPi(h.yaw + Math.PI), park: pk }); G.ck.snap = 1; document.body.classList.remove('sinema'); this.el.classList.remove('on', 'gelap'); this.tx.classList.remove('on'); this.tl = ''; G.S.tut = 1; G.tutN = 1; G.cerita.mulai(); setTimeout(() => G.toast('Geser di kiri untuk berjalan. Masuk ke rumah, ada surat di meja.', 'ok', 6500), 900); G.save();
     }, window.__uji ? 0 : 420);
   }

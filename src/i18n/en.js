@@ -1965,4 +1965,18 @@ Isi berkas ditampilkan dulu sebelum dipakai. Progres sekarang tidak langsung hil
 Pilih berkas|Choose a file
 Toko Makmur|Makmur Store
 Klinik Sehat|Sehat Clinic
+Dari awal lagi|Start over
+Adegan pembuka|Opening scene
+Ditonton ulang saja. Progres, uang, dan tempatmu sekarang tidak berubah.|Just watch it again. Your progress, money, and location stay the same.
+Tonton adegan pembuka|Watch the opening scene
+Putar adegan|Play the scene
+Adegannya belum bisa diputar di browser ini.|The scene cannot be played in this browser yet.
+Permainan baru|New game
+Mulai lagi dengan sepeda butut dan Rp 20.000. Progres sekarang disalin dulu ke slot yang kosong.|Start again with the old bike and Rp 20,000. Your current progress is copied to an empty slot first.
+Mulai permainan baru|Start a new game
+Mulai permainan baru?|Start a new game?
+Semua slot terisi. Progres sekarang akan hilang, kecuali diekspor dulu atau salah satu slot dikosongkan.|All slots are full. Your current progress will be lost unless you export it first or clear a slot.
+Salin lalu mulai baru|Copy, then start new
+Tetap mulai baru|Start new anyway
+Progres sekarang disalin ke slot *, jadi bisa dilanjutkan lagi kapan saja.|Your current progress is copied to slot $1, so you can pick it up again any time.
 `;
