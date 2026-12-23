@@ -56,7 +56,7 @@ class Berkas:
             if hr is None and p.rd is None: tg.append((p,q,bb,list(t),tl))
             else:
                 p1=copy(p); p1.I=p.I if hr is None else p.I[~hr]; p2=copy(p); p2.I=p.I if p.rd is None else p.badan; p2.I=p2.I if hr is None else p2.I[~hr[:len(p2.I)]] if p.rd is None else p.badan[~p.hb]; tg+=[(p1,q,bb,[t[0]],tl),(p2,q,bb,list(t[1:]),-abs(tl))] # tulisan tidak ikut disederhanakan di LOD terdekat
-        H=iter(sederhana(tg,'kasar'))
+        H=iter(sederhana(tg,getattr(s,'kasar','kasar')))
         for n,p,t,o in s.t:
             L=next(H); hr=getattr(p,'hr',None)
             if hr is not None or p.rd is not None:

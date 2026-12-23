@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { ruang, dalamRuang, larangan } from '../world/rumah_model.js';
-import { PERABOT, KATEGORI, tapak, bertumpuk, sahkah } from '../world/perabot.js';
+import { PERABOT, KATEGORI, tapak, bertumpuk, sahkah, rupaPerabot, muatPerabot, adaPerabot } from '../world/perabot.js';
 import { nyaman } from '../game/rumah.js';
 import { clamp, rupiah, wrapPi } from '../core/util.js';
 const SNAP = 0.05, bulat = (v) => Math.round(v / SNAP) * SNAP, _r = new THREE.Raycaster(), _n = new THREE.Vector2(), _p = new THREE.Plane(), _v = new THREE.Vector3(), MAKS = { kecil: 34, besar: 52 };
@@ -18,14 +18,14 @@ export class Tata {
   jarak() { const [a, b] = [...this.P.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }
   // ---- buka & tutup ----
   buka(q) {
-    const G = this.G; if (!q || this.on) return; this.q = q; this.R = q.R; this.L = G.rumah.susun(q); this.gd = { ...(G.S.gudang || {}) }; this.sel = -1; this.kat = 'tidur'; this.tab = 'toko'; this.a = 0; this.e = 0.95; this.z = 1; this.tr = null; this.on = true; G.pause(true); this.siapkan(); this.el.classList.add('on'); this.gambarUi();
+    const G = this.G; if (!q || this.on) return; if (!adaPerabot()) { muatPerabot().then(() => this.buka(q)).catch(() => G.ui?.toast?.('Perabot belum bisa dimuat, coba lagi')); return; } this.q = q; this.R = q.R; this.L = G.rumah.susun(q); this.gd = { ...(G.S.gudang || {}) }; this.sel = -1; this.kat = 'tidur'; this.tab = 'toko'; this.a = 0; this.e = 0.95; this.z = 1; this.tr = null; this.on = true; G.pause(true); this.siapkan(); this.el.classList.add('on'); this.gambarUi();
   }
   tutup() { const G = this.G, q = this.q; if (!this.on) return; this.on = false; this.el.classList.remove('on'); this.simpan(); for (const m of this.M) m.removeFromParent(); this.M = []; for (const w of Object.values(this.sh)) { w.removeFromParent(); w.geometry.dispose(); } this.sh = {}; G.rumah.pasang(); const [x, z] = this.keluar(); G.p.x = q.x + Math.cos(q.yaw) * x + Math.sin(q.yaw) * z; G.p.z = q.z - Math.sin(q.yaw) * x + Math.cos(q.yaw) * z; G.p.v = G.kk.v = 0; G.ck.snap = 1; G.pause(false); G.save(); }
   // pemain dipindah ke titik kosong terdekat kalau tempatnya berdiri sekarang diisi perabot
   keluar() { const [a, b] = this.G.rumah.lokal(this.q, this.G.p), D = dalamRuang(this.R), T = this.L.filter((i) => !PERABOT[i[0]].rata).map(tapak), bebas = (x, z) => x > D.x0 + 0.3 && x < D.x1 - 0.3 && z > D.z0 + 0.3 && z < D.z1 - 0.25 && !T.some((t) => bertumpuk(t, { x, z, hw: 0.3, hd: 0.3 })); for (let r = 0; r < 6; r += 0.25) for (let i = 0; i < (r ? 16 : 1); i++) { const x = a + Math.cos(i * 0.3927) * r, z = b + Math.sin(i * 0.3927) * r; if (bebas(x, z)) return [x, z]; } return [this.R.pintu[0], this.R.zf - 1]; }
   simpan() { const S = this.G.S; S.perabot = { ...S.perabot, [this.q.id]: this.L.map(([i, x, z, r]) => [i, +x.toFixed(2), +z.toFixed(2), r]) }; S.gudang = Object.fromEntries(Object.entries(this.gd).filter(([k, n]) => n > 0 && sahkah(k))); }
   // ---- adegan ----
-  geo(id) { let g = this.cg.get(id); if (!g) { const o = new Geo(); PERABOT[id].geo(o); g = o.rapikan(0.004).build(); this.cg.set(id, g); } return g; }
+  geo(id) { let g = this.cg.get(id); if (!g) { g = rupaPerabot([[id, 0, 0, 0]]); this.cg.set(id, g); } return g; }
   siapkan() {
     const G = this.G, R = this.R; if (!this.sc) { const sc = (this.sc = new THREE.Scene()); sc.background = new THREE.Color('#16241f'); const h = new THREE.HemisphereLight(0xfff6e8, 0x9a8a78, 1.5), s = new THREE.DirectionalLight(0xfff0dc, 1.7); s.position.set(3, 9, 5); sc.add(h, s, s.target); this.cam = new THREE.PerspectiveCamera(36, 1, 0.3, 60); this.rg = new THREE.Group(); sc.add(this.rg); this.sh = {}; this.M = [];
       const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], 3)); f.setIndex([0, 2, 1, 0, 3, 2]); this.kt = new THREE.Mesh(f, new THREE.MeshBasicMaterial({ color: 0x40c878, transparent: true, opacity: 0.38, depthWrite: false })); this.kt.renderOrder = 3; this.kt.visible = false; sc.add(this.kt); this.lr = [0, 1].map(() => { const m = new THREE.Mesh(f, new THREE.MeshBasicMaterial({ color: 0xe08a2a, transparent: true, opacity: 0.22, depthWrite: false })); m.visible = false; m.renderOrder = 2; sc.add(m); return m; }); }

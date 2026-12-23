@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { ke } from '../world/situs.js';
-import { PERABOT, SUSUNAN, tapak, bertumpuk, sahkah } from '../world/perabot.js';
+import { PERABOT, SUSUNAN, tapak, bertumpuk, sahkah, muatPerabot, adaPerabot, rupaPerabot } from '../world/perabot.js';
 import { dalamRuang } from '../world/rumah_model.js';
 import { buildBike, disposeBike } from '../bike/build.js';
 import { BIKES } from '../bike/catalog.js';
@@ -35,7 +35,7 @@ export class Rumah {
   susun(q = this.h) { const L = this.G.S.perabot?.[q.id]; return (Array.isArray(L) ? L : SUSUNAN[q.R.nama]).filter((i) => sahkah(i[0])).map((i) => [...i]); }
   // semua perabot satu rumah digabung jadi satu benda; tapaknya jadi padat supaya tidak bisa ditembus
   pasang() {
-    const q = this.h, G = this.G; if (!q) return; if (this.pb) { this.pb.removeFromParent(); this.pb.geometry.dispose(); this.pb = null; } for (const h of this.ph) G.world.lepasHit(h); this.ph = []; this.tv?.removeFromParent(); this.brg = this.susun(q); const g = new Geo(); for (const [id, x, z, r] of this.brg) { g.push(x, PERABOT[id].rata ? 0 : 0.004, z, r * Math.PI / 2); PERABOT[id].geo(g); g.pop(); } if (g.P.length) { this.pb = new THREE.Mesh(g.rapikan(0.004).build(), G.mat); this.pb.castShadow = this.pb.receiveShadow = true; this.g.add(this.pb); }
+    const q = this.h, G = this.G; if (!q) return; if (this.pb) { this.pb.removeFromParent(); this.pb.geometry.dispose(); this.pb = null; } for (const h of this.ph) G.world.lepasHit(h); this.ph = []; this.tv?.removeFromParent(); this.brg = this.susun(q); if (!adaPerabot()) muatPerabot().then(() => this.h === q && this.pasang()).catch(() => { this.h = null; }); const g = rupaPerabot(this.brg); if (g) { this.pb = new THREE.Mesh(g, G.mat); this.pb.castShadow = this.pb.receiveShadow = true; this.g.add(this.pb); }
     for (const i of this.brg) { const p = PERABOT[i[0]]; if (p.rata || p.h < 0.3) continue; const t = tapak(i), [X, Z] = ke(q, t.x, t.z), k = i[0] === 'mejamakan' ? 0.78 : 0.96; this.ph.push(G.world.hit(X, Z, t.hw * k, t.hd * k, q.yaw, p.h, 'pagar')); }
     const t = this.brg.find((i) => i[0] === 'tv'); if (t) { if (!this.tv) { const c = document.createElement('canvas'); c.width = 224; c.height = 128; const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; this.tv = new THREE.Mesh(new THREE.PlaneGeometry(1.07, 0.61), new THREE.MeshBasicMaterial({ map: x })); this.tv.c = c; } const a = t[3] * Math.PI / 2; this.tv.position.set(t[1] + Math.sin(a) * -0.0155, 0.914, t[2] + Math.cos(a) * -0.0155); this.tv.rotation.y = a; this.g.add(this.tv); this.tv.visible = !!this.tvOn; } this.nym = nyaman(this.brg);
   }
