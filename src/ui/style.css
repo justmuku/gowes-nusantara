@@ -326,3 +326,6 @@ body.sinema #hud,body.sinema #toast,body.sinema #aksi,body.sinema #orderm{visibi
 @media (orientation:landscape){#srv{place-items:end end}.svk{width:min(46vw,380px);padding:11px 14px 10px;gap:7px}.svp{font-size:17px}.svb{height:62px}}
 @media (orientation:landscape) and (max-height:380px){.svb{height:52px}.svk{gap:5px}#srv[data-j=pompa] .svb{height:78px}}
 @media (prefers-reduced-motion:reduce){.svo strong{animation:none}}
+.svk{grid-template-columns:minmax(0,1fr)}.sva{min-width:0}.sva b{white-space:nowrap}.svt{min-width:0;flex:0 1 auto}.svt i{flex:0 1 9px;min-width:4px;aspect-ratio:1;height:auto;align-self:center}.sva button{flex:none}
+@media (max-width:340px),(orientation:landscape) and (max-width:560px){.sva{gap:8px}.sva b{font-size:20px}.svt{gap:3px}.svt i{flex-basis:6px}#srv[data-j=pompa] .svi{grid-template-columns:88px minmax(0,1fr);gap:9px}.svd{width:88px;height:84px}.svd svg{width:88px;height:88px}.svd b{font-size:20px}.svb{font-size:22px}.svo{gap:6px}.svo strong{font-size:17px}}
+@media (min-width:700px) and (min-height:600px){.svk{zoom:1.2}}@media (min-width:760px) and (min-height:900px){.svk{zoom:1.4}}
