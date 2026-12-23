@@ -37,7 +37,7 @@ export class Sky {
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 20), this.mat); this.dome.frustumCulled = false; this.dome.renderOrder = 9; // digambar paling akhir: hanya bagian langit yang benar-benar terlihat yang dihitung
      scene.add(this.dome);
     this.sun = new THREE.DirectionalLight(0xffffff, 3); this.hemi = new THREE.HemisphereLight(0xffffff, 0x5a6040, 0.6); scene.add(this.sun, this.sun.target, this.hemi);
-    this.sun.castShadow = q.shadow > 0; if (q.shadow) { this.sun.shadow.mapSize.set(q.shadow, q.shadow); const c = this.sun.shadow.camera, R = q.shadowR; c.left = c.bottom = -R; c.right = c.top = R; c.near = 1; c.far = 260; this.sun.shadow.bias = -0.0006; this.sun.shadow.normalBias = 0.05; this.R = R; }
+    this.sun.castShadow = q.shadow > 0; if (q.shadow) { this.sun.shadow.mapSize.set(q.shadow, q.shadow); const c = this.sun.shadow.camera, R = q.shadowR; c.left = c.bottom = -R; c.right = c.top = R; this.Dj = Math.max(130, R * 1.9); c.near = 1; c.far = this.Dj * 2; this.sun.shadow.bias = -0.0006; this.sun.shadow.normalBias = 0.05; this.R = R; }
     this.pm = new THREE.PMREMGenerator(renderer); this.envScene = new THREE.Scene(); this.envDome = new THREE.Mesh(this.dome.geometry, this.mat); this.envScene.add(this.envDome); this.lastEnv = -99; scene.fog = kabutLurus(new THREE.FogExp2(0xffffff, q.fog)); this.cuaca = new Cuaca(scene, q); this.cahaya = new THREE.Color(); this.set(this.hour);
   }
   set(hour) {
@@ -51,9 +51,9 @@ export class Sky {
     if (Math.abs(hour - this.lastEnv) > 0.35 || Math.abs(gl - this.envG) > 0.14) { this.lastEnv = hour; this.envG = gl; this.mat.uniforms.env.value = 1; const tm = this.renderer.toneMapping; this.renderer.toneMapping = THREE.NoToneMapping; const rt = this.pm.fromScene(this.envScene, 0, 0.1, 100); this.renderer.toneMapping = tm; this.mat.uniforms.env.value = 0; this.rt?.dispose(); this.rt = rt; this.scene.environment = rt.texture; }
   }
   // cuaca berjalan tiap langkah; warna langit diperbarui beberapa kali per detik
-  langkah(dt, gunung) { const w = this.cuaca; this.gunung = gunung; w.step(dt, this.hour, gunung); this.tS = (this.tS || 0) - dt; const k = w.kilat; this.mat.uniforms.kl.value = k; if (this.hemiD) this.hemi.intensity = this.hemiD + k * 3.2; if (this.tS <= 0) { this.tS = 0.12; const q = w.gelap + w.awan + w.kabut + w.pelangi; if (Math.abs(q - (this.lq ?? 9)) > 0.002) { this.lq = q; this.set(this.hour); } } }
+  langkah(dt, gunung) { const w = this.cuaca; this.gunung = gunung; w.step(dt, this.hour, gunung); { const a = U.uAwan.value, v = 5 + 16 * (w.angin ?? 0.25); a.x = (a.x + v * dt) % 47619; a.y = (a.y + v * 0.35 * dt) % 47619; a.z = clamp(w.awan); a.w = 0.62 * (1 - w.gelap) * (1 - U.uNight.value) * smooth(0.05, 0.3, w.awan); } this.tS = (this.tS || 0) - dt; const k = w.kilat; this.mat.uniforms.kl.value = k; if (this.hemiD) this.hemi.intensity = this.hemiD + k * 3.2; if (this.tS <= 0) { this.tS = 0.12; const q = w.gelap + w.awan + w.kabut + w.pelangi; if (Math.abs(q - (this.lq ?? 9)) > 0.002) { this.lq = q; this.set(this.hour); } } }
   follow(p, cam) { // kunci bayangan ke texel supaya tidak berkedip
-    const s = this.sun; if (this.R) { const tx = (this.R * 2) / s.shadow.mapSize.x, r = (v) => Math.round(v / tx) * tx; s.target.position.set(r(p.x), p.y, r(p.z)); } else s.target.position.copy(p); s.position.copy(s.target.position).addScaledVector(this.dir, 130); s.target.updateMatrixWorld(); SUNV.value.copy(this.dir).negate().transformDirection(cam.matrixWorldInverse).negate();
+    const s = this.sun; if (this.R) { const tx = (this.R * 2) / s.shadow.mapSize.x, r = (v) => Math.round(v / tx) * tx; s.target.position.set(r(p.x), p.y, r(p.z)); } else s.target.position.copy(p); s.position.copy(s.target.position).addScaledVector(this.dir, this.Dj || 130); s.target.updateMatrixWorld(); SUNV.value.copy(this.dir).negate().transformDirection(cam.matrixWorldInverse).negate();
   }
   get night() { return U.uNight.value; }
 }

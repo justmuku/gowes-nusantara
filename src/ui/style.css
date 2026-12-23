@@ -15,6 +15,8 @@ svg{width:1.4em;height:1.4em;display:block}
 .plang b{font-size:44px;font-weight:700;line-height:.95}
 .plang i{height:8px;background:rgba(0,0,0,.28);border-radius:4px;overflow:hidden;display:block}.plang u{display:block;height:100%;width:0;background:var(--kuning);transition:width .25s}
 /* ---- HUD ---- semua blok atas berada di satu kisi, jadi tidak mungkin saling menimpa */
+/* titik air di lensa kamera */
+#lensa{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:0}#lensa.on{animation:lensa 2.7s ease-out forwards}@keyframes lensa{0%{opacity:0}4%{opacity:1}45%{opacity:.85}100%{opacity:0;transform:translateY(2.5%)}}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .25s;text-shadow:0 1px 2px rgba(0,0,0,.6);--tb:52px;--gw:84px}
 #hud.off{opacity:0;visibility:hidden}
 #hud button,#hud .setir,#hud .gowes,#hud .komp,#hud .tng,#hud #mini{pointer-events:auto;touch-action:none}
@@ -242,7 +244,7 @@ kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
 .bck{width:min(100%,640px);background:rgba(20,26,25,.92);border-radius:16px;padding:14px 18px 11px;border:2px solid rgba(255,255,255,.14)}.bck>b{display:block;font-size:19px;font-weight:700;color:#f6c21a;margin-bottom:3px}.bck p{font-size:22px;line-height:1.28;min-height:2.56em;margin:0;color:#fff;animation:kata .22s ease-out}.bck>div{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:15px;color:#aeb8b2}.bck button{background:none;border:0;color:#aeb8b2;font:inherit;padding:8px 10px 8px 0;text-decoration:underline;text-underline-offset:3px}
 #bicara.srt .bck{background:#f3e8cc;border-color:#c9b283}#bicara.srt .bck>b{color:#8a4a22}#bicara.srt .bck p{color:#3a2c1c;font-style:italic}#bicara.srt .bck>div,#bicara.srt .bck button{color:#7a6848}
 @keyframes kata{from{opacity:0;transform:translateY(5px)}}
-.crb{display:grid;gap:5px;margin-top:4px}.crb>div{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.05);font-size:16px;color:#8f9a94}.crb i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:14px}.crb .ok{color:#d7dfda}.crb .ok i{background:#1f8a5a;color:#fff}.crb .kini{background:rgba(246,194,26,.16);color:#fff;font-weight:600}.crb .kini i{background:#f6c21a;color:#20190a}
+.crb{display:grid;gap:5px;margin-top:4px}.crb>div{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.05);font-size:16px;color:#8f9a94}.crb i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:14px}.crb span{flex:1;min-width:0;line-height:1.25}.crb small{display:block;margin-top:3px;font-weight:400;font-size:.88em;line-height:1.35;color:#9fada6}.crb i{flex:none}.crb .ok{align-items:flex-start;color:#d7dfda}.crb .ok i{background:#1f8a5a;color:#fff}.crb .kini{background:rgba(246,194,26,.16);color:#fff;font-weight:600}.crb .kini i{background:#f6c21a;color:#20190a}
 .ik-buku{background:#7a3f9c}
 .ik-buku{background:#7a3f9c!important}.ik-acara{background:#c8321e!important}.hpk .bar{height:7px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;margin:7px 0}.hpk .bar i{display:block;height:100%;background:#f6c21a}
 
@@ -329,3 +331,7 @@ body.sinema #hud,body.sinema #toast,body.sinema #aksi,body.sinema #orderm{visibi
 .svk{grid-template-columns:minmax(0,1fr)}.sva{min-width:0}.sva b{white-space:nowrap}.svt{min-width:0;flex:0 1 auto}.svt i{flex:0 1 9px;min-width:4px;aspect-ratio:1;height:auto;align-self:center}.sva button{flex:none}
 @media (max-width:340px),(orientation:landscape) and (max-width:560px){.sva{gap:8px}.sva b{font-size:20px}.svt{gap:3px}.svt i{flex-basis:6px}#srv[data-j=pompa] .svi{grid-template-columns:88px minmax(0,1fr);gap:9px}.svd{width:88px;height:84px}.svd svg{width:88px;height:88px}.svd b{font-size:20px}.svb{font-size:22px}.svo{gap:6px}.svo strong{font-size:17px}}
 @media (min-width:700px) and (min-height:600px){.svk{zoom:1.2}}@media (min-width:760px) and (min-height:900px){.svk{zoom:1.4}}
+
+/* ---- memilih dengan panah atau joystick ---- */
+kbd:empty{display:none!important}.nav .sorot{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 0 8px rgba(0,0,0,.28)!important;filter:brightness(1.12)}.nav .rel .sorot,.nav .pil .sorot,.nav .hpb .sorot{outline-offset:-3px}.nav .set input.sorot{outline-offset:4px}
+#dlg .tbl{white-space:nowrap}.desk #dlg .rambu{width:min(100%,480px)}.desk #dlg .tbl{padding-inline:12px}.desk .sisi button::before{white-space:nowrap}#dlg .tbl kbd{margin-left:10px;background:rgba(0,0,0,.28)}.desk #bicara .kaki2 kbd{margin-left:8px}.pad .tutsp.kosong{display:none}.pdt kbd{white-space:nowrap}

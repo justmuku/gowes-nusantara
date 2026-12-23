@@ -19,7 +19,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Dunia
 - Tiga kota, kampung, sawah, kebun teh, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
 - 30 tempat wisata: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, dan lainnya.
-- Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan.
+- Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan. Saat hujan jalan jadi basah, genangan muncrat dilindas, dan sebagian warga membuka payung.
 - Acara musiman sesuai tanggalnya: bendera dan lomba Agustusan, takjil Ramadan, dan silaturahmi Lebaran. Bisa juga dinyalakan kapan saja lewat Setelan.
 - Hewan lokal di tempatnya: kerbau di sawah, sapi bali dan kambing di kampung, monyet dan rusa di hutan, komodo dan kuda di sabana.
 
@@ -30,7 +30,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Kejadian di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet, atau ditantang adu sprint.
 
 ## Cerita Sepeda Bapak
-- 18 bab dengan 79 misi: kenalan, latihan, membantu orang, mengantar titipan, sampai lomba di ujung babnya.
+- 18 bab dengan 75 misi: kenalan, latihan, membantu orang, mengantar titipan, sampai lomba di ujung babnya.
 - Babak satu, *Sepeda Bapak*: sembilan bab, dari surat di meja rumah sampai garis finis Raja Puncak.
 - Babak dua, *Rute Bapak*: sembilan bab mengumpulkan enam cap di kartu jalan yang belum lengkap, sampai Gran Fondo Nusantara.
 - Dua belas tokoh punya tempatnya sendiri di peta. Sering menyapa dan membantu membuat mereka makin akrab, dan yang akrab suka membalas.
@@ -71,6 +71,9 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Data gowes
 - Kecepatan, watt, detak jantung, kadens, tanjakan, dan kalori, lengkap dengan grafiknya.
 - Kamera orang pertama, belakang, jauh, dan samping.
+
+## Kendali
+Di HP pakai sentuhan. Di komputer pakai papan ketik dan tetikus. Joystick bisa dipakai di keduanya lewat USB atau Bluetooth, termasuk untuk menu dan percakapan. Daftar tombolnya ada di Setelan, bagian Kendali.
 
 ## Tombol di komputer
 | Tombol | Kegunaan |

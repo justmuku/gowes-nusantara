@@ -5,6 +5,7 @@ from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
 SR=32000; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../public/snd/'); os.makedirs(OUT,exist_ok=True)
 G=lambda s:np.random.default_rng(s); T=lambda d:np.arange(int(d*SR))/SR; dB=lambda x:10**(x/20)
 def simpan(n,x,puncak=.89,q=3):
+    if n in globals().get('PINDAH',()): return # sekarang dibuat lebih lembut di suara_hewan.py
     x=np.asarray(x,float); x=x-x.mean(); x=x/np.abs(x).max()*puncak; f=tempfile.mktemp('.wav'); w=wave.open(f,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close(); subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-c:a','libvorbis','-q:a',str(q),OUT+n+'.ogg'],check=True); os.remove(f); print(f'{n:16s} {len(x)/SR:5.2f} s {os.path.getsize(OUT+n+".ogg")/1024:6.1f} KB')
 def bp(x,a,b,o=2): return sosfilt(butter(o,[a/(SR/2),min(b/(SR/2),.99)],'band',output='sos'),x)
 def lp(x,f,o=2): return sosfilt(butter(o,min(f/(SR/2),.99),'low',output='sos'),x)
@@ -22,6 +23,7 @@ def taburL(n,seq): # tabur bunyi pendek melingkar
         i=int(t0*SR)%n; j=(np.arange(len(s))+i)%n; np.add.at(x,j,s*k)
     return x
 # ---------- mesin 4 langkah ----------
+PINDAH={'ayam','petok','kodok','jangkrik','tonggeret','decit','mangkok'}
 def mesin(rpm,dur,sil,seed,pipa,tau=.0016,redam=1400,derau=.35,mek=.10,ketuk=0,var=.07,gas=1.6,dengung=0,urut=None,hadir=1.0):
     g=G(seed); fc=rpm/120; nc=max(4,round(dur*fc)); n=int(round(nc/fc*SR)); fc=nc*SR/n; exc=np.zeros(n); tk=np.zeros(n); kt=np.zeros(n); sl=1+g.normal(0,.05,sil); ph=np.arange(sil)/sil if urut is None else np.array(urut)
     t=T(.03); p=(t/tau)*np.exp(1-t/tau)-.45*(t/(tau*4.2))*np.exp(1-t/(tau*4.2)); nb=(t/tau)*np.exp(1-t/(tau*1.6))
@@ -84,6 +86,10 @@ def buat_klakson():
     N=[(523,.15),(659,.15),(784,.15),(659,.15),(523,.15),(784,.30),(659,.15),(784,.15),(880,.15),(784,.42)]; x=np.zeros(int(2.2*SR)); t0=0
     for i,(f,d) in enumerate(N): pukul(x,t0,terompet(f/1.0,d+.02,50+i,forman=(1700,.6),gliss=.03,udara=.16,nh=18)+.6*terompet(f/2,d+.02,70+i,forman=(1100,.6),gliss=.03)); t0+=d+.035
     simpan('telolet',x[:int((t0+.05)*SR)])
+    # genta delman: lonceng kuningan yang diinjak pak kusir, dua ketukan lalu satu lagi
+    gt=[(655,.55,.35),(1312,.62,1.),(1319,.58,.7),(1590,.40,.45),(1985,.30,.3),(2630,.34,.6),(2641,.30,.4),(3920,.16,.25),(5300,.09,.14)]; x=np.zeros(int(1.9*SR))
+    for i,(t1,a) in enumerate(((0,1.),(.24,.8),(.62,.95))): pukul(x,t1,dering(gt,1.25,130+i)*np.minimum(1,T(1.25)/.0012),a); s=T(.012); pukul(x,t1,bp(G(140+i).normal(size=len(s)),1200,5200)*np.exp(-s/.002),.22*a)
+    simpan('genta',lp(np.tanh(x*.6),6800))
 def nada(kontur,e,harm=((1,1.),),fm=0,seed=0): p=2*np.pi*np.cumsum(kontur)/SR; return sum(a*np.sin(h*p+(fm*np.sin(2*np.pi*31*np.arange(len(p))/SR) if fm else 0)) for h,a in harm)*e
 def buat_alam():
     g=G(60)
@@ -120,7 +126,43 @@ def buat_alam():
 def buat_orang(): # napas terengah: derau yang dibentuk rongga mulut
     for n,d,F,sd in (('hela',.62,((1450,.35,1.),(2700,.25,.55),(5200,.4,.25)),80),('hembus',.74,((620,.45,1.),(1250,.35,.8),(2500,.35,.3)),81)):
         t=T(d); u=t/d; w=warna(len(t),lambda f:sum(a*lonceng(f,c,q) for c,q,a in F),sd); simpan(n,w*np.sin(np.pi*u**(.8 if n=='hela' else .55))**1.5)
+# ---------- air: gelembung (nadanya naik saat pecah), lembar air yang tersibak, tetes ----------
+def gelembung(f,tau,naik=.18): # satu gelembung: sinus teredam yang nadanya naik
+    t=T(min(.12,tau*6)); return np.exp(-t/tau)*np.sin(2*np.pi*f*(t+naik*t*t/tau*.5))*np.minimum(1,t/.0006)
+def tetesan(g,n,dur,t0,sebar,f0,f1,k=1.): # hujan butir air yang jatuh kembali ke permukaan
+    x=np.zeros(int(dur*SR))
+    for i in range(n):
+        u=t0+g.gamma(1.7,sebar); 
+        if u>dur-.02: continue
+        f=np.exp(g.uniform(np.log(f0),np.log(f1))); pukul(x,u,gelembung(f,g.uniform(.0025,.011)*(1200/f)**.45,g.uniform(.05,.35)),k*g.gamma(1.3,.5)*np.exp(-u/dur*1.6)); s=T(.006); pukul(x,u,hp(g.normal(size=len(s)),2500)*np.exp(-s/.0012),k*.35*g.random()*np.exp(-u/dur*1.6))
+    return x
+def cipratan(seed,dur,buka,tutup,pita,butir,sebar,berat=0.,f=(700,4200)): # sibakan air + butir jatuh; berat = hantaman nada rendah
+    g=G(seed); t=T(dur); e=(1-np.exp(-t/buka))*np.exp(-t/tutup); r=warna(len(t),lambda q:sum(a*lonceng(q,c,w) for c,w,a in pita),seed+1); gr=1+.55*np.clip(lp(g.normal(size=len(t)),130)*9,-1.4,1.8)
+    x=r*e*gr; x=x/np.abs(x).max()+tetesan(g,butir,dur,buka*2.5,sebar,*f,k=.42)
+    if berat: x+=berat*np.exp(-t/.05)*np.sin(2*np.pi*(150*t-260*t*t))+berat*.6*lp(g.normal(size=len(t)),420)*np.exp(-t/.04)*3
+    return np.tanh(x*1.1)*np.minimum(1,(dur-t)/.05)
+def buat_air():
+    n=int(3.4*SR); g=G(90) # ban sepeda di aspal basah: desis halus berbutir
+    r=warna(n,lambda f:lonceng(f,5400,.42)+.55*lonceng(f,2900,.5)+.12*lonceng(f,900,.6),91); seq=[]
+    for i in range(1500): d=g.uniform(.0008,.003); u=T(d*4); seq.append((g.uniform(0,3.4),np.exp(-u/d)*np.sin(2*np.pi*g.uniform(3200,9500)*u+g.uniform(0,6)),g.gamma(1.1,.5)))
+    simpan('ban_basah',r*(1+.28*warna(n,lambda f:(f<70)*(f>2)*1.,92))+taburL(n,seq)*.9)
+    n=int(3.2*SR); g=G(93); seq=[] # roda membelah genangan
+    for i in range(900): f=np.exp(g.uniform(np.log(380),np.log(3000))); seq.append((g.uniform(0,3.2),gelembung(f,g.uniform(.004,.014)*(900/f)**.4,g.uniform(.05,.3)),g.gamma(1.2,.5)))
+    simpan('air_belah',warna(n,lambda f:lonceng(f,1500,.75)+.5*lonceng(f,4200,.6)+.45*lonceng(f,420,.6),94)*np.clip(1+.42*warna(n,lambda f:(f<16)*(f>3)*1.,95),.25,2.4)+taburL(n,seq)*1.1)
+    n=int(3*SR); simpan('ban_mobil_basah',warna(n,lambda f:lonceng(f,2500,.75)+.7*lonceng(f,5600,.5)+.42*lonceng(f,480,.7),96)*(1+.16*warna(n,lambda f:(f<40)*(f>2)*1.,97)))
+    n=int(5*SR); g=G(98); seq=[] # air mengalir di talang & selokan
+    for i in range(1300): f=np.exp(g.uniform(np.log(420),np.log(2600))); seq.append((g.uniform(0,5),gelembung(f,g.uniform(.005,.018)*(900/f)**.4,g.uniform(.05,.4)),g.gamma(1.,.6)))
+    simpan('talang',taburL(n,seq)+.30*warna(n,lambda f:lonceng(f,2300,.8),99)*(1+.3*warna(n,lambda f:(f<6)*1.,100)),q=2)
+    K=((1700,.6,1.),(4300,.5,.8),(700,.5,.4)); B=((1100,.7,1.),(3200,.7,.9),(420,.5,.6))
+    simpan('kecipak1',cipratan(101,.34,.004,.030,K,14,.035)); simpan('kecipak2',cipratan(103,.38,.006,.036,((1300,.6,1.),(3600,.5,.7),(600,.5,.5)),17,.04)); simpan('kecipak3',cipratan(105,.30,.003,.024,((2100,.5,1.),(5000,.5,.8)),11,.03))
+    simpan('ciprat1',cipratan(107,.62,.010,.075,K,46,.075,.12)); simpan('ciprat2',cipratan(109,.70,.014,.090,B,54,.08,.18)); simpan('ciprat3',cipratan(111,.56,.008,.065,((1900,.6,1.),(4800,.5,.9),(800,.5,.4)),40,.065,.10))
+    simpan('byur1',cipratan(113,1.15,.022,.17,B,130,.15,.40,(500,3800))); simpan('byur2',cipratan(115,1.30,.030,.21,((950,.7,1.),(2800,.8,.9),(360,.5,.7)),150,.17,.46,(450,3500)))
+    simpan('byur_mobil',cipratan(117,1.9,.060,.34,((800,.8,1.),(2600,.9,1.),(300,.6,.7)),260,.27,.35,(420,3400))) # tirai air dari ban mobil
+    g=G(119); t=T(.8); x=np.zeros(len(t)) # air mengenai baju & helm
+    for i in range(70): u=g.gamma(1.5,.06); m=T(.03); pukul(x,min(u,.75),lp(g.normal(size=len(m)),g.uniform(900,2600))*np.exp(-m/g.uniform(.003,.008)),g.gamma(1.3,.6)*np.exp(-u*4)*3)
+    simpan('ciprat_badan',np.tanh(x)+.5*tetesan(g,24,.8,.12,.1,900,3200,.4))
+    for i,(f,d) in enumerate(((1180,.030),(1720,.021),(860,.040))): x=np.zeros(int(.22*SR)); pukul(x,0,gelembung(f,d,.35),1.); pukul(x,.018,gelembung(f*1.7,d*.5,.3),.4); s=T(.01); pukul(x,0,hp(G(121+i).normal(size=len(s)),3000)*np.exp(-s/.0016),.25); simpan('tetes%d'%(i+1),x)
 if __name__=='__main__':
-    F=dict(mesin=buat_mesin,jalan=buat_jalan,sepeda=buat_sepeda,klakson=buat_klakson,alam=buat_alam,orang=buat_orang)
+    F=dict(mesin=buat_mesin,jalan=buat_jalan,sepeda=buat_sepeda,klakson=buat_klakson,alam=buat_alam,orang=buat_orang,air=buat_air)
     for k,f in F.items():
         if len(sys.argv)<2 or k in sys.argv: f()

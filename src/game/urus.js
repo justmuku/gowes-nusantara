@@ -52,7 +52,7 @@ export class Urus extends Dasar {
     } return true;
   }
   pose(dt) {
-    if (!this.setir(dt)) return null; this.o.obj.updateWorldMatrix(true, true); const D = this.lutut(), tg = [null, null], tn = [null, null], L = this.luar(), up = V(0, 1, 0); let W; const pg = (h, g, x, id, el, r, rapat) => { tn[h] = { id, tk: { g, x, r }, rapat, serong: 0.12, lama: 0.4, el }; tg[h] = { d: 1, p: this.badan(g), el }; }, buka = (h, q, z, y, id, l = 0.15, el = [(h ? 1 : -1) * 0.8, -0.5, -0.25], g = [0, 0, 0]) => { tg[h] = { d: 1, p: this.ujung(q, z, l).map((v, i) => v + g[i]), el }; tn[h] = { id, k: 1, z, y, buka: 1 }; };
+    if (!this.setir(dt)) return null; this.o.obj.updateWorldMatrix(true, true); const D = this.lutut(), tg = [null, null], tn = [null, null], L = this.luar(), up = V(0, 1, 0); let W; const pg = (h, g, x, id, el, r, rapat) => { tn[h] = { id, tk: { g, x, r }, rapat, serong: 0.12, lama: 0.4, el }; tg[h] = { d: 1, p: this.badan(g), el }; }, buka = (h, q, z, y, id, l = 0.15, el = [(h ? 1 : -1) * 0.8, -0.5, -0.25], g = [0, 0, 0]) => { tg[h] = { d: 1, p: this.ujung(q, z, l, y).map((v, i) => v + g[i]), el }; tn[h] = { id, k: 1, z, y, buka: 1 }; };
     if (this.tp) this.pasangTutup(); if (this.tp && (this.f === 'tutup' || (this.f === 'akhir' && this.u - this.t0 > (this.btl ? 0.46 : 0.1)))) W = this.poseTutup(D, pg, buka, L); else if (this.J === 'rem') W = this.poseRem(D, pg, buka, L, dt); else W = this.J === 'rantai' ? this.poseOli(D, pg, buka, L, up) : this.poseKait(D, pg, buka, L); D.kpl = this.tatap(W); D.tg = tg; D.tn = tn; this.jangkau(D, dt); this.halus(D, dt, 8); this.tnA = tn; return D;
   }
   // sepeda kecil atau bagian yang rendah: badan condong lebih dalam sampai tangannya sampai

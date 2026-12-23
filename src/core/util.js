@@ -24,4 +24,6 @@ export function fbm(x, y, oct = 4) {
   return s / n;
 }
 export const rupiah = (n) => 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+// jam permainan (9,2 -> 09:12)
+export const jamTeks = (J) => `${String(Math.floor(J)).padStart(2, '0')}:${String(Math.floor(J % 1 * 60)).padStart(2, '0')}`;
 export const mmss = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), d = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(d).padStart(2, '0'); };

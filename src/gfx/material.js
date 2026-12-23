@@ -6,23 +6,26 @@ import { SILUET, KAMAR } from './pantul.js';
 import { RG, RG_FN, RG_KODE, peta } from './ruangan.js';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5', 'papan6', 'papan7', 'papan8', 'jati', 'parket', 'tegel', 'rajut', 'sprei', 'rotan', 'batik', 'karpet', 'karpet2', 'benda1', 'benda2', 'daunrumah'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uAwan: { value: new THREE.Vector4(0, 0, 0.4, 0) }, uRiak: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
 const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
   for(int i=0;i<10;i++){ if(i>=uKn) break; vec3 kl=uKl[i]-vCw; float d2=dot(kl,kl); kl*=inversesqrt(d2); float nl=dot(kn,kl); if(nl<=0.0) continue; vec3 kh=normalize(kl+kv); float nh=dot(kn,kh), q=nh*nh*(k2-1.0)+1.0, D=k2/(3.1416*q*q), F=0.03+0.97*pow(1.0-max(dot(kh,kv),0.0),5.0), G=0.5/(nl*sqrt(nv*nv*(1.0-k2)+k2)+nv*sqrt(nl*nl*(1.0-k2)+k2)); ks+=uKc[i]*min(D*F*G*nl/d2,3.0); }
   outgoingLight+=ks*smoothstep(0.1,0.7,uWet); } }`;
 // Cahaya lampu jalan: peta terang kecil (dilihat dari atas) di sekitar pemain, dibaca semua bahan. Aspal, dinding, motor, dan orang ikut terkena.
 // Sifat yang mengikuti mutu grafis; diisi sebelum bahan pertama dibuat
-export const MUTU = { ao: true, relief: 256, dekat: 24, pantul: false, kamar: 45 };
+export const MUTU = { awan: false, ao: true, relief: 256, dekat: 24, pantul: false, kamar: 45 };
 // bayangan lembut langit (lihat oklusi.js): cahaya langit berkurang dekat dinding & di bawah pohon, cahaya matahari hanya sedikit
 const TEDUH = `{ vec2 au=(vCw.xz-uAp.xy)*uAp.z; if(uAp.w>0.5&&au.x>0.0&&au.y>0.0&&au.x<1.0&&au.y<1.0){ vec2 ao=texture2D(uAo,au).rg; if(ao.r>0.004){ float ay=vCw.y-ao.g/ao.r, an=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz), ak=ao.r*(1.0-smoothstep(0.25,mix(3.4,1.5,max(an,0.0)),ay)); reflectedLight.indirectDiffuse*=1.0-0.78*ak; reflectedLight.indirectSpecular*=1.0-ak; reflectedLight.directDiffuse*=1.0-0.22*ak; } } }`;
 // Relief permukaan dekat kamera. Kerangka singgungnya dihitung dari turunan layar, jadi geometri tidak perlu data tambahan.
 const RL_FN = `uniform highp sampler2DArray uNrm; vec3 tegak(vec3 N,vec3 p,vec2 q,vec2 n){ vec3 q0=dFdx(p), q1=dFdy(p); vec2 s0=dFdx(q), s1=dFdy(q); vec3 a=cross(q1,N), b=cross(N,q0), T=a*s0.x+b*s1.x, B=a*s0.y+b*s1.y; float d=max(dot(T,T),dot(B,B)); return d<1e-20?N:normalize(N+(T*n.x+B*n.y)*inversesqrt(d)); }
 vec3 datar(vec3 N,vec2 n){ return normalize(N+(viewMatrix*vec4(n.x,0.0,n.y,0.0)).xyz); }`;
 export const relief = (s, kode) => { if (!MUTU.relief) return; s.uniforms.uNrm = U.uNrm; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + RL_FN).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{ float dn=length(vViewPosition), dk=1.0-smoothstep(${(MUTU.dekat * 0.45).toFixed(1)},${MUTU.dekat.toFixed(1)},dn); if(dk>0.0){ ${kode} } }`); };
+// bayangan awan yang bergeser di atas tanah (mutu Ultra). uAwan: xy = geseran, z = tutupan awan, w = pekatnya
+const AWAN = 'if(uAwan.w>0.01){ vec2 aq=(vCw.xz+uAwan.xy)*0.00021; float an=texture2D(uNsA,aq).r*0.62+texture2D(uNsA,aq*2.7+0.31).g*0.26+texture2D(uNsA,aq*7.1+0.7).b*0.12, ab=mix(0.66,0.40,uAwan.z), aw=1.0-uAwan.w*smoothstep(ab,ab+0.13,an); reflectedLight.directDiffuse*=aw; reflectedLight.directSpecular*=aw; }\n';
 const LN = 160, LC = 1.5; export function terang(s, basah) {
   if (MUTU.ao) { s.uniforms.uAo = U.uAo; s.uniforms.uAp = U.uAp; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uAo; uniform vec4 uAp;').replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + TEDUH); }
   s.fragmentShader = s.fragmentShader.replace(/vec3 (totalDiffuse|outgoingLight) = reflectedLight/, (m) => RG_KODE + '\n' + m);
+  if (MUTU.awan) { s.uniforms.uAwan = U.uAwan; s.uniforms.uNsA = U.uNoise; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uAwan; uniform sampler2D uNsA;').replace(/vec3 (totalDiffuse|outgoingLight) = reflectedLight/, (m) => AWAN + m); }
   peta(); Object.assign(s.uniforms, RG); s.uniforms.uLm = U.uLm; s.uniforms.uLp = U.uLp; if (basah) for (const k of ['uKn', 'uKl', 'uKc']) s.uniforms[k] = U[k];
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw;').replace('#include <project_vertex>', `#include <project_vertex>
   { vec4 cw=vec4(transformed,1.0);
@@ -47,7 +50,7 @@ export async function loadTextures(renderer, size, prog) {
   let done = 0; const imgs = await Promise.all(TEX.map((n) => img(`./tex/${n}.webp`).then((i) => { prog(++done / TEX.length * 0.5); return i; }))), lum = [0.3, 0.5, 0.2];
   const pd = new Padat(renderer, TEX.length, size, MUTU.relief), isi = () => imgs.forEach((im, k) => { const r = RELIEF[TEX[k]]; pd.lapis(k, im, r?.[1] || lum, r ? r[0] : 0); });
   let ok = false; try { isi(); ok = pd.benar(); } catch (e) { if (!pd.etc) throw e; console.warn(e); } if (!ok && pd.etc) { console.warn('tekstur padat tidak cocok di perangkat ini', pd.galat); pd.etc = null; pd.buat(); isi(); } MUTU.padat = !!pd.etc; [U.uArr.value, U.uNrm.value] = pd.tutup();
-  const mk = async (s, srgb, rep) => { const x = new THREE.Texture(await img(s)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; x.needsUpdate = true; return x; };
+  const mk = async (s, srgb, rep) => { const x = new THREE.Texture(await img(s)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = MUTU.awan ? 8 : 4; x.needsUpdate = true; return x; };
   leafTex = await mk('./tex/daun.webp', true, false); U.uNoise.value = await mk('./tex/noise.png', false, true); waterN = await mk('./tex/air.png', false, true);
 }
 const VP = `
@@ -67,6 +70,8 @@ uniform float uTime;
 vec3 vatA(highp sampler2D t,float f0,float f1,float w){ return mix(texelFetch(t,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(t,vatU(aSw.x+f1*aSw.z),0).xyz,w); }
 vec3 vatW(highp sampler2D t){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
   if(k>1.5) return mix(a,vatA(t,32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0),w); float q=fract(uTime*(k>0.5?0.30:0.16)+fract(iTint.r*13.7+iTint.b*7.3))*8.0,g=floor(q),o=k>0.5?24.0:16.0; return mix(a,vatA(t,o+g,o+mod(g+1.0,8.0),q-g),w); }
+// pengendara: 10 = mengayuh 16 bingkai; 10.1 = itu + 8 bingkai kaki turun saat berhenti; 10.3 = dua pose saja (motor: melaju, berhenti). iBl = bobot berhenti
+vec3 vatK(highp sampler2D t){ float b=clamp(iBl,0.0,1.0); if(aSw.w>10.2) return vatA(t,0.0,1.0,b); float c=fract(iPh*aSw.y), fr=c*16.0, f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); if(aSw.w>10.05&&b>0.004){ float q=c*8.0, g=floor(q); a=mix(a,vatA(t,16.0+g,16.0+mod(g+1.0,8.0),q-g),b); } return a; }
 // 2.3 + panjang engkol/2 = pedal: ikut berputar mengelilingi poros tetapi tetap datar
 // kaki dua ruas: 3/4 = paha/betis pesepeda, 5/6 = becak, 7/8 = pejalan. aSw.xy = pinggul (y,z), aSw.z = sisi
 vec2 rt2(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y, s*p.x+c*p.y); }
@@ -93,11 +98,11 @@ export function uber(opts = {}) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
-      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>10.5) objectNormal=vatW(uVN); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); objectNormal=mix(texelFetch(uVN,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVN,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5&&(aSw.w<2.32||aSw.w>2.48)){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>10.5) objectNormal=vatW(uVN); else if(aSw.w>9.5)objectNormal=vatK(uVN); else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5&&(aSw.w<2.32||aSw.w>2.48)){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>2.32&&aSw.w<2.48){ vec2 c=vec2((position.x>0.0?2.3-aSw.w:aSw.w-2.3)*2.0,0.0); transformed.yz+=swR()*c-c; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.25,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
+        if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5)transformed=vatK(uVP); else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>2.32&&aSw.w<2.48){ vec2 c=vec2((position.x>0.0?2.3-aSw.w:aSw.w-2.3)*2.0,0.0); transformed.yz+=swR()*c-c; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.25,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
         vLp = aMat.w>2.25&&aMat.w<2.55 ? step(abs(mod(iLm,3.0)-(position.x>0.0?1.0:2.0)),0.5) : floor(iLm/3.0+0.01);
-        vC = aCol*mix(vec3(1.0), iTint, aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
+        vC = aCol*mix(vec3(1.0), aMat.y>1.5 ? iTint.brg*0.8+0.08 : iTint, min(aMat.y,1.0)); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING
         vSeed = fract(instanceMatrix[3].x*0.137+instanceMatrix[3].z*0.071);
         #else
@@ -124,7 +129,9 @@ export function uber(opts = {}) {
 }
 // bayangan utk orang beranimasi (kaki & kayuhan ikut bergerak di bayangan)
 export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uTime: U.uTime, uVP: U.uVP, uVN: U.uVN, iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP).replace('#include <begin_vertex>', `#include <begin_vertex>
-  if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); transformed=mix(texelFetch(uVP,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(uVP,vatU(aSw.x+mod(f0+1.0,16.0)*aSw.z),0).xyz,fr-f0); }`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
+  if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5)transformed=vatK(uVP);`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
+// di kejauhan (tingkat mip tinggi) rata-rata tembus pandang tekstur daun turun; dinaikkan lagi supaya tajuk pohon tidak menipis
+export const TEBAL = 'vec2 tx=vMapUv*vec2(textureSize(map,0)); float lv=0.5*log2(max(max(dot(dFdx(tx),dFdx(tx)),dot(dFdy(tx),dFdy(tx))),1.0)); diffuseColor.a*=1.0+lv*0.22; ';
 export function foliage(opts = {}) {
   const m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, ...opts });
   m.onBeforeCompile = (s) => {
@@ -140,7 +147,7 @@ export function foliage(opts = {}) {
        vC = vec3(aCol.r);
       #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec3 vC; varying float vKt; uniform vec3 uSunV, uSunC;')
-      .replace('#include <color_fragment>', 'diffuseColor.rgb *= vC; if(vKt>0.5){ vec3 gn=cross(dFdx(vViewPosition),dFdy(vViewPosition)); diffuseColor.a*=smoothstep(0.10,0.50,abs(dot(gn,normalize(vViewPosition)))/max(length(gn),1e-12)); } // lembar daun yang tepat menyamping tampak seperti garis: hilangkan')
+      .replace('#include <color_fragment>', TEBAL + 'diffuseColor.rgb *= vC; if(vKt>0.5){ vec3 gn=cross(dFdx(vViewPosition),dFdy(vViewPosition)); diffuseColor.a*=smoothstep(0.10,0.50,abs(dot(gn,normalize(vViewPosition)))/max(length(gn),1e-12)); } // lembar daun yang tepat menyamping tampak seperti garis: hilangkan')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
       .replace('#include <opaque_fragment>', 'float tr = pow(max(dot(normalize(-vViewPosition), uSunV),0.0),4.0); outgoingLight += diffuseColor.rgb*uSunC*tr*0.16;\n#include <opaque_fragment>');
   };

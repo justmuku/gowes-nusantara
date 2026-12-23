@@ -7,16 +7,20 @@ import { rgb } from '../gfx/geo.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
 // siapa yang biasa ada di mana
 const KOTA = ['orang0', 'orang0', 'orang1', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9'], DESA = ['orang0', 'orang1', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang5', 'orang6', 'orang7'], pilih = (L, malam) => { let t; do t = L[Math.floor(R() * L.length)]; while (malam && V[t].anak); return t; };
+// siapa yang bisa memakai payung saat hujan, dan jadi orang yang mana. Hanya sebagian (undian py), yang lain bergegas kehujanan
+const PAYUNG = { orang0: 'payung0', orang1: 'payung1', orang3: 'payung2', orang4: 'payung3', orang8: 'payung0' }, PELUANG = 0.45;
+export function gantiPayung(p, hj, tr, jauh = 45) { const m = V[p.t]; if (p.korban || p.acak) return; if (m.payung) { if (hj < 0.06 && tr.luarPandang(p, jauh)) p.t = p.t0 || m.asal; return; } if (hj < 0.25 || !PAYUNG[p.t]) return; p.py ??= Math.random() < PELUANG; if (p.py && tr.luarPandang(p, jauh)) { p.t0 = p.t; p.t = PAYUNG[p.t]; } }
 const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0'].map(rgb), R = Math.random, tP = {};
 
 export class Pejalan {
   constructor(tr) { this.tr = tr; this.list = []; this.T = 0; this.pusat = null; }
   // ---- munculkan / singkirkan ----
   isi(pl, PS = [pl]) {
-    const tr = this.tr, N = tr.q.peds * (tr.malam ? 0.4 : 1) * (1 - 0.55 * (tr.hujan || 0)) * Math.min(1, tr.dens + 0.4); this.list = this.list.filter((p) => p.korban || p.acak || (!p.mati && (PS.some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 120) || !tr.luarPandang(p, 165)))); if (this.list.length >= N * (PS.length > 1 ? 1.4 : 1)) return;
+    const tr = this.tr, N = tr.q.peds * (tr.malam ? 0.4 : 1) * (1 - 0.4 * (tr.hujan || 0)) * Math.min(1, tr.dens + 0.4); this.list = this.list.filter((p) => p.korban || p.acak || (!p.mati && (PS.some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 120) || !tr.luarPandang(p, 165)))); if (this.list.length >= N * (PS.length > 1 ? 1.4 : 1)) return;
     const a = R() * 6.283, d = tr.first ? 15 + R() * 100 : 90 + R() * 50, r = nearestRoad(pl.x + Math.sin(a) * d, pl.z + Math.cos(a) * d); if (!r.e || r.edge > 20 || r.e.t.id > 3 || r.e.t.layang) return; const e = r.e, s = clamp(r.s, 10, e.len - 10), g = region(pointAt(e, s, 0, tP).x, tP.z), city = g.kota > 0.5, vil = g.kampung > 0.3; if (!city && !vil && R() < 0.8) return;
     const u = R(), L = city ? KOTA : DESA, t = pilih(L, tr.malam), sd = R() < 0.5 ? 1 : -1, hew = V[t].animal, n = t === 'ayam' ? 3 : !hew && !V[t].lari && !V[t].hp && R() < 0.24 ? 2 : 1, dir = R() < 0.5 ? 1 : -1, v = hew ? 0.5 : V[t].v * (0.9 + R() * 0.2), o = e.t.hw + (city ? 0.85 : 0.75) + R() * 1.1;
     if (!tr.first && !tr.luarPandang(tP, 130)) return; for (let i = 0; i < n; i++) this.list.push({ t: i && !hew ? (V[t].anak ? (R() < 0.6 ? 'orang4' : 'orang3') : V[t].tua ? 'orang' + Math.floor(R() * 4) : pilih(['orang0', 'orang1', 'orang2', 'orang3', 'orang4'], tr.malam)) : t, e, s: s + i * (hew ? 0.7 : 0.12), sd, base: o + (i && !hew ? 0.62 : hew ? R() * 0.8 : 0), o: sd * (o + (i && !hew ? 0.62 : 0)), dir, v, tint: BAJU[Math.floor(R() * BAJU.length)], ph: R() * 6, jd: 'jalan', tm: 4 + R() * 14, vs: 0, vo: 0, x: 0, z: 0, y: 0, yaw: 0, tw: R() });
+    if ((tr.hujan || 0) > 0.25) for (const p of this.list.slice(-n)) if (PAYUNG[p.t] && (p.py = R() < PELUANG + 0.1)) { p.t0 = p.t; p.t = PAYUNG[p.t]; }
   }
   bel(pl) { for (const p of this.list) if (!p.korban && Math.hypot(p.x - pl.x, p.z - pl.z) < 24) { p.kaget = 1; if (Math.abs(p.o) < p.e.t.hw + 0.6) this.minggir(p, pl, 1); } }
   // ada yang jatuh: orang terdekat berlari kecil menghampiri
@@ -27,10 +31,11 @@ export class Pejalan {
   minggir(p, pl, k) { const q = pointAt(p.e, p.s, 0, tP), fx = Math.sin(pl.yaw), fz = Math.cos(pl.yaw), dx = p.x - pl.x, dz = p.z - pl.z, f = dx * fx + dz * fz, a = (dx - fx * f) * -q.tz + (dz - fz * f) * q.tx; p.hd = { v: (Math.abs(a) > 0.08 ? Math.sign(a) : Math.sign(p.o) || 1) * (2 + k), t: 0.55 + 0.25 * k }; }
 
   langkah(dt, pl) {
-    const tr = this.tr, near = tr.near, hj = tr.hujan || 0; this.T += dt; if (pl.crash > 0 && !this.lapor) { this.lapor = 1; this.jatuh(pl); } else if (pl.crash <= 0) this.lapor = 0;
+    const tr = this.tr, near = tr.near, hujan = tr.hujan || 0; this.T += dt; if (!tr.asal && (this.tPy = (this.tPy || 0) - dt) < 0) { this.tPy = 0.7; for (const p of this.list) if (!V[p.t].animal) gantiPayung(p, hujan, tr); for (const q of tr.tetap || []) gantiPayung(q, hujan, tr); } if (pl.crash > 0 && !this.lapor) { this.lapor = 1; this.jatuh(pl); } else if (pl.crash <= 0) this.lapor = 0;
     for (const p of this.list) {
       if (p.korban) continue; if (p.jauh) { if (!V[p.t].animal || p.t === 'ayam') this.tabrak(p, pl, Math.hypot(p.x - pl.x, p.z - pl.z)); continue; } const m = V[p.t], hw = p.e.t.hw, hew = m.animal; if (p.diam > 0) { p.diam -= dt; p.vs = p.vo = 0; continue; } if (p.oleng) { p.olT += dt; p.oleng = p.olA * Math.sin(p.olT * 7) * Math.exp(-p.olT * 2.4); if (p.olT > 2) p.oleng = 0; }
-      const d = Math.hypot(p.x - pl.x, p.z - pl.z), cepat = 1 + 0.75 * hj; let vs = 0, vo = 0, hadap = null; p.tm -= dt;
+      const d = Math.hypot(p.x - pl.x, p.z - pl.z), hj = m.payung ? hujan * 0.15 : hujan, cepat = 1 + 0.75 * hj; // yang berpayung tetap berjalan santai
+      let vs = 0, vo = 0, hadap = null; p.tm -= dt;
       if (hew) this.hewan(p, pl, d, dt, near, (a, b) => { vs = a; vo = b; });
       else switch (p.jd) {
         case 'jalan': { vs = p.v * p.dir * cepat; const tj = p.sd * (p.base + 0.18 * Math.sin(p.s * 0.31 + p.tw * 9)); vo = clamp((tj + (p.gs || 0) - p.o) * 1.4, -0.7, 0.7);

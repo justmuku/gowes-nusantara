@@ -48,7 +48,7 @@ export class Kaki {
       if (this.kerja || this.tj) { const d = wrapPi((this.kerja ? this.yaw + 0.62 : this.yaw) - this.cy); if (this.ct < 0) this.cy = wrapPi(this.cy + d * (1 - Math.exp(-dt * 1.6))); }
       this.v = this.v < vt ? Math.min(vt, this.v + dt * 5.2) : Math.max(vt, this.v - dt * 7); if (this.v < 0.02) this.v = 0; let x = p.x + Math.sin(this.yaw) * this.v * dt, z = p.z + Math.cos(this.yaw) * this.v * dt; p.tembus = !!this.kerja || this.tj?.ts > this.tj?.t; if (!p.tembus) [x, z] = this.dorong(x, z, p); const y = this.tanah(x, z), nk = (y - this.tanah(p.x, p.z)) / Math.max(0.004, Math.hypot(x - p.x, z - p.z)); if (nk > 1.5 && y > p.gy + 0.25) { x = p.x; z = p.z; this.v *= 0.5; } const vn = Math.hypot(x - p.x, z - p.z) / dt; p.x = x; p.z = z; p.gy = this.tanah(x, z); p.y = damp(p.y, p.gy, 16, dt); p.surf = go.surf; p.v = Math.min(this.v, vn + 0.05); p.yaw = this.yaw; if (this.v > vn + 0.4) this.v = Math.max(vn, this.v - dt * 9);
       if (this.v > 0.4 && this.ct < 0) { const d = wrapPi(this.yaw - this.cy); if (Math.abs(d) < 2.3) this.cy = wrapPi(this.cy + d * (1 - Math.exp(-dt * (this.v > 2.4 ? 1.5 : 0.95)))); }
-      const u0 = this.lk.u, la = smooth(1.75, 2.6, this.v); this.lk.maju(dt, this.v, la); if (this.v > 0.3 && Math.floor(u0 * 2 + 0.04) !== Math.floor(this.lk.u * 2 + 0.04)) G.audio.langkah(clamp(0.14 + 0.1 * this.v, 0.16, 0.55));
+      const u0 = this.lk.u, la = smooth(1.75, 2.6, this.v); this.lk.maju(dt, this.v, la); if (this.v > 0.3 && Math.floor(u0 * 2 + 0.04) !== Math.floor(this.lk.u * 2 + 0.04)) G.tapak(clamp(0.14 + 0.1 * this.v, 0.16, 0.55));
     }
   }
   // lingkaran badan vs bangunan, pohon, kendaraan, sepeda sendiri
@@ -78,7 +78,7 @@ export class Kaki {
     const q = this.lokalP(l.x, l.z), gx = (q.x - p.x) / dt, gz = (q.z - p.z) / dt, gv = Math.min(2, Math.hypot(gx, gz)); p.x = q.x; p.z = q.z; p.gy = this.tanah(p.x, p.z); p.y = damp(p.y, p.gy, 16, dt); p.surf = go.surf; p.v = Math.abs(this.v); this.yaw = p.yaw = P.yaw; p.wb = clamp(p.wb + 0.006 * dt); if (this.v > 0.3 && this.ct < 0) { const d = wrapPi(this.yaw - this.cy); if (Math.abs(d) < 2.3) this.cy = wrapPi(this.cy + d * (1 - Math.exp(-dt * 0.95))); }
     // kaki mengikuti gerak badan yang sebenarnya: saat sepeda berputar, langkahnya ikut ke samping, bukan meluncur
     const mj = gx * Math.sin(P.yaw) + gz * Math.cos(P.yaw) >= -0.02; this.vj = damp(this.vj || 0, gv, 9, dt); if (gv > 0.06) this.arj = wrapPi((this.arj ?? P.yaw) + wrapPi(P.yaw + clamp(wrapPi(Math.atan2(gx, gz) - P.yaw - (mj ? 0 : Math.PI)), -0.9, 0.9) - (this.arj ?? P.yaw)) * (1 - Math.exp(-dt * 9))); else this.arj = wrapPi((this.arj ?? P.yaw) + wrapPi(P.yaw - (this.arj ?? P.yaw)) * (1 - Math.exp(-dt * 4)));
-    const u0 = this.lk.u; this.lk.maju(dt, this.vj, 0); if (!mj) this.lk.u = (u0 * 2 - this.lk.u + 1) % 1; if (Math.abs(this.v) > 0.25 && Math.floor(u0 * 2 + 0.04) !== Math.floor(this.lk.u * 2 + 0.04)) G.audio.langkah(0.22);
+    const u0 = this.lk.u; this.lk.maju(dt, this.vj, 0); if (!mj) this.lk.u = (u0 * 2 - this.lk.u + 1) % 1; if (Math.abs(this.v) > 0.25 && Math.floor(u0 * 2 + 0.04) !== Math.floor(this.lk.u * 2 + 0.04)) G.tapak(0.22);
   }
   // tubuh saat menuntun: dada diam menghadap sedikit ke sepeda karena kedua tangan memegangnya, panggul dan kaki yang melangkah
   tubuhTuntun(S, w) {

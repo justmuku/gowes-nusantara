@@ -1,6 +1,6 @@
 // Penunjuk kelancaran: rata-rata bingkai per detik, titik terendah 15 detik terakhir, dan lama hitungan JS per bingkai
 // (kalau FPS rendah padahal hitungannya singkat, yang berat adalah gambarnya).
-const NM = { rendah: 'Rendah', sedang: 'Sedang', tinggi: 'Tinggi' };
+const NM = { rendah: 'Rendah', sedang: 'Sedang', tinggi: 'Tinggi', ultra: 'Ultra' };
 export class Fps {
   constructor(G) { this.G = G; const e = this.e = document.createElement('div'); e.id = 'fps'; e.innerHTML = '<b>0</b><span>fps</span><small></small><small></small><small></small>'; G.hud.el.append(e); [this.b, , this.lo, this.js, this.mt] = e.children; this.ulang(); this.atur(); }
   ulang() { this.n = 0; this.T = 0; this.J = 0; this.R = []; }

@@ -1,9 +1,10 @@
 // HP di dalam game: order masuk seperti ojek online, pilih kerja, pesan pelanggan, bekal, dan galeri foto.
+import { kbd } from './kendali.js';
 import { I } from './icons.js';
 import { MAKAN, BEKAL_MAKS } from '../game/kedai.js';
 import { kargo } from '../bike/catalog.js';
 import { NAMA_ACARA } from '../game/acara.js';
-import { rupiah, mmss } from '../core/util.js';
+import { rupiah, mmss, jamTeks } from '../core/util.js';
 import { semuaFoto, hapusFoto } from '../game/kamera.js';
 const jr = (m) => (m > 950 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : Math.max(10, Math.round(m / 10) * 10) + ' m'), acak = (L) => L[Math.floor(Math.random() * L.length)];
 export class Ponsel {
@@ -16,7 +17,7 @@ export class Ponsel {
   pindah(l) { this.lay = l; if (l === 'pesan') { this.baru = 0; this.tanda(); } this.gambar(); }
   tanda() { this.G.hud.$('hp').classList.toggle('ada', this.baru > 0); }
   jam() { const e = this.lyr.querySelector('.hpj'); if (e) e.textContent = this.pukul(); }
-  pukul() { const J = this.G.S.jam; return `${String(Math.floor(J)).padStart(2, '0')}.${String(Math.floor(J % 1 * 60)).padStart(2, '0')}`; }
+  pukul() { return jamTeks(this.G.S.jam); }
   pesan(dr, t) { this.psn.unshift({ dr, t, j: this.pukul() }); this.psn.length = Math.min(12, this.psn.length); if (this.on && this.lay === 'pesan') this.gambar(); else { this.baru++; this.tanda(); } this.G.audio.blip(880, 0.09, 0.09, 'sine', 1320); }
   aksi(a, v) {
     const G = this.G, S = G.S; switch (a) {
@@ -35,7 +36,7 @@ export class Ponsel {
   dering() { const a = this.G.audio; for (const [i, f] of [784, 988, 784, 1175].entries()) a.blip(f, 0.12, 0.1, 'triangle', f, i * 0.13); window.AndroidBridge?.vibrate?.(90); }
   tawar() { const G = this.G, S = G.S, L = G.jobs.refresh(G.p, S.lv, kargo(G.B), true).filter((o) => !o.kunci); this.tn = 40 + Math.random() * 60; const lg = G.langganan.siap(); if (!L.length && !lg.length) return; const o = lg.length && (!L.length || Math.random() < 0.45) ? G.langganan.order(acak(lg)) : acak(L), d = Math.hypot(o.dari.x - G.p.x, o.dari.z - G.p.z); this.tawaran({ judul: 'Order masuk', harga: rupiah(o.bayar), isi: o.isi, kecil: `Ambil di ${o.dari.nama}, ${jr(d)}<br>Antar ke ${o.untuk}, ${o.ke[o.ke.length - 1].area}, ${jr(o.L)}`, ya: 'Terima', tidak: 'Tolak', order: 1, cb: () => this.terima(o) }); }
   // kartu tawaran di atas layar: order masuk, tantangan sprint, undangan main bareng
-  tawaran(q) { this.tw = q; this.tT = 16; this.dT = 0; this.om.innerHTML = `<div><h4>${q.judul}<em>${q.harga}</em></h4><p>${q.isi}</p><small>${q.kecil}</small><u><s></s></u><div class="deret"><button class="tbl dua kecil2" data-h="tolak">${q.tidak}<kbd>N</kbd></button><button class="tbl kecil2" data-h="terima">${q.ya}<kbd>F</kbd></button></div></div>`; this.om.classList.add('on'); this.G.hud.el.classList.add('order'); }
+  tawaran(q) { this.tw = q; this.tT = 16; this.dT = 0; this.om.innerHTML = `<div><h4>${q.judul}<em>${q.harga}</em></h4><p>${q.isi}</p><small>${q.kecil}</small><u><s></s></u><div class="deret"><button class="tbl dua kecil2" data-h="tolak">${q.tidak}${kbd('N', 'B')}</button><button class="tbl kecil2" data-h="terima">${q.ya}${kbd('F', 'X')}</button></div></div>`; this.om.classList.add('on'); this.G.hud.el.classList.add('order'); }
   tutupTawaran() { this.tw = null; this.om.classList.remove('on'); this.G.hud.el.classList.remove('order'); }
   tolak(lewat) { const q = this.tw, o = q?.order; this.tutupTawaran(); if (!lewat) q?.cbT?.(); if (!o) return; this.tn = 45 + Math.random() * 50; if (lewat) this.G.toast('Order lewat. Nanti ada lagi.'); }
   terima(o) { const G = this.G; if (!o) return; this.tutupTawaran(); G.terimaOrder(o); if (!o.lgn) this.pesan(o.untuk, acak([`Kak, saya pesan ${o.isi.toLowerCase()} ya. Alamat di ${o.ke[0].area}.`, `Tolong diantar ke ${o.ke[0].area} ya, Kak. Saya tunggu.`, 'Siap ditunggu, Kak. Hati-hati di jalan.'])); this.tn = 60; }

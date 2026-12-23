@@ -679,6 +679,36 @@ Bebas mengikuti posisi HP|Follows how you hold the phone
 Bebas|Free
 Potret|Portrait
 Lanskap|Landscape
+Belum ada yang tersambung. Pasang lewat USB atau Bluetooth, lalu tekan tombol apa saja.|Nothing connected yet. Plug one in over USB or pair it over Bluetooth, then press any button.
+Tersambung. Di menu: D-pad untuk memilih, A untuk menekan, B untuk kembali.|Connected. In menus: D-pad to choose, A to press, B to go back.
+Stik kiri|Left stick
+Stik kanan|Right stick
+Belok, atau jalan kaki|Steer, or walk
+Melihat sekitar|Look around
+Gowes, makin dalam makin kuat|Pedal, press deeper for more power
+Rem, tahan untuk mundur|Brake, hold to roll back
+Sprint, atau lari|Sprint, or run
+Aksi|Action
+Naik/turun sepeda|Get on or off the bike
+Pindah gigi|Change gear
+Aksi kedua, atau gerakan|Second action, or gestures
+Mengikuti kemampuan PC. Sekarang: *|Matches your PC. Now: {1}
+Jarak pandang paling jauh. Perlu kartu grafis yang kuat|The farthest view distance. Needs a strong graphics card
+Grafis diringankan supaya tetap lancar.|Graphics eased a little to stay smooth.
+jeda, tekan lagi untuk lanjut|pause, press again to resume
+memilih di menu|choose in menus
+Joystick tersambung. Daftar tombolnya ada di Setelan.|Gamepad connected. The button list is in Settings.
+Joystick terputus.|Gamepad disconnected.
+Balik arah kamera joystick|Invert gamepad camera
+Stik kanan ke atas berarti melihat ke bawah|Right stick up means looking down
+Getar joystick|Gamepad vibration
+Kalau joysticknya mendukung|If your gamepad supports it
+Nyala|On
+Joystick|Gamepad
+Byur! Kecipratan mobil.|Splash! A car sprayed you.
+Basah kuyup! Mobilnya lewat genangan.|Soaked! That car hit a puddle.
+Aduh, airnya sampai ke muka!|Ugh, right in the face!
+Berhenti|Stop
 Mutu grafis|Graphics quality
 Ketajaman menyesuaikan kemampuan HP|Sharpness adapts to your device
 Tetap di pilihan ini, tidak berubah sendiri|Stays on this setting
@@ -1056,47 +1086,144 @@ Mbah Karyo|Mbah Karyo
 Bu Tini|Bu Tini
 Bapak|Dad
 Surat di meja|The letter on the table
+Tanya Bu Ningsih, jam itu telat berapa menit.|Ask Bu Ningsih how many minutes late the clock runs.
+Bu, jam itu sebenarnya telat berapa menit? Bapak dan Om Salim pernah bertaruh.|How many minutes late is that clock really? Dad and Om Salim once made a bet.
+Ini suratnya. Bapakku menyimpannya di kaleng biskuit.|Here is the letter. My dad kept it in a biscuit tin.
+Di pelabuhan, cari kapten kapal putih. Kalau dia galak, kasih madu sabana ini.|At the harbour, look for the captain of the white ship. If she is grumpy, give her this savanna honey.
+Kapal terakhir jam lima. Kalau cuma mau foto-foto, jangan di jalur truk.|Last boat is at five. If you are only here for photos, stay out of the truck lane.
+Umbu titip madu sabana, Kapten.|Umbu sent some savanna honey, Captain.
+Umbu? Kenapa tidak bilang dari tadi. Mau cari siapa?|Umbu? You should have said so. Who are you looking for?
+Pesepeda, namanya Salim. Dulu sering batuk.|A cyclist called Salim. He used to cough a lot.
+Kamu pulang ke Kampung Rawa dan menemukan surat Bapak. Ternyata dia pernah juara dua Raja Puncak dengan sepeda tua ini.|You came home to Kampung Rawa and found Dad's letter. It turns out he once took second place at King of the Summit on this old bike.
+Masuk ke Rumah Bapak di Kampung Rawa dan baca surat di meja.|Go into Dad's House in Kampung Rawa and read the letter on the table.
+Nak, kalau kamu membaca ini, berarti kamu sudah pulang. Maaf, Bapak tidak di rumah.|Kid, if you are reading this, you are home. Sorry I am not there.
+Bapak kerja di tempat yang jauh, sinyalnya susah. Sepeda di halaman itu untukmu. Tua, tapi kakinya masih kuat.|I am working somewhere far away with hardly any signal. The bike in the yard is yours. It is old, but its legs are strong.
+Ada foto terselip. Bapak, di garis finis Raja Puncak. Juara dua!|There is a photo tucked inside. Dad, at the King of the Summit finish line. Second place!
+Juara dua… dengan Si Butut? Bapak tidak pernah cerita.|Second place… on Old Rusty? Dad never told me.
+Kalau mau tahu ceritanya, tanya Mbah Karyo di tambal ban dekat rumah. Dia pasti menggerutu dulu. Biarkan saja.|If you want the story, ask Mbah Karyo at the tyre repair stall near the house. He will grumble first. Let him.
+Tujuh tahun tidak naik sepeda. Pemanasan dulu, deh. Jangan sampai jatuh di depan Mbah Karyo.|Seven years without riding. Better warm up first. I am not falling over in front of Mbah Karyo.
+Pemanasan: gowes 700 meter keliling kampung.|Warm up: ride 700 metres around the village.
+Sarapan dulu: jajan sekali di warung mana saja.|Breakfast first: buy one snack at any food stall.
+Ada yang keliling kampung naik sepeda bapakmu. Kalau itu kamu, sarapan dulu. Jangan datang ke sini pucat-pucat.|Somebody is riding around the village on your dad's bike. If that is you, have breakfast first. Do not turn up here looking pale.
+Nah, muncul juga. Mbah kira kamu sudah lupa jalan pulang.|There you are at last. I thought you had forgotten the way home.
+Mbah, Bapak pernah juara dua Raja Puncak?|Mbah, did Dad really come second at King of the Summit?
+Pernah. Mbah yang menyetel remnya pagi itu. Ceritanya panjang, dan ada bagian yang bikin Mbah malu.|He did. I tuned his brakes that morning. It is a long story, and part of it still embarrasses me.
+Tapi rantaimu dulu. Bunyinya bikin gigi Mbah ngilu. Ini oli. Lumasi, coba, lalu kembali ke sini. Nanti Mbah ceritakan semuanya.|But your chain first. That noise sets my teeth on edge. Here is some oil. Lube it, test it, then come back and I will tell you everything.
+Mbah Karyo bercerita: dua kilometer sebelum puncak, Bapak berhenti untuk menambal ban Mbah. Sekarang Bapak bekerja di tempat jauh, dan kakimu belum siap ke sana.|Mbah Karyo told you the story: two kilometres before the summit, Dad stopped to patch Mbah's tyre. Dad now works far away, and your legs are not ready for that ride yet.
+Lumasi rantai sepedamu dengan oli dari Mbah Karyo.|Lube your chain with the oil from Mbah Karyo.
+Kembali ke Mbah Karyo dan dengarkan ceritanya.|Go back to Mbah Karyo and hear the story.
+Nah, sudah senyap. Duduk. Mbah cerita sekali saja.|There, nice and quiet. Sit down. I am only telling this once.
+Waktu itu kami ikut Raja Puncak berdua. Dua kilometer sebelum puncak, bapakmu paling depan. Sendirian.|We both rode King of the Summit that year. Two kilometres from the top, your dad was in the lead. All alone.
+Lalu ban Mbah bocor. Dia menoleh, turun, menambal ban Mbah, baru naik lagi.|Then I had a flat. He looked back, got off, patched my tyre, and only then rode on.
+Dan masih dapat juara dua.|And he still came second.
+Jangan melihat Mbah begitu. Mbah sudah minta maaf dua puluh kali.|Do not look at me like that. I have apologised twenty times.
+Sekarang Bapak kerja di mana, Mbah?|Where is Dad working now, Mbah?
+Jauh, dan jalannya menanjak. Kalau Mbah bilang sekarang, kamu pasti nekat berangkat. Kuatkan dulu kakimu, nanti Mbah kasih tahu.|Far away, and it is all uphill. If I told you now, you would set off right away. Get your legs strong first, then I will tell you.
+Caranya?|How?
+Ya dipakai sepedanya. Mulai dari yang dekat: antar ban dalam ini ke warung Bu Tini. Sepeda belanjanya sudah seminggu menganggur.|By using the bike. Start close to home: take this inner tube to Bu Tini's food stall. Her shopping bike has been idle for a week.
+Kelamaan. Mbah Karyo menyiapkan ban dalam satu lagi.|Too slow. Mbah Karyo is getting another tube ready.
+Tini sudah belanja jalan kaki. Ini satu lagi. Kali ini jangan mampir-mampir.|Tini already went shopping on foot. Here is another one. No detours this time.
+Ban dalam Ibu! Akhirnya bisa belanja lagi.|My inner tube! I can finally go shopping again.
+Eh, sebentar. Sepeda itu… kamu anaknya Darma! Sudah besar. Sudah makan belum?|Wait a moment. That bike… you are Darma's kid! All grown up. Have you eaten?
+Kalau mau balik ke Karyo, sekalian, ya. Tolong antar tiga nasi bungkus ini. Mumpung masih panas.|If you are heading back to Karyo, do me a favour. Take him these three rice parcels while they are still hot.
+Fotomu di Gapura Sukamaju dipajang Bu Tini di sebelah foto Bapak. Kamu memutuskan ikut Raja Puncak.|Bu Tini put your photo at the Sukamaju Gate next to Dad's. You decided to enter King of the Summit.
+Keburu dingin? Ini Ibu bungkuskan lagi. Karyo kalau lapar, galaknya dua kali lipat.|Gone cold? Here, I wrapped some more. Karyo gets twice as grumpy when he is hungry.
+Harum betul! Sampaikan terima kasih Mbah ke Tini.|Smells wonderful! Tell Tini I said thanks.
+Kakimu mulai ingat caranya. Kalau Tini minta tolong lagi, jangan ditolak. Itu latihan.|Your legs are starting to remember. If Tini asks for another favour, say yes. It is training.
+Nasinya sudah sampai? Terima kasih, Nak. Satu lagi, kalau di jalan ketemu botol atau kardus, tolong dipungut. Bisa Ibu tukar minyak goreng. Tiga saja cukup.|Did the rice arrive? Thank you, dear. One more thing: if you see bottles or cardboard on the road, please pick them up. I can trade them for cooking oil. Three will do.
+Bapakmu juga begitu dulu. Berangkat latihan tasnya kosong, pulangnya penuh botol.|Your dad did the same. He left for training with an empty bag and came home with it full of bottles.
+Sebelum lomba dia selalu berfoto di Gapura Sukamaju. Fotonya masih Ibu pajang, itu, dekat toples. Coba kamu berfoto di situ juga. Nanti Ibu pajang di sebelahnya.|Before every race he had his photo taken at the Sukamaju Gate. I still have it up, there, by the jars. Take one there too. I will put it right next to his.
+Tunjukkan fotonya ke Bu Tini.|Show the photo to Bu Tini.
+Persis! Sepedanya sama. Celana bapakmu saja yang lebih pendek.|Spitting image! Same bike. Your dad's shorts were just shorter.
+Bu, Raja Puncak masih ada sampai sekarang?|Is King of the Summit still held these days?
+Masih, tiap tahun. Kenapa? Jangan bilang kamu…|Every year. Why? Do not tell me you…
+Aku mau ikut. Biar tahu rasanya jadi Bapak.|I want to enter. I want to know what it was like for Dad.
+Aduh, sama saja keras kepalanya. Ikut lomba itu perlu uang dan kaki. Dua-duanya bisa dicari sambil jadi kurir.|Oh dear, just as stubborn. Racing takes money and legs. You can earn both as a courier.
+Temui Sari di alun-alun kota. Semua order di sana dia yang tahu. Nanti Ibu telepon dia.|Go and see Sari at the town square. She knows every order there. I will give her a call.
+Sari menjadikanmu kurir dan mendaftarkanmu ke Raja Puncak. Lawan terberatnya Bang Togar, juara tiga tahun berturut-turut.|Sari made you a courier and signed you up for King of the Summit. The man to beat is Bang Togar, champion three years in a row.
+Sepeda tua, muka baru. Kamu pasti yang diceritakan Bu Tini. Dia menelepon dua kali.|Old bike, new face. You must be the one Bu Tini told me about. She called twice.
+Aku mau ikut Raja Puncak. Katanya kamu tahu semua order.|I want to enter King of the Summit. I hear you know every order.
+Ordernya masuk lewat HP. Selesaikan dua dulu, baru kita bicara soal lomba.|Orders come in on your phone. Finish two first, then we will talk about the race.
+Bu Tini sudah menelepon tiga kali. Ini toples yang baru. Pelan di tikungan, cepat di jalan lurus.|Bu Tini has called three times. Here is a new jar. Slow in the bends, fast on the straights.
+Kerupuk Ibu akhirnya punya rumah. Ibu telepon Sari sekarang juga.|My crackers finally have a home. I am calling Sari right now.
+Bu Tini barusan menelepon sambil teriak-teriak senang. Tinggal satu syarat: dapat nilai penuh dari pelanggan. Tepat waktu, barangnya mulus. Sesudah itu namamu aku daftarkan.|Bu Tini just called, shouting with joy. One thing left: get a full score from a customer. On time, goods intact. After that I will sign you up.
+Janji tetap janji. Nih, formulirnya sudah aku isi. Biayanya dipotong dari order-ordermu tadi.|A promise is a promise. Here, I have filled in the form. The fee came out of those orders of yours.
+Tapi kamu harus tahu lawanmu. Bang Togar, juara tiga tahun berturut-turut.|But you should know who you are up against. Bang Togar, champion three years in a row.
+Di jalan timur, dekat gapura Sukamaju. Tantang saja kalau berani. Lebih baik kaget sekarang daripada kaget di garis start.|On the east road, near the Sukamaju Gate. Challenge him if you dare. Better a shock now than a shock on the start line.
+Kamu mengalahkan Bang Togar dalam adu sprint di jalan timur. Dia menunggu balasannya di Raja Puncak.|You beat Bang Togar in a sprint on the east road. He is waiting to pay you back at King of the Summit.
+Sari melatihmu menanjak di kaki gunung. Kakimu sudah siap, tapi gir Si Butut terlalu berat untuk empat kilometer menanjak.|Sari trained you to climb at the foot of the mountain. Your legs are ready, but Old Rusty's gears are too heavy for a four-kilometre climb.
+Satu kota sudah tahu kamu mengalahkan Bang Togar! Jangan terbang dulu. Raja Puncak itu tanjakan empat kilometer. Kumpulkan elevasi 150 m, lalu temui aku di kaki gunung.|The whole town knows you beat Bang Togar! Do not float away yet. King of the Summit is a four-kilometre climb. Gain 150 m of elevation, then meet me at the foot of the mountain.
+Kakimu sudah siap. Sepedamu belum. Girnya terlalu berat untuk empat kilometer menanjak.|Your legs are ready. Your bike is not. Its gears are too heavy for four kilometres of climbing.
+Minta Mbah Karyo memeriksanya. Tidak ada yang lebih kenal sepeda itu.|Ask Mbah Karyo to look at it. Nobody knows that bike better.
+Mbah Karyo membuka peti titipan Bapak: gir tanjakan, untuk orang yang mau naik lagi. Dia juga menepati janjinya: Bapak memetik teh di Lembah Hijau.|Mbah Karyo opened the chest Dad left behind: a climbing cassette, for whoever wanted to climb again. He also kept his promise: Dad picks tea in Green Valley.
+Kata Sari girnya terlalu berat, Mbah.|Sari says the gears are too heavy, Mbah.
+Sari benar. Mbah punya obatnya, tapi itu belakangan.|Sari is right. I have the cure, but that comes later.
+Sepedamu sudah sehat. Giliran Mbah yang repot. Peti yang mau Mbah buka dibaut mati, dan tiga kunci pasnya tercecer dari gerobak tadi pagi, di jalan dekat sini. Tolong carikan.|Your bike is healthy. Now I am the one in trouble. The chest I want to open is bolted shut, and its three spanners fell off my cart this morning, on the road nearby. Please find them.
+Mbah pernah janji mau bilang Bapak di mana.|You promised to tell me where Dad is.
+Janji ditepati. Kakimu sudah kuat, girnya sudah pas. Bapakmu memetik teh di Lembah Hijau, sudah lima tahun.|Promise kept. Your legs are strong and your gears are right. Your dad picks tea in Green Valley, five years now.
+Tengoklah sebelum lomba. Mampir dulu ke Tini, jangan datang dengan tangan kosong.|Go and see him before the race. Stop by Tini's first, do not turn up empty-handed.
+Kamu bertemu Bapak di Kebun Teh Lembah Hijau. Dia berjanji menunggumu di menara puncak.|You met Dad at the Green Valley Tea Plantation. He promised to wait for you at the summit tower.
+Karyo sudah bilang. Akhirnya kamu menengok bapakmu juga.|Karyo told me. You are finally going to see your dad.
+Tunggu, Ibu bungkuskan yang kesukaannya. Sambalnya dipisah, jangan ditumpuk.|Wait, I will wrap up his favourite. The chilli goes on the side, do not stack it.
+Basi di jalan? Ini yang baru. Sambalnya tetap dipisah.|Went off on the way? Here is a fresh one. Chilli still on the side.
+Itu… sepeda Bapak. Nak? Kamu gowes sampai sini?|That is… my bike. Kid? You rode all the way here?
+Iya, Pak. Bu Tini titip nasi, dan tagihan.|Yes, Dad. Bu Tini sent rice, and a bill.
+Maaf, Bapak tidak ada waktu kamu pulang. Di kampung sudah tidak ada pekerjaan. Mau bilang, malu.|Sorry I was not there when you came home. There was no work left in the village. I was too ashamed to say so.
+Tokoku di kota juga tutup, Pak. Aku juga malu bilang.|My shop in the city closed too, Dad. I was ashamed to say so as well.
+Ha. Bapak sama anak kompak.|Ha. Like father, like child.
+Bapak makan dulu. Kamu lihat-lihat kebunnya. Fotokan sekalian, lima tahun kerja di sini Bapak tidak punya satu foto pun.|I will eat first. You have a look around the plantation. Take a photo too, five years here and I do not have a single one.
+Pak, aku sudah daftar Raja Puncak.|Dad, I signed up for King of the Summit.
+Karyo sudah cerita soal ban bocor itu, ya? Bapak tidak menyesal berhenti. Yang Bapak sesali, tidak pernah mencobanya lagi.|Karyo told you about that flat tyre, did he? I never regretted stopping. What I regret is never trying again.
+Berangkatlah. Bapak tunggu di menara, paling atas.|Go on. I will wait at the tower, right at the top.
+Kamu naik podium Raja Puncak, lalu pulang bersama Bapak.|You made the podium at King of the Summit, then rode home with Dad.
+Sudah ketemu bapakmu? Syukurlah. Lombanya sebentar lagi, jangan begadang. Tidur dulu di rumah.|You found your dad? Thank goodness. The race is coming up, so no late nights. Go home and sleep first.
+Hari ini lombanya, ya? Bawa dua bekal, jangan cuma bawa semangat. Semangat tidak bisa dimakan.|Race day today, is it? Bring two snacks, not just fighting spirit. You cannot eat spirit.
+Bapak menunjukkan kartu jalan dari rute keliling Nusantara yang dulu dia mulai bersama sahabatnya, Salim. Capnya baru satu: Kota Lawas.|Dad showed you the route card from the Nusantara tour he once started with his best friend, Salim. It has just one stamp: Old Town.
+Rute Darma dan Salim? Sudah dua puluh lima tahun Mbah tidak dengar nama itu.|Darma and Salim's route? I have not heard that name in twenty-five years.
+Di benteng Kota Lawas kamu menemukan surat pertama Om Salim. Dia melanjutkan rutenya sendiri ke Lembah Karst.|At the Old Town Fort you found Om Salim's first letter. He carried on alone to Karst Valley.
+Kopi dingin itu dosa kecil. Ini, masih mengepul.|Cold coffee is a small sin. Here, this one is still steaming.
+Sebelum dibaca, kopinya berapa? Biar saya bayar.|Before you read it, how much for the coffee? Let me pay.
+Jaya kalah adu sprint dan menyerahkan surat kedua. Tujuan Om Salim berikutnya: Telaga Sunyi.|Jaya lost the sprint and handed over the second letter. Om Salim's next stop: Silent Lake.
+Kenali dulu jalan sini. Tiga kilometer tanpa jatuh. Saya tidak mau menang dari orang yang masih diperban.|Get to know the roads here first. Three kilometres without a fall. I do not want to beat someone covered in bandages.
+Kartumu sini, aku cap. Ini stempel tiket gua, tapi sah.|Hand me your card and I will stamp it. It is the cave ticket stamp, but it counts.
+Mbok Sri mengaku pernah membaca surat ketiga. Om Salim mulai batuk-batuk, lalu pergi ke sabana yang hangat.|Mbok Sri admitted she had read the third letter. Om Salim began to cough and left for the warm savanna.
+Kartumu sudah Mbok cap, pakai stempel karcis perahu. Bawa pisang dan air ini. Di sabana, warungnya lebih jarang daripada kudanya.|I stamped your card with the boat ticket stamp. Take this banana and water. Out on the savanna there are fewer stalls than horses.
+Umbu memberi surat keempat. Paru-paru Om Salim harus dekat laut, jadi dia menuju pelabuhan.|Umbu gave you the fourth letter. Om Salim's lungs needed the sea, so he headed for the harbour.
+Kartunya sudah saya cap. Itu stempel untuk kuda, tapi tintanya sama saja.|I stamped your card. It is the stamp for the horses, but the ink is the same.
+Kapten Melati tahu jawabannya: Om Salim masih hidup dan menjaga mercusuar di Pulau Karang.|Captain Melati had the answer: Om Salim is alive and keeps the lighthouse on Coral Island.
+Kartumu saya cap dulu. Lalu tolong bawakan obatnya sekalian. Kapal obat batal berangkat karena ombak. Lewat jembatan masih bisa.|Let me stamp your card first. Then please take him his medicine. The medicine boat is cancelled because of the waves. The bridge is still open.
+Ini kiriman yang baru. Om Salim tidak boleh telat minum obat.|Here is a new batch. Om Salim must not miss his medicine.
+Surat terakhir sampai ke tangan Bapak. Mereka berjanji bertemu di garis start Gran Fondo Nusantara.|The last letter reached Dad. The two of them promised to meet at the Gran Fondo Nusantara start line.
+Cap keenamnya, Om?|What about the sixth stamp?
+Om simpan dulu. Capnya nanti, kalau ayahmu sudah berdiri di depan Om.|I am holding on to that. You get it when your father is standing in front of me.
+Namamu terdaftar di Gran Fondo. Bagi Bang Togar, ini lomba terakhirnya.|You are signed up for the Gran Fondo. For Bang Togar, it is the last race.
+Gran Fondo? Salim ikut? Mbah harus tutup bengkel hari itu.|Gran Fondo? Salim is coming? I will have to close the workshop that day.
+Sepedamu biar Mbah lihat… Masih utuh. Heran juga.|Let me look at your bike… Still in one piece. I am surprised.
+Mbah pernah membuat bapakmu kehilangan juara satu. Kali ini Mbah bawa ban cadangan sepuluh.|I once cost your dad first place. This time I am bringing ten spare tubes.
+Bapak dan Om Salim bertemu lagi, dan kartu jalannya lengkap enam cap.|Dad and Om Salim met again, and the route card has all six stamps.
+Kartunya mana? Om sudah janji, cap terakhir di depan ayahmu.|Where is that card? I promised, the last stamp in front of your father.
+Tujuh tahun aku kerja di kota. Kemarin tokonya tutup.|Seven years I worked in the city. Yesterday the shop closed.
+Nak, dengar-dengar kamu sudah pulang. Bapakmu titip surat, Mbah taruh di meja rumahnya. Baca dulu, ya.|Kid, I hear you are back home. Your dad left you a letter. I put it on the table at his house. Read it first, will you.
+Ambil lagi di *|Pick it up again from {1}
+Telat|Late
 Baca surat di meja|Read the letter on the table
-Pulang ke Rumah Bapak di Kampung Rawa dan baca surat di meja.|Go home to Dad's House in Kampung Rawa and read the letter on the table.
-Nak, sepeda ini memang tua, tapi kakinya masih kuat. Rawat dia, nanti dia merawatmu.|Kid, this bike is old, but its legs are strong. Take care of it and it will take care of you.
-Ada foto di balik suratnya. Bapak, di garis finis Raja Puncak. Juara dua!|There is a photo behind the letter. Dad, at the King of the Summit finish line. Second place!
 Juara dua… dengan Si Butut?|Second place… on Old Rusty?
 Kalau mau tahu ceritanya, tanya Mbah Karyo di tambal ban dekat rumah.|If you want the story, ask Mbah Karyo at the tyre repair stall near the house.
 Rantai yang ngik-ngik|The squeaky chain
 Temui Mbah Karyo di tambal ban dekat rumah.|Meet Mbah Karyo at the tyre repair stall near the house.
-Lho, sepeda itu… itu kan sepeda bapakmu!|Hold on, that bike… that is your dad's bike!
-Mbah kenal sepeda ini?|You know this bike?
-Kenal! Dulu saya yang menyetel remnya sebelum Raja Puncak.|Know it! I tuned its brakes before King of the Summit.
-Tapi rantainya kering begini, kasihan. Ini oli. Lumasi dulu, baru saya cerita.|But that chain is bone dry, poor thing. Here is some oil. Lube it first, then I will tell you.
-Lumasi rantai sepedamu.|Lube your bike's chain.
 Lumasi rantai sepedamu|Lube your bike's chain
-Kembali ke Mbah Karyo.|Go back to Mbah Karyo.
-Nah, sudah senyap. Dengar ya, Nak.|There, nice and quiet. Now listen, kid.
-Bapakmu hampir juara satu. Dua kilometer sebelum puncak, dia berhenti.|Your dad nearly won. Two kilometres before the summit, he stopped.
-Berhenti? Kenapa?|Stopped? Why?
 Ban saya bocor. Dia turun, menambalnya, lalu naik lagi. Masih dapat juara dua!|I had a flat. He got off, patched it, then rode on. And still came second!
-Kalau mau menyusul jejaknya, isi perut dulu. Bu Tini di warung pasti senang melihatmu.|If you want to follow in his tracks, eat first. Bu Tini at the food stall will be glad to see you.
 Nasi bungkus untuk Mbah|Rice parcels for Mbah
-Temui Bu Tini di warungnya.|Meet Bu Tini at her food stall.
-Wah, anaknya Bapak! Sudah besar. Sudah makan belum?|Oh, you are his kid! All grown up. Have you eaten?
 Dulu bapakmu utang nasi bungkus sampai dua puluh kali. Lunas kok, tenang saja.|Your dad once owed me for twenty rice parcels. All paid off, do not worry.
-Tolong antar tiga bungkus ini ke Mbah Karyo, ya. Masih panas, jangan lama-lama.|Please take these three parcels to Mbah Karyo. They are still hot, so do not take too long.
 Antar tiga nasi bungkus ke Mbah Karyo selagi panas.|Deliver three rice parcels to Mbah Karyo while they are hot.
 Nasinya keburu dingin. Ambil lagi di warung Bu Tini.|The rice went cold. Pick up more at Bu Tini's stall.
-Harum betul! Sampaikan terima kasih saya ke Tini.|Smells wonderful! Say thanks to Tini for me.
-Kamu cocok jadi kurir. Cari Sari di alun-alun kota, dia tahu semua order di sana.|You would make a good courier. Find Sari at the town square, she knows every order there.
 Kurir alun-alun|The town square courier
 Temui Sari di alun-alun kota.|Meet Sari at the town square.
-Jadi kamu yang naik sepeda tua itu? Satu kota sudah dengar, lho.|So you are the one on that old bike? The whole town has heard.
-Mbah Karyo bilang kamu tahu semua order.|Mbah Karyo says you know every order.
 Aku Sari, kurir paling cepat di kota. Dulu. Sebelum semua orang punya aplikasi.|I am Sari, the fastest courier in town. Used to be. Before everyone had an app.
-Selesaikan dua order, baru kita bicara soal Raja Puncak.|Finish two orders, then we will talk about King of the Summit.
 Selesaikan 2 order.|Complete 2 orders.
 Kembali ke Sari di alun-alun.|Go back to Sari at the square.
 Dua order beres. Lumayan!|Two orders done. Not bad!
-Pendaftaran Raja Puncak sebentar lagi dibuka. Tapi ada Bang Togar, juara tiga tahun berturut-turut.|King of the Summit sign-ups open soon. But there is Bang Togar, champion three years in a row.
 Di mana aku bisa menemuinya?|Where can I find him?
-Dia biasa nongkrong di jalan timur, dekat gapura Sukamaju. Tantang saja kalau berani.|He hangs out on the east road, near the Sukamaju gate. Challenge him if you dare.
 Tantangan Bang Togar|Bang Togar's challenge
 Tantang Bang Togar|Challenge Bang Togar
 Kalahkan Bang Togar dalam adu sprint di jalan timur.|Beat Bang Togar in a sprint on the east road.
@@ -1108,11 +1235,8 @@ Kakimu boleh juga. Sampai ketemu di Raja Puncak. Di sana tidak ada jalan datar.|
 Betis baja|Calves of steel
 Latihan menanjak: kumpulkan elevasi 150 m.|Climbing practice: gain 150 m of elevation.
 Latihan menanjak: kumpulkan elevasi 150 m|Climbing practice: gain 150 m of elevation
-Raja Puncak itu tanjakan empat kilometer. Latihan dulu, kumpulkan elevasi 150 m. Aku tunggu di kaki gunung.|King of the Summit is a four-kilometre climb. Practise first, gain 150 m of elevation. I will wait at the foot of the mountain.
 Temui Sari di kaki gunung.|Meet Sari at the foot of the mountain.
 Napasmu masih ada? Bagus.|Still breathing? Good.
-Naiknya berat, turunnya curam. Ban dan rem harus sehat.|The climb is hard and the descent is steep. Your tyres and brakes must be healthy.
-Minta Mbah Karyo memeriksa sepedamu sebelum berangkat.|Ask Mbah Karyo to check your bike before you go.
 Titipan Bapak|What Dad left behind
 Temui Mbah Karyo untuk memeriksa sepeda.|Meet Mbah Karyo to have your bike checked.
 Raja Puncak? Persis bapakmu, keras kepala.|King of the Summit? Just like your dad, stubborn.
@@ -1122,14 +1246,10 @@ Ban, kampas rem, dan setelan rangka di atas 60%|Tyres, brake pads and frame setu
 Sehat semua. Nah, sekarang ini, titipan bapakmu.|All healthy. Now then, here is what your dad left for you.
 Gir tanjakan?|A climbing cassette?
 Dia simpan di sini sejak lomba itu. Katanya, untuk orang yang mau naik lagi.|He has kept it here since that race. He said it was for whoever wanted to climb again.
-Bapakmu sekarang memetik teh di Lembah Hijau. Tengoklah sebelum lomba.|Your dad picks tea in Green Valley now. Visit him before the race.
 Temui Bapak di Kebun Teh Lembah Hijau.|Meet Dad at the Green Valley Tea Plantation.
 Nak? Kamu gowes sampai sini?|Kid? You rode all the way here?
 Iya, Pak. Mbah Karyo titip salam.|Yes, Dad. Mbah Karyo sends his regards.
-Sepedanya masih bunyi ngik-ngik?|Does the bike still squeak?
-Sudah tidak, Pak.|Not any more, Dad.
 Dulu Bapak tidak menyesal berhenti di tanjakan itu. Yang Bapak sesali, tidak pernah mencobanya lagi.|I never regretted stopping on that climb. What I regret is never trying again.
-Berangkatlah. Bapak tunggu di puncak.|Go on. I will wait at the summit.
 Raja Puncak|King of the Summit
 Mulai lomba Raja Puncak|Start King of the Summit
 Mulai lomba Raja Puncak dari kaki gunung. Finis tiga besar.|Start King of the Summit from the foot of the mountain. Finish in the top three.
@@ -1159,7 +1279,6 @@ Pelan-pelan saja di turunan. Rem depan dan belakang bersamaan.|Take the descents
 Bapak bangga, Nak.|I am proud of you, kid.
 Lewati|Skip
 Ketuk untuk lanjut|Tap to continue
-Nak, dengar-dengar kamu sudah pulang? Mampirlah ke rumah bapakmu di Kampung Rawa. Ada surat di meja.|Kid, I hear you are back home? Stop by your dad's house in Kampung Rawa. There is a letter on the table.
 Pesan baru dari Mbah Karyo. Cerita dimulai!|New message from Mbah Karyo. The story begins!
 Cerita|Story
 Cerita selesai|Story complete
@@ -1334,7 +1453,6 @@ Antar kopi ke Pak Dirman di Benteng Kota Lawas.|Bring the coffee to Pak Dirman a
 Kopinya keburu dingin. Minta yang baru ke Bu Ningsih.|The coffee went cold. Ask Bu Ningsih for a fresh one.
 Kopi Bu Ningsih! Sebentar, kotak suratnya ada di gudang mesiu.|Bu Ningsih's coffee! One moment, the letter box is in the powder room.
 Ini. Dua puluh lima tahun, baru sekarang ada yang mengambil.|Here. Twenty-five years, and only now someone comes for it.
-Kopinya berapa? Biar saya bayar.|How much is the coffee? Let me pay.
 Tidak usah, Pak. Sekalian lewat|No need, sir. I was passing by
 Tidak usah, Pak. Sekalian lewat.|No need, sir. I was passing by.
 Persis ayahmu. Dia juga begitu, padahal dompetnya kosong.|Just like your father. He said the same, with an empty wallet.
@@ -1364,7 +1482,6 @@ Yang penting senang… Tidak pernah ada yang bilang begitu ke aku.|As long as it
 Jangan dipaksa. Memandu juga bagus|Do not force it. Guiding is good too
 Jangan dipaksa. Memandu juga bagus.|Do not force it. Guiding is good too.
 Hm. Kamu orang pertama yang tidak menyuruhku kembali. Terima kasih.|Hm. You are the first person who did not tell me to go back. Thank you.
-Ini suratnya. Bapak saya menyimpannya di kaleng biskuit.|Here is the letter. My dad kept it in a biscuit tin.
 Darma, di sini aku berteriak namamu ke tebing. Tebingnya menjawab, kamu tidak.|Darma, I shouted your name at the cliffs here. The cliffs answered. You did not.
 Berikutnya Telaga Sunyi. Katanya airnya begitu tenang sampai orang lupa pulang.|Next is Silent Lake. They say the water is so calm that people forget to go home.
 Kabut Telaga Sunyi|Mist over Silent Lake
@@ -1402,12 +1519,9 @@ Darma, di sini langit lebih besar daripada semua masalahku.|Darma, the sky here 
 Dokter bilang paru-paruku harus dekat laut. Jadi aku ke pelabuhan. Rutenya belum selesai, tapi aku mulai tahu di mana garis finisnya.|The doctor says my lungs need the sea. So I am heading to the harbour. The route is not finished, but I am starting to see where the finish line is.
 Kapal terakhir|The last boat
 Temui Kapten Melati di Pelabuhan Samudra.|Meet Captain Melati at Samudra Harbour.
-Kapal terakhir jam lima. Mau menyeberang?|Last boat is at five. Want to cross?
-Saya mencari orang. Namanya Salim, pesepeda, dulu sering batuk.|I am looking for someone. His name is Salim, a cyclist, he used to cough a lot.
 Om Salim? Dulu ibu saya yang menyeberangkannya. Sepedanya ikut, orangnya mabuk laut.|Om Salim? My mother took him across. The bike was fine, he got seasick.
 Beliau… masih ada?|Is he… still with us?
 Masih! Tiap malam saya lihat lampunya dari laut. Dia penjaga mercusuar di Pulau Karang.|He is! I see his light from the sea every night. He keeps the lighthouse on Coral Island.
-Tolong bawakan obatnya sekalian. Kapal obat batal berangkat karena ombak. Lewat jembatan masih bisa.|Take him his medicine, please. The supply boat was cancelled because of the waves. The bridge is still open.
 Antar obat ke penjaga Mercusuar Pulau Karang.|Bring the medicine to the keeper of Coral Island Lighthouse.
 Obatnya sudah ditunggu terlalu lama. Kapten Melati menyiapkan kiriman baru.|The medicine took too long. Captain Melati is preparing a new package.
 Obat dari Melati? Taruh saja di… Tunggu.|Medicine from Melati? Just leave it on… Wait.
@@ -1474,7 +1588,6 @@ Naik podium! Bapak sampai serak.|On the podium! I shouted myself hoarse.
 Tadi aku melambai dari pinggir jalan, lho. Tidak apa-apa. Namanya juga lomba.|I waved from the roadside, you know. It is fine. A race is a race.
 Maaf, Bang.|Sorry, Bang.
 Traktir bakso. Impas.|Buy me meatballs. We are even.
-Kartunya mana? Sini, Om yang cap.|Where is the card? Here, let me stamp it.
 Enam cap. Rutenya selesai.|Six stamps. The route is finished.
 Belum.|Not yet.
 Belum?|Not yet?
@@ -1841,7 +1954,6 @@ Bapak pasti juga berhenti. Pegang bahuku, Bang.|Dad would have stopped too. Hold
 Keluarga aneh. Terima kasih.|Strange family. Thank you.
 Masih bisa dikejar. Ayo!|You can still catch them. Go!
 Penghargaan sportivitas|Sportsmanship award
-Sepuluh tahun aku kerja di kota. Kemarin tokonya tutup.|Ten years I worked in the city. Yesterday the shop closed.
 Sisa tabungan: dua puluh ribu rupiah.|Savings left: twenty thousand rupiah.
 Kampung Rawa. Tidak ada yang berubah, kecuali aku.|Kampung Rawa. Nothing has changed, except me.
 Sepeda Bapak. Karatan, tapi masih berdiri.|Dad's bike. Rusty, but still standing.
@@ -1977,48 +2089,23 @@ Semua slot terisi. Progres sekarang akan hilang, kecuali diekspor dulu atau sala
 Salin lalu mulai baru|Copy, then start new
 Tetap mulai baru|Start new anyway
 Progres sekarang disalin ke slot *, jadi bisa dilanjutkan lagi kapan saja.|Your current progress is copied to slot $1, so you can pick it up again any time.
-Sepuluh tahun tidak naik sepeda. Keliling kampung dulu, deh. Jangan sampai jatuh di depan tetangga.|Ten years without riding. A lap around the village first, then. Just do not fall in front of the neighbours.
-Biasakan kaki lagi: gowes 700 meter.|Get your legs back: ride 700 metres.
-Isi perut: jajan sekali di warung mana saja.|Fill your belly: buy one snack at any stall.
-Kembali ke rumah. Rasanya ada tulisan di balik surat itu.|Go back home. You think there was something written behind that letter.
-Baca balik surat|Read the back of the letter
-Dia pasti menggerutu dulu. Biarkan saja, nanti juga cerita sendiri.|He will grumble first. Let him, he always ends up telling it anyway.
 Coba rantainya: gowes 1,2 km tanpa jatuh.|Test the chain: ride 1.2 km without falling.
 Jangan percaya rantai yang baru dilumasi. Coba dulu, satu kilometer lebih sedikit. Kalau jatuh, hitung dari awal.|Never trust a freshly oiled chain. Test it first, a little over a kilometre. If you fall, start counting again.
-Sabar. Cerita bagus itu tidak dihabiskan sekali duduk.|Patience. A good story is not finished in one sitting.
-Antar dulu ban dalam ini ke warung Bu Tini. Sepeda belanjanya sudah seminggu menganggur.|First take this inner tube to Bu Tini's stall. Her shopping bike has been idle for a week.
 Antar ban dalam ke warung Bu Tini.|Deliver the inner tube to Bu Tini's stall.
-Bu Tini keburu belanja jalan kaki. Mbah Karyo menyiapkan ban dalam satu lagi.|Bu Tini already went shopping on foot. Mbah Karyo is getting another tube ready.
-Taruh di situ, ya! Lagi ramai, maaf. Dua kopi, tiga nasi, satu lagi apa tadi?|Just leave it there! It is busy, sorry. Two coffees, three rice, and what was the other one?
-Eh, sebentar. Mukamu kok seperti saya kenal. Nanti kembali lagi, ya. Saya penasaran.|Hey, wait. Your face looks familiar. Come back later, will you? Now I am curious.
-Lapor ke Mbah Karyo dan tagih ceritanya.|Report to Mbah Karyo and claim your story.
-Sudah sampai? Bagus. Sekarang lanjutannya.|Delivered? Good. Now, where was I.
-Ban saya bocor waktu itu. Bapakmu turun, menambalnya, lalu naik lagi. Masih dapat juara dua!|I had a flat that day. Your dad got off, patched it, and rode on. Still took second!
-Jadi Bapak berhenti karena Mbah?|So Dad stopped because of you?
-Jangan melihat saya begitu. Saya sudah minta maaf dua puluh kali.|Do not look at me like that. I have apologised twenty times.
 Tiga bungkus? Mbah makan sendiri?|Three packs? All for you, Mbah?
 Satu untuk sekarang, satu untuk nanti, satu untuk jaga-jaga.|One for now, one for later, one just in case.
 Pungut 3 barang bekas untuk Bu Tini.|Pick up 3 pieces of scrap for Bu Tini.
-Nak, kalau di jalan ketemu botol atau kardus, tolong dipungut ya. Bisa saya tukar minyak goreng. Tiga saja cukup.|Kid, if you spot bottles or cardboard on the road, please pick them up. I can trade them for cooking oil. Three is plenty.
 Serahkan barang bekasnya ke Bu Tini.|Hand the scrap to Bu Tini.
 Tiga! Lumayan, setengah liter minyak.|Three! Not bad, that is half a litre of oil.
-Bapakmu juga begitu dulu. Tiap berangkat latihan, tasnya kosong. Pulangnya penuh botol.|Your dad was the same. He left for training with an empty bag and came home with it full of bottles.
 Dijual juga, Bu?|Did he sell them too?
 Buat beli ban. Kamu pikir dari mana dia dapat ban lomba?|To buy tyres. Where did you think his race tyres came from?
-Sebelum lomba, dia selalu berfoto di Gapura Sukamaju. Katanya biar ada bukti pernah sampai situ. Coba kamu foto juga.|Before every race he took a photo at Sukamaju Gate. He said it proved he had made it that far. You should take one too.
 Foto Gapura Sukamaju dengan kamera HP.|Photograph Sukamaju Gate with the phone camera.
-Tunjukkan fotonya ke Mbah Karyo.|Show the photo to Mbah Karyo.
-Persis. Bapakmu berdiri di situ, sepedanya sama, celananya lebih pendek.|Exactly the spot. Your dad stood right there, same bike, shorter shorts.
-Aku ingin tahu rasanya naik ke puncak, Mbah.|I want to know what it feels like to reach the summit.
-Mau ikut lomba perlu uang dan kaki. Dua-duanya bisa dicari sambil jalan.|Racing takes money and legs. You can earn both on the road.
 Tapi itu order gampang. Sekarang yang bikin kurir baru menyerah: toples kaca.|But those were the easy ones. Now for the thing that makes new couriers quit: glass jars.
 Punya Bu Tini. Kurir sebelumnya cuma berhasil mengantar tutupnya.|They are for Bu Tini. The last courier only managed to deliver the lids.
 Antar toples kaca ke warung Bu Tini.|Deliver the glass jars to Bu Tini's stall.
 Kelamaan, Bu Tini sudah menelepon Sari. Ambil toples yang baru.|Too slow, Bu Tini has already called Sari. Pick up new jars.
 Toplesnya utuh! Lengkap dengan tutupnya!|The jars are in one piece! With their lids!
-Kerupuk saya akhirnya punya rumah.|My crackers finally have a home.
 Dapat nilai 5 dari 5 pada satu order.|Get a rating of 5 out of 5 on one order.
-Bu Tini barusan menelepon sambil teriak-teriak senang. Satu lagi: tunjukkan kamu bisa dapat nilai penuh. Tepat waktu, barangnya mulus.|Bu Tini just called, shouting with joy. One more thing: show me you can get a perfect rating. On time, goods in one piece.
 Temui Sari untuk mendaftar Raja Puncak.|Meet Sari to sign up for King of the Summit.
 Nilai lima! Pelanggannya sampai minta namamu.|Five stars! The customer even asked for your name.
 Temui Bang Togar di jalan timur.|Meet Bang Togar on the east road.
@@ -2039,8 +2126,6 @@ Nah! Begitu dong. Aku mulai suka.|Ha! That is more like it. I am starting to lik
 Aku cuma mau sampai puncak|I just want to reach the top
 Semua juga bilang begitu di kilometer nol.|Everyone says that at kilometre zero.
 Sampai ketemu di Raja Puncak. Di sana tidak ada jalan datar.|See you at King of the Summit. There are no flat roads there.
-Antar satu order lagi untuk tabungan lomba.|Deliver one more order for the race fund.
-Satu kota sudah tahu kamu mengalahkan Bang Togar. Jangan terbang dulu. Uang pendaftaran lomba belum lunas, ambil satu order lagi.|The whole city knows you beat Bang Togar. Do not float away yet. The race fee is not paid off, so take one more order.
 Tanjakannya… curang.|That climb… is cheating.
 Naik itu urusan kaki. Turun itu urusan kepala. Kebanyakan orang jatuh waktu sudah merasa menang.|Going up is about legs. Going down is about your head. Most people crash when they think they have already won.
 Gowes tiga kilometer tanpa jatuh. Di mana saja, asal jangan di tempat parkir.|Ride three kilometres without falling. Anywhere, just not in a car park.
@@ -2051,7 +2136,6 @@ Kembali ke Sari di kaki gunung.|Go back to Sari at the foot of the mountain.
 Aku merekam wheelie-mu. Untuk arsip.|I filmed your wheelie. For the archive.
 Hapus.|Delete it.
 Cari 3 kunci pas Mbah Karyo di jalan.|Find Mbah Karyo's 3 spanners on the road.
-Sepedamu sudah sehat. Giliran Mbah yang repot: kotak perkakas jatuh dari gerobak tadi pagi, tiga kunci pas tercecer di jalan dekat sini. Tolong carikan. Ada yang mau Mbah buka.|Your bike is healthy. Now I am the one in trouble: my toolbox fell off the cart this morning and three spanners are scattered along the road nearby. Please find them. There is something I need to open.
 Kembalikan kunci pasnya ke Mbah Karyo.|Return the spanners to Mbah Karyo.
 Lengkap! Kunci ini lebih tua daripada kamu.|All of them! These spanners are older than you.
 Nah, sekarang petinya bisa dibuka. Ini, titipan bapakmu.|There, now the chest can be opened. Here, your dad left this.
@@ -2059,38 +2143,28 @@ Kunci pas|Spanner
 Kunci pas * dari *|Spanner $1 of $2
 kunci pas terdekat|the nearest spanner
 Mampir ke Bu Tini sebelum menengok Bapak.|Stop by Bu Tini before visiting Dad.
-Mau menengok bapakmu? Tangan kosong? Aduh.|Off to see your dad? Empty-handed? Oh dear.
-Tunggu, saya bungkuskan yang kesukaannya. Sambalnya dipisah, jangan ditumpuk.|Wait, I will pack his favourite. The sambal is separate, do not stack it.
 Bilang, utangnya yang kedua puluh satu belum lunas. Dia pasti pulang.|Tell him debt number twenty-one is still open. That will bring him home.
 Antar nasi bungkus ke Bapak di Kebun Teh Lembah Hijau.|Bring the packed rice to Dad at the Green Valley Tea Plantation.
 Nasinya sudah basi di jalan. Bu Tini membungkuskan yang baru.|The rice went off on the way. Bu Tini is packing a fresh one.
-Iya, Pak. Mbah Karyo titip salam. Bu Tini titip nasi, dan tagihan.|Yes, Dad. Mbah Karyo says hi. Bu Tini sends rice, and a bill.
 Yang kedua puluh satu? Dia masih ingat juga.|Number twenty-one? She still remembers.
-Bapak makan dulu. Kamu lihat-lihat kebunnya. Fotokan sekalian, Bapak kerja di sini lima tahun tidak punya satu foto pun.|Let me eat first. Have a look around the fields. Take a photo too, I have worked here five years and do not own a single one.
 Foto Kebun Teh Lembah Hijau untuk Bapak.|Photograph the Green Valley Tea Plantation for Dad.
 Tunjukkan fotonya ke Bapak.|Show the photo to Dad.
 Bagus. Ternyata kalau dilihat dari jauh, kebunnya cantik juga.|Nice. From far away the place is actually pretty.
-Pak, soal lomba itu…|Dad, about that race…
-Karyo sudah cerita, ya? Bapak tidak menyesal berhenti di tanjakan itu. Yang Bapak sesali, tidak pernah mencobanya lagi.|Karyo told you, did he? I do not regret stopping on that climb. What I regret is never trying again.
 Istirahat dulu: tidur di rumah sebelum lomba.|Rest first: sleep at home before the race.
-Lomba sebentar lagi! Jangan begadang. Tidur di rumah, isi perut, baru kita bicara soal menang.|The race is almost here! No late nights. Sleep at home, eat well, then we can talk about winning.
 Bawa bekal: simpan 2 makanan atau minuman di tas.|Pack supplies: keep 2 snacks or drinks in your bag.
 Jalannya jauh, jangan berangkat dengan tas kosong. Siapkan dulu, lalu pamit ke Karyo.|It is a long road, do not leave with an empty bag. Pack first, then say goodbye to Karyo.
 Siapkan tas: 2 bekal dan 1 kit tambal ban.|Pack your bag: 2 snacks and 1 puncture kit.
 Pamit ke Mbah Karyo.|Say goodbye to Mbah Karyo.
-Rute Darma dan Salim? Hampir tiga puluh tahun saya tidak dengar nama itu.|Darma and Salim's route? I have not heard those names in almost thirty years.
 Mbah kenal Om Salim?|You know Om Salim?
 Yang satu keras kepala, yang satu tukang bercanda. Kalau digabung, tidak pernah sampai tepat waktu.|One was stubborn, the other a joker. Together they never arrived on time.
 Ini oli dan kampas rem. Jalan ke barat banyak turunannya.|Here, oil and brake pads. The road west has a lot of descents.
 Mulai dari Kota Lawas. Dekat menara jam ada kedai kopi Bu Ningsih. Kalau dia masih ingat bapakmu.|Start in Old Town. Near the clock tower is Bu Ningsih's coffee house. If she still remembers your dad.
 Foto Menara Jam Lawas untuk Bapak.|Photograph the Old Clock Tower for Dad.
 Sudah sampai Kota Lawas? Coba foto menara jamnya. Dulu Bapak dan Salim bertaruh, jam itu telat berapa menit. Belum ada yang menang.|In Old Town yet? Take a photo of the clock tower. Salim and I once bet on how many minutes late it runs. Nobody has won yet.
-Kembali ke Bu Ningsih.|Go back to Bu Ningsih.
 Tujuh menit. Telatnya tujuh menit, dari dulu.|Seven minutes. It has always been seven minutes late.
 Berarti siapa yang menang?|So who won?
 Salim menebak tujuh. Ayahmu menebak lima, lalu bilang jamnya yang salah.|Salim guessed seven. Your father guessed five, then said the clock was wrong.
 Lembah Karst itu jalannya berbatu. Ini kit tambal, dulu ketinggalan di meja mereka.|The road in Karst Valley is rocky. Here is a puncture kit, they left it on their table back then.
-Kenali dulu jalan sini. Tiga kilometer tanpa jatuh. Aku tidak mau menang dari orang yang masih diperban.|Get to know the roads here first. Three kilometres without a fall. I do not want to beat someone in bandages.
 Gowes 3 km tanpa jatuh di mana saja.|Ride 3 km without falling, anywhere.
 Potret 2 hewan dengan kamera HP.|Photograph 2 animals with the phone camera.
 Sebelum pergi, Mbok boleh minta tolong? Mata Mbok sudah kabur, hewan di sekitar sini cuma kelihatan seperti awan. Potret dua ekor, nanti Mbok lihat besar-besar di HP.|Before you go, may I ask a favour? My eyes are blurry and the animals around here just look like clouds. Photograph two of them, so I can see them nice and big on the phone.
@@ -2103,7 +2177,6 @@ Laporkan kecepatanmu ke Umbu.|Tell Umbu how fast you went.
 Empat puluh dua! Kudanya tersinggung. Lihat, dia tidak mau menoleh.|Forty-two! You offended the horse. Look, he will not even turn his head.
 Bilang padanya, itu turunan.|Tell him it was downhill.
 Sudah. Dia bilang tidak ada hubungannya.|I did. He says that is beside the point.
-Di pelabuhan, cari kapten kapal putih. Kalau dia galak, bawakan sesuatu yang manis.|At the harbour, look for the captain of the white ship. If she is grumpy, bring something sweet.
 Jajan sekali sebelum menyeberang.|Buy a snack before the crossing.
 Saudara saya di pelabuhan bilang ombaknya sedang jelek. Jangan naik kapal dengan perut kosong. Percayalah. Saya pernah.|My cousin at the harbour says the waves are bad. Do not board on an empty stomach. Trust me. I have done it.
 Foto Mercusuar Pulau Karang untuk Bapak.|Photograph Coral Island Lighthouse for Dad.
@@ -2111,10 +2184,7 @@ Oh ya, fotokan mercusuarnya dari bawah. Ayahmu pasti tidak percaya Om bangun pag
 Latihan yang benar. Tiga ratus meter naik. Aku sudah selesai tadi pagi. Setengahnya.|Train properly. Three hundred metres of climbing. I finished mine this morning. Half of it.
 Latihan terakhir: kumpulkan elevasi 300 m.|Final training: climb 300 m in total.
 Periksa sepeda di Mbah Karyo sebelum lomba.|Have Mbah Karyo check the bike before the race.
-Gran Fondo? Salim ikut? Saya harus tutup bengkel hari itu.|Gran Fondo? Salim is coming? I have to close the shop that day.
-Sepedamu biar saya lihat… Masih utuh. Heran juga.|Let me see your bike… Still in one piece. I am surprised.
 Mbah mau ikut menonton?|Will you come and watch?
-Saya pernah membuat bapakmu kehilangan juara satu. Kali ini saya bawa ban cadangan sepuluh.|I once cost your dad first place. This time I am bringing ten spare tubes.
 Tidur di rumah sebelum hari lomba.|Sleep at home before race day.
 Besok lombanya. Bapak tidak bisa tidur, jadi kamu saja yang tidur. Pulang dulu, Nak.|The race is tomorrow. I cannot sleep, so you do it for me. Come home first, kid.
 Misi * dari *|Mission $1 of $2

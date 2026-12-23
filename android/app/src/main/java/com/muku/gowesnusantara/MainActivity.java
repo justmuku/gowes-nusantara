@@ -10,6 +10,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -28,6 +30,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private Pembaru baru;
+    private Joystick joy;
     private static final int EKSPOR = 71, IMPOR = 72, MAKS_IMPOR = 24000000;
     private static String isiEkspor, isiImpor;
 
@@ -63,6 +66,7 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         setContentView(web);
+        joy = new Joystick(this, web);
         hideBars();
         web.loadUrl("https://" + HOST + "/assets/www/index.html");
     }
@@ -88,6 +92,10 @@ public class MainActivity extends Activity {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) hideBars();
     }
+
+    // joystick dibaca di sini, bukan oleh WebView, supaya tombol B tidak berubah jadi tombol Kembali
+    @Override public boolean dispatchKeyEvent(KeyEvent e) { return (joy != null && joy.tombol(e)) || super.dispatchKeyEvent(e); }
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent e) { return (joy != null && joy.gerak(e)) || super.dispatchGenericMotionEvent(e); }
 
     @Override
     @SuppressWarnings("deprecation")
@@ -149,7 +157,7 @@ public class MainActivity extends Activity {
         if (web != null) { web.onResume(); web.evaluateJavascript("window.__onAppResume&&window.__onAppResume()", null); }
         hideBars();
     }
-    @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (joy != null) joy.selesai(); if (web != null) web.destroy(); super.onDestroy(); }
 
     private class Bridge {
         /** mode: auto | portrait | landscape */

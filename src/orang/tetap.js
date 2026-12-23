@@ -14,7 +14,7 @@ export class Tetap {
     for (const q of world.lahan) {
       if (q.t === 'tokosepeda') { const T = { x: q.l[2], z: q.l[3], yaw: q.l[4] }, y = q.y + 0.07; let p = ke(T, 5.3, -4.4); add('orang0', p[0], p[1], T.yaw, 0, y); p = ke(T, 5.0, 1.2); add('orang8', p[0], p[1], T.yaw + 1.2, 0, y); p = ke(T, 0.4, 0.9); add('orang2', p[0], p[1], T.yaw + 0.3, 1, y); p = ke(T, 1.2, 1.5); add('orang1', p[0], p[1], T.yaw + 3.6, 0, y); }
       if (q.t === 'masjid') { for (const [a, b] of [[-3, 8], [5, 11], [-9, 13]]) { const p = ke(q, a, b); obrol(p[0], p[1], 2 + Math.floor(r() * 2)); } }
-      if (q.t === 'alun') { for (const [a, b] of [[-3, 30], [2.6, 22], [-2, 10], [3, -12], [-3.4, -26], [12, 3], [-13, -2], [21, 1], [-22, 2]]) { const p = ke(q, a, b); obrol(p[0], p[1], r() < 0.3 ? 3 : 2); } for (const [a, b] of [[1, 34], [-1.5, 17], [4, 5], [-6, 4]]) { const p = ke(q, a, b); add('orang8', p[0], p[1], r() * 6.28); } }
+      if (q.t === 'alun') { for (const [a, b] of [[-3, 30], [2.6, 22], [-2, 10], [3, -12], [-3.4, -26], [12, 3], [-13, -2], [21, 1], [-22, 2]]) { const p = ke(q, a, b); obrol(p[0], p[1], r() < 0.3 ? 3 : 2); } for (const [a, b] of [[1, 34], [-1.5, 17], [4.2, 8.4], [-8.4, 4]]) { const p = ke(q, a, b); add('orang8', p[0], p[1], r() * 6.28); } }
     }
   }
   langkah(dt, p, tr) { this.T -= dt; if (this.T <= 0) { this.T = 0.4; const R = 95, n = this.L.filter((q) => Math.abs(q.x - p.x) < R && Math.abs(q.z - p.z) < R && Math.hypot(q.x - p.x, q.z - p.z) < R); n.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)); this.near = n.slice(0, tr.malam ? 9 : 18); tr.tetap = this.near; } for (const q of this.near) q.ph = (q.ph + dt * 0.25 * q.k) % 1; this.senggol(p, tr); }

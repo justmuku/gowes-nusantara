@@ -28,7 +28,7 @@ Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan po
 `python3 tools/suara.py [mesin jalan sepeda klakson alam orang]` menyintesis semua bunyi ke `public/snd/*.ogg` (butuh numpy, scipy, ffmpeg). `src/audio.js` memutar dan menempatkannya di ruang: tiap kendaraan dekat punya mesin sendiri dengan gigi, beban, jarak, dan doppler.
 
 ## Cerita
-Bab ada di `src/game/cerita.js` (babak satu) dan `src/game/babak2.js` (babak dua). Tiap bab berisi larik misi `L`. Angka `o` pada misi menandai nomor misi yang sama di versi lama, dipakai sekali untuk memindahkan simpanan. Kalau menambah misi di tengah bab, jangan mengubah `o`.
+Bab ada di `src/game/cerita.js` (babak satu) dan `src/game/babak2.js` (babak dua). Tiap bab berisi larik misi `L` dan `rk`, ringkasan bab yang tampil di aplikasi Cerita. Misi antar punya `ulang`, kalimat pemberi tugas kalau antarannya telat. Kalau susunan misi berubah, naikkan `VR` di `cerita.js` dan tambah tabel pindahan seperti `LAMA3` supaya simpanan lama tetap berada di titik yang sama. Pesan sampingan (langganan, usaha, Togar) menunggu `cerita.tenang`.
 
 ## Servis sendiri
 Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/game/tambal.js` (ban) dan `src/game/urus.js` (rantai dan rem): masukan pemain memajukan waktu gerakan, jadi tangan hanya bergerak karena jari pemain.
@@ -37,4 +37,14 @@ Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/g
 - Data roda `aSw = (y, z, 1/r, mode)` dibuat di `src/vehicles/muat.js` dan dibaca di `src/gfx/material.js`. Mode 2 = roda berputar, 2.32 sampai 2.48 = pedal. Titik tengah roda depan disimpan sebagai `2 + x * 0.25`; jangan sampai masuk rentang pedal.
 - Tinggi jalan yang terlihat (punggung jalan dan aspal persimpangan) diambil dari `lapis()` di `src/world/map.js`. Dipakai lalu lintas dan sepeda pemain supaya ban menapak pas.
 - Menyalip lewat jalur seberang hanya boleh kalau `aman()` di `src/vehicles/traffic.js` lolos.
-- Tangan menggenggam benda: `pegang()` untuk batang, `pegangHP()` untuk ponsel, keduanya di `src/orang/boneka.js`.
+- Tangan menggenggam benda: `pegang()` untuk batang, `pegangHP()` untuk ponsel, keduanya di `src/orang/boneka.js`. `ujung()` di `src/game/tambal.js` menaruh ujung jari tengah tepat di titik sasaran; arah punggung tangan ikut dikirim.
+- Payung: warga `payung0` sampai `payung3` di `src/vehicles/models.js`, siapa yang memakainya diatur `src/orang/pejalan.js`.
+
+## Medan dan mutu grafis
+- Medan punya tiga lapis: petak dekat 8 m, jala tengah 20 m, dan jala jauh 60 m (`src/world/terrain.js`). Peralihannya halus lewat atribut `aK`. Titik jala kasar diturunkan di dekat jalan supaya aspal tidak tertembus.
+- Angka tiap mutu ada di `QS` (`src/main.js`). Ultra hanya untuk PC; Otomatis memilihnya kalau kartu grafisnya kuat, lalu `ringankan()` menurunkannya kalau ternyata berat.
+- Genangan dihitung dengan rumus yang sama di dua tempat: `src/world/genang.js` (suara, cipratan, gesekan) dan shader jalan di `src/world/roads.js`. Ubah keduanya sekaligus.
+- Cermin rumah: `src/gfx/cermin.js`. Hanya cermin terdekat yang terlihat yang digambar.
+
+## Kendali
+Joystick dan pilihan menu dengan tombol ada di `src/ui/kendali.js`. Di APK, joystick dibaca oleh `Joystick.java` lalu dikirim lewat `window.__pad`.
