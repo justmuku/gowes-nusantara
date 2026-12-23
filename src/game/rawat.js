@@ -14,7 +14,8 @@ export const NAMA_RAWAT = { ban: 'Ban', rantai: 'Rantai', rem: 'Kampas rem' };
 const AWAS = { rantai: ['Rantai mulai kering, gowesan jadi seret.', 'Rantai kering kerontang. Bisa lepas sewaktu-waktu!'], rem: ['Kampas rem mulai tipis.', 'Kampas rem hampir habis. Mengeremnya lebih awal!'], ban: ['Kembang ban mulai halus.', 'Ban sudah gundul, gampang selip dan bocor.'] };
 const MONTIR = [['bapak', ['badan', 'rambut'], { baju: '#35597a', celana: '#2c3038', kulit: 'gelap', rambut: '#2a2624' }], ['pria', ['badan', 'rambut'], { baju: '#8a3a2a', celana: '#30343c', kulit: 'sawo' }], ['petani', ['badan', 'rambut'], { baju: '#4a5a44', celana: '#3a3430', kulit: 'gelap' }], ['pria', ['badan', 'rambut'], { baju: '#c8c4b4', celana: '#3a4a5c', kulit: 'gelap' }]];
 // harga jasa di bengkel
-export const harga = (b, k) => { const B = BIKES[b.id]; return { tambal: 10000, ban: bulat(30000 + BAN[b.part.ban].harga * 0.35), rantai: 12000, rem: { karet: 12000, vbrake: 25000, kaliper: 35000, cakram: 60000, torpedo: 12000 }[b.part.rem], setel: Math.max(5000, bulat((1 - b.kondisi) * (70000 + B.harga * 0.018))) }[k]; };
+export const tarif = { k: 1 };
+export const harga = (b, k) => { const B = BIKES[b.id]; return ({ tambal: 10000, ban: bulat(30000 + BAN[b.part.ban].harga * 0.35), rantai: 12000, rem: { karet: 12000, vbrake: 25000, kaliper: 35000, cakram: 60000, torpedo: 12000 }[b.part.rem], setel: Math.max(5000, bulat((1 - b.kondisi) * (70000 + B.harga * 0.018))) }[k] * tarif.k / 500 | 0) * 500; };
 export const BARANG = { tambal: ['Kit tambal ban', 15000, 'Untuk menambal sendiri di jalan'], oli: ['Oli rantai', 18000, 'Rantai licin lagi, sekali pakai'], kampas: ['Kampas rem cadangan', 25000, 'Bisa dipasang sendiri'] };
 export class Rawat {
   constructor(G) { this.G = G; this.L = G.world.bengkel; this.kp = 0; this.nanti = null; this.awas = new WeakMap(); this.mt = new Map(); this.T = 0; this.sT = 0; }
@@ -29,7 +30,7 @@ export class Rawat {
   step(dt) {
     const G = this.G, p = G.p, B = G.B, w = this.w, su = p.surf, kotor = /tanah|kerikil|rumput|pasir|lumpur/.test(su) ? 1 : 0, bs = p.basah || 0;
     if (!G.kk.on && p.v > 0.4 && p.crash <= 0) {
-      const d = p.v * dt; w.rantai = Math.max(0, w.rantai - d / 34000 * (1 + 1.6 * bs + 1.1 * kotor)); w.ban = Math.max(0, w.ban - d / 150000 * (1 + 0.8 * kotor) - (p.skid > 0.3 ? d * 1.3e-4 * p.skid : 0)); const br = p.remK || 0; if (br > 0.05 && UMUR_REM[B.part.rem]) w.rem = Math.max(0, w.rem - br * d / UMUR_REM[B.part.rem] * (1 + 0.8 * bs));
+      const d = p.v * dt * (G.ahl?.awet ?? 1); w.rantai = Math.max(0, w.rantai - d / 34000 * (1 + 1.6 * bs + 1.1 * kotor)); w.ban = Math.max(0, w.ban - d / 150000 * (1 + 0.8 * kotor) - (p.skid > 0.3 ? d * 1.3e-4 * p.skid : 0)); const br = p.remK || 0; if (br > 0.05 && UMUR_REM[B.part.rem]) w.rem = Math.max(0, w.rem - br * d / UMUR_REM[B.part.rem] * (1 + 0.8 * bs));
       if (!G.balap) { if (!B.bocor && G.S.stat.m > 2500 && R() < d / 32000 * p.s.tyre.bocor * (1 + kotor)) this.bocor('paku'); if (!B.lepas && w.rantai < 0.14 && p.pedaling && R() < d / (400 + 9000 * w.rantai)) this.lepas(); }
     }
     if ((this.sT -= dt) < 0) { this.sT = 3; const c = this.cap; if (!c || Math.abs(c.ban - w.ban) + Math.abs(c.rantai - w.rantai) + Math.abs(c.rem - w.rem) > 0.012) this.segar(); let a = this.awas.get(B); if (!a) this.awas.set(B, (a = { ban: w.ban < 0.3 ? 1 : 0, rantai: w.rantai < 0.3 ? 1 : 0, rem: w.rem < 0.3 ? 1 : 0 })); for (const k in AWAS) { if (k === 'rem' && !UMUR_REM[B.part.rem]) continue; const t = w[k] < 0.12 ? 2 : w[k] < 0.3 ? 1 : 0; if (t > a[k] && !G.balap) { G.toast(AWAS[k][t - 1], t > 1 ? 'bad' : '', 4200); a[k] = t; break; } if (!t) a[k] = 0; } }
@@ -60,7 +61,7 @@ export class Rawat {
   mulai(k, tz) {
     const G = this.G, kk = G.kk, bk = G.bk, P = kk.park, B = G.B, S = G.S; this.u = 0; this.tz = tz; kk.lebur0(0.55);
     if (k === 'ban') { // gerakan menambal yang sama dengan saat menolong orang
-      const o = (this.o = new Tambal(G, { obj: bk.root, bk, x: G.p.x, z: G.p.z, yaw: kk.yaw, tanah: kk.tanah })); let pm = 0; G.toast('Menambal ban...', '', 3600); kk.kerja = (dt) => { const d = o.pose(dt); this.kpP = o.kempes; if (o.u > 5 && !pm) { pm = 1; G.toast('Memompa...', '', 2600); } if (d) return d; kk.kerja = null; kk.lebur0(0.5); o.buang(); this.o = null; this.kpP = undefined; S.tambal--; this.beres('ban'); return {}; }; return;
+      const o = (this.o = new Tambal(G, { obj: bk.root, bk, x: G.p.x, z: G.p.z, yaw: kk.yaw, tanah: kk.tanah })); let pm = 0; G.toast('Menambal ban...', '', 3600); kk.kerja = (dt) => { const d = o.pose(dt); this.kpP = o.kempes; if (o.u > 5 && !pm) { pm = 1; G.toast('Memompa...', '', 2600); } if (d) return d; kk.kerja = null; kk.lebur0(0.5); o.buang(); this.o = null; this.kpP = undefined; if (!(G.ahl?.kit && R() < 0.5)) S.tambal--; else G.toast('Kit tambalnya masih bisa dipakai lagi.', 'ok'); this.beres('ban'); return {}; }; return;
     }
     if (k === 'rantai' || k === 'rem') this.botol(k); G.toast({ rantai: 'Melumasi rantai...', rem: 'Memasang kampas baru...', lepas: 'Memasang rantai...' }[k], '', 3000); const T = { rantai: 5.6, rem: 5.4, lepas: 4.2 }[k]; let bn = 0;
     kk.kerja = (dt) => {

@@ -1,7 +1,7 @@
 // Menata rumah: ruangannya digambar sendiri seperti rumah boneka tanpa atap. Perabot digeser dengan jari, diputar, disimpan di gudang, atau dibeli.
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
-import { RG } from '../gfx/ruangan.js';
+import { potret } from './potret.js';
 import { ruang, dalamRuang, larangan } from '../world/rumah_model.js';
 import { PERABOT, KATEGORI, tapak, bertumpuk, sahkah, rupaPerabot, muatPerabot, adaPerabot } from '../world/perabot.js';
 import { nyaman, cahayaTata, bayangPerabot } from '../game/rumah.js';
@@ -39,11 +39,7 @@ export class Tata {
   kamera() { const { w, h, pot, bw, bh } = this.ukur(), c = this.cam, W = w - bw, H = h - bh - (pot ? 96 : 56), t = Math.tan(c.fov * 0.00873), s = Math.min(W / h, H / h), D = this.r2 * 0.92 / (t * s) * this.z, e = this.e, a = this.a; c.aspect = w / h; c.position.set(Math.sin(a) * Math.cos(e) * D, Math.sin(e) * D, this.cz + Math.cos(a) * Math.cos(e) * D); c.lookAt(0, 0.35, this.cz); c.setViewOffset(w, h, bw / 2, bh / 2 - (pot ? 34 : 22), w, h); c.updateMatrixWorld(); const x = c.position.x, z = c.position.z, R = this.R; this.sh.kiri.visible = x > -R.x; this.sh.kanan.visible = x < R.x; this.sh.belakang.visible = z > R.zb; this.sh.depan.visible = z < R.zf; }
   gambar() { const r = this.G.r; this.kamera(); { const k = JSON.stringify(this.L); if (k !== this.kb) { this.kb = k; bayangPerabot(this.L); } cahayaTata(this.R, this.L); } const i = this.L[this.sel]; this.kt.visible = !!i; if (i) { const t = tapak(i); this.kt.position.set(t.x, 0.03, t.z); this.kt.scale.set(t.hw + 0.05, 1, t.hd + 0.05); this.kt.material.color.set(this.tr && !this.tr.sah ? 0xe8432e : 0x40c878); } for (const m of this.lr) m.visible = !!this.tr?.gerak; r.setRenderTarget(null); r.render(this.sc, this.cam); if (this.mini?.length) this.potret(this.mini.shift()); }
   // ---- gambar kecil barang untuk toko ----
-  potret(id) {
-    const r = this.G.r, N = 144; if (!this.rt) { this.rt = new THREE.WebGLRenderTarget(N, N, { samples: 4 }); this.sk = new THREE.Scene(); this.sk.add(new THREE.HemisphereLight(0xffffff, 0xb0a090, 1.7)); const s = new THREE.DirectionalLight(0xfff4e4, 1.9); s.position.set(2.5, 5, 4); this.sk.add(s, s.target); this.ck = new THREE.PerspectiveCamera(26, 1, 0.1, 40); this.px = new Uint8Array(N * N * 4); }
-    const g = this.geo(id), m = new THREE.Mesh(g, this.G.mat), b = g.boundingSphere, D = b.radius / Math.sin(0.227) * 1.02; this.sk.add(m); this.ck.position.set(b.center.x + D * 0.5, b.center.y + D * 0.45, b.center.z + D * 0.74); this.ck.lookAt(b.center); this.ck.updateMatrixWorld(); const cc = r.getClearColor(new THREE.Color()).getHex(), ca = r.getClearAlpha(); r.setRenderTarget(this.rt); r.setClearColor(0, 0); r.clear(); RG.uRa.value.w = 0; r.render(this.sk, this.ck); r.readRenderTargetPixels(this.rt, 0, 0, N, N, this.px); r.setRenderTarget(null); r.setClearColor(cc, ca); m.removeFromParent();
-    const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), d = x.createImageData(N, N), f = (v) => 255 * Math.min(1, (v / 255) ** 0.45 * 1.04); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const s = ((N - 1 - j) * N + i) * 4, t = (j * N + i) * 4; d.data[t] = f(this.px[s]); d.data[t + 1] = f(this.px[s + 1]); d.data[t + 2] = f(this.px[s + 2]); d.data[t + 3] = this.px[s + 3]; } x.putImageData(d, 0, 0); const u = c.toDataURL(); this.th.set(id, u); for (const e of this.lbr.querySelectorAll(`[data-g="${id}"]`)) e.src = u;
-  }
+  potret(id) { const u = potret(this.G, this.geo(id)); this.th.set(id, u); for (const e of this.lbr.querySelectorAll(`[data-g="${id}"]`)) e.src = u; }
   // ---- sentuhan ----
   sinar(e) { const { w, h } = this.ukur(); _n.set(e.clientX / w * 2 - 1, 1 - e.clientY / h * 2); _r.setFromCamera(_n, this.cam); return _r.ray; }
   lantai(e, y = 0) { _p.setComponents(0, 1, 0, -y); const q = this.sinar(e).intersectPlane(_p, _v); return q && [q.x, q.z]; }
