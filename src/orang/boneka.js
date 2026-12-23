@@ -59,6 +59,10 @@ export class Boneka {
   }
   // telapak terbuka menghadap ke depan (melambai): jari lurus sedikit renggang
   get buka() { return (this.bk1 ||= { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => Q().slerpQuaternions(q, ID, n < 3 ? 0.4 : 0.85)) }); }
+  // telapak rapat: jari lurus sejajar jari tengah (hormat, terima kasih)
+  get rapat() { if (this.rp1) return this.rp1; const R = this.C.R, a = (f) => V().copy(R[`finger${f}-3.L`]).sub(R[`finger${f}-1.L`]).normalize(), m = a(3); return (this.rp1 = { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => (n % 3 ? Q() : Q().slerpQuaternions(ID, Q().setFromUnitVectors(a(n / 3 + 1), m), n ? 0.88 : 0.62))) }); }
+  // kepalan tinju: genggaman setang yang ditutup lebih rapat
+  get tinju() { const g = this.gg[0]; return (this.tj1 ||= { m: g.m, w: g.w, q: g.q.map((q, n) => Q().slerpQuaternions(ID, q, n < 3 ? 1.12 : 1.42)) }); }
   // ambil bingkai sekarang (dlm ruang induk M) utk dilebur halus ke pose berikutnya
   bingkai() { return [this.torso, this.head, ...this.arms.flat(), ...this.tgn, ...this.legs.flat()]; }
   rekam(Minv) { const q = Q().setFromRotationMatrix(Minv); this.sisa = 1; this.head.quaternion.setFromEuler(this.head.rotation); this.bk0 = this.bingkai().map((o) => ({ p: o.position.clone().applyMatrix4(Minv), q: o.quaternion.clone().premultiply(q) })); this.le0 = this.lentur; }

@@ -50,10 +50,10 @@ export class Bangun {
   }
   pasang(S) {
     const R = this.R, y = S[3], cy = Math.cos(y), sy = Math.sin(y), put = (x, a, z) => V(x * cy + z * sy, a, -x * sy + z * cy); this.c.set(S[0], S[1], S[2]); R.headQ = 0; R.torso.position.set(S[0], S[1], S[2]); R.torso.rotation.set(S[4], y, S[5], 'YXZ'); R.torso.updateMatrix(); R.lentur = S[6]; R.puntir = S[27]; R.nap = 0; R.rah = this.rah ?? 0.1; R.mt = this.kedip || 0; R.head.rotation.set(S[8] + S[4] * 0.45, y + S[7], 0, 'YXZ'); R.batang();
-    for (const i of [0, 1]) { const s = i ? 1 : -1, h = V(S[19 + i * 3], S[20 + i * 3], S[21 + i * 3]), sh = R.bahu(i, h); R.ik(sh, h, R.UA, R.FA, put(S[28 + i * 3], S[29 + i * 3], S[30 + i * 3]), ...R.arms[i]); R.lepas(i, R.arms[i][1].position, R.end, put(s * 0.55, 0.75, 0.2), S[25 + i] ? R.gg[0] : R.lm); const o = 9 + i * 5, hp = R.paha(i), an = V(S[o], S[o + 1], S[o + 2]); R.ik(hp, an, R.TH, R.SH, put(s * 0.14, 0.15, 1), R.legs[i][0], R.legs[i][1]); const f = R.legs[i][2]; f.position.copy(R.end); f.rotation.set(S[o + 3], y + S[o + 4], 0, 'YXZ'); }
+    for (const i of [0, 1]) { const s = i ? 1 : -1, h = V(S[19 + i * 3], S[20 + i * 3], S[21 + i * 3]), sh = R.bahu(i, h); R.ik(sh, h, R.UA, R.FA, put(S[28 + i * 3], S[29 + i * 3], S[30 + i * 3]), ...R.arms[i]); R.lepas(i, R.arms[i][1].position, R.end, put(s * 0.55, 0.75, 0.2), S[25 + i] ? R.gg[0] : R.lm); const tn = this.tn?.[i]; if (tn && tn.k > 0) { const Z = put(...tn.z).normalize(), X = put(...tn.y).cross(Z).normalize(), Y = V().crossVectors(Z, X), m = R.tgn[i], gm = (R.gp[i] = tn.kepal ? R.tinju : tn.buka ? R.buka : R.rapat); m.quaternion.slerp(_q.setFromRotationMatrix(_mt.makeBasis(X, Y, Z)), tn.k); m.position.copy(R.end).sub(V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion)); } const o = 9 + i * 5, hp = R.paha(i), an = V(S[o], S[o + 1], S[o + 2]); R.ik(hp, an, R.TH, R.SH, put(s * 0.14, 0.15, 1), R.legs[i][0], R.legs[i][1]); const f = R.legs[i][2]; f.position.copy(R.end); f.rotation.set(S[o + 3], y + S[o + 4], 0, 'YXZ'); }
     R.kulitkan(0);
   }
 }
 // pemasang keadaan ke rangka, dipakai juga saat pemain berjalan bebas
 Bangun.Pasang = class { constructor() { this.c = V(); } }; Bangun.Pasang.prototype.pasang = Bangun.prototype.pasang;
-const _q = Q();
+const _q = Q(), _mt = new THREE.Matrix4();
