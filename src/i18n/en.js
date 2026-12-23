@@ -890,7 +890,7 @@ Apotek|Pharmacy
 Sudah dikunjungi|Visited
 Bonus *|Bonus {1}
 Tunjukkan jalan|Show the way
-Pickup *|Lift {1}
+Pickup *|Pickup {1}
 Ketuk titik di peta untuk lihat tempat. * dari * tempat wisata sudah dikunjungi.|Tap an icon on the map to see the place. {1} of {2} landmarks visited.
 Ketuk ikon di peta untuk lihat tempat. * dari * tempat wisata sudah dikunjungi.|Tap an icon on the map to see the place. {1} of {2} landmarks visited.
 Hentikan navigasi|Stop navigation
@@ -964,4 +964,346 @@ Main Gowes Nusantara bareng yuk! Kode ruang: *|Come ride with me in Gowes Nusant
 *: *|{1}: {2}
 *, *|{1}, {2}
 * · *|{1} · {2}
+terendah *|lowest {1}
+hitung * ms|calc $1 ms
+Tampilkan FPS|Show FPS
+Angka kelancaran di bawah layar. Berguna untuk membandingkan mutu grafis|Smoothness readout at the bottom of the screen. Handy for comparing graphics quality
+Acara musiman|Seasonal events
+Acara|Events
+Agustusan, Ramadan, dan Lebaran datang sesuai tanggalnya|Independence Day, Ramadan and Eid arrive on their real dates
+Tidak ada hiasan dan kegiatan musiman|No seasonal decorations or activities
+Berlangsung terus sampai diganti|Stays on until you change it
+Ikut tanggal|Follow the date
+Agustusan|Independence Day
+Ramadan|Ramadan
+Lebaran|Eid
+Kibarkan 17 bendera di Kampung Rawa. Hadiah lomba sepeda butut juga dilipatgandakan.|Raise 17 flags in Kampung Rawa. The rusty bike race also pays double.
+Beli lima takjil di lapak pinggir jalan, buka pukul 15.00. Titipkan di Masjid Agung sebelum magrib.|Buy five iftar snacks from roadside stalls, open from 15:00. Drop them off at the Grand Mosque before sunset.
+Silaturahmi ke lima rumah saudara. Jalanan ramai pemudik, istirahatlah di posko.|Visit five relatives at home. The roads are full of holiday travellers, so take a break at the rest post.
+Kolak pisang|Banana in coconut milk
+Es buah|Iced fruit cocktail
+Gorengan hangat|Hot fritters
+Kurma|Dates
+Bubur sumsum|Rice flour pudding
+Pakde Harto|Uncle Harto
+Bude Lastri|Auntie Lastri
+Paman Rusdi|Uncle Rusdi
+Tante Nining|Auntie Nining
+Mbah Putri|Grandma
+Mohon maaf lahir batin, ya. Sini, sini, makan ketupat dulu!|Forgive me for all my mistakes. Come in, come in, have some ketupat first!
+Sepedamu itu masih kuat? Hebat.|That bike of yours is still going? Impressive.
+Sudah besar begini. Kapan terakhir ke sini?|Look how grown up you are. When were you last here?
+Bawa rengginang buat di jalan, jangan ditolak.|Take some rice crackers for the road, and no refusing.
+Mohon maaf lahir batin! Macet tidak di jalan?|Forgive me for all my mistakes! Was there traffic on the way?
+Enak ya naik sepeda, bisa nyelip.|Cycling is great, you can slip right through.
+Ayo masuk! Opornya masih hangat.|Come on in! The chicken curry is still warm.
+Ini sedikit buat jajan. Ditabung, ya.|Here is a little pocket money. Save some of it.
+Cucuku datang! Sehat-sehat semua?|My grandchild is here! Is everyone well?
+Mbah doakan rezekimu lancar dan jalanmu selamat.|I will pray for good fortune and safe roads for you.
+Kabar kampung|Village news
+Dirgahayu Indonesia! Kampung Rawa butuh bantuan mengibarkan 17 bendera. Lihat aplikasi Acara di HP.|Happy Independence Day, Indonesia! Kampung Rawa needs help raising 17 flags. See the Events app on your phone.
+Selamat berpuasa. Lapak takjil buka mulai pukul 15.00, dan Masjid Agung menerima titipan takjil sampai magrib.|Happy fasting. Iftar snack stalls open at 15:00, and the Grand Mosque takes donations until sunset.
+Selamat Idul Fitri. Saudara-saudara di kampung menunggumu bersilaturahmi. Hati-hati, jalanan ramai pemudik.|Happy Eid. Your relatives in the village are waiting for a visit. Ride safe, the roads are full of travellers.
+Dug, dug, dug! Bedug magrib berbunyi. Selamat berbuka.|Boom, boom, boom! The sunset drum sounds. Enjoy breaking the fast.
+Istirahat di posko|Rest at the post
+Teh hangat dan camilan gratis. Tenaga pulih.|Free hot tea and snacks. Stamina restored.
+Kibarkan bendera|Raise the flag
+Tujuh belas bendera berkibar! Kampung Rawa jadi semarak.|Seventeen flags flying! Kampung Rawa looks festive.
+Bendera * dari * berkibar. +*|Flag {1} of {2} is flying. +{3}
+Beli *, *|Buy {1}, {2}
+Takjil lengkap! Titipkan di Masjid Agung sebelum magrib.|All snacks collected! Drop them off at the Grand Mosque before sunset.
+* masuk tas. * dari * takjil.|{1} packed. {2} of {3} snacks.
+Tunggu lapak buka, 15.00|Wait until the stall opens, 15:00
+Menunggu sampai sore…|Waiting until the afternoon…
+Titipkan takjil di masjid|Drop off snacks at the mosque
+"Alhamdulillah, pas sebelum magrib. Terima kasih banyak."|"Alhamdulillah, just before sunset. Thank you so much."
+"Sudah magrib, tapi tetap bermanfaat. Terima kasih."|"Sunset has passed, but it still helps. Thank you."
+Silaturahmi ke *|Visit {1}
+Mohon maaf lahir batin.|Forgive me for all my mistakes.
+Semua saudara sudah dikunjungi. Hati jadi ringan.|You have visited every relative. Your heart feels light.
+Dapat ketupat dan THR *. * dari * rumah.|You get ketupat and a holiday gift of {1}. {2} of {3} homes.
+tiang bendera terdekat|nearest flagpole
+lapak takjil|iftar snack stall
+Belum ada acara hari ini. Agustusan, Ramadan, dan Lebaran datang sesuai tanggalnya, atau pilih sendiri di Setelan, bagian Dunia.|No event today. Independence Day, Ramadan and Eid arrive on their dates, or pick one in Settings, under World.
+Sudah selesai untuk hari ini. Besok bisa diulang.|Done for today. You can do it again tomorrow.
+Teman-temanmu diajak berkumpul. Menghadap kamera ya!|Your friends are invited to gather. Face the camera!
+Foto bareng|Group photo
+* mengajak foto bareng|%1 wants a group photo
+Kamu langsung berdiri di sebelahnya. Fotonya masuk ke galerimu juga.|You will stand right next to them. The photo lands in your gallery too.
+Fotonya sudah diambil.|The photo was already taken.
+Foto bareng tersimpan di Galeri.|Group photo saved to the Gallery.
+Kamu memimpin jarak di ruang ini!|You lead this room in distance!
+* memimpin jarak, * km|%1 leads in distance, $2 km
+* melambai ke arahmu|%1 waves at you
+Lambai|Wave
+Tepuk tangan|Clap
+Semangat|Fist pump
+Hormat|Salute
+Terima kasih|Thank you
+Joget|Dance
+Gerakan|Gestures
+Gerakan & foto|Gestures & photo
+Turun dari sepeda untuk gerakan lainnya.|Get off the bike for more gestures.
+Papan peringkat|Leaderboard
+Dihitung sejak masing-masing masuk ruang.|Counted from when each player joined.
+Tercepat|Top speed
+Menang|Wins
+Uang|Money
+Order|Orders
+* order|{1} orders
+* kali|{1} times
+Mbah Karyo|Mbah Karyo
+Bu Tini|Bu Tini
+Bapak|Dad
+Surat di meja|The letter on the table
+Baca surat di meja|Read the letter on the table
+Pulang ke Rumah Bapak di Kampung Rawa dan baca surat di meja.|Go home to Dad's House in Kampung Rawa and read the letter on the table.
+Nak, sepeda ini memang tua, tapi kakinya masih kuat. Rawat dia, nanti dia merawatmu.|Kid, this bike is old, but its legs are strong. Take care of it and it will take care of you.
+Ada foto di balik suratnya. Bapak, di garis finis Raja Puncak. Juara dua!|There is a photo behind the letter. Dad, at the King of the Summit finish line. Second place!
+Juara dua… dengan Si Butut?|Second place… on Old Rusty?
+Kalau mau tahu ceritanya, tanya Mbah Karyo di tambal ban dekat rumah.|If you want the story, ask Mbah Karyo at the tyre repair stall near the house.
+Rantai yang ngik-ngik|The squeaky chain
+Temui Mbah Karyo di tambal ban dekat rumah.|Meet Mbah Karyo at the tyre repair stall near the house.
+Lho, sepeda itu… itu kan sepeda bapakmu!|Hold on, that bike… that is your dad's bike!
+Mbah kenal sepeda ini?|You know this bike?
+Kenal! Dulu saya yang menyetel remnya sebelum Raja Puncak.|Know it! I tuned its brakes before King of the Summit.
+Tapi rantainya kering begini, kasihan. Ini oli. Lumasi dulu, baru saya cerita.|But that chain is bone dry, poor thing. Here is some oil. Lube it first, then I will tell you.
+Lumasi rantai sepedamu.|Lube your bike's chain.
+Lumasi rantai sepedamu|Lube your bike's chain
+Kembali ke Mbah Karyo.|Go back to Mbah Karyo.
+Nah, sudah senyap. Dengar ya, Nak.|There, nice and quiet. Now listen, kid.
+Bapakmu hampir juara satu. Dua kilometer sebelum puncak, dia berhenti.|Your dad nearly won. Two kilometres before the summit, he stopped.
+Berhenti? Kenapa?|Stopped? Why?
+Ban saya bocor. Dia turun, menambalnya, lalu naik lagi. Masih dapat juara dua!|I had a flat. He got off, patched it, then rode on. And still came second!
+Kalau mau menyusul jejaknya, isi perut dulu. Bu Tini di warung pasti senang melihatmu.|If you want to follow in his tracks, eat first. Bu Tini at the food stall will be glad to see you.
+Nasi bungkus untuk Mbah|Rice parcels for Mbah
+Temui Bu Tini di warungnya.|Meet Bu Tini at her food stall.
+Wah, anaknya Bapak! Sudah besar. Sudah makan belum?|Oh, you are his kid! All grown up. Have you eaten?
+Dulu bapakmu utang nasi bungkus sampai dua puluh kali. Lunas kok, tenang saja.|Your dad once owed me for twenty rice parcels. All paid off, do not worry.
+Tolong antar tiga bungkus ini ke Mbah Karyo, ya. Masih panas, jangan lama-lama.|Please take these three parcels to Mbah Karyo. They are still hot, so do not take too long.
+Antar tiga nasi bungkus ke Mbah Karyo selagi panas.|Deliver three rice parcels to Mbah Karyo while they are hot.
+Nasinya keburu dingin. Ambil lagi di warung Bu Tini.|The rice went cold. Pick up more at Bu Tini's stall.
+Harum betul! Sampaikan terima kasih saya ke Tini.|Smells wonderful! Say thanks to Tini for me.
+Kamu cocok jadi kurir. Cari Sari di alun-alun kota, dia tahu semua order di sana.|You would make a good courier. Find Sari at the town square, she knows every order there.
+Kurir alun-alun|The town square courier
+Temui Sari di alun-alun kota.|Meet Sari at the town square.
+Jadi kamu yang naik sepeda tua itu? Satu kota sudah dengar, lho.|So you are the one on that old bike? The whole town has heard.
+Mbah Karyo bilang kamu tahu semua order.|Mbah Karyo says you know every order.
+Aku Sari, kurir paling cepat di kota. Dulu. Sebelum semua orang punya aplikasi.|I am Sari, the fastest courier in town. Used to be. Before everyone had an app.
+Selesaikan dua order, baru kita bicara soal Raja Puncak.|Finish two orders, then we will talk about King of the Summit.
+Selesaikan 2 order.|Complete 2 orders.
+Kembali ke Sari di alun-alun.|Go back to Sari at the square.
+Dua order beres. Lumayan!|Two orders done. Not bad!
+Pendaftaran Raja Puncak sebentar lagi dibuka. Tapi ada Bang Togar, juara tiga tahun berturut-turut.|King of the Summit sign-ups open soon. But there is Bang Togar, champion three years in a row.
+Di mana aku bisa menemuinya?|Where can I find him?
+Dia biasa nongkrong di jalan timur, dekat gapura Sukamaju. Tantang saja kalau berani.|He hangs out on the east road, near the Sukamaju gate. Challenge him if you dare.
+Tantangan Bang Togar|Bang Togar's challenge
+Tantang Bang Togar|Challenge Bang Togar
+Kalahkan Bang Togar dalam adu sprint di jalan timur.|Beat Bang Togar in a sprint on the east road.
+Itu sepeda atau jemuran?|Is that a bike or a clothes rack?
+Sepeda Bapak saya.|It is my dad's bike.
+Ha! Kita adu cepat sampai ujung jalan. Kalau kalah, kamu pulang naik pickup.|Ha! Race me to the end of the road. If you lose, you go home in a pickup.
+Mau coba lagi? Kakiku belum capek.|Want another go? My legs are not tired yet.
+Kakimu boleh juga. Sampai ketemu di Raja Puncak. Di sana tidak ada jalan datar.|Not bad legs. See you at King of the Summit. There is no flat road up there.
+Betis baja|Calves of steel
+Latihan menanjak: kumpulkan elevasi 150 m.|Climbing practice: gain 150 m of elevation.
+Latihan menanjak: kumpulkan elevasi 150 m|Climbing practice: gain 150 m of elevation
+Raja Puncak itu tanjakan empat kilometer. Latihan dulu, kumpulkan elevasi 150 m. Aku tunggu di kaki gunung.|King of the Summit is a four-kilometre climb. Practise first, gain 150 m of elevation. I will wait at the foot of the mountain.
+Temui Sari di kaki gunung.|Meet Sari at the foot of the mountain.
+Napasmu masih ada? Bagus.|Still breathing? Good.
+Naiknya berat, turunnya curam. Ban dan rem harus sehat.|The climb is hard and the descent is steep. Your tyres and brakes must be healthy.
+Minta Mbah Karyo memeriksa sepedamu sebelum berangkat.|Ask Mbah Karyo to check your bike before you go.
+Titipan Bapak|What Dad left behind
+Temui Mbah Karyo untuk memeriksa sepeda.|Meet Mbah Karyo to have your bike checked.
+Raja Puncak? Persis bapakmu, keras kepala.|King of the Summit? Just like your dad, stubborn.
+Ban, rem, dan setelannya harus sehat dulu. Servis di sini boleh, di bengkel lain juga boleh.|Tyres, brakes and frame setup must be healthy first. Service it here, or at any other workshop.
+Ban, kampas rem, dan setelan rangka di atas 60%.|Tyres, brake pads and frame setup above 60%.
+Ban, kampas rem, dan setelan rangka di atas 60%|Tyres, brake pads and frame setup above 60%
+Sehat semua. Nah, sekarang ini, titipan bapakmu.|All healthy. Now then, here is what your dad left for you.
+Gir tanjakan?|A climbing cassette?
+Dia simpan di sini sejak lomba itu. Katanya, untuk orang yang mau naik lagi.|He has kept it here since that race. He said it was for whoever wanted to climb again.
+Bapakmu sekarang memetik teh di Lembah Hijau. Tengoklah sebelum lomba.|Your dad picks tea in Green Valley now. Visit him before the race.
+Temui Bapak di Kebun Teh Lembah Hijau.|Meet Dad at the Green Valley Tea Plantation.
+Nak? Kamu gowes sampai sini?|Kid? You rode all the way here?
+Iya, Pak. Mbah Karyo titip salam.|Yes, Dad. Mbah Karyo sends his regards.
+Sepedanya masih bunyi ngik-ngik?|Does the bike still squeak?
+Sudah tidak, Pak.|Not any more, Dad.
+Dulu Bapak tidak menyesal berhenti di tanjakan itu. Yang Bapak sesali, tidak pernah mencobanya lagi.|I never regretted stopping on that climb. What I regret is never trying again.
+Berangkatlah. Bapak tunggu di puncak.|Go on. I will wait at the summit.
+Raja Puncak|King of the Summit
+Mulai lomba Raja Puncak|Start King of the Summit
+Mulai lomba Raja Puncak dari kaki gunung. Finis tiga besar.|Start King of the Summit from the foot of the mountain. Finish in the top three.
+Semua sudah kumpul. Bang Togar juga ada di depan.|Everyone is here. Bang Togar is up front too.
+Atur napas di tikungan, jangan habis di awal. Siap?|Catch your breath in the bends, do not burn out early. Ready?
+Belum tiga besar, tapi sudah dekat. Istirahat sebentar, lalu coba lagi?|Not the top three yet, but close. Rest a bit, then try again?
+Temui Bapak di Menara Pandang Puncak.|Meet Dad at the Summit Lookout Tower.
+Bapak lihat dari atas sini. Tiap tikungan.|I watched from up here. Every single bend.
+Juara satu! Napasmu sampai terdengar ke menara.|First place! I could hear you breathing from the tower.
+Naik podium! Sama seperti Bapak dulu, tidak menyerah.|On the podium! Just like me back then, never giving up.
+Pulang bareng, Pak?|Ride home together, Dad?
+Ayo. Tapi kali ini kamu yang bonceng.|Let's go. But this time you carry me.
+Rantai itu seperti pertemanan, Nak. Dirawat sedikit-sedikit, awet.|A chain is like a friendship, kid. A little care now and then and it lasts.
+Kalau dengar bunyi aneh, jangan dinyanyikan. Dibawa ke sini.|If you hear a strange noise, do not sing along. Bring it here.
+Hujan bikin rantai cepat kering. Lap dulu, baru dilumasi.|Rain dries a chain out fast. Wipe it first, then lube it.
+Jangan gowes kalau perut kosong. Nanti kakimu protes.|Do not ride on an empty stomach. Your legs will complain.
+Bekal itu dibawa, bukan cuma dilihat.|Snacks are for carrying, not just for looking at.
+Mbah Karyo kalau makan selalu tambah.|Mbah Karyo always asks for seconds.
+Order hujan-hujan bayarannya naik, tahu tidak?|Orders in the rain pay more, did you know?
+Kuah bakso itu lawan terberat kurir. Belok pelan-pelan.|Meatball soup is a courier's toughest rival. Corner gently.
+Jalan pinggir pantai paling enak buat latihan panjang.|The beach road is the best place for long training rides.
+Hari ini kakiku istirahat. Besok belum tentu.|My legs are resting today. Tomorrow, no promises.
+Di belakang orang itu anginnya hilang. Manfaatkan.|There is no wind behind another rider. Use it.
+Sepedamu tua, tapi yang menang tetap kakinya.|Your bike is old, but it is the legs that win.
+Udara di sini bikin lapar, ya.|The air up here makes you hungry, doesn't it.
+Pelan-pelan saja di turunan. Rem depan dan belakang bersamaan.|Take the descents slowly. Front and rear brakes together.
+Bapak bangga, Nak.|I am proud of you, kid.
+Lewati|Skip
+Ketuk untuk lanjut|Tap to continue
+Nak, dengar-dengar kamu sudah pulang? Mampirlah ke rumah bapakmu di Kampung Rawa. Ada surat di meja.|Kid, I hear you are back home? Stop by your dad's house in Kampung Rawa. There is a letter on the table.
+Pesan baru dari Mbah Karyo. Cerita dimulai!|New message from Mbah Karyo. The story begins!
+Cerita|Story
+Cerita selesai|Story complete
+Selesai|Done
+Cerita selesai. Dari sepeda butut di gudang sampai puncak gunung, kamu mengayuh sejauh * km.|The story is complete. From a rusty bike in the shed to the top of the mountain, you pedalled $1 km.
+Bab * selesai|Chapter {1} complete
+Bab *: *|Chapter {1}: {2}
+Bab *|Chapter {1}
+Berikutnya: *|Next: {1}
+Selesaikan ordermu dulu, baru lanjut cerita.|Finish your order first, then continue the story.
+Rumah Bapak|Dad's House
+Cerita: *. Beres!|Story: {1}. Done!
+Cerita: *|Story: {1}
+Bicara dengan *|Talk to {1}
+Sapa *|Greet {1}
+Surat Bapak|Dad's letter
+Jalannya belum aman untuk balapan. Coba lagi sebentar.|The road is not clear for a race yet. Try again in a moment.
+Adu sprint lawan Bang Togar|Sprint against Bang Togar
+Belum|Not yet
+Cerita belum dimulai. Gowes sebentar, nanti ada pesan masuk.|The story has not started. Ride for a bit and a message will arrive.
+Kamu sudah jadi Raja Puncak. Tokoh-tokohnya masih bisa disapa di tempat mereka.|You are King of the Summit. You can still greet everyone at their usual spots.
+Belum terbuka|Locked
+Geser di kiri untuk mendorong sepeda.|Drag on the left to push the bike.
+Rantai|Chain
+Kampas rem|Brake pads
+Rantai mulai kering, gowesan jadi seret.|The chain is drying out and pedalling feels heavy.
+Rantai kering kerontang. Bisa lepas sewaktu-waktu!|The chain is bone dry. It could drop at any moment!
+Kampas rem mulai tipis.|The brake pads are getting thin.
+Kampas rem hampir habis. Mengeremnya lebih awal!|The brake pads are almost gone. Brake earlier!
+Kembang ban mulai halus.|The tyre tread is wearing smooth.
+Ban sudah gundul, gampang selip dan bocor.|The tyres are bald and will slip and puncture easily.
+Untuk menambal sendiri di jalan|For patching a tyre yourself on the road
+Oli rantai|Chain oil
+Rantai licin lagi, sekali pakai|Slick chain again, single use
+Kampas rem cadangan|Spare brake pads
+Bisa dipasang sendiri|You can fit them yourself
+Pssst… kena paku! Ban belakang bocor.|Pssst… you hit a nail! Rear tyre flat.
+Pssst… ban bocor! Berhenti di pinggir jalan.|Pssst… flat tyre! Stop at the roadside.
+Klotak! Rantai lepas. Berhenti lalu pasang lagi.|Clunk! The chain dropped. Stop and put it back on.
+Rantai lepas|Chain off
+Ban bocor|Flat tyre
+Rem hampir habis|Brakes worn
+Rantai kering|Dry chain
+Ban gundul|Bald tyres
+Servis di *|Service at {1}
+Parkir sepeda|Park the bike
+Pasang rantai|Refit the chain
+Lumasi rantai|Lube the chain
+Ganti kampas rem|Change brake pads
+Ke bengkel terdekat|To the nearest workshop
+Tuntun sepeda|Push the bike
+Melumasi rantai...|Lubing the chain...
+Memasang kampas baru...|Fitting new pads...
+Memasang rantai...|Refitting the chain...
+Ban sudah keras lagi. Siap gowes!|The tyre is firm again. Ready to ride!
+Rantai licin lagi.|The chain is slick again.
+Rem pakem lagi.|The brakes bite again.
+Rantai terpasang. Lumasi supaya tidak lepas lagi.|Chain refitted. Lube it so it does not drop again.
+Rantai terpasang lagi.|Chain refitted.
+Bengkel terdekat:|Nearest workshop:
+Gratis. Dorong sepedanya sambil jalan kaki, garis kuning menunjukkan arahnya.|Free. Walk and push the bike, the yellow line shows the way.
+Naik ojek|Motorbike taxi
+*. Sepedamu dipegangi dari boncengan, jalannya pelan.|{1}. You hold your bike from the back seat, so it goes slowly.
+Naik pickup|Pickup truck
+*. Sepeda di bak, kamu duduk santai dan tenaga pulih.|{1}. The bike goes in the back while you relax and recover stamina.
+Ke bengkel|To the workshop
+Tuntun|Push
+Ojek *|Ojek {1}
+Naik pickup ke *|Taking a pickup to {1}
+Naik ojek ke *|Taking an ojek to {1}
+Sampai. Makasih, Bang!|We are here. Thanks, mate!
+Sampai di bengkel. Ojeknya langsung narik lagi.|You are at the workshop. The ojek is off to the next fare.
+"Sebentar ya, saya kerjakan."|"Just a moment, I will get to work."
+"Beres. Hati-hati di jalan!"|"All done. Ride safe!"
+Ke bengkel: *|To the workshop: {1}
+Ban sepedamu bocor. Tambal dulu sebelum balapan.|Your bike has a flat tyre. Fix it before racing.
+Rantai sepedamu lepas. Pasang dulu sebelum balapan.|Your bike's chain is off. Refit it before racing.
+Masuk rumah|Enter the house
+Tidur|Sleep
+Ganti baju|Change clothes
+Atur foto di dinding|Arrange wall photos
+Ganti sepeda|Change bike
+Minum air|Drink water
+Bisa dipakai tidur supaya tenaga pulih, menyimpan sepeda, dan memajang foto. Sekali bayar, jadi milikmu.|Use it to sleep and recover stamina, store bikes and hang photos. Pay once and it is yours.
+* jadi milikmu. Silakan masuk!|{1} is yours. Come on in!
+Sampai pagi, 06.00|Until morning, 06:00
+Tidur siang 2 jam|2-hour nap
+Sampai malam, 19.00|Until evening, 19:00
+Tenaga kembali penuh. Perut sedikit lapar saat bangun.|Stamina is fully restored. You wake up a little hungry.
+Jam tidak ikut berubah karena waktu sedang dikunci di Setelan atau mengikuti tuan rumah.|The clock stays the same because time is locked in Settings or follows the host.
+Tidur sebentar|Short nap
+Selamat tidur…|Good night…
+Selamat pagi! Badan segar lagi.|Good morning! You feel refreshed.
+Badan segar lagi.|You feel refreshed.
+Rak sepeda|Bike rack
+Sepeda yang dipilih menunggu di depan rumah, * masuk ke rak.|The bike you pick waits outside, and {1} goes on the rack.
+* siap di depan rumah.|{1} is ready outside.
+Belum ada foto. Buka HP, lalu Kamera atau Selfie.|No photos yet. Open your phone, then Camera or Selfie.
+Foto di dinding|Wall photos
+Pilih sampai * foto. Urutannya dari kiri atas.|Pick up to {1} photos. They fill from the top left.
+Pajang|Hang
+Bocor|Flat
+Terlepas|Off
+Setelan rangka|Frame setup
+"Bayar seadanya dulu, tidak apa-apa."|"Just pay what you can, no worries."
+Tambal *|Patch {1}
+Ganti baru *|Replace {1}
+Pasang & lumasi *|Refit & lube {1}
+Cuci & lumasi *|Clean & lube {1}
+Setel *|Tune {1}
+Kembang ban menentukan cengkeraman. Ban gundul gampang bocor.|Tread decides grip. Bald tyres puncture easily.
+Rantai kering bikin berat dan bisa lepas.|A dry chain is heavy and can drop.
+Kampas tipis bikin jarak pengereman jauh.|Thin pads mean longer braking.
+Turun karena jatuh dan lubang.|Worn by falls and potholes.
+Bekal perbaikan sendiri|Self-repair supplies
+Masih bagus|Still good
+Servis semua yang perlu, *|Service everything needed, {1}
+*. Punya *.|{1}. You have {2}.
+Montir panggilan|Mobile mechanic
+Semua bagian kembali seperti baru, dikerjakan di garasi. Di bengkel pinggir jalan lebih murah dan bisa dipilih.|Every part as good as new, done in your garage. Roadside workshops are cheaper and let you choose.
+Bengkel|Workshop
+Rumah|Home
+Rumahmu|Your home
+Rumah masa kecilmu di Kampung Rawa.|Your childhood home in Kampung Rawa.
+Kos Bu Retno|Bu Retno's Boarding House
+Dekat pusat kota, dekat order.|Close to downtown, close to orders.
+Rumah Kebun Teh|Tea Garden House
+Udara dingin, tanjakan di depan pintu.|Cool air, climbs right outside the door.
+Tambal Ban Bang Ucok|Bang Ucok's Tyre Repair
+Bengkel Cak Mul|Cak Mul's Workshop
+Tambal Ban Mang Asep|Mang Asep's Tyre Repair
+Bengkel Pakde Slamet|Pakde Slamet's Workshop
+Tambal Ban Bli Wayan|Bli Wayan's Tyre Repair
+Bengkel Daeng Rusli|Daeng Rusli's Workshop
+Tambal Ban Pak Haji|Pak Haji's Tyre Repair
+Bengkel Kang Dadang|Kang Dadang's Workshop
+Tambal Ban Bang Ipul|Bang Ipul's Tyre Repair
+Tambal Ban Mbah Karyo|Mbah Karyo's Tyre Repair
+* dari *|{1} of {2}
+Nanti|Later
+Ganti *|Replace {1}
+Adu sprint lawan *, *. Rekor baru.|Sprint against $1, $2. New record.
+Kebun teh|The tea plantation
+"Alhamdulillah, pas sebelum magrib. Terima kasih banyak." +*|"Alhamdulillah, just before sunset. Thank you so much." +{1}
+"Sudah magrib, tapi tetap bermanfaat. Terima kasih." +*|"Sunset has passed, but it still helps. Thank you." +{1}
+* ×*|{1} ×{2}
 `;

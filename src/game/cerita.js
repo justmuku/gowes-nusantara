@@ -5,6 +5,7 @@ import { rwt } from '../bike/catalog.js';
 import { RM, ke } from '../world/situs.js';
 import { edges, pointAt } from '../world/map.js';
 import { BALAP } from './jobs.js';
+import { MAKAN } from './kedai.js';
 import { aiAccel } from '../bike/physics.js';
 import { clamp, damp, rupiah, smooth, wrapPi } from '../core/util.js';
 const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = v3(), _b = v3();
@@ -75,7 +76,7 @@ export class Cerita {
   maju() {
     const G = this.G, s = this.s, B = this.bab, L = this.lk; if (L.beri) for (const k in L.beri) { G.S[k] = (G.S[k] || 0) + L.beri[k]; } if (L.akhir) s.usai = 1; s.l++; this.bawaan = null; if (s.l < B.L.length) { this.masukLangkah(); G.save(); return; }
     // bab selesai
-    const H = B.hadiah, isi = []; if (H.uang) { G.uang(H.uang); isi.push(['Uang', rupiah(H.uang)]); } if (H.tambal) { G.S.tambal += H.tambal; isi.push(['Kit tambal ban', '+' + H.tambal]); } if (H.energi) { G.p.energi = clamp(G.p.energi + H.energi); isi.push(['Perut', 'kenyang']); } if (H.bekal) { G.S.bekal = { ...G.S.bekal }; for (const k in H.bekal) G.S.bekal[k] = (G.S.bekal[k] || 0) + H.bekal[k]; isi.push(['Bekal', 'isotonik 2']); }
+    const H = B.hadiah, isi = []; if (H.uang) { G.uang(H.uang); isi.push(['Uang', rupiah(H.uang)]); } if (H.tambal) { G.S.tambal += H.tambal; isi.push(['Kit tambal ban', '+' + H.tambal]); } if (H.energi) { G.p.energi = clamp(G.p.energi + H.energi); isi.push(['Perut', 'kenyang']); } if (H.bekal) { G.S.bekal = { ...G.S.bekal }; for (const k in H.bekal) G.S.bekal[k] = (G.S.bekal[k] || 0) + H.bekal[k]; isi.push(['Bekal', Object.entries(H.bekal).map(([k, n]) => MAKAN[k][0] + ' ×' + n).join(' ')]); }
     if (H.gir) { const b = G.S.sepeda.find((q) => q.id === 'butut') || G.B; b.milik.girtanjak = 1; b.part.gir = 'tanjak'; if (b === G.B) G.rawat.segar(); isi.push(['Gir tanjakan', 'terpasang']); } if (H.bendera) { const b = G.B; if (!b.aks.bendera) b.aks.bendera = 1; this.gantiNanti = 1; isi.push(['Bendera merah putih', 'terpasang']); } G.xp(H.xp || 0); isi.push(['XP', '+' + (H.xp || 0)]); G.audio.menang(); const j = B.judul, usai = s.usai; if (!usai) { s.b++; s.l = 0; this.masukLangkah(); } G.muatanStep(); G.save();
     const N = this.lk; G.pause(true); G.ui.dialog(usai ? `<h2>Raja Puncak</h2><p>Cerita selesai. Dari sepeda butut di gudang sampai puncak gunung, kamu mengayuh sejauh ${Math.round(G.S.stat.m / 1000)} km.</p><div class="rinci2">${isi.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>` : `<h2>Bab ${s.b} selesai</h2><p>${j}</p><div class="rinci2">${isi.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><p class="ukuran">Berikutnya: ${N.teks}</p>`, usai || N.j === 'syarat' ? [['ok', 'Lanjut gowes']] : [['jalan', 'Tunjukkan jalan'], ['ok', 'Nanti saja', 'dua']], (a) => { if (this.gantiNanti) { this.gantiNanti = 0; const k = G.kk.on && { x: G.p.x, z: G.p.z, yaw: G.kk.yaw, park: { ...G.kk.park } }; G.gantiSepeda(); if (k) G.kk.muncul(k); } G.pause(false); if (a === 'jalan') this.tunjuk(); });
   }
