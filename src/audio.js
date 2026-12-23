@@ -72,6 +72,15 @@ export class Audio {
   jatuh() { this.main('jatuh', { v: 0.68, r: 0.93 + Math.random() * 0.14 }); this.main('gedebuk', { v: 0.7, at: 0.05 }); this.main('gedebuk', { v: 0.55, r: 1.2, at: 0.3 }); }
   dug(q) { this.main('gedebuk', { v: 0.8 * q, r: 1.05 + Math.random() * 0.3 }); this.main('getar', { v: 0.75 * q, r: 0.9 + Math.random() * 0.25 }); }
   terbang(q) { for (let i = 0; i < 9; i++) this.titik('langkah', q, { ke: this.alam, v: 0.22, r: 1.9 + Math.random() * 0.8, at: i * 0.045 + Math.random() * 0.03 }); this.titik('burung2', q, { ke: this.alam, v: 0.22, r: 1.1 }); }
+  // ---- bunyi angin buatan: pompa, desis ban bocor, amplas, ban meletus ----
+  derau(o) { const c = this.c; if (!c) return; if (!this.dr) { const b = (this.dr = c.createBuffer(1, c.sampleRate * 2, c.sampleRate)), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const { f = 1000, f2 = f, q = 1, t = 'bandpass', d = 0.3, v = 0.2, a = 0.02, at = 0 } = o, T = c.currentTime + at, s = c.createBufferSource(), F = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.dr; s.loop = true; F.type = t; F.Q.value = q; F.frequency.setValueAtTime(f, T); F.frequency.exponentialRampToValueAtTime(f2, T + d); g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(v, T + a); g.gain.exponentialRampToValueAtTime(0.0003, T + d); s.connect(F); F.connect(g); g.connect(this.dekat); s.start(T, Math.random()); s.stop(T + d + 0.03); }
+  pompa(k = 1) { this.derau({ f: 520 + 260 * k, f2: 1500 + 500 * k, q: 1.6, d: 0.36, v: 0.2, a: 0.08 }); this.derau({ f: 5200, t: 'highpass', d: 0.3, v: 0.03, a: 0.1 }); this.main('langkah', { v: 0.1, r: 0.7, at: 0.3 }); }
+  hisap() { this.derau({ f: 1300, f2: 700, q: 1.2, d: 0.3, v: 0.06, a: 0.05 }); }
+  desis() { this.derau({ f: 4200, t: 'highpass', d: 1.7, v: 0.2, a: 0.02 }); }
+  amplas(v = 1) { this.derau({ f: 2400 + Math.random() * 900, q: 0.9, d: 0.11, v: 0.1 * v, a: 0.02 }); }
+  dor() { this.derau({ f: 2600, f2: 220, t: 'lowpass', d: 0.32, v: 0.95, a: 0.002 }); this.main('gedebuk', { v: 0.8, r: 1.3 }); this.derau({ f: 3600, t: 'highpass', d: 0.9, v: 0.12, a: 0.02, at: 0.06 }); }
+  // desis yang menyala terus, untuk mencari lubang
+  desisAtur(v) { const c = this.c; if (!c) return; let L = this.ds; if (!L) { if (v < 0.002) return; if (!this.dr) this.derau({ v: 0.0002, d: 0.05 }); const s = c.createBufferSource(), F = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.dr; s.loop = true; F.type = 'highpass'; F.frequency.value = 3800; g.gain.value = 0; s.connect(F); F.connect(g); g.connect(this.dekat); s.start(); L = this.ds = { s, g, v: 0 }; } if (Math.abs(v - L.v) > 0.004 || (!v && L.v)) { L.v = v; L.g.gain.setTargetAtTime(v, c.currentTime, 0.05); } if (!v) { const x = this.ds; this.ds = null; setTimeout(() => { try { x.s.stop(); } catch {} }, 400); } }
   petok(q) { this.titik('petok', q || {}, { ke: this.alam, v: 0.6, r: 0.95 + Math.random() * 0.2 }); }
 
   // ---- mesin kendaraan: tiap kendaraan terdekat punya suaranya sendiri ----

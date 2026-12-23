@@ -4,7 +4,7 @@ import { V } from '../vehicles/models.js';
 import { buatKend, buatOrang, pegangan } from '../vehicles/korban.js';
 import { Bangun } from '../orang/bangun.js';
 import { Langkah, NS } from '../orang/langkah.js';
-import { Tambal, MUNDUR } from './tambal.js';
+import { Tambal, MUNDUR, LANGKAH_BAN } from './tambal.js';
 import { diStang, diSadel } from '../orang/tuntun.js';
 import { lerp, wrapPi, clamp } from '../core/util.js';
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z), _v = v3();
@@ -27,7 +27,7 @@ export class Bocor {
   // ---- pemain membantu: jalan ke samping ban belakang, menambal, lalu memompa ----
   bantu(selesai) {
     const G = this.G, kk = G.kk, p = G.p, zb = this.bk.ra.z - MUNDUR, a = this.lokal(0.6, zb), c = Math.cos(this.yaw), s = Math.sin(this.yaw), dx = p.x - this.x, dz = p.z - this.z, lx = dx * c - dz * s, lz = dx * s + dz * c, jl = []; if (lx < 0.4 && lz > zb - 0.5) { const w = Math.min(lx, -0.62); if (lz > zb - 0.2 && lx > -0.55) jl.push(this.lokal(w, lz)); jl.push(this.lokal(w, zb - 0.95), this.lokal(0.45, zb - 0.95)); } else if (lz > 0.1) jl.push(this.lokal(1.25, 0.3), this.lokal(1.1, zb)); jl.push(a);
-    this.f = 'didekati'; this.cb = selesai; kk.dekati(jl, this.yaw - Math.PI / 2, () => { this.f = 'tambal'; const q = (this.al = new Tambal(G, { obj: this.kg, bk: this.bk, x: p.x, z: p.z, yaw: kk.yaw, tanah: this.tanah })); kk.kerja = (dt) => { const d = q.pose(dt); if (this.kempes !== q.kempes) { this.kempes = q.kempes; this.rebah(); } if (q.u > 5 && !this.tp) { this.tp = 1; G.toast('Memompa...', '', 2600); } if (d) return d; kk.kerja = null; kk.lebur0(0.5); this.alat(); this.kempes = 0; this.rebah(); this.f = 'terima'; this.t0 = 0; this.cb?.(); return {}; }; kk.lebur0(0.55); G.toast('Menambal ban...', '', 3600); }, () => { this.f = 'tunggu'; });
+    this.f = 'didekati'; this.cb = selesai; kk.dekati(jl, this.yaw - Math.PI / 2, () => { this.f = 'tambal'; const q = (this.al = new Tambal(G, { obj: this.kg, bk: this.bk, x: p.x, z: p.z, yaw: kk.yaw, tanah: this.tanah, k: G.srv, ban: 'umum' })); G.srv.mulai({ judul: 'Tambal ban', L: LANGKAH_BAN, kam: (v) => q.kam(v), henti: () => { kk.kerja = null; kk.lebur0(0.5); this.alat(); this.kempes = 1; this.rebah(); this.f = 'tunggu'; } }); kk.kerja = (dt) => { const d = q.pose(dt); if (this.kempes !== q.kempes) { this.kempes = q.kempes; this.rebah(); } if (d) return d; const n = G.srv.hasil(), rapi = !G.srv.oto && n > 0.88; G.srv.tutup(); kk.kerja = null; kk.lebur0(0.5); this.alat(); this.kempes = 0; this.rebah(); this.f = 'terima'; this.t0 = 0; this.cb?.(n, rapi); return {}; }; kk.lebur0(0.55); }, () => { this.f = 'tunggu'; });
   }
   alat() { this.al?.buang(); this.al = null; }
   // ---- tubuh warga ----

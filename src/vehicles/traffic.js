@@ -158,6 +158,8 @@ export class Traffic {
   senggol(v, m, pl, dp) { // tabrakan dgn pemain
     if (dp > m.L / 2 + 1.4 || pl.crash > 0) return; const hx = Math.sin(v.yaw), hz = Math.cos(v.yaw), dx = pl.x - v.x, dz = pl.z - v.z, f = dx * hx + dz * hz, l = dx * hz - dz * hx; if (Math.abs(f) >= m.L / 2 + 0.45 || Math.abs(l) >= m.W / 2 + 0.24) return;
     const rx = pl.v * Math.sin(pl.yaw) - v.v * hx, rz = pl.v * Math.cos(pl.yaw) - v.v * hz, rv = Math.hypot(rx, rz), kp = new THREE.Vector3(pl.v * Math.sin(pl.yaw), 0, pl.v * Math.cos(pl.yaw)), vv = v.v;
+    // jalan kaki di samping kendaraan yang berhenti: cukup digeser sampai tidak menembus, tanpa menyenggol
+    if (pl.kaki && v.v < 0.8 && rv < 2.6) { if (!pl.tembus) { const q = l > 0 ? 1 : -1, g = Math.min(0.03, m.W / 2 + 0.24 - Math.abs(l)); pl.x += hz * q * g; pl.z -= hx * q * g; } return; }
     if (rv > 3.2) { if (this.kb.tabrak(v, kp, l > 0 ? 1 : -1)) this.ev.push(['jatuhkan', v]); else if (!m.motor) { v.diam = 3 + R() * 2; this.lapor?.(v, 'diam', v.diam); this.ev.push(['klakson', v]); } pl.fall(v.t, new THREE.Vector3(vv * hx, 0, vv * hz)); }
     else { if (bisaJatuh(m)) { v.olT = 0; v.olA = clamp(0.05 + rv * 0.05, 0, 0.2) * (l > 0 ? -1 : 1); v.oleng = 0.001; this.lapor?.(v, 'oleng', 1); if (rv > 2.3 && R() < 0.5 && this.kb.tabrak(v, kp, l > 0 ? 1 : -1)) this.ev.push(['jatuhkan', v]); } pl.v *= 0.6; const q = l > 0 ? 1 : -1; pl.x += hz * q * 0.12; pl.z -= hx * q * 0.12; if (!(v.sgT > this.time)) this.ev.push(['senggol', v]); v.sgT = this.time + 1; }
   }

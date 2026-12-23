@@ -38,7 +38,7 @@ export class Acak {
   }
   // tombol kontekstual
   aksi(L) {
-    const G = this.G, E = this.e, p = G.p; if (!E || E.d === undefined) return; if (E.j === 'ban' && E.f === 'tunggu' && E.d < 7.5 && p.v < 1.6) L.push(G.kk.on ? { t: 'Bantu tambal ban', f: () => { E.f = 'kerja'; E.bc.bantu(() => { const n = 12000 + 1500 * G.S.lv; E.f = 'beres'; G.S.stat.bantu = (G.S.stat.bantu || 0) + 1; G.uang(n); G.xp(70); G.toast(`"Wah, makasih banyak!" +${rupiah(n)}`, 'ok', 4200); }); } } : { t: 'Turun untuk membantu', f: () => G.turunSepeda() });
+    const G = this.G, E = this.e, p = G.p; if (!E || E.d === undefined) return; if (E.j === 'ban' && E.f === 'tunggu' && E.d < 7.5 && p.v < 1.6) L.push(G.kk.on ? { t: 'Bantu tambal ban', f: () => { E.f = 'kerja'; E.bc.bantu((q, rapi) => { const n = Math.round((12000 + 1500 * G.S.lv) * (rapi ? 1.5 : 1) / 500) * 500; E.f = 'beres'; G.S.stat.bantu = (G.S.stat.bantu || 0) + 1; G.uang(n); G.xp(70); G.toast(rapi ? `"Rapi sekali, kayak di bengkel!" +${rupiah(n)}` : `"Wah, makasih banyak!" +${rupiah(n)}`, 'ok', 4200); }); } } : { t: 'Turun untuk membantu', f: () => G.turunSepeda() });
     if (E.j === 'nenek' && E.f === 'tunggu' && E.d < 7.5 && p.v < 1.6) L.push({ t: 'Bantu nenek menyeberang', f: () => { const o = E.org[0]; E.f = 'jalan'; o.jd = 'seberang'; o.arah = -o.sd; o.v = 0.62; G.toast(G.kk.on ? 'Temani nenek sampai ke seberang.' : 'Kendaraan berhenti. Awasi sampai nenek sampai di seberang.', 'ok', 3600); } });
     if (E.j === 'dompet' && E.f === 'tunggu' && E.d < 3.2 && p.v < 3) L.push({ t: 'Ambil dompet', f: () => this.dompet() });
   }
