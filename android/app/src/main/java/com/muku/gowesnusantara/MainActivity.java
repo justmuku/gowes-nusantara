@@ -28,6 +28,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private Pembaru baru;
+    private static final int EKSPOR = 71, IMPOR = 72, MAKS_IMPOR = 24000000;
+    private static String isiEkspor, isiImpor;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -95,6 +97,41 @@ public class MainActivity extends Activity {
                 v -> { if (!"true".equals(v)) confirmExit(); });
     }
 
+    // ---- simpanan game: pemilih berkas bawaan Android, tanpa izin penyimpanan ----
+    @Override
+    protected void onActivityResult(int kode, int hasil, Intent data) {
+        super.onActivityResult(kode, hasil, data);
+        if (kode != EKSPOR && kode != IMPOR) return;
+        final Uri u = hasil == RESULT_OK && data != null ? data.getData() : null;
+        if (u == null) { isiEkspor = null; kabari(kode == EKSPOR ? "Ekspor" : "Impor", "batal"); return; }
+        new Thread(() -> {
+            String k = "gagal";
+            try {
+                if (kode == EKSPOR) {
+                    String isi = isiEkspor;
+                    if (isi != null) {
+                        try (java.io.OutputStream o = getContentResolver().openOutputStream(u, "w")) { o.write(isi.getBytes("UTF-8")); }
+                        k = "ok";
+                    }
+                } else {
+                    java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                    try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+                        byte[] p = new byte[65536];
+                        for (int n; (n = in.read(p)) > 0; ) { b.write(p, 0, n); if (b.size() > MAKS_IMPOR) throw new java.io.IOException("besar"); }
+                    }
+                    isiImpor = b.toString("UTF-8");
+                    k = "ok";
+                }
+            } catch (Exception e) { k = "besar".equals(e.getMessage()) ? "besar" : "gagal"; }
+            isiEkspor = null;
+            kabari(kode == EKSPOR ? "Ekspor" : "Impor", k);
+        }).start();
+    }
+
+    private void kabari(final String apa, final String hasil) {
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.__on" + apa + "&&window.__on" + apa + "('" + hasil + "')", null); });
+    }
+
     private void confirmExit() {
         new AlertDialog.Builder(this)
                 .setMessage("Keluar dari Gowes Nusantara?")
@@ -160,6 +197,24 @@ public class MainActivity extends Activity {
                 return "ok";
             } catch (Exception e) { return "gagal"; }
         }
+        /** simpan berkas simpanan game ke tempat yang dipilih pemain; hasilnya dikabarkan lewat window.__onEkspor */
+        @JavascriptInterface public void eksporBerkas(final String nama, final String isi) {
+            if (isi == null || isi.isEmpty() || isi.length() > MAKS_IMPOR) { kabari("Ekspor", "besar"); return; }
+            isiEkspor = isi;
+            final String n = nama == null ? "gowes-nusantara.json" : nama.replaceAll("[^A-Za-z0-9._ -]", "");
+            runOnUiThread(() -> {
+                try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, n), EKSPOR); }
+                catch (Exception e) { isiEkspor = null; kabari("Ekspor", "gagal"); }
+            });
+        }
+        /** pilih berkas simpanan; setelah window.__onImpor('ok') isinya diambil lewat ambilImpor() */
+        @JavascriptInterface public void imporBerkas() {
+            runOnUiThread(() -> {
+                try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), IMPOR); }
+                catch (Exception e) { kabari("Impor", "gagal"); }
+            });
+        }
+        @JavascriptInterface public String ambilImpor() { String s = isiImpor; isiImpor = null; return s == null ? "" : s; }
         /** dipanggil dari menu Keluar (sudah dikonfirmasi di dalam game) */
         /** bagikan undangan main bareng lewat menu berbagi Android */
         @JavascriptInterface public void bagikan(final String teks) {

@@ -5,7 +5,7 @@ import { Geo } from '../gfx/geo.js';
 import { clamp, damp, wrapPi, rupiah } from '../core/util.js';
 import { namaTempat } from './jobs.js';
 const app = window.AndroidBridge, buka = () => new Promise((ok, no) => { const q = indexedDB.open('gowes-foto', 1); q.onupgradeneeded = () => q.result.createObjectStore('f', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }), jalan = async (m, f) => { const d = await buka(); return new Promise((ok, no) => { const t = d.transaction('f', m), r = f(t.objectStore('f')); t.oncomplete = () => { ok(r?.result); d.close(); }; t.onerror = () => no(t.error); }); };
-export const semuaFoto = async () => { try { return (await jalan('readonly', (s) => s.getAll())).sort((a, b) => b.id - a.id); } catch { return []; } }, hapusFoto = (id) => jalan('readwrite', (s) => s.delete(id)).catch(() => {});
+export const semuaFoto = async () => { try { return (await jalan('readonly', (s) => s.getAll())).sort((a, b) => b.id - a.id); } catch { return []; } }, hapusFoto = (id) => jalan('readwrite', (s) => s.delete(id)).catch(() => {}), simpanFoto = (f) => jalan('readwrite', (s) => s.put(f)).catch(() => {});
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _x = new THREE.Vector3(), _p = new THREE.Vector3(), _z = new THREE.Vector3(), MAKS = 30, GAYA = [{}, { tg: { p: [0.235, 1.45, 0.15], el: [0.75, -0.9, 0.1], f: [0.1, 0.1, -1] }, l: 1 }, { tg: { p: [0.235, 1.03, 0.03], el: [1, 0.05, -0.35], f: [0.6, 0.2, -0.8] } }];
 export class Kamera {
   constructor(root, G) {
