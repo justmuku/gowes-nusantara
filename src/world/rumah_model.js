@@ -1,0 +1,55 @@
+// Rumah yang bisa dimasuki: satu ruang besar, dua ukuran. Lantai di y = R.f, depan menghadap +z.
+// Isi ruangannya (perabot) terpisah, lihat perabot.js; di sini hanya dinding, atap, dan yang menempel di dinding.
+import { Geo } from '../gfx/geo.js';
+import { P, gable, hip, dua, RC } from './props.js';
+import { dinding, jendela, bohlam, kursi, pot, meteran, antena, ac } from './bagian.js';
+import { rng } from '../core/util.js';
+const kayu = (g, col, r = 0.5) => { g.s('wood', col, r, -0.5); g.c = [g.c[0] * 2.0, g.c[1] * 2.5, g.c[2] * 3.0]; return g; };
+const cincin = (g, x, y, z, R, r, n = 22, m = 5, kv = 1) => g.push(x, y, z, Math.PI / 2).torus(0, 0, 0, R, r, n, m, 'x', 1, kv).pop();
+const deret = (a, n, y) => Array.from({ length: n }, (_, i) => [+(a + i * 0.77).toFixed(2), y]);
+export const RM = { nama: 'kecil', f: 0.25, x: 3.95, zb: -4.15, zf: 2.4, H: 3.05, foto: [...deret(-1.32, 3, 1.86), ...deret(-1.32, 3, 1.3)], jam: 0.98, rak: [2.75, -3.62, 0.62], piala: [3.7, 1.35], pintu: [0.35, 1.15], jd: [-3.25, 2.1], j2: [1.75, 1.5], tiang: [-3.9, -1.0, 1.7, 3.9], warna: { tembok: 0xf2e6cf, lantai: ['ubin', 0xffeed4, 0.35, 1], gorden: 0xc8884a, kus: 0x6b4526 } };
+export const RB = { nama: 'besar', f: 0.25, x: 5.15, zb: -5.35, zf: 2.4, H: 3.25, foto: [...deret(-2.0, 4, 1.92), ...deret(-2.0, 4, 1.34)], jam: 1.32, rak: [3.95, -4.82, 0.62], piala: [4.9, 1.35], pintu: [0.35, 1.15], jd: [-4.35, 2.9], j2: [1.9, 2.4], tiang: [-5.1, -3.0, -1.0, 1.7, 5.1], warna: { tembok: 0xe6ebe2, lantai: ['wood', 0xd0b090, 0.42, 0.5], gorden: 0x4f8078, kus: 0x3a2c22 } };
+export const UKURAN = { kecil: RM, besar: RB };
+// daerah yang harus tetap kosong: jalan masuk dan rak sepeda
+export const larangan = (R) => [{ x: R.pintu[0], z: R.zf - 0.7, hw: 0.62, hd: 0.7 }, { x: (R.rak[0] - 0.82 + R.x) / 2, z: R.rak[1] + 1.24, hw: (R.x - R.rak[0] + 0.82) / 2, hd: 1.55 }];
+export const dalamRuang = (R) => ({ x0: -R.x + 0.14, x1: R.x - 0.14, z0: R.zb + 0.14, z1: R.zf - 0.14 });
+// dinding & lantai dilihat dari dalam. bagian: 'lantai' | 'kiri' | 'kanan' | 'belakang' | 'depan' | 'atas'; tanpa bagian = semuanya
+export function ruang(g, R, bagian) {
+  const { f, x: X, zb, zf, H, warna: W } = R, I = 0.13, x1 = X - I, z0 = zb + I, z1 = zf - I, zt = (zf + zb) / 2, D0 = R.pintu[0] - 0.6, D1 = R.pintu[0] + 0.6, dh = 2.2, ada = (b) => !bagian || bagian === b, tb = () => g.s('plaster', W.tembok, 0.9, -0.5), dl = (a, b, L) => { tb(); g.quad(a, b, [b[0], H, b[2]], [a[0], H, a[2]], [0, 0, L / 3, 1]); }, lis = (a, b, c, d) => kayu(g, 0xc09468, 0.7).box(a, f, b, c, 0.09, d, 1);
+  const jl = (x, z, ry, w, h) => { g.push(x, f + 0.95, z, ry); g.s('white', 0xdcebf2, 0.6, -1.5).box(0, 0, 0.005, w, h, 0.01, 0, 'f'); kayu(g, 0xa87850, 0.6); for (const q of w > 1.8 ? [-w / 2, -w / 6, w / 6, w / 2] : [-w / 2, 0, w / 2]) g.box(q, -0.03, 0.02, 0.06, h + 0.06, 0.05, 0.7); g.box(0, -0.05, 0.02, w + 0.1, 0.06, 0.09, 0.7).box(0, h, 0.02, w + 0.1, 0.06, 0.05, 0.7); g.s('kain', W.gorden, 0.95, -0.5); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) g.cyl([s * (w / 2 + 0.06 - i * 0.075), -0.12, 0.07], [s * (w / 2 + 0.06 - i * 0.075), h + 0.1, 0.07], 0.042, 0.036, 6, false); g.s('white', 0xb08a50, 0.4, 0.5).cyl([-w / 2 - 0.2, h + 0.12, 0.07], [w / 2 + 0.2, h + 0.12, 0.07], 0.012, 0.012, 6); g.pop(); };
+  if (ada('belakang')) {
+    dl([-x1, f, z0], [x1, f, z0], x1 * 2); lis(0, z0 + 0.02, x1 * 2, 0.03);
+    g.s('white', 0xf4f0e4, 0.5, -0.5).cyl([R.jam, f + 2.0, z0 + 0.01], [R.jam, f + 2.0, z0 + 0.05], 0.17, 0.17, 20); g.s('white', 0x24282c, 0.5, -0.5).cyl([R.jam, f + 2.0, z0 + 0.052], [R.jam, f + 2.11, z0 + 0.052], 0.007, 0.005, 5).cyl([R.jam, f + 2.0, z0 + 0.052], [R.jam + 0.07, f + 1.95, z0 + 0.052], 0.008, 0.006, 5); cincin(g, R.jam, f + 2.0, z0 + 0.05, 0.17, 0.012);
+  }
+  if (ada('kiri')) {
+    dl([-x1, f, z1], [-x1, f, z0], z1 - z0); lis(-x1 + 0.02, zt, 0.03, z1 - z0); jl(-x1, zt, Math.PI / 2, 1.5, 1.25);
+    g.push(-x1, 0, 1.5, Math.PI / 2); g.s('white', 0xfaf8f0, 0.8, -0.5).box(0, f + 1.25, 0.01, 0.42, 0.58, 0.012, 0, 'f'); g.s('white', 0xc8322a, 0.8, -0.5).box(0, f + 1.68, 0.018, 0.42, 0.15, 0.012, 0, 'f'); g.s('white', 0x3a4046, 0.8, -0.5); for (let i = 0; i < 24; i++) g.box(-0.16 + (i % 7) * 0.054, f + 1.58 - Math.floor(i / 7) * 0.075, 0.02, 0.026, 0.03, 0.004, 0, 'f'); g.pop();
+  }
+  if (ada('kanan')) {
+    dl([x1, f, z0], [x1, f, z1], z1 - z0); lis(x1 - 0.02, zt, 0.03, z1 - z0); jl(x1, zt, -Math.PI / 2, 1.5, 1.25);
+    g.push(x1, 0, R.piala[1], -Math.PI / 2); kayu(g, 0xd89a62, 0.55); for (const y of [1.25, 1.72]) g.box(0, f + y, 0.13, 1.15, 0.035, 0.25, 0.8); g.s('white', 0x2a2e32, 0.5, 0.5); for (const q of [-0.45, 0.45]) for (const y of [1.25, 1.72]) g.box(q, f + y - 0.13, 0.08, 0.02, 0.13, 0.15); g.pop();
+  }
+  if (ada('depan')) { dl([D0, f, z1], [-x1, f, z1], D0 + x1); dl([x1, f, z1], [D1, f, z1], x1 - D1); tb(); g.quad([D1, f + dh, z1], [D0, f + dh, z1], [D0, H, z1], [D1, H, z1], [0, 0, 0.4, 0.3]); jl(R.jd[0] + R.jd[1] / 2, z1, Math.PI, R.jd[1], 1.3); jl(R.j2[0] + R.j2[1] / 2, z1, Math.PI, R.j2[1], 1.3); }
+  if (ada('atas')) { g.s('white', 0xf6f2e8, 0.9, -0.5).box(0, H - 0.02, (z0 + z1) / 2, x1 * 2, 0.04, z1 - z0, 0, 'u'); for (const x of R === RB ? [-2.3, 2.3] : [0]) { g.s('white', 0x2a2a2a, 0.6, -0.5).cyl([x, H - 0.04, -0.9], [x, H - 0.5, -0.9], 0.006, 0.006, 5); bohlam(g, x, H - 0.68, -0.9); } }
+  if (ada('lantai')) {
+    const [t, c, r, k] = W.lantai; t === 'wood' ? kayu(g, c, r) : g.s(t, c, r, -0.5); g.quad([-x1, f + 0.004, z1], [x1, f + 0.004, z1], [x1, f + 0.004, z0], [-x1, f + 0.004, z0], [0, 0, x1 * k, (z1 - z0) / 2 * k]);
+    const [a, b, s] = R.rak; g.s('white', 0x3a4046, 0.4, 0.6); for (const q of [a - 0.62, a + 0.62]) g.box(q, f, b + s * 2, 0.06, 0.05, s * 4 + 0.5); for (let i = 0; i < 5; i++) for (const d of [-0.045, 0.045]) for (const q of [a - 0.62, a + 0.62]) { g.cyl([q - 0.15, f + 0.05, b + i * s + d], [q - 0.15, f + 0.24, b + i * s + d], 0.007, 0.007, 5, false).cyl([q + 0.15, f + 0.05, b + i * s + d], [q + 0.15, f + 0.24, b + i * s + d], 0.007, 0.007, 5, false).cyl([q - 0.15, f + 0.24, b + i * s + d], [q + 0.15, f + 0.24, b + i * s + d], 0.007, 0.007, 5, false); }
+  }
+}
+function bangunan(nama, R) {
+  const g = new Geo(), { f, x: X, zb, zf, H, warna: W } = R, besar = R === RB, L = X * 2 + 0.5, dz = 4.45 - zb + 0.3, cz = (4.45 + zb - 0.3) / 2, D0 = R.pintu[0] - 0.6, D1 = R.pintu[0] + 0.6, dh = 2.2, r = rng(91), T = [-L / 2 - 0.15, L / 2 + 0.15], P0 = R.tiang; g.s('batu', 0xb8b0a4, 0.9).box(0, -2.2, cz, L, 2.44, dz, 2, 'fblr'); g.s('ubin', 0xf0e8da, 0.4).box(0, 0, cz, L, f, dz, 2, 't'); g.s('concrete', 0xb8b2a8, 0.9).box(R.pintu[0], -0.05, 4.62, 1.9, 0.17, 0.46, 1);
+  // dinding luar
+  for (const [ry, l, o] of [[Math.PI / 2, zf - zb, X], [-Math.PI / 2, zf - zb, X], [Math.PI, X * 2, -zb]]) { g.push(0, 0, ry === Math.PI ? 0 : (zf + zb) / 2, ry); g.s('plaster', 0xffffff, 0.9, 0, 1); const hol = ry === Math.PI ? [] : [[-0.75, f + 0.95, 1.5, 1.25]]; if (RC) { dinding(g, -l / 2, l / 2, f - 0.02, H + 0.2, o, hol, 3, 0.66); hol.forEach((q) => jendela(g, q[0], q[1], o, q[2], q[3], { n: 2, kain: 1, kus: W.kus })); } else { g.quad([-l / 2, f, o], [l / 2, f, o], [l / 2, H + 0.2, o], [-l / 2, H + 0.2, o], [0, 0, l / 3, 1]); if (hol.length) g.s('jendela', 0xffffff, 0.4).box(0, f + 0.95, o + 0.01, 1.5, 1.25, 0.02, 0, 'f'); } g.pop(); }
+  g.s('plaster', 0xffffff, 0.9, 0, 1); const jd = [R.jd[0], f + 0.95, R.jd[1], 1.3], pt = [D0, f - 0.02, D1 - D0, dh], j2 = [R.j2[0], f + 0.95, R.j2[1], 1.3]; if (RC) { dinding(g, -X, X, f - 0.02, H + 0.2, zf, [jd, pt, j2], 3, 0.6); jendela(g, jd[0], jd[1], zf, jd[2], jd[3], { n: 3, kain: 2, kus: W.kus }); jendela(g, j2[0], j2[1], zf, j2[2], j2[3], { n: besar ? 3 : 2, kain: 2, kus: W.kus }); } else { const q = (a, b, y0, y1) => g.quad([a, y0, zf], [b, y0, zf], [b, y1, zf], [a, y1, zf], [0, 0, (b - a) / 3, (y1 - y0) / 3]); q(-X, D0, f, H + 0.2); q(D1, X, f, H + 0.2); q(D0, D1, f + dh, H + 0.2); g.s('jendela', 0xffffff, 0.4); for (const j of [jd, j2]) g.box(j[0] + j[2] / 2, j[1], zf + 0.01, j[2], 1.3, 0.02, 0, 'f'); g.s('white', 0x2a221a, 0.9).quad([D0, f, zf - 0.1], [D1, f, zf - 0.1], [D1, f + dh, zf - 0.1], [D0, f + dh, zf - 0.1]); }
+  // kusen & daun pintu terbuka ke dalam
+  g.s('wood', W.kus, 0.62); for (const x of [D0 + 0.035, D1 - 0.035]) g.box(x, f, zf - 0.06, 0.07, dh, 0.16, 0.7); g.box(R.pintu[0], f + dh - 0.07, zf - 0.06, D1 - D0, 0.07, 0.16, 0.7);
+  // atap utama & atap teras
+  if (besar) hip(g, 0, H + 0.2, (zf + zb) / 2, X * 2, zf - zb, 2.3, 'genteng', 0xb8a8a0); else gable(g, 0, H + 0.2, (zf + zb) / 2, X * 2, zf - zb, 2.0); const gt = besar ? 0xb8a8a0 : 0xffffff; g.s('genteng', gt, 0.8).quad([T[0], 2.62, 4.7], [T[1], 2.62, 4.7], [T[1], 3.22, 2.3], [T[0], 3.22, 2.3], [0, 0, L / 2.15, 1.1]); g.s('wood', 0x8a7a6a, 0.8).quad([T[1], 2.55, 4.7], [T[0], 2.55, 4.7], [T[0], 3.12, 2.3], [T[1], 3.12, 2.3], [0, 0, 6, 2]); g.box(0, 2.46, 4.68, T[1] - T[0], 0.17, 0.035, 0.8); g.s(besar ? 'batu' : 'white', besar ? 0xd0c8bc : 0xf0ece0, 0.7); for (const x of P0) { g.box(x, f, 4.2, besar ? 0.24 : 0.17, 2.4, besar ? 0.24 : 0.17, besar ? 0.8 : 0); if (RC) g.box(x, f, 4.2, besar ? 0.36 : 0.26, 0.3, besar ? 0.36 : 0.26, besar ? 0.8 : 0); }
+  if (!RC) { P[nama].jauh = g.rapikan(0.022).build(); return; }
+  g.s('white', besar ? 0x3a3e40 : 0xe8e4d8, 0.7); for (const [a, b] of besar ? [[-5.1, -3.0], [-3.0, -1.0], [1.7, 5.1]] : [[-3.9, -1.0], [1.7, 3.9]]) { const n = Math.round((b - a) / 0.3); g.box((a + b) / 2, f + 0.62, 4.2, b - a - 0.17, 0.06, besar ? 0.06 : 0.12); for (let i = 1; i < n; i++) g.cyl([a + (b - a) * i / n, f, 4.2], [a + (b - a) * i / n, f + 0.62, 4.2], besar ? 0.012 : 0.03, besar ? 0.012 : 0.03, 6, false); } bohlam(g, R.pintu[0], 2.5, 3.6); meteran(g, D0 - 0.3, 1.75, zf); if (besar) { ac(g, X - 1.1, 2.55, zf + 0.16); g.s('wood', 0x8a5a38, 0.6).box(-3.9, f + 0.4, 3.05, 1.5, 0.05, 0.5, 0.6).box(-3.9, f + 0.45, 2.82, 1.5, 0.45, 0.05, 0.6); for (const a of [-4.55, -3.25]) g.box(a, f, 3.05, 0.06, 0.4, 0.44, 0.5); for (const [a, b] of [[2.4, 3.9], [3.2, 3.95], [4.0, 3.9], [4.7, 3.7], [-2.4, 3.9]]) pot(g, a, f, b, r, 1.1 + r() * 0.4); } else { antena(g, 2.6, 4.2, -1.6); kursi(g, -3.2, f, 3.3, 0x2f62a8); g.s('wood', 0x8a6a44, 0.7).box(-2.4, f, 3.05, 0.5, 0.42, 0.42, 0.6); for (const [a, b] of [[2.4, 3.9], [3.0, 3.95], [3.55, 3.85]]) pot(g, a, f, b, r, 1 + r() * 0.4); }
+  ruang(g, R);
+  // daun pintu
+  const z1 = zf - 0.13; g.push(D0 - 0.02, f, z1 - 0.13, Math.PI + 0.04); g.s('pintu', 0xffffff, 0.55, -0.5); g.quad([0, 0, 0.025], [1.06, 0, 0.025], [1.06, dh - 0.09, 0.025], [0, dh - 0.09, 0.025], [0.268, 0, 0.732, 0.905]); g.quad([1.06, 0, -0.02], [0, 0, -0.02], [0, dh - 0.09, -0.02], [1.06, dh - 0.09, -0.02], [0.268, 0, 0.732, 0.905]); kayu(g, 0xc88a54, 0.6).box(1.06, 0, 0.0025, 0.012, dh - 0.09, 0.045, 0.6).box(0.53, dh - 0.09, 0.0025, 1.07, 0.008, 0.045, 0.6); g.pop();
+  P[nama] = { geo: g.rapikan(0.007).build(), w: L + 0.4, d: dz + 0.5, far: 900, near: 0 };
+}
+dua(() => { bangunan('rumahku', RM); bangunan('rumahbesar', RB); });

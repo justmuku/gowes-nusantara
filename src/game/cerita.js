@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Tokoh } from '../orang/tokoh.js';
 import { rwt } from '../bike/catalog.js';
-import { RM, ke } from '../world/situs.js';
+import { ke } from '../world/situs.js';
 import { edges, pointAt } from '../world/map.js';
 import { BALAP } from './jobs.js';
 import { MAKAN } from './kedai.js';
