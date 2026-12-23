@@ -3,7 +3,8 @@
 import { region, isSawah, nearestRoad, terrainH } from '../world/map.js';
 import { rng, clamp, damp, lerp, wrapPi } from '../core/util.js';
 import { V } from '../vehicles/models.js';
-const PETAK = 70, DEKAT = 155, JAUH = 205, R = Math.random, ANTARA = (a, b) => a + R() * (b - a);
+import { ground } from '../bike/physics.js';
+const PETAK = 70, DEKAT = 155, JAUH = 205, R = Math.random, _g = {}, ANTARA = (a, b) => a + R() * (b - a);
 // [nama, jumlah min, maks, sebaran m, peluang relatif, teman]
 const KOTA = [['merpati', 5, 11, 4, 1], ['kucing', 1, 2, 5, 0.8], ['anjing', 1, 1, 3, 0.25]];
 const KAMPUNG = [['ayamb', 1, 2, 5, 1.2, ['pitik', 3, 6]], ['jago', 1, 1, 6, 0.6, ['ayamb', 1, 2]], ['kambing', 2, 4, 7, 0.8], ['kucing', 1, 2, 5, 0.6], ['anjing', 1, 1, 4, 0.5], ['bebek', 4, 7, 6, 0.5], ['sapi', 1, 2, 6, 0.4]];
@@ -50,7 +51,9 @@ export class Satwa {
     }
     this.kjr -= dt; this.cr -= dt; this.f = (this.f || 0) + 1; for (const h of this.L) { h.d = Math.hypot(h.x - p.x, h.z - p.z); h.u = (h.u || 0) + dt; if (h.d > 75 && (this.f + h.i) % 3) continue; const u = Math.min(h.u, 0.12); h.u = 0; this.ekor(h, u, p); }
   }
-  tujuan(h, rad) { const K = h.K, o = h.ikut || K; for (let c = 0; c < 7; c++) { const a = R() * 6.283, d = Math.sqrt(R()) * rad, x = o.x + Math.sin(a) * d, z = o.z + Math.cos(a) * d; if (this.layak(x, z, 1)) { h.tx = x; h.tz = z; return true; } } return false; }
+  tujuan(h, rad) { const K = h.K, o = h.ikut || K; for (let c = 0; c < 7; c++) { const a = R() * 6.283, d = Math.sqrt(R()) * rad, x = o.x + Math.sin(a) * d, z = o.z + Math.cos(a) * d; if (this.layak(x, z, 1) && this.lapang(h.x, h.z, x, z)) { h.tx = x; h.tz = z; return true; } } return false; }
+  // garis lurus di antara dua titik tidak memotong bangunan
+  lapang(x0, z0, x, z) { const n = Math.ceil(Math.hypot(x - x0, z - z0) / 1.2); for (let i = 1; i < n; i++) if (this.G.world.diRumah(x0 + (x - x0) * i / n, z0 + (z - z0) * i / n, 0.3)) return false; return true; }
   ekor(h, dt, p) {
     const S = SIFAT[h.t], M = V[h.t], G = this.G, mlm = G.traffic.malam; let v = 0, ar = null, putar = 3.2; h.tm -= dt;
     if (h.naik) { const k = h.naik; h.x = k.x; h.z = k.z; h.y = k.y + 1.17 * k.s + 0.02; h.yaw += wrapPi(k.yaw + 0.5 - h.yaw) * Math.min(1, dt * 2); if (h.d < S.tk * (0.5 + p.v * 0.1)) return this.kabur(h, p); h.cl = 0; h.cw = 1; h.ph = (h.ph + dt * 0.2) % 1; return; }
@@ -65,9 +68,9 @@ export class Satwa {
       default: if (h.baris) { if (h.baris.st === 'jalan' || Math.hypot(h.baris.x - h.x, h.baris.z - h.z) > 1.6) { h.st = 'jalan'; h.tm = 30; } else if (h.tm <= 0) { h.st = 'laku'; h.tm = ANTARA(3, 7); } break; } if (h.ikut && Math.hypot(h.ikut.x - h.x, h.ikut.z - h.z) > (h.t === 'pitik' ? 1.6 : 7)) { h.tm = 0; h.pd = 1; }
         if (h.tm <= 0) { const u = R(); if (!h.pd && u < (mlm ? 0.75 : 0.52)) { h.st = 'laku'; h.tm = h.t === 'kucing' || h.t === 'anjing' || h.t === 'monyet' || h.t === 'komodo' || h.t === 'biawak' ? ANTARA(7, 20) : ANTARA(5, 14); } else if ((h.pd || u < 0.88) && this.tujuan(h, h.ikut ? (h.t === 'pitik' ? 0.8 : 3) : h.t === 'bebek' ? 22 : h.K.sb)) { h.st = 'jalan'; h.tm = 14; } else h.tm = ANTARA(2, 6); h.pd = 0; }
     }
-    if (ar !== null) { const q = wrapPi(ar - h.yaw); h.yaw += clamp(q, -putar * dt, putar * dt); if (Math.abs(q) > 1.2 && v < M.r * 0.6) v *= 0.35; } h.mv = damp(h.mv, v, v > h.mv ? 3.5 : 6, dt); if (h.mv > 0.02) { let x = h.x + Math.sin(h.yaw) * h.mv * dt, z = h.z + Math.cos(h.yaw) * h.mv * dt; if (h.st === 'lari' && (G.world.diRumah(x, z, 0.3) || terrainH(x, z) < 0.9)) { h.ar += 1.4; x = h.x; z = h.z; } h.x = x; h.z = z; }
+    if (ar !== null) { const q = wrapPi(ar - h.yaw); h.yaw += clamp(q, -putar * dt, putar * dt); if (Math.abs(q) > 1.2 && v < M.r * 0.6) v *= 0.35; } h.mv = damp(h.mv, v, v > h.mv ? 3.5 : 6, dt); if (h.mv > 0.02) { let x = h.x + Math.sin(h.yaw) * h.mv * dt, z = h.z + Math.cos(h.yaw) * h.mv * dt; const m = 0.1 + M.W * 0.5, rm = G.world.diRumah(x, z, m); if (rm && !G.world.diRumah(h.x, h.z, m - 0.06) || h.st === 'lari' && terrainH(x, z) < 0.9) { if (h.st === 'lari') h.ar += 1.4; else if (h.st === 'jalan' && !h.baris) { h.st = 'diam'; h.tm = ANTARA(0.4, 1.6); } x = h.x; z = h.z; } h.x = x; h.z = z; }
     // menapak & kemiringan tanah
-    if (h.mv > 0.02 || h.y0 === undefined) { const T = G.terr, e = nearestRoad(h.x, h.z); h.jln = e.edge < 0.2 && M.W > 0.15 && h.t !== 'pitik'; h.y0 = e.edge < 0.1 ? e.y + 0.02 : T.h(h.x, h.z) + (e.edge < 3 && region(h.x, h.z).kota > 0.6 ? 0.02 : 0); if (M.L > 0.9) { const f = M.L * 0.35; h.pt0 = e.edge < 0.1 ? 0 : -Math.atan2(T.h(h.x + Math.sin(h.yaw) * f, h.z + Math.cos(h.yaw) * f) - T.h(h.x - Math.sin(h.yaw) * f, h.z - Math.cos(h.yaw) * f), f * 2); } } h.y = damp(h.y, h.y0, 12, dt); h.pt = damp(h.pt || 0, h.pt0 || 0, 6, dt);
+    if (h.mv > 0.02 || h.y0 === undefined) { const T = G.terr, e = nearestRoad(h.x, h.z); h.jln = e.edge < 0.2 && M.W > 0.15 && h.t !== 'pitik'; h.y0 = ground(T, h.x, h.z, _g).y; if (h.y1 === undefined) h.y = h.y1 = h.y0; if (M.L > 0.9) { const f = M.L * 0.35; h.pt0 = e.edge < 0.1 ? 0 : -Math.atan2(T.h(h.x + Math.sin(h.yaw) * f, h.z + Math.cos(h.yaw) * f) - T.h(h.x - Math.sin(h.yaw) * f, h.z - Math.cos(h.yaw) * f), f * 2); } } h.y = damp(h.y, h.y0, 12, dt); h.pt = damp(h.pt || 0, h.pt0 || 0, 6, dt);
     const kl = h.mv < 0.06 + M.v * 0.12 ? (h.st === 'laku' ? 1 : 0) : 2, tg = kl < 2 ? 1 : clamp((h.mv / M.v - 1.35) / 0.8); if (kl !== h.cl) { h.cw = damp(h.cw, 0, h.st === 'lari' ? 16 : 7, dt); if (h.cw < 0.06) h.cl = kl; } else h.cw = damp(h.cw, tg, kl === 2 ? 8 : 3.6, dt);
     const lk = (h.cl === 2 ? lerp(M.lk[0], M.lk[1], h.cw) : M.lk[0]) * h.s; if (h.mv > 0.04) h.ph = (h.ph + h.mv * dt / lk) % 1; else if (h.cw > 0.5) h.ph = (h.ph + dt * h.k * (h.cl === 1 && M.H < 1.2 && M.opsi && /^(jago|ayamb|pitik|bebek|merpati|merak|kuntul)$/.test(h.t) ? 0.42 : 0.2)) % 1;
     // bersentuhan dengan sepeda / pemain
