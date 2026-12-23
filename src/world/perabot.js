@@ -11,7 +11,7 @@ export const rinciPerabot = (n) => { lod = n; };
 const pindah = (o, x, y, z, a) => { const c = Math.cos(a), s = Math.sin(a), P = new Float32Array(o.P), N = new Float32Array(o.N); for (let i = 0; i < P.length; i += 3) { const u = P[i], w = P[i + 2], m = N[i], n = N[i + 2]; P[i] = c * u + s * w + x; P[i + 1] += y; P[i + 2] = -s * u + c * w + z; N[i] = c * m + s * n; N[i + 2] = -s * m + c * n; } return { ...o, P, N }; };
 // satu geometri untuk sederet perabot [id, x, z, putar]
 export function rupaPerabot(L, l = lod) {
-  const B = []; for (const [id, x, z, r = 0] of L) { const q = M[id], a = r * Math.PI / 2, y = PERABOT[id].rata ? 0 : 0.003; if (!q) continue; B.push(pindah(q[Math.min(l, q.length - 1)], x, y, z, a)); if (id === 'roller') { const s = K.roadbike?.l; if (s) B.push(pindah(s[Math.min(l, s.length - 1)], x - 0.096 * Math.sin(a), y + 0.114, z - 0.096 * Math.cos(a), a)); } }
+  const B = []; for (const [id, x, z, r = 0] of L) { const q = M[id], a = r * Math.PI / 2, y = PERABOT[id].rata ? 0 : 0.003; if (!q) continue; B.push(pindah(q[Math.min(l, q.length - 1)], x, y, z, a)); if (id === 'roller') { const s = K.roadbike?.l; if (s) B.push(pindah(s[Math.min(l, 1)], x - 0.096 * Math.sin(a), y + 0.114, z - 0.096 * Math.cos(a), a)); } }
   return B.length ? geoDari(...B) : null;
 }
 export const PERABOT = {

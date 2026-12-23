@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import './warna.js';
 import { Padat } from './padat.js';
 import { SILUET, KAMAR } from './pantul.js';
+import { RG, RG_FN, RG_KODE, peta } from './ruangan.js';
 export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5', 'papan6', 'papan7', 'papan8', 'jati', 'parket', 'tegel', 'rajut', 'sprei', 'rotan', 'batik', 'karpet', 'karpet2', 'benda1', 'benda2', 'daunrumah'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
@@ -21,14 +22,15 @@ vec3 datar(vec3 N,vec2 n){ return normalize(N+(viewMatrix*vec4(n.x,0.0,n.y,0.0))
 export const relief = (s, kode) => { if (!MUTU.relief) return; s.uniforms.uNrm = U.uNrm; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + RL_FN).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{ float dn=length(vViewPosition), dk=1.0-smoothstep(${(MUTU.dekat * 0.45).toFixed(1)},${MUTU.dekat.toFixed(1)},dn); if(dk>0.0){ ${kode} } }`); };
 const LN = 160, LC = 1.5; export function terang(s, basah) {
   if (MUTU.ao) { s.uniforms.uAo = U.uAo; s.uniforms.uAp = U.uAp; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uAo; uniform vec4 uAp;').replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + TEDUH); }
-  s.uniforms.uLm = U.uLm; s.uniforms.uLp = U.uLp; if (basah) for (const k of ['uKn', 'uKl', 'uKc']) s.uniforms[k] = U[k];
+  s.fragmentShader = s.fragmentShader.replace(/vec3 (totalDiffuse|outgoingLight) = reflectedLight/, (m) => RG_KODE + '\n' + m);
+  peta(); Object.assign(s.uniforms, RG); s.uniforms.uLm = U.uLm; s.uniforms.uLp = U.uLp; if (basah) for (const k of ['uKn', 'uKl', 'uKc']) s.uniforms[k] = U[k];
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw;').replace('#include <project_vertex>', `#include <project_vertex>
   { vec4 cw=vec4(transformed,1.0);
   #ifdef USE_INSTANCING
   cw=instanceMatrix*cw;
   #endif
   vCw=(modelMatrix*cw).xyz; }`);
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;' + (basah ? '\nuniform int uKn; uniform vec3 uKl[10]; uniform vec3 uKc[10];' : '')).replace('#include <opaque_fragment>', `if(uLp.w>0.01){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*(0.46+0.54*ny)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;\n' + RG_FN + (basah ? '\nuniform int uKn; uniform vec3 uKl[10]; uniform vec3 uKc[10];' : '')).replace('#include <opaque_fragment>', `if(uLp.w>0.01&&rgD<0.5){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*(0.46+0.54*ny)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
   ${basah ? KILAP : ''}
   #include <opaque_fragment>`);
 }
@@ -40,7 +42,7 @@ export class Lampu {
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('gagal memuat ' + src)); i.src = src; });
 export let leafTex, waterN;
 // relief tiap tekstur: kuat, lalu bobot tinggi dari merah/hijau/biru (nat bata lebih pucat daripada batanya, jadi dihitung dari selisih merah-biru)
-const RELIEF = { plaster: [0.75], genteng: [1.5], wood: [0.8], woodold: [1], gedek: [1.25], brick: [1.1, [1.3, -0.2, -1.1]], concrete: [0.9], seng: [1.3], ijuk: [1.1], ubin: [1], paving: [1.3], jendela: [0.9], pintu: [1], rolling: [1.2], ruko2: [0.9], tower: [0.35], office: [0.4], warung: [0.35], terpal: [0.25], karung: [0.8], karat: [0.5], ban: [0.9], kulit: [0.8], kain: [0.7], rumput: [1.25], tanah: [1.35], batu: [1.7], pasir: [1.1], hutan: [1.35], kerikil: [1.6], aspal: [1.5], bulu: [0.5], sisik: [0.8], hide: [0.6], jati: [0.35], parket: [0.7], tegel: [0.3], rajut: [0.9], sprei: [1.1], rotan: [1.3], batik: [0.25], karpet: [0.6], karpet2: [0.6], benda1: [0.5], daunrumah: [0.6] };
+const RELIEF = { plaster: [0.75], genteng: [1.5], wood: [0.8], woodold: [1], gedek: [1.25], brick: [1.1, [1.3, -0.2, -1.1]], concrete: [0.9], seng: [1.3], ijuk: [1.1], ubin: [1], paving: [1.3], jendela: [0.9], pintu: [1], rolling: [1.2], ruko2: [0.9], tower: [0.35], office: [0.4], warung: [0.35], terpal: [0.25], karung: [0.8], karat: [0.5], ban: [0.9], kulit: [0.8], kain: [0.7], rumput: [1.25], tanah: [1.35], batu: [1.7], pasir: [1.1], hutan: [1.35], kerikil: [1.6], aspal: [1.5], bulu: [0.5], sisik: [0.8], hide: [0.6], jati: [0.35], parket: [0.6], tegel: [0.3], rajut: [0.9], sprei: [1.1], rotan: [1.3], batik: [0.25], karpet: [0.6], karpet2: [0.6], benda1: [0.5], daunrumah: [0.6] };
 export async function loadTextures(renderer, size, prog) {
   let done = 0; const imgs = await Promise.all(TEX.map((n) => img(`./tex/${n}.webp`).then((i) => { prog(++done / TEX.length * 0.5); return i; }))), lum = [0.3, 0.5, 0.2];
   const pd = new Padat(renderer, TEX.length, size, MUTU.relief), isi = () => imgs.forEach((im, k) => { const r = RELIEF[TEX[k]]; pd.lapis(k, im, r?.[1] || lum, r ? r[0] : 0); });
@@ -75,7 +77,7 @@ vec3 belok(vec3 p){ float c=cos(iBl),s=sin(iBl); return vec3(c*p.x+s*p.z,p.y,-s*
 bool rodaBelok(){ return aSw.w>1.5&&aSw.w<2.5&&aSw.y>0.3&&abs(aSw.w-2.0)>0.02; }
 mat2 swR(){ float a = aSw.w > 8.5 ? aSw.z*sin(iPh*0.5) : aSw.w < 1.5 ? aSw.z*sin(iPh) : aSw.z*iPh; float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }`;
 // dinding (plester, anyaman, bata, beton): percikan tanah di kaki dinding, lumut lembap, alur air hujan; tiap bangunan berbeda
-const KOTOR = `if(vM.x>0.5&&vM.x<7.5&&vM.w<1.05&&abs(vM.x-2.0)>0.6&&abs(vM.x-3.5)>1.0){ vec2 q=vLk+vec2(vSeed*37.0,0.0); vec3 n1=texture2D(uNoise,q*vec2(0.09,0.07)).rgb, n2=texture2D(uNoise,q*vec2(0.42,0.018)+0.3).rgb; float t=max(vLk.y-0.2,0.0);
+const KOTOR = `if(vM.x>0.5&&vM.x<7.5&&vM.w>-0.1&&vM.w<1.05&&abs(vM.x-2.0)>0.6&&abs(vM.x-3.5)>1.0){ vec2 q=vLk+vec2(vSeed*37.0,0.0); vec3 n1=texture2D(uNoise,q*vec2(0.09,0.07)).rgb, n2=texture2D(uNoise,q*vec2(0.42,0.018)+0.3).rgb; float t=max(vLk.y-0.2,0.0);
   float bw=smoothstep(0.55+n1.r*0.9,0.0,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.52,0.43,0.34)+vec3(0.035,0.022,0.012),bw*0.62*(0.35+vSeed*0.65)); float lm=smoothstep(0.5,0.72,n1.g+0.16*vSeed)*smoothstep(1.6,0.1,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.50,0.56,0.42),lm*0.55);
   float al=smoothstep(0.52,0.78,n2.r)*(0.35+0.65*n1.b); diffuseColor.rgb*=1.0-0.26*al*(0.3+0.7*vSeed); diffuseColor.rgb*=0.93+0.12*n1.b; }`;
 // sisi dalam kabin kendaraan: pelapis abu-abu, kaca bening dari dalam
@@ -115,7 +117,8 @@ export function uber(opts = {}) {
         else if(vM.w>1.1){ float ly=floor(vM.x+0.5); vec2 cl = floor(vU*(ly==16.0?vec2(8.0):ly==17.0?vec2(6.0,4.0):vec2(2.0,1.0))); float h = fract(sin(dot(cl,vec2(12.9,78.2))+vSeed*91.7)*4375.5); totalEmissiveRadiance += glass*uNight*step(ly>15.5&&ly<17.5?0.80:0.56,h)*(ly>15.5&&ly<17.5?0.18+0.34*fract(h*31.7):0.7+0.3*fract(h*31.7))*mix(vec3(1.0,0.72,0.38),vec3(0.8,0.9,1.0),step(0.8,h))*(${MUTU.kamar ? 'mix(vec3(0.34),kmr*1.05,kw)' : '0.34'}); ${MUTU.kamar ? 'totalEmissiveRadiance+=kmr*kw*(0.17*(1.0-uNight)+0.006);' : ''} }
         else if(floor(vM.x+0.5)==18.0) totalEmissiveRadiance += diffuseColor.rgb*uNight*0.6;`);
     if (MUTU.kamar) { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + KAMAR(MUTU.kamar, L.tower, L.office)).replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' + SILUET); }
-    terang(s, 1); relief(s, 'normal=tegak(normal,-vViewPosition,vU,(texture(uNrm,vec3(vU,floor(vM.x+0.5))).rg*2.0-1.0)*dk*(1.0-glass)*(1.0-dlm));');
+    terang(s, 1); relief(s, 'normal=tegak(normal,-vViewPosition,vU,(texture(uNrm,vec3(vU,floor(vM.x+0.5))).rg*2.0-1.0)*dk*(1.0-glass)*(1.0-dlm)*(vM.w<-0.1?0.42:1.0));');
+    s.fragmentShader = s.fragmentShader.replace('rgD=1.0;', 'rgD=1.0; if(vM.w<-0.1&&vM.w>-1.0) totalEmissiveRadiance=vec3(0.0);'); // di ruangan aktif cahayanya dihitung sungguhan
   };
   m.customProgramCacheKey = () => 'uber'; return m;
 }
