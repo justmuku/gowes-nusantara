@@ -29,7 +29,7 @@ export class Akrab {
   nilai(n) { return this.s.n[n] || 0; }
   hati(n) { return Math.floor(this.nilai(n) / 20); }
   tambah(n, v) {
-    const G = this.G; if (!TOKOH[n] || !BALASAN[n]) return; const s = this.s, h0 = this.hati(n), baru = s.n[n] === undefined; s.n[n] = clamp((s.n[n] || 0) + v, 0, 100); const h = this.hati(n); if (h <= h0 || baru && !h) return; const B = BALASAN[n].find((q) => q[0] > h0 && q[0] <= h); setTimeout(() => { G.audio.blip(660, 0.12, 0.08, 'sine', 990); G.toast(`Makin akrab dengan ${TOKOH[n].nama}: ${h} hati.`, 'ok', 4200); if (B) G.toast(B[1] + '.', 'ok', 5600); }, 700);
+    const G = this.G; if (!TOKOH[n] || !BALASAN[n]) return; const s = this.s, h0 = this.hati(n), baru = s.n[n] === undefined; s.n[n] = clamp((s.n[n] || 0) + v, 0, 100); const h = this.hati(n); if (h <= h0 || baru && !h) return; const B = BALASAN[n].find((q) => q[0] > h0 && q[0] <= h); setTimeout(() => { G.audio.blip(660, 0.12, 0.08, 'sine', 990); G.toast(`Makin akrab dengan ${TOKOH[n].nama}: ${h} hati.`, 'ok', 4200); if (B) G.toast(B[1], 'ok', 5600); }, 700);
   }
   // ---- balasan yang dibaca bagian lain ----
   potongan(b) { return b?.karyo ? (this.hati('karyo') >= 3 ? 0.65 : this.hati('karyo') >= 1 ? 0.85 : 1) : 1; }
