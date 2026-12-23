@@ -60,8 +60,13 @@ def spakbor(s,z,r,R,w,q,wd=.30,y=None,lis=True): # celung roda: tabung gelap + b
     y=r if y is None else y; a=np.linspace(-.28,np.pi+.28,26); X=[w*q-.0*q,(w-wd)*q]; P=np.concatenate([np.stack([np.full(26,x),y+R*np.sin(a),z+R*np.cos(a)],1) for x in X]); P=np.vstack([P,A((w-wd)*q,y,z)]); I=list(grid(26,2))+[[26+i,27+i,52] for i in range(25)]; s.c('white',0x0c0c0d,.95).add(P,np.array(I),60,keluar=False); p=s.L[-1][0]; t=p.P[p.I]; n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); c=t.mean(1); m=((A(0,y,z)-c)*n)[:,1:].sum(1)+((c[:,0]*q)<(w-wd+.01))*n[:,0]*q; p.I[m<0]=p.I[m<0][:,::-1]; p.N=vnormal(p.P,p.I)
     if lis: s.pipa([(w*q-.004*q,y+(R+.004)*np.sin(t),z+(R+.004)*np.cos(t)) for t in np.linspace(-.2,np.pi+.2,22)],.012,8,22,gepeng=.8)
 def roda(s,x,z,r,w,n=5,col=0xaab0b6,rr=None,gaya='palang',q=1): # roda mobil
-    rr=rr or r*.70; s.ban(x,z,r,w,rr,seg=44); s.putar(r,z).c('white',0x141517,.7,.3).lathe((x-q*w*.1,r,z),(x-q*w*.05,r,z),[(0,rr*.93),(1,rr*.93)],28); s.c('white',0x8a8e92,.35,.9).lathe((x+q*w*.0,r,z),(x+q*w*.03,r,z),[(0,rr*.66),(1,rr*.66)],28); s.c('white',col,.28,.8)
+    rr=rr or r*.70; s.ban(x,z,r,w,rr,seg=44,bibir=False); ganda=q*x<0; s.putar(r,z); (s if ganda else s.c('white',0x141517,.7,.3).lathe((x-q*w*.1,r,z),(x-q*w*.05,r,z),[(0,rr*.93),(1,rr*.93)],28).c('white',0x8a8e92,.35,.9).lathe((x+q*w*.0,r,z),(x+q*w*.03,r,z),[(0,rr*.66),(1,rr*.66)],28)); s.c('white',col,.28,.8)
     a,b=(x-q*w*.40,r,z),(x+q*w*.44,r,z); s.lathe(a,b,[(0,rr*1.0),(.02,rr*1.03),(.5,rr*.93),(.88,rr*.95),(.95,rr*1.03),(1,rr*1.03),(1,rr*.97),(.90,rr*.90),(.5,rr*.88),(0,rr*.96)],40,40,tutup=False); hx=x+q*w*.30
+    if ganda: # roda belakang ganda: pelek cekung dilihat dari luar, piringnya jauh di dalam dengan naf menonjol
+        o=-q; s.lathe((x+o*w*.38,r,z),(x-o*w*.04,r,z),[(0,rr*.93),(.30,rr*.88),(.80,rr*.80),(1,rr*.70),(1,rr*.36),(.96,rr*.34),(.96,.0001)],36,40,tutup=False); p=s.L[-1][0]; p.I=p.I[:,::-1]; p.N=-p.N # yang terlihat sisi dalamnya
+        for i in range(8): t=(i+.5)/8*2*np.pi; c=A(x-o*w*.04,r+np.cos(t)*rr*.56,z+np.sin(t)*rr*.56); s.c('white',0x0d0d0e,.9).lathe(c,c+A(o*.004,0,0),[(0,rr*.085),(1,rr*.085),(1,.0001)],12)
+        for i in range(8): t=i/8*2*np.pi; c=A(x-o*w*.04,r+np.cos(t)*rr*.41,z+np.sin(t)*rr*.41); s.c('white',0x9a9c9e,.4,.8).lathe(c,c+A(o*.024,0,0),[(0,.013),(1,.012),(1,.0001)],8)
+        s.c('white',0x6a6e72,.45,.7).lathe((x-o*w*.04,r,z),(x+o*w*.30,r,z),[(0,rr*.32),(.55,rr*.29),(.85,rr*.24),(1,rr*.15),(1,.0001)],20); s.diam(); return
     if gaya=='palang':
         for i in range(n):
             t=i/n*2*np.pi+.3; d=A(0,np.cos(t),np.sin(t)); e=A(0,-np.sin(t),np.cos(t)); c=A(hx,r,z)
@@ -82,7 +87,8 @@ def gagang(s,x,y,z,q): s.c(*CAT()).pipa([(q*(x-.004),y,z-.075),(q*(x+.022),y+.00
 def wiper(s,x0,z0,y0,x1,y1,z1): s.c(*KARET).pipa([(x0,y0,z0),((x0+x1)/2,(y0+y1)/2+.012,(z0+z1)/2+.018),(x1,y1,z1)],.006,6,8)
 def lampu_sudut(b,f,dalam=None): # rumah lampu gelap mengilap + reflektor terang
     b.potong(f,('white',0x23272b,.10,.4,0)); 
-def penumpang_kursi(s,z,w,y=.55,h=.62,baris=2,col=0x2a2c30): 
+def penumpang_kursi(s,z,w,y=.55,h=.62,baris=2,col=0x2a2c30,lantai=None): 
+    if lantai is not None: s.c('white',0x1c1d20,.8); [s.kotak((q*w*.45,(lantai+y-.05)/2,z),(.36,y-.05-lantai,.34),.008) for q in (-1,1)]
     for q in (np.linspace(-1,1,baris) if baris>1 else [0]): s.c('kain',col,.9).kotak((q*w*.45,y,z),(.46,.14,.46),.05,seg=2).kotak((q*w*.45,y+h*.5,z-.24),(.46,h,.12),.05,R=rx(-.18),seg=2).kotak((q*w*.45,y+h+.08,z-.30),(.24,.16,.08),.035,seg=2)
 
 def bangun_mobil(o):
@@ -117,7 +123,7 @@ def bangun_mobil(o):
         spion(s,ym[5]-.02,ym[4]+.02,o['zs'],q)
         for z,y in o['gagang']: gagang(s,b.w(z,y),y,z,q)
         s.c('white',0xe88a18,.15,2.4).kotak((q*(b.w(o['zs']+.55,.8)-.001),.80,o['zs']+.55),(.008,.026,.055),.003) if o.get('sein',1) else 0
-    plat(s,(0,o['yp'][0],Lf+.012),.40,.125,1,o.get('np',0)); plat(s,(0,o['yp'][1],o['zpb']),.40,.125,-1,o.get('np',0),o.get('mpb',0.)); s.c('white',0x8a8e92,.3,.8).cyl((-.42,.235,Lb+.14),(-.42,.232,Lb-.02),.026,.028,14,.004)
+    plat(s,(0,o['yp'][0],Lf+.012),.40,.125,1,o.get('np',0)); plat(s,(0,o['yp'][1],o['zpb']),.40,.125,-1,o.get('np',0),o.get('mpb',0.)); s.c('white',0x8a8e92,.3,.8).cyl((-.42,o.get('yk',.235),Lb+.14),(-.42,o.get('yk',.235)-.003,Lb-.02),.026,.028,14,.004).kotak((-.42,o.get('yk',.235)+.075,Lb+.09),(.022,.12,.026),.003)
     return s,b
 
 def mpv():

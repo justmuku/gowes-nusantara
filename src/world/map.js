@@ -177,6 +177,9 @@ export function terrainH(x, z) {
     if (f > m) m = f; }
   return sw ? lerp(h, sh / sw, m) : h;
 }
+// tinggi permukaan jalan yang terlihat di atas garis tengahnya (sama dengan bentuk di roads.js): tebal lapisan + lengkung + tutup persimpangan
+export function lapisSimpang(n, d, y) { if (n.edges.length < 2) return y; const R = simpangR(n); return d > R + 0.8 ? y : lerp(y, 0.066 - 0.01 * Math.min(1, d / R), smooth(R + 0.8, R - 0.5, d)); }
+export function lapis(e, s, off = 0) { const y = 0.012 * (3 - Math.min(3, e.t.id)) + 0.02 * Math.max(0, 1 - Math.abs(off) / e.t.hw), a = s < e.len / 2; return lapisSimpang(nodes[a ? e.a : e.b], a ? s : e.len - s, y); }
 export function pointAt(e, s, off = 0, out = {}) {
   const f = clamp(s / e.ds, 0, e.n - 1e-4), i = Math.floor(f), t = f - i; let tx = lerp(e.tx[i], e.tx[i + 1], t), tz = lerp(e.tz[i], e.tz[i + 1], t); const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
   out.x = lerp(e.x[i], e.x[i + 1], t) - tz * off; out.z = lerp(e.z[i], e.z[i + 1], t) + tx * off; // off>0 = kanan arah a->b

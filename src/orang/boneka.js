@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), M4 = () => new THREE.Matrix4();
 const X1 = V(1, 0, 0), ONE = V(1, 1, 1), ID = Q(), PUNG = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01'], LEHER = ['neck01', 'neck02', 'neck03'];
+const HPC = V(0.026, 0.007, 0.0026), HPQ = Q().set(0.6412, 0.4513, -0.3259, 0.5282); // letak HP di bingkai tangan kanan: x lebar, y panjang, z layar
 const _q = Q(), _q2 = Q(), _v = V(), _v2 = V(), _m = M4(), _m2 = M4();
 // data tubuh dari berkas json: sendi, urutan tulang, pose jari
 export const siapkan = (j, tulang) => ({ tulang, genggam: j.genggam, rem: j.rem || j.genggam, lemas: j.lemas, R: Object.fromEntries(Object.entries(j.sendi).map(([k, v]) => [k, V(...v)])), ix: Object.fromEntries(tulang.map((t, i) => [t, i])) });
@@ -67,6 +68,16 @@ export class Boneka {
   }
   // genggaman setang untuk batang yang lebih gemuk (sadel, stem): poros menjauh dari telapak, jari sedikit lebih terbuka
   longgar(r) { const g = this.gg[0], C = (this.lg ||= new Map()); let p = C.get(r); if (!p) { const d = r - 0.0168, k = Math.pow(0.0168 / r, 0.55); p = { m: M4().makeTranslation(0, d, 0).multiply(g.m), w: V(g.w.x, g.w.y + d, g.w.z), q: g.q.map((q, n) => Q().slerpQuaternions(ID, q, n < 3 ? Math.sqrt(k) : k)) }; C.set(r, p); } return p; }
+  // memegang HP: badan HP rebah di telapak, empat jari melingkari satu tepinya, jempol di tepi layar. Sudut jari dan letak HP dicocokkan dengan bentuk tangan yang sebenarnya
+  get pegHP() { if (this.ph1) return this.ph1; const g = this.gg[0], J = [-0.828, 0.299, -0.137, 1.2, 1.2, -0.087, 0.601, 0.652, 0.004, 0.968, 0.961, 0.415, 0.723, 0.978, 0.223, 0.593, 0.773], t = V(J[0], J[1], J[2]), l = t.length(), s = (n) => { const u = this.lm.q[n]; return Q().setFromAxisAngle(V(u.x, u.y, u.z).normalize(), J[n + 2]); }; return (this.ph1 = { m: g.m, w: g.w, q: g.q.map((_, n) => (n ? s(n) : Q().setFromAxisAngle(t.divideScalar(l), l))) }); }
+  // P = tengah HP, mata = titik yang ditatap layarnya, pole = arah siku. HP boleh miring sedikit di bidang layarnya supaya pergelangan tidak menekuk tajam
+  pegangHP(i, P, mata, pole) {
+    const gm = this.pegHP, m = this.tgn[i], N = V().subVectors(mata, P).normalize(), U = V(0, 1, 0).addScaledVector(N, -N.y).normalize(), s = i ? 1 : -1, w = V(), h = Q(), F = V(), Z = V(), ql = HPQ.clone(), cl = HPC.clone(); let best = 1e9, bq = Q(), bw = V(); if (i) { ql.set(ql.x, -ql.y, -ql.z, ql.w); cl.x *= -1; } (this.gp ||= [])[i] = gm;
+    for (let n = -8; n <= 8; n++) { const u = U.clone().applyAxisAngle(N, n * 0.055); h.setFromRotationMatrix(_m2.makeBasis(V().crossVectors(u, N), u, N)).multiply(_q.copy(ql).invert()); w.set(gm.w.x * s, gm.w.y, gm.w.z).sub(cl).applyQuaternion(h).add(P); const el = this.ik(this.bahu(i, w), w, this.UA, this.FA, pole, ...this.arms[i]); F.subVectors(this.end, el).normalize(); const k = 1 - F.dot(Z.set(0, 0, 1).applyQuaternion(h)) + this.end.distanceTo(w) * 8 + n * n * 0.0016; if (k < best) { best = k; bq.copy(h); bw.copy(w); } }
+    this.ik(this.bahu(i, bw), bw, this.UA, this.FA, pole, ...this.arms[i]); m.quaternion.copy(bq); m.position.copy(this.end).sub(_v.set(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(bq)); return 1 - best;
+  }
+  // letak HP di tangan sekarang
+  letakHP(i, M) { const m = this.tgn[i], ql = HPQ.clone(), cl = HPC.clone(); if (i) { ql.set(ql.x, -ql.y, -ql.z, ql.w); cl.x *= -1; } return M.compose(cl.applyQuaternion(m.quaternion).add(m.position), ql.premultiply(m.quaternion), ONE); }
   // telapak terbuka menghadap ke depan (melambai): jari lurus sedikit renggang
   get buka() { return (this.bk1 ||= { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => Q().slerpQuaternions(q, ID, n < 3 ? 0.4 : 0.85)) }); }
   // telapak rapat: jari lurus sejajar jari tengah (hormat, terima kasih)

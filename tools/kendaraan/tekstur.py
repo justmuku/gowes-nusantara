@@ -4,7 +4,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/tex/'); S=1024; k=2
 im=Image.new('RGB',(S,S),(128,128,128)); d=ImageDraw.Draw(im); F=lambda s,b=1:ImageFont.truetype('/usr/share/fonts/truetype/'+('dejavu/DejaVuSansCondensed-Bold.ttf' if b else 'dejavu/DejaVuSansCondensed.ttf'),s)
 def plat(x,y,t,bl,bg,fg): # 512x176
-    d.rounded_rectangle([x+4,y+4,x+507,y+171],16,fill=bg,outline=fg,width=6); d.text((x+256,y+72),t,font=F(92),fill=fg,anchor='mm'); d.text((x+256,y+142),bl,font=F(34),fill=fg,anchor='mm')
+    d.rounded_rectangle([x+4,y+4,x+507,y+171],16,fill=bg,outline=fg,width=6); n=92
+    while d.textlength(t,font=F(n))>448: n-=1 # nomor panjang tetap muat di dalam bingkai
+    d.text((x+256,y+72),t,font=F(n),fill=fg,anchor='mm'); d.text((x+256,y+142),bl,font=F(34),fill=fg,anchor='mm')
 plat(0,0,'DD 2741 KZ','08 · 28',(238,238,234),(20,20,22)); plat(512,0,'B 6318 WQ','03 · 29',(238,238,234),(20,20,22)); plat(0,176,'AB 4095 RN','11 · 27',(238,238,234),(20,20,22)); plat(512,176,'DD 7120 A','05 · 28',(240,196,30),(20,20,22))
 def grad(x,y,w,h,f): a=np.array(im); yy,xx=np.mgrid[0:h,0:w]; a[y:y+h,x:x+w]=np.clip(f((xx+.5)/w*2-1,1-(yy+.5)/h*2),0,255).astype(np.uint8); im.paste(Image.fromarray(a)); 
 # lampu depan: reflektor + bohlam

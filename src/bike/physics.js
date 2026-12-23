@@ -1,6 +1,6 @@
 // Fisika sepeda + tubuh pesepeda (watt, detak jantung, tenaga).
 import { clamp, damp, lerp, smooth, wrapPi } from '../core/util.js';
-import { nearestRoad, region } from '../world/map.js';
+import { nearestRoad, region, lapis } from '../world/map.js';
 import { diTrotoar } from '../world/trotoar.js';
 import { lantai } from '../world/lantai.js';
 const G = 9.81, UPG = 0.55, DNG = 0.8, BOOST = 1.35; // penyesuaian agar tempo permainan enak, watt yang tampil tetap wajar
@@ -11,8 +11,8 @@ export function ground(terr, x, z, o) { tanah(terr, x, z, o); const l = lantai(x
 function tanah(terr, x, z, o) {
   nearestRoad(x, z, rd); const t = terr.h(x, z); o.road = rd.e; o.edge = rd.edge; o.s = rd.s; o.side = rd.side;
   if (rd.e && rd.e.t.id < 2 && rd.edge > -6 && rd.edge < 8) { const y = diTrotoar(x, z, rd, t); if (y) { o.y = y[0]; o.surf = y[1]; return o; } }
-  if (rd.e && rd.edge < 0) { o.y = rd.y + 0.03; o.surf = rd.e.t.surf; return o; }
-  if (rd.e && rd.edge < 0.7) { o.y = lerp(rd.y + 0.03, t, rd.edge / 0.7); o.surf = rd.e.t.id < 2 ? 'trotoar' : rd.e.t.surf === 'aspal' ? 'tanah' : rd.e.t.surf; }
+  if (rd.e && rd.edge < 0) { o.y = rd.y + lapis(rd.e, rd.s, rd.d); o.surf = rd.e.t.surf; return o; }
+  if (rd.e && rd.edge < 0.7) { o.y = lerp(rd.y + lapis(rd.e, rd.s, rd.d), t, rd.edge / 0.7); o.surf = rd.e.t.id < 2 ? 'trotoar' : rd.e.t.surf === 'aspal' ? 'tanah' : rd.e.t.surf; }
   else { const g = region(x, z); o.y = t; o.surf = g.pantai > 0.75 ? 'pasir' : g.kota > 0.5 ? 'trotoar' : g.kampung > 0.45 || g.hutan > 0.5 ? 'tanah' : 'rumput'; }
   return o;
 }

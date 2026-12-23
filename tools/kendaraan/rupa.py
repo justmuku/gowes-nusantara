@@ -110,8 +110,8 @@ class Rupa:
         p,s0,sw,ao=s.L[i]; q=p.cp(); d=f(p.P); q.potong(d); p.potong(-d); s.L.append([q,st,sw,ao]); return s
     def lubangi(s,i,f): s.L[i][0].potong(-f(s.L[i][0].P)); return s
     # ---- roda ----
-    def ban(s,x,z,r,w,rr,tapak=.35,seg=40): # rr = jari pelek
-        s.putar(r,z); h=r-rr; K=[(-.42,rr),(-.47,rr+.10*h),(-.50,rr+.42*h),(-.46,rr+.74*h),(-.36,rr+.92*h),(-.20,rr+.985*h),(0,r),(.20,rr+.985*h),(.36,rr+.92*h),(.46,rr+.74*h),(.50,rr+.42*h),(.47,rr+.10*h),(.42,rr)]; th=np.arange(seg+1)/seg*2*np.pi; P=[];T=[]
+    def ban(s,x,z,r,w,rr,tapak=.35,seg=40,bibir=True): # rr = jari pelek; bibir: tepi ban masuk ke pelek
+        s.putar(r,z); h=r-rr; K=[(-.42,rr),(-.47,rr+.10*h),(-.50,rr+.42*h),(-.46,rr+.74*h),(-.36,rr+.92*h),(-.20,rr+.985*h),(0,r),(.20,rr+.985*h),(.36,rr+.92*h),(.46,rr+.74*h),(.50,rr+.42*h),(.47,rr+.10*h),(.42,rr)]; K=[(-.24,rr*1.05)]+K+[(.24,rr*1.05)] if bibir else K; th=np.arange(seg+1)/seg*2*np.pi; P=[];T=[]
         for j,(u,R) in enumerate(K): P.append(np.stack([np.full(seg+1,x+u*w),r+R*np.cos(th),z+R*np.sin(th)],1)); T.append(np.stack([np.full(seg+1,.5+u),th/(2*np.pi)*round(2*np.pi*r/(w*1.15))],1))
         P=np.concatenate(P);T=np.concatenate(T); s.c('ban',0x6a6a6c,.92); I=grid(seg+1,len(K)); t=P[I]; n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); c=t.mean(1)-A(x,r,z); 
         if (c*n).sum()<0: I=I[:,::-1]

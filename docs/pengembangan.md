@@ -32,3 +32,9 @@ Bab ada di `src/game/cerita.js` (babak satu) dan `src/game/babak2.js` (babak dua
 
 ## Servis sendiri
 Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/game/tambal.js` (ban) dan `src/game/urus.js` (rantai dan rem): masukan pemain memajukan waktu gerakan, jadi tangan hanya bergerak karena jari pemain.
+
+## Roda, jalan, dan genggaman
+- Data roda `aSw = (y, z, 1/r, mode)` dibuat di `src/vehicles/muat.js` dan dibaca di `src/gfx/material.js`. Mode 2 = roda berputar, 2.32 sampai 2.48 = pedal. Titik tengah roda depan disimpan sebagai `2 + x * 0.25`; jangan sampai masuk rentang pedal.
+- Tinggi jalan yang terlihat (punggung jalan dan aspal persimpangan) diambil dari `lapis()` di `src/world/map.js`. Dipakai lalu lintas dan sepeda pemain supaya ban menapak pas.
+- Menyalip lewat jalur seberang hanya boleh kalau `aman()` di `src/vehicles/traffic.js` lolos.
+- Tangan menggenggam benda: `pegang()` untuk batang, `pegangHP()` untuk ponsel, keduanya di `src/orang/boneka.js`.

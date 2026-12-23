@@ -663,8 +663,6 @@ Tombol|Buttons
 Miring|Tilt
 Bantuan setir|Steering assist
 Sepeda mengikuti lekuk jalan saat kemudi dilepas|The bike follows the road when you let go of the steering
-Peringatan lubang|Pothole warning
-Tanda kuning muncul kalau ada lubang di jalurmu|A yellow sign appears when a pothole is in your path
 Gigi otomatis|Automatic gears
 Matikan kalau ingin memindah gigi sendiri|Turn off to shift gears yourself
 Bisa juga diganti dari tombol kamera saat gowes|You can also switch with the camera button while riding
