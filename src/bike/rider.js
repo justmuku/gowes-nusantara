@@ -57,5 +57,5 @@ export class Rider extends Boneka {
     // wajah: berkedip, mulut terbuka saat ngos-ngosan
     this.kedip -= dt; if (this.kedip < 0) this.kedip = 2.2 + Math.random() * 3; this.mt = Math.max(0, 1 - Math.abs(this.kedip - 0.09) / 0.09); this.rah = Math.max(0, Math.min(1, ((st.hr || 70) - 125) / 45)) * (0.11 + 0.05 * breath); if (this.sisa > 0) this.lebur(dt); this.kulitkan(Math.max(m.brk, m.bel * 0.8));
   }
-  fp(on) { if (this.bag.atasan) { const s = on ? THREE.FrontSide : THREE.DoubleSide; if (this.bag.atasan.material.side !== s) { this.bag.atasan.material.side = s; this.bag.atasan.material.needsUpdate = true; } } this.kep.visible = !on; for (const n of ['kepala', 'mata', 'bulu', 'rambut', 'rbawah', 'kerudung']) if (this.bag[n]) this.bag[n].visible = !on; }
+  fp(on) { if (this.bag.atasan) { const s = THREE.DoubleSide; if (this.bag.atasan.material.side !== s) { this.bag.atasan.material.side = s; this.bag.atasan.material.needsUpdate = true; } } this.kep.visible = !on; for (const n of ['kepala', 'mata', 'bulu', 'rambut', 'rbawah', 'kerudung']) if (this.bag[n]) this.bag[n].visible = !on; }
 }
