@@ -5,11 +5,11 @@ import { Geo } from '../gfx/geo.js';
 import { rng } from '../core/util.js';
 import { dinding, jendela, pintu, tepi, bubung, kaso, ac, meteran, bohlam, antena, parabola, jemuran, galon, melon, bensin, kursi, pot } from './bagian.js';
 const G = () => new Geo();
-let RC = false; const dua = (f) => { RC = true; f(); RC = false; f(); };
+export let RC = false; export const dua = (f) => { RC = true; f(); RC = false; f(); };
 export const sign = (g, x, y, z, w, h, n, ry = 0) => { const k = n % 8, t = 'papan' + ((n >> 3) + 1); g.s('concrete', 0x777777, 0.7).box(x, y, z - 0.08, w + 0.08, h + 0.06, 0.1, 1); g.s(t, 0xffffff, 0.55, 2); g.quad([x - w / 2, y + 0.03, z], [x + w / 2, y + 0.03, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z], [0, 1 - (k + 1) / 8, 1, 1 - k / 8]); };
 const r8 = (q) => Math.max(1, Math.round(q * 8)) / 8, sat = (a) => { const l = Math.hypot(...a); return a.map((q) => q / l); };
 // atap pelana (bubungan sejajar x)
-function gable(g, x, y, z, w, d, rise, tex = 'genteng', col = 0xffffff, ov = 0.6, wall = true) {
+export function gable(g, x, y, z, w, d, rise, tex = 'genteng', col = 0xffffff, ov = 0.6, wall = true) {
   const x0 = x - w / 2 - ov, x1 = x + w / 2 + ov, z0 = z - d / 2 - ov, z1 = z + d / 2 + ov, sl = rise / (d / 2), ye = y - ov * sl, yr = y + rise, k = 2.2, len = Math.hypot(d / 2 + ov, yr - ye), t = 0.09, ub = r8((x1 - x0) / k); g.s(tex, col, 0.8);
   g.quad([x0, ye, z1], [x1, ye, z1], [x1, yr, z], [x0, yr, z], [0, 0, ub, len / k]); g.quad([x1, ye, z0], [x0, ye, z0], [x0, yr, z], [x1, yr, z], [0, 0, ub, len / k]);
   if (RC && tex !== 'ijuk') { tepi(g, [x0, ye, z1], [x1, ye, z1], sat([0, yr - ye, -(d / 2 + ov)]), tex); tepi(g, [x1, ye, z0], [x0, ye, z0], sat([0, yr - ye, d / 2 + ov]), tex); kaso(g, x0, x1, ye, z1 - 0.03, 1, sl, ov * 1.15); }
@@ -19,7 +19,7 @@ function gable(g, x, y, z, w, d, rise, tex = 'genteng', col = 0xffffff, ov = 0.6
   if (RC && tex === 'genteng') bubung(g, [x0 - 0.04, yr, z], [x1 + 0.04, yr, z]); else g.s(tex, 0xc8a890, 0.8).cyl([x0, yr, z], [x1, yr, z], 0.13, 0.13, 6);
   if (wall) { g.s('plaster', 0xffffff, 0.9, 0, 1); for (const s of [1, -1]) { const q = x + s * w / 2; g.tri3([q, y, z + s * d / 2], [q, y, z - s * d / 2], [q, y + rise, z], [0, 0, d / 3, 0, d / 6, rise / 3]); if (RC) { g.s('wood', 0x4a3a2c, 0.8); g.push(q, 0, z, s * Math.PI / 2); for (let i = 0; i < 5; i++) g.box(0, y + rise * 0.34 + i * 0.09, 0.03, 0.62, 0.05, 0.05, 0.6, 'ftu'); g.box(-0.34, y + rise * 0.34 - 0.03, 0.03, 0.05, 0.5, 0.07, 0.6, 'frltu').box(0.34, y + rise * 0.34 - 0.03, 0.03, 0.05, 0.5, 0.07, 0.6, 'frltu'); g.pop(); g.s('plaster', 0xffffff, 0.9, 0, 1); } } }
 }
-function hip(g, x, y, z, w, d, rise, tex = 'genteng', col = 0xffffff, ov = 0.7) {
+export function hip(g, x, y, z, w, d, rise, tex = 'genteng', col = 0xffffff, ov = 0.7) {
   const x0 = x - w / 2 - ov, x1 = x + w / 2 + ov, z0 = z - d / 2 - ov, z1 = z + d / 2 + ov, r = Math.max(0.2, (w - d) / 2), yr = y + rise, ye = y - ov * rise / (d / 2), k = 2.2, a = [x - r, yr, z], b = [x + r, yr, z], L = Math.hypot(d / 2 + ov, yr - ye); g.s(tex, col, 0.8);
   const tz = (p, q, s, t, w0, w1) => { const i = (w0 - w1) / 2, f = r8(w0 / k) / (w0 / k); const n = new THREE.Vector3(...q).sub(new THREE.Vector3(...p)).cross(new THREE.Vector3(...t).sub(new THREE.Vector3(...p))).normalize(); const o = g.v(...p, n.x, n.y, n.z, 0, 0); g.v(...q, n.x, n.y, n.z, w0 / k * f, 0); g.v(...s, n.x, n.y, n.z, (w0 - i) / k * f, L / k); g.v(...t, n.x, n.y, n.z, i / k * f, L / k); g.tri(o, o + 1, o + 2); g.tri(o, o + 2, o + 3); };
   tz([x0, ye, z1], [x1, ye, z1], b, a, x1 - x0, 2 * r); tz([x1, ye, z0], [x0, ye, z0], a, b, x1 - x0, 2 * r); tz([x1, ye, z1], [x1, ye, z0], b, b, z1 - z0, 0.01); tz([x0, ye, z0], [x0, ye, z1], a, a, z1 - z0, 0.01);

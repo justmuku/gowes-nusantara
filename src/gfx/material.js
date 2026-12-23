@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import './warna.js';
 import { Padat } from './padat.js';
 import { SILUET, KAMAR } from './pantul.js';
-export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide'];
+export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
@@ -104,9 +104,10 @@ export function uber(opts = {}) {
       uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; flat varying float vSeed; varying float vLp; varying vec2 vLk;`)
       .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC; float dlm=0.0;\n' + KOTOR + DALAM)
       .replace('#include <roughnessmap_fragment>', 'float glass = vM.w>1.1&&vM.w<1.5 ? smoothstep(1.08,1.3,tx.b/max(tx.r,0.02)) : 0.0; float up=clamp((vec4(vNormal,0.0)*viewMatrix).y,0.0,1.0), bs=uWet*(0.3+0.7*up); diffuseColor.rgb*=1.0-0.27*bs*step(0.35,vM.z); float kcm=step(0.38,vM.w)*step(vM.w,0.46)*step(vM.z,0.08)*(1.0-dlm); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.012,0.018,0.020)+diffuseColor.rgb*0.4,kcm); float roughnessFactor = mix(mix(mix(vM.z,max(0.16,vM.z*0.42),bs), 0.08, glass), 0.92, dlm);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = (vM.w>1.1 ? glass*0.12 : vM.w*(1.0-kcm))*(1.0-dlm);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = (vM.w>1.1 ? glass*0.12 : max(vM.w,0.0)*(1.0-kcm))*(1.0-dlm);')
       .replace('#include <emissivemap_fragment>', `
-        if(vM.w>2.25 && vM.w<2.55) totalEmissiveRadiance += diffuseColor.rgb*(vLp*3.4+0.02); // sein: hanya menyala saat berkedip
+        if(vM.w<-0.1) totalEmissiveRadiance += diffuseColor.rgb*(vM.w<-1.0 ? vec3(1.05,1.1,1.15)*(1.0-uNight)+vec3(0.02,0.03,0.05) : mix(vec3(0.20,0.18,0.15),vec3(0.50,0.33,0.18),uNight)); // isi rumah: cahaya pantulan ruangan; jendela dilihat dari dalam: terang siang
+        else if(vM.w>2.25 && vM.w<2.55) totalEmissiveRadiance += diffuseColor.rgb*(vLp*3.4+0.02); // sein: hanya menyala saat berkedip
         else if(vM.w>2.55 && vM.w<2.85) totalEmissiveRadiance += diffuseColor.rgb*(uNight*1.0+vLp*3.0); // lampu belakang + rem
         else if(vM.w>1.5 && vM.w<2.25) totalEmissiveRadiance += diffuseColor.rgb*(uNight*3.2+0.05);
         else if(vM.w>2.5) totalEmissiveRadiance += diffuseColor.rgb*2.2;

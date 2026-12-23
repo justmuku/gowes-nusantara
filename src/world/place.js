@@ -7,6 +7,8 @@ import { edges, nodes, nearestRoad, pointAt, region, terrainH, BATAS, SEA_Z, isS
 import { jalanTampak } from './roads.js';
 import { isiLandmark, bangunKhusus, LM_BARU } from './tempat.js';
 import { hadapkan, isiLahan, TS } from './gedung.js';
+import { isiSitus } from './situs.js';
+import { diLantai } from './lantai.js';
 import { rng, smooth, fbm, clamp, hash2 } from '../core/util.js';
 import { DANAU } from './wilayah.js';
 const CELL = 80, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), HC = 24;
@@ -14,10 +16,11 @@ const WALL = ['#f3ede0', '#e9d7b4', '#cfe0d0', '#bcd6dc', '#f0c9b0', '#e6b7a8', 
 export class World {
   constructor(scene, renderer, q, terrain) {
     this.q = q; this.scene = scene; this.terr = terrain; this.cells = Array.from({ length: GNX * GN }, () => []); this.isi = new Uint8Array(GNX * GN); this.col = new Map(); this.mat = uber(); this.leafM = foliage(); this.B = {}; this.t = 0; this.last = new THREE.Vector3(1e9, 0, 0); this.lastYaw = 9; this.lamps = []; this.count = 0; this.wires = []; this.holes = []; this.bumps = [];
-    this.scatter(); this.rapikan(); isiLahan(this, this.lahan); this.batches(renderer);
+    this.scatter(); isiSitus(this); this.rapikan(); isiLahan(this, this.lahan); this.batches(renderer);
   }
   // toko sepeda bisa dimasuki: yang padat hanya dinding, meja kasir, dan sepeda pajangan
   badanToko(l) { const c = Math.cos(l[4]), s = Math.sin(l[4]), T = (a, b, hw, hd, h, k, y = 0) => this.hit(l[2] + c * a + s * b, l[3] - s * a + c * b, hw, hd, l[4] + y, h, k); for (const a of [-7.9, 7.9]) T(a, 0, 0.12, 6, 7, 'bangunan'); T(0, -5.75, 8, 0.4, 7, 'bangunan'); T(5.6, -3.6, 1.8, 0.45, 1.1, 'pagar'); T(7.4, 1.4, 0.4, 1.5, 1, 'pagar'); for (const [, a, b, y] of TS.pajang) T(a, b, 0.25, 0.8, 1, 'pagar', y); }
+  warna(h) { return rgb(h); }
   put(t, x, z, yaw = 0, s = 1, tint = W1, y = null, pitch = 0) { const i = Math.floor((x + OX) / CELL), j = Math.floor((z + OZ) / CELL); if (i < 0 || j < 0 || i >= GNX || j >= GN) return null; const o = { t, x, z, y: y ?? terrainH(x, z), yaw, s, tint, pitch }; this.cells[i * GN + j].push(o); this.count++; return o; }
   hit(x, z, hw, hd, yaw, h, kind) { const o = { x, z, hw, hd, c: Math.cos(yaw), s: Math.sin(yaw), r: Math.hypot(hw, hd), h, kind }; const a0 = Math.floor((x - o.r) / HC), a1 = Math.floor((x + o.r) / HC), b0 = Math.floor((z - o.r) / HC), b1 = Math.floor((z + o.r) / HC); for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { const k = a * 100003 + b; if (!this.col.has(k)) this.col.set(k, []); this.col.get(k).push(o); } return o; }
   near(x, z) { return this.col.get(Math.floor(x / HC) * 100003 + Math.floor(z / HC)) || []; }
@@ -78,9 +81,9 @@ export class World {
   diRumah(x, z, m) { for (const b of this.near(x, z)) { if (b.kind !== 'bangunan') continue; const dx = x - b.x, dz = z - b.z; if (Math.abs(dx * b.c - dz * b.s) < b.hw + m && Math.abs(dx * b.s + dz * b.c) < b.hd + m) return true; } return false; }
   // buang tanaman & benda yang tumbuh di dalam bangunan atau berdiri di badan jalan
   rapikan() {
-    const LEWAT = /^(lubang|polisitidur|akar|gapura|lampumerah|rumah|ruko|warung|gedung|tokosepeda|masjid|pagarmasjid|gerbangmasjid|nama1|taman|bangku|lamputaman|papanalun|posronda|gubuk|tugu|menara|mercusuar|papanwisata|candi|pilon|kapal|crane|tribun|benteng|kerb|gerbangs|jamkota|menarajam)/, buang = new Set();
+    const LEWAT = /^(lubang|polisitidur|akar|gapura|lampumerah|rumah|ruko|warung|gedung|tokosepeda|masjid|pagarmasjid|gerbangmasjid|nama1|taman|bangku|lamputaman|papanalun|posronda|gubuk|tugu|menara|mercusuar|papanwisata|candi|pilon|kapal|crane|tribun|benteng|kerb|gerbangs|jamkota|menarajam|tambalban|papankos)/, buang = new Set();
     for (let i = 0; i < this.cells.length; i++) { const c = this.cells[i]; if (!c.length) continue; this.cells[i] = c.filter((o) => { if (LEWAT.test(o.t)) return true; const pl = !!T[o.t], m = JARAK[o.t] ?? 0; let x = this.diRumah(o.x, o.z, m); if (!x && !pl && nearestRoad(o.x, o.z).edge < (o.t === 'guard' ? -1 : 0.3)) x = true; if (x) { if (o.hit) buang.add(o.hit); this.count--; } return !x; }); }
-    for (const q of this.lahan) if (q.kunci) buang.add(q.kunci);
+    for (const q of [...this.lahan, ...this.situs]) if (q.kunci) buang.add(q.kunci);
     if (buang.size) for (const [k, l] of this.col) if (l.some((h) => buang.has(h))) this.col.set(k, l.filter((h) => !buang.has(h)));
     const ada = new Set(); for (const c of this.cells) for (const o of c) if (o.t === 'tiang' || o.t === 'tiang2') ada.add(o); this.wires = this.wires.filter(([a, b]) => ada.has(a) && ada.has(b));
   }
@@ -143,7 +146,7 @@ export class World {
   // isi satu petak: b = 0 rumput/pakis, 1 padi/semak; u = undian untuk menipis di tepi
   rumpun(i, j, s, lp) {
     const h = hash2(i + lp * 911, j), h2 = hash2(j + 77, i - 31 + lp * 53), x = (i + h) * s, z = (j + h2) * s, Z = this.zn ||= new Map(), a = Math.floor(x / 12), b = Math.floor(z / 12), k = a * 5003 + b; let c = Z.get(k); if (!c) { const mx = (a + 0.5) * 12, mz = (b + 0.5) * 12, g = region(mx, mz); Z.set(k, (c = { sb: g.sabana, ht: g.hutan, gn: g.gunung, k: g.kota > 0.4 || g.pantai > 0.6 || g.abu > 0.45 ? 0 : g.teh > 0.45 ? 3 : isSawah(mx, mz, g) ? 2 : g.kampung > 0.4 ? 4 : g.hutan > 0.5 ? 5 : 1 })); } if (!c.k) return null;
-    const rd = nearestRoad(x, z).edge; if (rd < 0.25) return null; const y = this.terr.h(x, z); if (y < 0.5 && z > SEA_Z - 100) return null; for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r && y < d.y + 0.06) return null; const sw = c.k === 2 && rd > 5.5, u = hash2(i * 3 + 5, j * 7 + lp), nz = this.noiseAt(x * 0.0055, z * 0.0055, 0), n2 = this.noiseAt(x * 0.043, z * 0.043, 1), nr = this.noiseAt(x * 0.043, z * 0.043, 0), ng = this.noiseAt(x * 0.0055, z * 0.0055, 1);
+    const rd = nearestRoad(x, z).edge; if (rd < 0.25 || diLantai(x, z, 0.1)) return null; const y = this.terr.h(x, z); if (y < 0.5 && z > SEA_Z - 100) return null; for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r && y < d.y + 0.06) return null; const sw = c.k === 2 && rd > 5.5, u = hash2(i * 3 + 5, j * 7 + lp), nz = this.noiseAt(x * 0.0055, z * 0.0055, 0), n2 = this.noiseAt(x * 0.043, z * 0.043, 1), nr = this.noiseAt(x * 0.043, z * 0.043, 0), ng = this.noiseAt(x * 0.0055, z * 0.0055, 1);
     // warna mengikuti campuran warna tanah berumput di titik yang sama, supaya rumpun menyatu dengan alasnya
     const v = (0.80 + 0.42 * n2) * (0.88 + 0.24 * h), T1 = c.sb > 0.35 ? [1.62 * v, 1.12 * v, 0.62 * v] : [(0.60 + 0.40 * nz) * v, (0.76 + 0.15 * nz) * v, (0.62 + 0.20 * nz) * v], gundul = (c.k === 4 ? 0.28 : 0.12) + (rd < 4 ? 0.34 * (1 - rd / 4) : 0) + (nr - 0.5) * 0.9 + (ng - 0.5) * 0.5; // makin besar makin gundul
     if (lp === 1) { if (sw || c.k === 3 && rd > 2.4 || gundul + (c.k === 5 ? 0.16 : 0) > 0.05 + 0.62 * u) return null; return [{ b: 0, x, y: y - 0.015, z, w: h * 6.28, s: 0.5 + h2 * 0.32, h: (0.30 + 0.34 * hash2(i, j + 9)) * (rd < 1 ? 0.7 : 1), t: T1, u }]; }

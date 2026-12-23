@@ -9,6 +9,7 @@ const G = {
   sembako: { b: MK, f: 'M2.800 10h18.400l-2 9.200a2.200 2.200 0 0 1-2.200 1.800H7a2.200 2.200 0 0 1-2.200-1.800z', w: 2, s: 'M7.300 9.600l3.200-5.800M16.700 9.600l-3.200-5.800', c: 'M9 13v4.600M12 13v4.600M15 13v4.600' },
   mangkok: { b: MK, f: 'M2.600 12h18.800c0 3.700-2.200 6.700-5.500 8.100v1.100H8.100v-1.100C4.800 18.700 2.600 15.700 2.600 12z', e: [[7.700, 9.300, 2.300, 2.300, 0], [12.400, 8.200, 2.700, 2.700, 0], [17, 9.500, 2, 2, 0]] },
   piring: { b: MK, w: 2, s: 'M7.500 9.800v11M4.900 3.400v3.900a2.600 2.600 0 0 0 5.200 0V3.400M7.500 3.400v6M16.700 11v9.800', e: [[16.700, 7.300, 3, 4.100, 0]] },
+  bengkel: { b: '#c23a22', f: 'M21.300 6.300l-3.700 3.700-2.900-.7-.7-2.900 3.700-3.700a5.900 5.900 0 0 0-7.600 7.600L2.700 17.700a2.500 2.500 0 0 0 0 3.600 2.500 2.500 0 0 0 3.600 0l7.400-7.400a5.900 5.900 0 0 0 7.600-7.600z' },
   apotek: { b: AP, f: 'M9 3.200h6V9h5.800v6H15v5.800H9V15H3.200V9H9z' },
   tugu: { b: SJ, f: 'M12 1.800l2 3 1.100 11.400H8.900L10 4.800zM7.200 17.400h9.600v1.700H7.200zM5 20h14v2H5z' },
   menara: { b: UN, f: 'M5.600 5.200L12 2.200l6.400 3v1.500H5.600zM7 7.600h10v4.200H7z', w: 1.800, s: 'M8 11.800L5.700 21.600M16 11.800l2.300 9.800M7.400 14.600l9.300 4.300M16.600 14.600l-9.300 4.300' },
@@ -39,7 +40,7 @@ const G = {
 const NAMA = [[/pantai/i, 'pantai'], [/kebun teh/i, 'daun'], [/hutan|pinus/i, 'pinus'], [/sawah/i, 'sawah'], [/pelabuhan/i, 'kapal'], [/kawah/i, 'kawah'], [/telaga/i, 'telaga'], [/sabana/i, 'sabana'], [/pasir/i, 'pasir'], [/karst/i, 'karst'], [/jembatan/i, 'jembatan'], [/sirkuit/i, 'sirkuit']], JENIS = { tokosepeda: 'sepeda', menarajam: 'jam' };
 // ikon untuk tempat wisata [jenis, nama, …]: yang jenisnya khas dulu, sisanya dari namanya
 export const ikonLM = (l) => (l[0] !== 'papanwisata' && l[0] !== 'menara' && l[0] !== 'tribun' && G[JENIS[l[0]] || l[0]] ? JENIS[l[0]] || l[0] : NAMA.find(([r]) => r.test(l[1]))?.[1] || (l[0] === 'menara' ? 'menara' : 'tujuan'));
-export const ikonKedai = (k) => (k.obat ? 'apotek' : /kopi/i.test(k.nama) ? 'kopi' : /sembako/i.test(k.nama) ? 'sembako' : /soto|bakso/i.test(k.nama) ? 'mangkok' : /padang/i.test(k.nama) ? 'piring' : 'warung');
+export const ikonKedai = (k) => (k.bengkel || k.j === 'bengkel' ? 'bengkel' : k.obat ? 'apotek' : /kopi/i.test(k.nama) ? 'kopi' : /sembako/i.test(k.nama) ? 'sembako' : /soto|bakso/i.test(k.nama) ? 'mangkok' : /padang/i.test(k.nama) ? 'piring' : 'warung');
 const simpan = new Map(), P = (d) => (P.m ||= new Map()).get(d) || (P.m.set(d, new Path2D(d)), P.m.get(d));
 // px = garis tengah lencana dalam piksel kanvas; tanda: 1 = sudah dikunjungi (cincin emas + centang)
 export function lencana(n, px, tanda = 0) {
