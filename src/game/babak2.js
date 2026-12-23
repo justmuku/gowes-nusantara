@@ -70,9 +70,10 @@ export const SANTAI2 = {
   salim: ['Lampu mercusuar tidak pernah bertanya siapa yang lewat.', 'Batuknya sudah jarang. Mungkin karena sudah tidak ada yang dipendam.', (S) => S.crt?.usai && 'Ayahmu kalah main catur lagi. Jangan bilang siapa-siapa.', (S) => S.crt?.usai && 'Bulan depan kami gowes ke pantai. Pelan-pelan. Kamu jangan ikut, nanti kami malu.'],
 };
 export const SANTAI_TAMBAHAN = {
+  tini: [(S) => P(S, 'dompet') === 'balik' && 'Dompet orang kemarin kembali utuh, isinya lengkap. Itu kamu, kan? Ibu tahu dari ibu-ibu pengajian.', (S) => P(S, 'dompet') === 'ambil' && 'Ada yang kehilangan dompet. Katanya yang menemukan naik sepeda. Kamu tidak tahu apa-apa, kan?'],
   bapak: [(S) => S.crt?.usai && 'Salim menumpang di sini dulu. Katanya seminggu. Sudah sebulan.', (S) => S.crt?.b > 9 && 'Capnya sudah berapa? Coba Bapak lihat.'],
-  togar: [(S) => P(S, 'tolong') === 'ya' && 'Kalau ada yang tanya, aku jatuh karena kucing. Sepakat?', (S) => P(S, 'tolong') === 'lewat' && 'Baksonya kapan?', (S) => S.crt?.usai && 'Pensiun itu enak. Tidak ada yang mengukur wattku lagi.'],
-  sari: [(S) => S.crt?.b > 9 && 'Kamu jarang di kota sekarang. Jangan lupa pulang, ya.'],
+  togar: [(S) => P(S, 'tolong') === 'ya' && 'Kalau ada yang tanya, aku jatuh karena kucing. Sepakat?', (S) => P(S, 'tolong') === 'lewat' && 'Baksonya kapan?', (S) => P(S, 'lomba') === 'ya' && 'Kudengar kamu berhenti menolong orang di lomba. Bodoh. Tapi bodoh yang benar.', (S) => S.crt?.usai && 'Pensiun itu enak. Tidak ada yang mengukur wattku lagi.'],
+  sari: [(S) => P(S, 'lomba') === 'ya' && 'Kamu berhenti di tengah lomba buat menolong orang? Satu kota membicarakanmu. Yang bagus-bagus.', (S) => P(S, 'lomba') === 'lewat' && 'Katanya ada yang jatuh waktu lombamu kemarin. Dia sudah sembuh, kok. Cuma mau bilang.', (S) => S.crt?.b > 9 && 'Kamu jarang di kota sekarang. Jangan lupa pulang, ya.'],
   karyo: [(S) => S.crt?.usai && 'Salim ke sini kemarin. Rantainya lebih kering daripada rantaimu dulu.'],
 };
 // tempat berdiri: kunci letak -> nama tempat wisata acuan

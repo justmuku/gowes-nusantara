@@ -3,6 +3,9 @@ import { JENIS, namaTempat } from './jobs.js';
 import { TOKOH } from './cerita.js';
 import { Tokoh } from '../orang/tokoh.js';
 import { route, pathLen } from '../world/map.js';
+import * as THREE from 'three';
+import { Geo } from '../gfx/geo.js';
+import { sign } from '../world/props.js';
 import { PERABOT } from '../world/perabot.js';
 import { clamp, rupiah } from '../core/util.js';
 const P = (S, k) => S.plh?.[k];
@@ -41,6 +44,9 @@ export const LANGGANAN = {
     { id: 'sayur', dr: 'warung2', isi: 'Kain merah putih satu gulung', pesan: 'Om, tolong kain untuk ekornya. Panjang. Pokoknya panjang.', kata: (S) => [P(S, 'made') === 'besar' ? ['made', 'Sekarang sembilan meter! Kami harus membongkar pagar.'] : ['made', 'Enam meter. Pas di ruang tamu, asal sofanya di luar.'], ['made', 'Ekornya dijahit istri saya. Dia tidak mau mengaku kalau dia suka.']] },
     { id: 'makan', dr: 'warung1', isi: 'Kopi untuk kru layangan', pesan: 'Hari ini terbang, Om! Tolong kopi untuk krunya. Krunya sekampung.', kata: () => [['made', 'Tadi pagi terbang satu jam penuh! Kata anak saya, kelihatan dari sekolahnya.'], ['made', 'Ini layangan kecil untukmu. Jangan diterbangkan dekat tiang listrik.']], hadiah: { uang: 170000, perabot: 'layangan' } }] },
 };
+// jejak yang tertinggal di dunia: taman baca di rumah Pak Hadi dan layangan raksasa di atas Kampung Nelayan
+function taman() { const g = new Geo(), K = (c) => { g.s('wood', c, 0.7); g.c = [g.c[0] * 1.9, g.c[1] * 2.4, g.c[2] * 2.9]; return g; }; K(0xd8a868); for (const x of [-0.85, 0.85]) g.box(x, 0, 0, 0.06, 1.75, 0.34, 0.7); for (const y of [0.12, 0.58, 1.04, 1.5]) g.box(0, y, 0, 1.7, 0.04, 0.32, 0.7); g.box(0, 0.12, -0.16, 1.7, 1.45, 0.02, 0.7); let k = 0; for (const y of [0.16, 0.62, 1.08]) for (let x = -0.78; x < 0.74;) { k++; const w = 0.035 + (k * 7 % 4) * 0.012, h = 0.24 + (k * 5 % 4) * 0.035; if (k % 9) g.s('white', [0xc8382a, 0x2a6ab0, 0xe8b830, 0x2f8a58, 0xf0ead8, 0x7a4a9a][k % 6], 0.7).push(x + w / 2, y, 0.02, 0, 0, k % 11 === 5 ? 0.16 : 0).box(0, 0, 0, w, h, 0.2).pop(); x += w + (k % 9 ? 0.004 : 0.09); } g.s('seng', 0xd8503a, 0.6, 0.2).push(0, 1.86, 0.05, 0, 0.16).box(0, 0, 0, 2.1, 0.04, 0.8, 0.8).pop(); sign(g, 0, 1.92, 0.42, 1.9, 0.34, 41); K(0xc89050).push(1.75, 0, 0.35).box(0, 0.32, 0, 1.1, 0.05, 0.32, 0.7).box(-0.45, 0, 0, 0.06, 0.32, 0.28, 0.6).box(0.45, 0, 0, 0.06, 0.32, 0.28, 0.6).pop(); return g.build(); }
+function layangan(b) { const g = new Geo(), w = b / 2, T = [0, w * 0.9, 0], K = [-w, 0, 0.3], N = [w, 0, 0.3], B = [0, -w * 1.15, 0], M = [0, 0, 0.55]; for (const [p, q, c] of [[T, K, 0xe03028], [N, T, 0xe03028], [K, B, 0xfaf6ea], [B, N, 0xfaf6ea]]) { g.s('kain', c, 0.85); g.quad(p, q, M, M); g.quad(q, p, M, M); } for (const s of [-1, 1]) { g.s('kain', 0xf2b01e, 0.85); g.quad([s * w * 0.18, -w * 1.02, 0], [s * w * 0.62, -w * 1.5, 0], [0, -w * 1.1, 0], [0, -w * 1.1, 0]); g.quad([s * w * 0.62, -w * 1.5, 0], [s * w * 0.18, -w * 1.02, 0], [0, -w * 1.1, 0], [0, -w * 1.1, 0]); } return g.build(); }
 export class Langganan {
   constructor(G) { this.G = G; this.R = {}; this.T = new Map(); this.t = 5; }
   get s() { return (this.G.S.lgn ||= {}); }
@@ -55,8 +61,12 @@ export class Langganan {
   }
   // pesan pembuka dikirim sekali saat episode baru tersedia
   step(dt) {
-    const G = this.G; for (const [n, t] of this.T) { t.step(dt); if (t.d > 95 && G.misi?.lgn?.n !== n) { t.hapus(); this.T.delete(n); } } if ((this.t -= dt) > 0) return; this.t = 3; const m = G.misi?.lgn; if (m && G.misi.fase === 'antar' && !this.T.has(m.n)) this.hadir(m.n);
+    const G = this.G; this.jejak(dt); for (const [n, t] of this.T) { t.step(dt); if (t.d < 15 && !t.wv) { t.wv = 1; t.sapa(2.2); } if (t.d > 95 && G.misi?.lgn?.n !== n) { t.hapus(); this.T.delete(n); } } if ((this.t -= dt) > 0) return; this.t = 3; for (const n in LANGGANAN) if (this.ep(n) && !this.T.has(n)) { const q = this.rumah(n).q; if (Math.hypot(q.x - G.p.x, q.z - G.p.z) < 80) this.hadir(n); } const m = G.misi?.lgn; if (m && G.misi.fase === 'antar' && !this.T.has(m.n)) this.hadir(m.n);
     if (G.misi || G.balap || G.cerita.bc || G.paused) return; for (const n of this.siap()) { const s = (this.s[n] ||= { e: 0, n: 0 }); if (s.k === s.e) continue; s.k = s.e; G.ponsel.pesan(TOKOH[n].nama, LANGGANAN[n].E[s.e].pesan); G.toast(`Pesan dari ${TOKOH[n].nama}. Ordernya ada di HP.`, 'ok', 4600); break; }
+  }
+  jejak(dt) {
+    const G = this.G, p = G.p; if (this.ep('hadi') >= 4) { if (!this.tm) { const q = this.rumah('hadi').q, c = Math.cos(q.yaw), s = Math.sin(q.yaw), x = q.x - 1.9 * c - 0.35 * s, z = q.z + 1.9 * s - 0.35 * c, m = (this.tm = new THREE.Mesh(taman(), G.mat)); m.castShadow = m.receiveShadow = true; m.position.set(x, G.kk.tanah(x, z), z); m.rotation.y = q.yaw; G.sc.add(m); G.world.hit(x, z, 0.95, 0.25, q.yaw, 1.9, 'bangunan'); } this.tm.visible = Math.hypot(this.tm.position.x - p.x, this.tm.position.z - p.z) < 170; }
+    if (this.ep('made') >= 4) { const q = this.rumah('made').q, d = Math.hypot(q.x - p.x, q.z - p.z), J = G.S.jam, on = d < 900 && J > 6.5 && J < 17.8 && (G.sky.cuaca.hujan || 0) < 0.2; if (on && !this.ly) { const b = G.S.plh?.made === 'besar' ? 9 : 6; this.ly = new THREE.Group(); this.ly.rotation.order = 'YXZ'; const m = new THREE.Mesh(layangan(b), G.mat); this.ly.add(m); this.ek = []; for (let i = 0; i < 9; i++) { const e = new THREE.Mesh(new Geo().s('kain', i % 2 ? 0xfaf6ea : 0xe03028, 0.85).box(0, -0.6, 0, 0.5, 1.2, 0.02).build(), G.mat); this.ek.push(e); this.ly.add(e); } this.lyb = b; G.sc.add(this.ly); } if (this.ly) { this.ly.visible = on; if (on) { const t = (this.lt = (this.lt || 0) + dt), a = Math.sin(t * 0.37), b = Math.sin(t * 0.61 + 1); this.ly.position.set(q.x + 22 + a * 9, G.kk.tanah(q.x, q.z) + 46 + b * 4, q.z + 30 + b * 5); this.ly.rotation.set(-0.45 + b * 0.05, 0.4 + a * 0.2, a * 0.16); this.ek.forEach((e, i) => { const y = -this.lyb * 0.62 - i * 1.15; e.position.set(Math.sin(t * 2.1 - i * 0.7) * 0.16 * i, y, -0.1 * i); e.rotation.z = Math.cos(t * 2.1 - i * 0.7) * 0.25; }); } } }
   }
   hadir(n) { const { q } = this.rumah(n), t = new Tokoh(this.G, { org: TOKOH[n].org, x: q.x, z: q.z, yaw: q.yaw, lihat: 16, mata: TOKOH[n].mata, diam: TOKOH[n].diam || {} }); this.T.set(n, t); return t; }
   // sampai di depan rumahnya: bicara dulu, baru order dianggap selesai
