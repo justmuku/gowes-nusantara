@@ -705,7 +705,8 @@ Naik/turun sepeda|Get on or off the bike
 Pindah gigi|Change gear
 Aksi kedua, atau gerakan|Second action, or gestures
 Mengikuti kemampuan PC. Sekarang: *|Matches your PC. Now: {1}
-Jarak pandang paling jauh. Perlu kartu grafis yang kuat|The farthest view distance. Needs a strong graphics card
+Mengikuti kemampuan HP. Sekarang: *|Matches your phone. Now: {1}
+Paling indah, perlu kartu grafis yang kuat. Ketajamannya menyesuaikan|The best looking. Needs a strong graphics card. Sharpness adapts
 Grafis diringankan supaya tetap lancar.|Graphics eased a little to stay smooth.
 jeda, tekan lagi untuk lanjut|pause, press again to resume
 memilih di menu|choose in menus
@@ -723,7 +724,15 @@ Aduh, airnya sampai ke muka!|Ugh, right in the face!
 Berhenti|Stop
 Mutu grafis|Graphics quality
 Ketajaman menyesuaikan kemampuan HP|Sharpness adapts to your device
-Tetap di pilihan ini, tidak berubah sendiri|Stays on this setting
+Tetap di pilihan ini. Hanya ketajamannya yang menyesuaikan|Stays on this setting. Only the sharpness adapts
+Tinggi kamera belakang|Rear camera height
+Tinggi memperlihatkan jalan di depan|High shows the road ahead
+Sangat rendah|Very low
+Untuk HP dan komputer lama. Paling ringan|For older phones and computers. The lightest option
+Batas FPS|FPS limit
+60 membuat HP lebih adem dan baterai awet|60 keeps your phone cooler and saves battery
+Mengikuti layar, atau dibatasi supaya PC lebih adem|Follow the screen, or limit it to keep your PC cooler
+Ikuti layar|Follow screen
 Otomatis|Automatic
 Rendah|Low
 Sedang|Medium

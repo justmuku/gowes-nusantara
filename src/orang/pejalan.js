@@ -9,7 +9,7 @@ import { clamp, damp, lerp, wrapPi } from '../core/util.js';
 const KOTA = ['orang0', 'orang0', 'orang1', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9'], DESA = ['orang0', 'orang1', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang5', 'orang6', 'orang7'], pilih = (L, malam) => { let t; do t = L[Math.floor(R() * L.length)]; while (malam && V[t].anak); return t; };
 // siapa yang bisa memakai payung saat hujan, dan jadi orang yang mana. Hanya sebagian (undian py), yang lain bergegas kehujanan
 const PAYUNG = { orang0: 'payung0', orang1: 'payung1', orang3: 'payung2', orang4: 'payung3', orang8: 'payung0' }, PELUANG = 0.45;
-export function gantiPayung(p, hj, tr, jauh = 45) { const m = V[p.t]; if (p.korban || p.acak) return; if (m.payung) { if (hj < 0.06 && tr.luarPandang(p, jauh)) p.t = p.t0 || m.asal; return; } if (hj < 0.25 || !PAYUNG[p.t]) return; p.py ??= Math.random() < PELUANG; if (p.py && tr.luarPandang(p, jauh)) { p.t0 = p.t; p.t = PAYUNG[p.t]; } }
+export function gantiPayung(p, hj, tr, jauh = 45) { const m = V[p.t]; if (p.korban || p.acak || p.atap) return; if (m.payung) { if (hj < 0.06 && tr.luarPandang(p, jauh)) p.t = p.t0 || m.asal; return; } if (hj < 0.25 || !PAYUNG[p.t]) return; p.py ??= Math.random() < PELUANG; if (p.py && tr.luarPandang(p, jauh)) { p.t0 = p.t; p.t = PAYUNG[p.t]; } }
 const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0'].map(rgb), R = Math.random, tP = {};
 
 export class Pejalan {

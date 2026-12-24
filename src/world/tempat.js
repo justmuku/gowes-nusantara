@@ -4,6 +4,7 @@ import { Geo, rgb } from '../gfx/geo.js';
 import { P } from './props.js';
 import { edges, pointAt, terrainH, nearestRoad, SEA_Z } from './map.js';
 import { rng, clamp } from '../core/util.js';
+import { ikutRuas } from './roads.js';
 const G = () => new Geo(), reg = (n, g, w, d, far = 1500, jauh = null) => { P[n] = { geo: g.rapikan(0.007).build(), jauh: jauh?.rapikan(0.02).build(), w, d, far, near: 0 }; };
 const ring = (r, y, n = 8, a0 = Math.PI / n) => Array.from({ length: n }, (_, i) => [Math.cos(a0 + i / n * 6.2832) * r, y, Math.sin(a0 + i / n * 6.2832) * r]);
 
@@ -61,7 +62,7 @@ export function isiLandmark(w) {
 
 // ---- jembatan & sirkuit: satu jala khusus mengikuti lengkung jalan ----
 export function bangunKhusus(scene, mat) {
-  const pasang = (g) => { const m = new THREE.Mesh(g.build(), mat); m.castShadow = false; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); return m; };
+  const pasang = (g) => { const m = new THREE.Mesh(g.build(), mat); m.castShadow = false; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); ikutRuas(m); return m; };
   for (const e of edges) if (e.t.layang) {
     const g = G(), hw = e.t.hw + 0.9, n = e.n, Q = (i, o, y) => [e.x[i] - e.tz[i] * o, e.y[i] + y, e.z[i] + e.tx[i] * o], sisi = [[hw, 0.42], [hw, -0.5], [hw * 0.55, -2.4], [-hw * 0.55, -2.4], [-hw, -0.5], [-hw, 0.42]]; g.s('concrete', 0xc4c2ba, 0.85); g.loft(Array.from({ length: n + 1 }, (_, i) => sisi.map(([o, y]) => Q(i, o, y))), { close: false });
     for (const sd of [-1, 1]) { g.s('concrete', 0xd4d2ca, 0.85); g.loft(Array.from({ length: n + 1 }, (_, i) => [[e.t.hw - 0.05, 0.03], [e.t.hw - 0.05, 0.42], [hw, 0.42]].map(([o, y]) => Q(i, o * sd, y))), { close: false }); g.s('white', 0xd8dcde, 0.4, 0.5); for (const y of [0.85, 1.2]) g.path(Array.from({ length: Math.floor(n / 3) + 1 }, (_, k) => Q(Math.min(n, k * 3), sd * (e.t.hw + 0.2), y)), 0.05, 5, false); for (let i = 0; i < n; i++) g.cyl(Q(i, sd * (e.t.hw + 0.2), 0.42), Q(i, sd * (e.t.hw + 0.2), 1.22), 0.04, 0.04, 4, false); }

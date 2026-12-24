@@ -71,7 +71,11 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 
 ## Data gowes
 - Kecepatan, watt, detak jantung, kadens, tanjakan, dan kalori, lengkap dengan grafiknya.
-- Kamera orang pertama, belakang, jauh, dan samping.
+- Kamera orang pertama, belakang, jauh, dan samping. Tinggi kamera belakang bisa dipilih.
+
+## Grafis
+- Enam pilihan mutu: Otomatis, Sangat rendah untuk HP dan komputer lama, sampai Ultra untuk PC dengan kartu grafis kuat.
+- Ketajaman gambar menyesuaikan diri supaya tetap lancar, dan FPS bisa dibatasi 30 atau 60 supaya perangkat tidak cepat panas.
 
 ## Kendali
 Di HP pakai sentuhan. Di komputer pakai papan ketik dan tetikus. Joystick bisa dipakai di keduanya lewat USB atau Bluetooth, termasuk untuk menu dan percakapan. Daftar tombolnya ada di Setelan, bagian Kendali.

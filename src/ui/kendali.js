@@ -13,7 +13,7 @@ const SISI = { P: 'Start', M: 'Select', C: 'R3', H: '←', V: '→' };
 // lapisan yang bisa dinavigasi, dari yang paling atas. waktu = permainan tetap berjalan di belakangnya
 const LAPIS = [['#pilihw'], ['#dlg.on'], ['#tentang'], ['#menu.on'], ['#tata.on'], ['#bengkel.on', 1], ['#jajan.on', 1], ['#ponsel.on', 1], ['#gerak.on', 1], ['#bicara.tny', 1], ['#judul']];
 const BISA = 'button,a[href],input,select,[data-a],[data-h]', mati = (v) => (Math.abs(v) < 0.14 ? 0 : (v - Math.sign(v) * 0.14) / 0.86);
-export const PETA_PAD = [['Stik kiri', 'Belok, atau jalan kaki'], ['Stik kanan', 'Melihat sekitar'], ['RT', 'Gowes, makin dalam makin kuat'], ['LT', 'Rem, tahan untuk mundur'], ['A', 'Sprint, atau lari'], ['X', 'Aksi'], ['Y', 'Naik/turun sepeda'], ['B', 'Bel'], ['LB', 'Lompat'], ['RB', 'Wheelie'], ['L3', 'Auto gowes'], ['R3', 'Ganti kamera'], ['D-pad ↑↓', 'Pindah gigi'], ['D-pad ←', 'HP'], ['D-pad →', 'Aksi kedua, atau gerakan'], ['Start', 'Jeda'], ['Select', 'Peta']];
+export const PETA_PAD = [['Stik kiri', 'Belok, atau jalan kaki'], ['Stik kanan', 'Melihat sekitar'], ['RT', 'Gowes, makin dalam makin kuat'], ['LT', 'Rem, tahan untuk mundur'], ['A', 'Sprint, atau lari'], ['X', 'Aksi'], ['Y', 'Naik/turun sepeda'], ['B', 'Bel'], ['RB', 'Lompat'], ['LB', 'Wheelie'], ['L3', 'Auto gowes'], ['R3', 'Ganti kamera'], ['D-pad ↑↓', 'Pindah gigi'], ['D-pad ←', 'HP'], ['D-pad →', 'Aksi kedua, atau gerakan'], ['Start', 'Jeda'], ['Select', 'Peta']];
 
 export class Kendali {
   constructor(G) {
@@ -52,7 +52,7 @@ export class Kendali {
     }
     this.nol(); const main = G.jalan && !G.paused && (!R || waktu); if (main) {
       Object.assign(I, { steer: Math.sign(lx) * Math.abs(lx) ** 1.35, effort: b[7] > 0.06 ? 0.2 + 0.8 * b[7] : 0, brake: b[6] > 0.08 ? b[6] : 0, jx: lx, jy: -ly }); if (Math.hypot(lx, ly) > 1) { const l = Math.hypot(lx, ly); I.jx /= l; I.jy /= l; } if (I.brake > 0.3 && G.hud.lock) G.hud.kunci(false);
-      if (rx || ry) { const k = (v) => Math.sign(v) * Math.abs(v) ** 1.6 * (G.kk.on ? 420 : 620) * dt; G.look(k(rx), k(ry) * (G.S.set.padY ? -0.7 : 0.7)); }
+      if ((rx || ry) && !R) { const k = (v) => Math.sign(v) * Math.abs(v) ** 1.6 * (G.kk.on ? 420 : 620) * dt; G.look(k(rx), k(ry) * (G.S.set.padY ? -0.7 : 0.7)); }
       if (!R) this.main(b, tekan, lx, dt, bc);
     }
     this.lx = lx; this.b0 = b;
@@ -63,8 +63,8 @@ export class Kendali {
     if (G.pembuka.on) { if (tekan(1) || tekan(9)) G.pembuka.lewati(); return; } if (bc) { if (tekan(0) || tekan(2)) G.action(); if (tekan(1)) G.cerita.lewati(); return; }
     if (G.srv.on) { const s = G.srv; if (s.oto) { if (tekan(1)) s.henti(); return; } if (b[0] > 0.5 !== this.b0[0] > 0.5) s.tekan(b[0] > 0.5 ? 1 : 0); const d = lx - (this.lx || 0); if (s.j === 'gosok') { if (Math.abs(d) > 0.02) s.gosok(d * 0.9); } else { s.kunci[-1] = lx < -0.35 || b[14] > 0.5 ? 1 : 0; s.kunci[1] = lx > 0.35 || b[15] > 0.5 ? 1 : 0; } if (tekan(3) && !s.q.usai.disabled) s.sl = 1; if (tekan(1)) s.henti(); return; }
     if (G.kamera.on) { const e = G.kamera.el, k = (n) => e.querySelector(`[data-k="${n}"]`)?.click(); if (tekan(0) || tekan(7)) k('jepret'); if (tekan(1)) k('tutup'); if (tekan(2)) k('gaya'); if (tekan(3)) k('balik'); if (b[12] > 0.5 || b[13] > 0.5) { const z = G.kamera.zm; z.value = +z.value + (b[12] > 0.5 ? 70 : -70) * dt; z.dispatchEvent(new Event('input', { bubbles: true })); } return; }
-    I.sprint = !kk && b[0] > 0.5; if (I.sprint) I.effort = 1; I.lari = b[0] > 0.5 || b[7] > 0.5; I.wheelie = b[5] > 0.5; const tw = G.ponsel.tw;
-    if (tekan(2)) { if (tw) { G.ponsel.tutupTawaran(); tw.cb(); } else G.action(); } if (tekan(1)) { if (tw) G.ponsel.tolak(); else if (!kk) G.bell(); } if (tekan(3)) kk ? G.naikSepeda() : G.turunSepeda(); if (tekan(4)) G.hud.in.hop = true; if (tekan(10) && !kk) G.hud.kunci(!G.hud.lock); if (tekan(11)) G.nextCam();
+    I.sprint = !kk && b[0] > 0.5; if (I.sprint) I.effort = 1; I.lari = b[0] > 0.5 || b[7] > 0.5; I.wheelie = b[4] > 0.5; const tw = G.ponsel.tw;
+    if (tekan(2)) { if (tw) { G.ponsel.tutupTawaran(); tw.cb(); } else G.action(); } if (tekan(1)) { if (tw) G.ponsel.tolak(); else if (!kk) G.bell(); } if (tekan(3)) kk ? G.naikSepeda() : G.turunSepeda(); if (tekan(5)) G.hud.in.hop = true; if (tekan(10) && !kk) G.hud.kunci(!G.hud.lock); if (tekan(11)) G.nextCam();
     if (tekan(12)) G.gear(1); if (tekan(13)) G.gear(-1); if (tekan(14)) G.bukaHP(); if (tekan(15)) G.ak?.length > 1 ? G.action(1) : G.lbr.buka(); if (tekan(8)) G.ui.open('peta'); if (tekan(9)) G.ui.open('jeda');
   }
   // ---- menu & dialog ----

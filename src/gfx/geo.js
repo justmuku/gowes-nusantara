@@ -1,5 +1,6 @@
 // Pembangun geometri: menumpuk banyak bentuk ke satu BufferGeometry utk material uber.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { L } from './material.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), _v = V(), _n = V(), _c = new THREE.Color();
 export class Geo {
@@ -67,9 +68,11 @@ export class Geo {
     for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2]; if ((uy * vz - uz * vy) * (Q[a] + Q[b] + Q[c]) + (uz * vx - ux * vz) * (Q[a + 1] + Q[b + 1] + Q[c + 1]) + (ux * vy - uy * vx) * (Q[a + 2] + Q[b + 2] + Q[c + 2]) < 0) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; } }
     const g = new THREE.BufferGeometry(), f = (a, n) => new THREE.Float32BufferAttribute(a, n); g.setAttribute('position', f(this.P, 3)); g.setAttribute('normal', f(this.Nn, 3)); g.setAttribute('uv', f(this.T, 2)); g.setAttribute('aCol', f(this.C, 3)); g.setAttribute('aMat', f(this.M, 4)); g.setAttribute('aSw', f(this.S, 4)); g.setIndex(this.I); g.computeBoundingSphere(); g.computeBoundingBox(); return g; }
 }
-// kumpulan instance dgn warna & fase sendiri
+// kumpulan instance dgn warna & fase sendiri. teduh = bentuk lebih ringan yang hanya dipakai saat menggambar peta bayangan (dari jauh tidak terlihat bedanya);
+// TEDUH.jauh = kamera lapis bayangan luas (Ultra); bila teduhJauh, lapis dekatnya tetap memakai bentuk lengkap
+export const TEDUH = { jauh: null };
 export class Batch {
-  constructor(geo, mat, max, cast = false) { const g = geo.clone(); this.tint = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3); this.ph = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); this.bl = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); this.pakaiBl = false; g.setAttribute('iTint', this.tint); g.setAttribute('iPh', this.ph); g.setAttribute('iBl', this.bl); this.mesh = new THREE.InstancedMesh(g, mat, max); this.mesh.frustumCulled = false; this.mesh.castShadow = cast; this.mesh.receiveShadow = true; this.max = max; this.n = 0; this.mesh.count = 0; this.a = this.mesh.instanceMatrix.array; }
+  constructor(geo, mat, max, cast = false, teduh = null, teduhJauh = false) { let g = geo.clone(); if (cast && teduh) { const n = geo.index.count, m = teduh.index.count; g = mergeGeometries([geo, teduh], false); g.setDrawRange(0, n); g.boundingSphere = geo.boundingSphere?.clone() || null; this.pakaiTeduh = [n, m, teduhJauh]; } this.tint = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3); this.ph = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); this.bl = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); this.pakaiBl = false; g.setAttribute('iTint', this.tint); g.setAttribute('iPh', this.ph); g.setAttribute('iBl', this.bl); this.mesh = new THREE.InstancedMesh(g, mat, max); this.mesh.frustumCulled = false; this.mesh.castShadow = cast; this.mesh.receiveShadow = true; this.mesh.matrixAutoUpdate = false; if (this.pakaiTeduh) { const [n, m, j] = this.pakaiTeduh, D = g.drawRange; this.mesh.onBeforeShadow = (r, o, c, sc) => { if (j === 2 && sc === TEDUH.jauh) { D.count = 0; return; } if (j === true && sc !== TEDUH.jauh) return; D.start = n; D.count = m; }; this.mesh.onAfterShadow = () => { D.start = 0; D.count = n; }; } this.max = max; this.n = 0; this.mesh.count = 0; this.a = this.mesh.instanceMatrix.array; }
   begin() { this.n = 0; }
   // yaw: arah +z lokal; pitch & roll kecil
   add(x, y, z, yaw, s = 1, tint = null, ph = 0, pitch = 0, roll = 0, sy = s, bl = 0) {

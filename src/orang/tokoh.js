@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { buatOrang } from '../vehicles/korban.js';
 import { Bangun } from './bangun.js';
 import { Langkah, NS } from './langkah.js';
+import { melambai } from './gerak.js';
 import { clamp, damp, lerp, smooth, wrapPi } from '../core/util.js';
 import { rgb } from '../gfx/geo.js';
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -17,7 +18,7 @@ export class Tokoh {
   // berjalan lewat titik-titik, lalu menghadap yaw dan memanggil f
   pergi(jl, yaw, f, laju = 1.25) { this.jl = jl.map((q) => ({ x: q.x ?? q[0], z: q.z ?? q[1] })); this.ty = yaw; this.f = f; this.laju = laju; }
   lebur(t = 0.4) { this.B.set(this.S); this.lb = this.lT = t; }
-  sapa(t = 2.4) { this.lambai = t; }
+  sapa(t = 2.4) { this.lambai = t; this.wv = 0; }
   // satu langkah; jarak pemain menentukan apakah tubuhnya perlu digambar
   step(dt) {
     const G = this.G, p = G.p, d = this.d = Math.hypot(p.x - this.x, p.z - this.z); if (d > 75) { if (d > 90) this.buang(); if (!this.jl) return; } else if (!this.b && !this.mati) this.buat();
@@ -30,8 +31,8 @@ export class Tokoh {
     const G = this.G, p = G.p, S = this.S, dkt = this.d < (this.o.lihat ?? 9) && !this.kerja && !this.jl, kp = clamp(wrapPi(Math.atan2(p.x - this.x, p.z - this.z) - this.yaw), -1.2, 1.2); if (dkt && this.o.putar !== 0 && this.bicara) { const a = wrapPi(Math.atan2(p.x - this.x, p.z - this.z) - this.yaw); this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 3))); } else if (!this.jl && !this.kerja && this.o.putar !== 0) { const a = wrapPi((this.ty ?? this.y0) - this.yaw); if (this.d > 7) this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 1.5))); }
     this.lh = damp(this.lh, dkt ? kp : 0, 4, dt); this.sp = damp(this.sp, this.lambai > 0 ? 1 : 0, 7, dt); if (this.lambai > 0) this.lambai -= dt; const w = smooth(0.02, 0.5, this.v); this.lk.maju(dt, this.v, 0); let diam = this.kerja ? this.kerja(dt) || {} : { bicara: this.bicara ? 1 : 0, ...(this.o.diam || {}) }; if (!this.kerja) diam = { ...diam, kpl: [this.bicara ? 0.02 + 0.03 * Math.sin(this.t * 5.3) : dkt ? 0.03 : 0.1 + 0.05 * Math.sin(this.t * 0.4), this.lh + (dkt ? 0 : 0.35 * Math.sin(this.t * 0.31)), 0] };
     this.lk.isi(S, this.x, this.z, this.yaw, this.yaw, w, this.tanah, diam);
-    if (this.sp > 0.02) { const k = this.sp * this.sp * (3 - 2 * this.sp), H = this.b.C.R['upperarm01.L'].y, yw = this.yaw + this.lh * 0.5, c = Math.cos(yw), s = Math.sin(yw), lb = [-0.36 + Math.sin(this.t * 9) * 0.1, H + 0.25, 0.2], y = this.tanah(this.x, this.z); S[19] = lerp(S[19], this.x + lb[0] * c + lb[2] * s, k); S[20] = lerp(S[20], y + lb[1], k); S[21] = lerp(S[21], this.z - lb[0] * s + lb[2] * c, k); S[25] = 0; }
+    let sapa = null; if (this.sp > 0.02) { this.wv = (this.wv || 0) + dt; const k = this.sp * this.sp * (3 - 2 * this.sp), R = this.b.C.R['upperarm01.L'], q = melambai(-1, this.wv, smooth(0.6, 0.95, this.sp), this.b.UA, this.b.FA), yw = this.yaw + this.lh * 0.5, c = Math.cos(yw), s = Math.sin(yw), lb = [q.p[0] - R.x, q.p[1] + R.y, q.p[2] + 0.02], y = this.tanah(this.x, this.z); sapa = { k, z: q.z, y: q.y, buka: 1 }; for (let i = 0; i < 3; i++) S[28 + i] = lerp(S[28 + i], q.el[i], k); S[19] = lerp(S[19], this.x + lb[0] * c + lb[2] * s, k); S[20] = lerp(S[20], y + lb[1], k); S[21] = lerp(S[21], this.z - lb[0] * s + lb[2] * c, k); S[25] = 0; }
     if (this.lb > 0) { this.lb -= dt; const k = smooth(0, 1, 1 - Math.max(0, this.lb) / this.lT), B = this.B; for (let i = 0; i < NS; i++) S[i] = i === 3 ? B[3] + wrapPi(S[3] - B[3]) * k : B[i] + (S[i] - B[i]) * k; }
-    this.kd -= dt; if (this.kd < 0) this.kd = 2.2 + Math.random() * 3; this.ps.kedip = Math.max(0, 1 - Math.abs(this.kd - 0.09) / 0.09); this.ps.rah = this.bicara ? 0.05 + 0.05 * Math.abs(Math.sin(this.t * 8.5)) * (Math.sin(this.t * 2.1) > -0.6 ? 1 : 0) : 0; this.ps.tn = diam.tn; this.ps.dt = dt; this.ps.pasang(S);
+    this.kd -= dt; if (this.kd < 0) this.kd = 2.2 + Math.random() * 3; this.ps.kedip = Math.max(0, 1 - Math.abs(this.kd - 0.09) / 0.09); this.ps.rah = this.bicara ? 0.05 + 0.05 * Math.abs(Math.sin(this.t * 8.5)) * (Math.sin(this.t * 2.1) > -0.6 ? 1 : 0) : 0; this.ps.tn = sapa ? [sapa, diam.tn?.[1] || null] : diam.tn; this.ps.dt = dt; this.ps.pasang(S);
   }
 }

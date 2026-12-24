@@ -4,7 +4,7 @@ import { Geo } from '../gfx/geo.js';
 import { U } from '../gfx/material.js';
 import { K, muatKendaraan, geoDari } from './muat.js';
 import { muatHewan, buatHewan, kudaTarik } from '../satwa/model.js';
-import { W, muatWarga, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah } from '../orang/warga.js';
+import { W, muatWarga, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 export const V = {};
 // posisi duduk per kendaraan (meter, ruang kendaraan)
 const BEB = { hip: [0, 0.865, -0.17], L: 0.12, lentur: 0.35, grip: [0.27, 1.004, 0.335], kaki: [[-0.205, 0.365, 0.02], [0.205, 0.365, 0.02]], buka: 0.12, ft: 0.05, siku: 0.75 }, MAT = { hip: [0, 0.855, -0.22], L: 0.06, lentur: 0.35, grip: [0.27, 0.99, 0.318], kaki: [[-0.1, 0.405, 0.1], [0.1, 0.405, 0.1]], buka: 0.1, ft: 0.02, siku: 0.75 }, SPO = { hip: [0, 0.905, -0.27], L: 0.32, lentur: 0.45, grip: [0.285, 1.016, 0.325], kaki: [[-0.215, 0.4, -0.155], [0.215, 0.4, -0.155]], buka: 0.1, ft: 0.12, siku: 0.8 };
@@ -121,7 +121,7 @@ function rakitWarga(v, o, l) {
   if (l === 2) return v.g1; const g = panggangWarga(v, o, l); if (l === 1) v.g1 = g; return g;
 }
 function panggangWarga(v, o, l) {
-  const [n, g, w, p, , tint] = o, b = boneka(n); if (p.tali && !p.tg) { const R = b.C.R; p.tg = TALI.map((q, i) => ({ ...q, p: [q.p[0] * 0.9, R['upperarm01.L'].y - 0.12, R['upperarm01.L'].z + 0.115] })); } const s = susun(n, g, l ? 1 : 0, w, tint), F = v.F ||= klip(v, p), bg = [s]; if (v.benda && l < 2) for (const n of [v.benda].flat()) bg.push(benda(n));
+  const [n, g, w, p, , tint] = o, b = boneka(n); if (!p.lari && !p.am1) { p.am1 = 1; p.am = v.tua ? Math.max(p.am, amAlami(b, v.v) * 0.86) : amAlami(b, v.v) * (n === 'ibu' ? 0.92 : 1); if (n === 'ibu') p.rok = 1; } if (p.tali && !p.tg) { const R = b.C.R; p.tg = TALI.map((q, i) => ({ ...q, p: [q.p[0] * 0.9, R['upperarm01.L'].y - 0.12, R['upperarm01.L'].z + 0.115] })); } const s = susun(n, g, l ? 1 : 0, w, tint), F = v.F ||= klip(v, p), bg = [s]; if (v.benda && l < 2) for (const n of [v.benda].flat()) bg.push(benda(n));
   if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...panggangKlip(bg, b, F));
 }
 function panggangKlip(bg, b, F, tf, sik = 1) {

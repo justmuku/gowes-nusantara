@@ -1,23 +1,27 @@
 Yang baru di versi ini:
 
-- Warna dan cahaya lebih alami di semua mutu grafis, seperti hasil kamera: hijau daun tidak terlalu menyala, bayangan tidak kebiruan, dan udara pagi berkabut tipis di kebun dan hutan.
-- Jalan tanah berdebu saat dilewati. Kalau tanahnya basah, debunya hilang dan berganti cipratan.
-- Sepeda bisa masuk air dangkal di sawah, danau, dan pantai. Airnya muncrat dan kayuhan jadi berat, lalu berhenti sebelum terlalu dalam.
-- Ada Jalan Kebun Sawit, jalan tanah merah berjejak roda di antara barisan pohon sawit.
-- Delapan bangunan Koperasi Merah Putih (Kopdes) berdiri di pelosok desa. Bisa jajan dengan harga lebih murah, dan kadang ada order antar dari sana.
-- Mutu Ultra di PC naik kelas: bloom halus, sinar matahari di sela daun, bayangan lembut, pantulan di cat dan kaca, serta tekstur dan model yang lebih halus.
-- Mobil dan bus sekarang punya garis pintu dan panel seperti aslinya.
-- Halaman web menampilkan jumlah kunjungan di samping pilihan bahasa.
+- Jauh lebih ringan di semua mutu grafis, terutama Ultra dan Tinggi. Ketajaman gambar menyesuaikan diri supaya tetap lancar.
+- Mutu baru "Sangat rendah" untuk HP dan komputer lama, dan pilihan batas FPS 30 atau 60. Keduanya ada di Setelan, bagian Layar.
+- Menu ditata ulang: semua halaman langsung terlihat tanpa menggulir. Panah kecil muncul kalau isinya masih berlanjut ke bawah.
+- Cara jalan dan lari pemain maupun warga lebih alami, begitu juga saat menuntun sepeda dan melambai. Telapak kaki tidak lagi meluncur.
+- Hujan, percikan di aspal, dan cipratan genangan lebih mirip aslinya. Malam hari, butir hujan ikut diterangi lampu jalan.
+- Kamera belakang sekarang lebih tinggi, jadi jalan di depan terlihat. Bisa diturunkan lagi di Setelan.
+- Joystick: lompat di RB, wheelie di LB. Menggulir HP dengan stik kanan tidak lagi memutar kamera.
+- Penjaga toko dan orang di bawah atap tidak lagi membuka payung saat hujan.
+- Panel misi tetap di bawah uang saat panel data dilebarkan.
+- Jumlah kunjungan juga tampil di menu utama, di web dan di aplikasi.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
-• Colours and light look more natural at every graphics level, closer to a real camera: leaves are less neon, shadows are no longer blue, and mornings bring a light haze over plantations and forests.
-• Dirt roads kick up dust as you ride. When the ground is wet, the dust gives way to splashes.
-• You can ride into shallow water in rice paddies, lakes and the sea. It splashes and slows you down, and you stop before it gets too deep.
-• New: Oil Palm Road, a rutted red dirt road between rows of oil palms.
-• Eight Merah Putih Village Co-op buildings now stand in remote villages. Food is cheaper there, and they sometimes have delivery orders.
-• Ultra graphics on PC go further: soft bloom, sun rays through the leaves, soft shadows, reflections on paint and glass, and smoother textures and models.
-• Cars and buses now have real door and panel lines.
-• The web page shows the number of visits next to the language switch.
+• Much lighter at every graphics level, most of all Ultra and High. Sharpness adapts to keep the game smooth.
+• New "Very low" graphics for older phones and computers, and an FPS limit of 30 or 60. Both are in Settings, under Screen.
+• The menu has a new layout: every page is visible without scrolling. A small arrow appears when there is more further down.
+• You and the people around you walk and run more naturally, and so do leading the bike and waving. Feet no longer slide.
+• Rain, splashes on the asphalt and puddle spray look closer to the real thing. At night, street lamps light up the raindrops.
+• The rear camera now sits higher, so you can see the road ahead. You can lower it again in Settings.
+• Gamepad: jump is on RB, wheelie on LB. Scrolling the phone with the right stick no longer turns the camera.
+• Shopkeepers and people under a roof no longer open umbrellas in the rain.
+• The mission panel stays below your money when the data panel is expanded.
+• The number of visits now also shows in the main menu, on the web and in the app.

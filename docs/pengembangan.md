@@ -38,12 +38,17 @@ Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/g
 - Tinggi jalan yang terlihat (punggung jalan dan aspal persimpangan) diambil dari `lapis()` di `src/world/map.js`. Dipakai lalu lintas dan sepeda pemain supaya ban menapak pas.
 - Menyalip lewat jalur seberang hanya boleh kalau `aman()` di `src/vehicles/traffic.js` lolos.
 - Tangan menggenggam benda: `pegang()` untuk batang, `pegangHP()` untuk ponsel, keduanya di `src/orang/boneka.js`. `ujung()` di `src/game/tambal.js` menaruh ujung jari tengah tepat di titik sasaran; arah punggung tangan ikut dikirim.
+- Berjalan dan berlari: `poseJalan()` di `src/orang/warga.js`, dipakai pemain, warga, dan tokoh. Berjalan dihitung dari telapak yang diam di tanah, lalu lutut dan pinggul mengikuti. Panjang langkah selalu diambil dari `panjangLangkah()` supaya telapak tidak meluncur; iramanya dari `amAlami()`.
+- Melambai: `melambai()` di `src/orang/gerak.js`, dipakai di atas sepeda, berjalan kaki, dan oleh tokoh.
 - Payung: warga `payung0` sampai `payung3` di `src/vehicles/models.js`, siapa yang memakainya diatur `src/orang/pejalan.js`.
 
 ## Medan dan mutu grafis
 - Medan punya tiga lapis: petak dekat 8 m, jala tengah 20 m, dan jala jauh 60 m (`src/world/terrain.js`). Peralihannya halus lewat atribut `aK`. Titik jala kasar diturunkan di dekat jalan supaya aspal tidak tertembus.
 - Angka tiap mutu ada di `QS` (`src/main.js`). Ultra hanya untuk PC; Otomatis memilihnya kalau kartu grafisnya kuat, lalu `ringankan()` menurunkannya kalau ternyata berat.
 - Efek Ultra: `src/gfx/pascaultra.js` (bloom, sinar matahari, kedalaman fokus, kabur gerak), `bayang.js` (bayangan lembut), `kubus.js` (pantulan sekitar). Tekstur 1024 dan model halusnya ada di `public/hd`, dibuat `tools/tekstur_hd.py`, `tools/karakter/warga.py`, dan `tools/kendaraan/bangun.py`. Folder itu dihapus dari APK oleh `scripts/postbuild.mjs` dan tidak ikut disimpan untuk main luring.
+- Mutu `hemat` dan `rendah` memakai pencahayaan murah di `src/gfx/murah.js`. Tebakan mutu awal ada di `tebak()`, ketajaman yang menyesuaikan diri di `adapt()`, dan pembatas FPS di `batas()`, semuanya di `src/main.js`.
+- Jalan dan trotoar disatukan per petak oleh `padukanRuas()`; benda besar yang berdiri sendiri didaftarkan lewat `ikutRuas()` supaya ikut disembunyikan saat jauh.
+- Hujan ada di `src/world/cuaca.js`: butir dekat (`hujan`), tirai di kejauhan (`tirai`), dan percikan di tanah (`percik`). Jumlahnya per mutu ada di `QS`.
 - Kurva warna semua mutu ada di `src/gfx/warna.js` (`EV`, `JENUH`, `PEKAT`).
 - Debu, kerikil, dan lumpur: `src/world/debu.js`. Hilang sendiri kalau tanah basah atau di dekat air. Kedalaman air dibaca lewat `mukaAir()` di `src/world/wilayah.js`.
 - Genangan dihitung dengan rumus yang sama di dua tempat: `src/world/genang.js` (suara, cipratan, gesekan) dan shader jalan di `src/world/roads.js`. Ubah keduanya sekaligus.
@@ -52,8 +57,8 @@ Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/g
 ## Menambah tempat tanpa menggeser bangunan lama
 `scatter()` di `src/world/place.js` memakai satu deret acak untuk seluruh peta, jadi jalan baru bisa menggeser semua bangunan sesudahnya, termasuk rumah pemain. Kebun sawit karena itu disembunyikan dulu dengan `tahapAwal(true)`, lalu dimunculkan di `susulan()`. Koperasi desa (`src/world/kopdes.js`) ditaruh paling akhir di `situs.js`, dan masuk ke ujung daftar `LM` supaya nomor tempat di simpanan lama tetap cocok.
 
-## Jumlah kunjungan web
-`src/ui/kunjung.js` memakai Abacus, layanan penghitung gratis tanpa akun. Hanya jalan di `gowes-nusantara.vercel.app`, dan angkanya disembunyikan kalau layanannya mati.
+## Jumlah kunjungan
+`src/ui/kunjung.js` memakai Abacus, layanan penghitung gratis tanpa akun. Web dan APK menambah angka yang sama. Di web hanya jalan di `gowes-nusantara.vercel.app`, dan angkanya disembunyikan kalau layanannya mati. Untuk menampilkannya, beri elemen atribut `data-kj` lalu panggil `kunjungan()`.
 
 ## Kendali
 Joystick dan pilihan menu dengan tombol ada di `src/ui/kendali.js`. Di APK, joystick dibaca oleh `Joystick.java` lalu dikirim lewat `window.__pad`.

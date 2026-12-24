@@ -22,9 +22,12 @@ export class Genangan {
         else { float sp=length(aV.xyz); vec3 d=normalize(aV.xyz-vec3(0.0,gr*s*0.8,0.0)), n=normalize(cross(d,c)); float L=z*(1.0+2.4*l); q=p+n*position.x*L*(0.55+0.25*position.y)+d*position.y*L*(0.9+sp*0.10); q.y=max(q.y,aK.z+0.004); a=smoothstep(0.0,0.10,l)*(1.0-l)*smoothstep(0.25,0.9,D); }
         gl_Position=projectionMatrix*viewMatrix*vec4(q,1.0); }`,
     fragmentShader: `uniform vec3 w; uniform sampler2D n; varying vec2 u; varying float a,j,kr,l,sd; void main(){ float d=dot(u,u); if(d>1.0) discard; vec3 c=mix(w,w*vec3(0.62,0.50,0.38),kr); float o;
-        if(j<0.5){ c*=0.86+0.5*(1.0-smoothstep(0.0,0.5,length(u-vec2(-0.2,0.3)))); o=a*(1.0-smoothstep(0.25,1.0,d))*0.72; }
+        if(j<0.5){ c*=0.86+0.5*(1.0-smoothstep(0.0,0.5,length(u-vec2(-0.2,0.3)))); o=a*(1.0-smoothstep(0.25,1.0,d))*0.62; }
         else if(j<1.5){ float g=exp(-3.2*d)-0.04; o=a*max(g,0.0)*0.17; c*=0.92; }
-        else { float f=texture2D(n,vec2(u.x*0.21+sd,u.y*0.045+sd*3.7-l*0.05)).r*0.6+texture2D(n,vec2(u.x*0.47-sd*2.0,u.y*0.16+sd)).g*0.4, h=smoothstep(0.40+0.26*l,0.62+0.30*l,f); o=a*h*(1.0-smoothstep(0.35,1.0,d))*0.5; c*=0.88+0.35*h; }
+        else { // selaput air tipis: tengahnya nyaris bening, tepinya terang; makin ke ujung makin robek jadi butir
+          float y=u.y*0.5+0.5, f=texture2D(n,vec2(u.x*0.13+sd,y*0.10+sd*3.7-l*0.04)).r*0.62+texture2D(n,vec2(u.x*0.37-sd*2.0,y*0.20+sd-l*0.06)).g*0.38, th=0.30+0.34*y+0.34*l, m=smoothstep(th,th+0.05,f), rm=m*(1.0-smoothstep(th+0.05,th+0.16,f));
+          vec2 q=vec2(u.x*5.5+sd*9.0,y*6.5-l*1.2), id=floor(q), g=fract(q)-0.5; float h1=fract(sin(dot(id+sd,vec2(127.1,311.7)))*43758.5), h2=fract(h1*57.3), h3=fract(h1*191.7), rd=0.07+0.17*h3*h3, b=(1.0-smoothstep(rd*0.5,rd,length((g-(vec2(h1,h2)-0.5)*0.5)*vec2(1.0,0.75))))*step(1.0-(0.25+0.55*y),h2);
+          o=a*(1.0-smoothstep(0.45,1.0,d))*max(m*0.13+rm*0.42,b*0.62); c*=0.78+0.30*rm+0.22*b; }
         if(o<0.004) discard; gl_FragColor=vec4(c,o);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

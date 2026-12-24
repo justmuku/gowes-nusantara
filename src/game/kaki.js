@@ -83,7 +83,7 @@ export class Kaki {
   }
   // tubuh saat menuntun: dada diam menghadap sedikit ke sepeda karena kedua tangan memegangnya, panggul dan kaki yang melangkah
   tubuhTuntun(S, w) {
-    const G = this.G, l = this.letak(), P = this.park, nj = clamp(-P.pitch || 0, -0.15, 0.3), y = this.yaw, b = G.bk, M = G.pl.matrixWorld, dy = wrapPi(S[3] - y); S[3] = y - l.th * 0.45 + dy * 0.8; S[5] *= 0.5; S[4] = l.L * 0.62 + (S[4] - 0.05) * 0.4 * w + nj * 0.45; S[6] = 0.1 + l.L * 0.75; S[27] = wrapPi(y - l.th - S[3]) + dy * 0.12; S[7] = wrapPi(y + clamp((this.st0 || 0) * 0.5, -0.35, 0.35) - 0.06 - S[3]); S[8] = 0.13 - S[4] * 0.2;
+    const G = this.G, l = this.letak(), P = this.park, nj = clamp(-P.pitch || 0, -0.15, 0.3), y = this.yaw, b = G.bk, M = G.pl.matrixWorld, dy = wrapPi(S[3] - y); S[3] = y - l.th * 0.45 + dy * 0.8; S[5] *= 0.5; S[34] *= 0.45; S[4] = l.L * 0.62 + (S[4] - 0.05) * 0.4 * w + nj * 0.45; S[6] = 0.1 + l.L * 0.75; S[27] = wrapPi(y - l.th - S[3]) + dy * 0.12; S[7] = wrapPi(y + clamp((this.st0 || 0) * 0.5, -0.35, 0.35) - 0.06 - S[3]); S[8] = 0.13 - S[4] * 0.2;
     return [diSadel(M, b, 1, { lama: 0.5 }), diStang(M, b, 1, { lama: 0.5 })];
   }
   // ---- gambar tubuh ----
