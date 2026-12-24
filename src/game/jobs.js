@@ -29,6 +29,7 @@ export class Jobs {
   start(o) { this.offers = this.offers.filter((x) => x !== o); return { ...o, fase: 'ambil', i: 0, t: 0, mutu: 1, tujuan: o.dari }; }
 }
 // ---- balapan ----
+export const rantai = (...n) => chain(...n);
 const chain = (...n) => { let l = []; for (let i = 1; i < n.length; i++) l = l.concat(routeNodes(n[i - 1], n[i], (e) => true)); return l; };
 // lomba penutup cerita: dari alun-alun lewat Sukamaju dan Kampung Rawa, lalu pulang ke alun-alun
 export const RUTE_FONDO = () => chain('k12', 'gerbangT', 'sukamaju', 'sm1', 'rw5', 'rw4', 'rw1', 'k43', 'k23', 'k22');

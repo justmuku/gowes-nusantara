@@ -21,7 +21,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Tiga kota, kampung, sawah, kebun teh, kebun sawit, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
 - 38 tempat untuk disinggahi: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, sampai delapan koperasi desa di pelosok.
 - Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan. Saat hujan jalan jadi basah, genangan muncrat dilindas, dan sebagian warga membuka payung. Saat kering, jalan tanah berdebu.
-- Acara musiman sesuai tanggalnya: bendera dan lomba Agustusan, takjil Ramadan, dan silaturahmi Lebaran. Bisa juga dinyalakan kapan saja lewat Setelan.
+- Acara musiman sesuai tanggalnya: bendera dan lomba Agustusan, takjil Ramadan, silaturahmi Lebaran, dan Tahun Baru lengkap dengan hitung mundur dan kembang api di alun-alun. Bisa juga dinyalakan kapan saja lewat Setelan.
 - Hewan lokal di tempatnya: kerbau di sawah, sapi bali dan kambing di kampung, monyet dan rusa di hutan, komodo dan kuda di sabana.
 
 ## Jalanan yang hidup
@@ -66,6 +66,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.
 - Gerakan untuk menyapa: lambai, tepuk tangan, hormat, sampai joget.
 - Foto bareng dengan hitung mundur, dan papan peringkat ruang untuk jarak, order, elevasi, sampai kecepatan tertinggi.
+- Peringkat mingguan online: jarak, tanjakan, order, dan satu lomba pilihan yang berganti tiap Senin. Ikut atau tidak terserah kamu, dan semua peserta dapat hadiah.
 - Teman terlihat di peta, lengkap dengan penunjuk arah untuk menyusul.
 - Pemain APK dan pemain browser bisa masuk ruang yang sama.
 

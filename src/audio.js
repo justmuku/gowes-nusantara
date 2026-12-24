@@ -44,6 +44,13 @@ export class Audio {
     for (const L of [['koin', 'bel_tua', 'bel_baru', 'freewheel', ...PUTAR.slice(0, 5)], MESIN, SEKALI, PUTAR]) await Promise.all(L.filter((n) => !this.buf[n]).map(ambil));
   }
 
+  // suara pesta Tahun Baru baru diunduh saat dibutuhkan
+  async pesta() { if (this.psT || !this.c) return; this.psT = 1; await Promise.all(['kembang_naik', 'kembang_dor1', 'kembang_dor2', 'kembang_retih', 'terompet1', 'terompet2', 'tepuk'].map(async (n) => { try { const a = await (await fetch(`snd/${n}.ogg`)).arrayBuffer(); this.buf[n] = await new Promise((ok, no) => this.c.decodeAudioData(a, ok, no)); } catch { this.psT = 0; } })); }
+  // kembang api: bunyi menyusul cahayanya sesuai jarak
+  kembangNaik(q) { this.pesta(); this.main('kembang_naik', { v: 0.32 / (1 + q.d / 90), r: 0.9 + Math.random() * 0.25, pan: clamp(q.pan, -1, 1) * 0.8, lp: 900 + 9000 * Math.exp(-q.d / 150), at: Math.min(1.2, q.d / 343), ke: this.alam }); }
+  kembangDor(q, k = 1, retih) { this.pesta(); const at = Math.min(2, q.d / 343), pan = clamp(q.pan, -1, 1) * 0.7; this.main(Math.random() < 0.55 ? 'kembang_dor1' : 'kembang_dor2', { v: 0.85 * k / (1 + (q.d / 210) ** 1.6), r: 0.86 + Math.random() * 0.3, pan, lp: 700 + 8000 * Math.exp(-q.d / 190), at, ke: this.alam }); if (retih) this.main('kembang_retih', { v: 0.5 / (1 + (q.d / 160) ** 1.6), pan, lp: 1200 + 9000 * Math.exp(-q.d / 190), at: at + 0.35, ke: this.alam }); }
+  terompetTB(q, bel) { this.pesta(); const n = Math.random() < 0.5 ? 'terompet1' : 'terompet2', r = 0.9 + Math.random() * 0.24; if (bel || !q) this.main(bel ? 'terompet1' : n, { v: 0.5, r }); else this.titik(n, q, { v: 0.4, R: 14, r, ke: this.alam }); }
+
   // volume per kelompok, 0..1 dari Setelan; dibuat melengkung supaya geserannya terasa rata di telinga
   set(v) { Object.assign(this.vol, v); this.atVol(); }
   atVol() { if (!this.c) return; const T = this.c.currentTime, S = (g, x, k = 1) => g.gain.setTargetAtTime(x ** 1.6 * k, T, 0.04), v = this.vol; S(this.m, v.utama); S(this.alam, v.alam, 0.8); S(this.jalan, v.jalan); S(this.dekat, v.sepeda); S(this.antar, v.menu, 0.8); }

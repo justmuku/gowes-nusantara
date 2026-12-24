@@ -25,7 +25,7 @@ Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan po
 
 ## Suara
 
-`python3 tools/suara.py [mesin jalan sepeda klakson alam orang]` menyintesis semua bunyi ke `public/snd/*.ogg` (butuh numpy, scipy, ffmpeg). `src/audio.js` memutar dan menempatkannya di ruang: tiap kendaraan dekat punya mesin sendiri dengan gigi, beban, jarak, dan doppler.
+`python3 tools/suara.py [mesin jalan sepeda klakson alam orang air pesta]` menyintesis semua bunyi ke `public/snd/*.ogg` (butuh numpy, scipy, ffmpeg). `src/audio.js` memutar dan menempatkannya di ruang: tiap kendaraan dekat punya mesin sendiri dengan gigi, beban, jarak, dan doppler.
 
 ## Cerita
 Bab ada di `src/game/cerita.js` (babak satu) dan `src/game/babak2.js` (babak dua). Tiap bab berisi larik misi `L` dan `rk`, ringkasan bab yang tampil di aplikasi Cerita. Misi antar punya `ulang`, kalimat pemberi tugas kalau antarannya telat. Kalau susunan misi berubah, naikkan `VR` di `cerita.js` dan tambah tabel pindahan seperti `LAMA3` supaya simpanan lama tetap berada di titik yang sama. Pesan sampingan (langganan, usaha, Togar) menunggu `cerita.tenang`.
@@ -56,6 +56,12 @@ Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/g
 
 ## Menambah tempat tanpa menggeser bangunan lama
 `scatter()` di `src/world/place.js` memakai satu deret acak untuk seluruh peta, jadi jalan baru bisa menggeser semua bangunan sesudahnya, termasuk rumah pemain. Kebun sawit karena itu disembunyikan dulu dengan `tahapAwal(true)`, lalu dimunculkan di `susulan()`. Koperasi desa (`src/world/kopdes.js`) ditaruh paling akhir di `situs.js`, dan masuk ke ujung daftar `LM` supaya nomor tempat di simpanan lama tetap cocok.
+
+## Acara dan jam server
+Acara musiman ada di `src/game/acara.js`, Tahun Baru di `src/game/tahunbaru.js`, kembang api di `src/world/kembangapi.js`. Tanggalnya dari `src/core/waktu.js`: selama daring jamnya diambil dari `api/waktu.js`, luring memakai jam HP. Untuk mencoba tanggal lain di server dev, buka konsol lalu `(await import('/src/core/waktu.js')).andai('2026-12-31T23:59')`.
+
+## Peringkat mingguan
+`api/peringkat.js` (Vercel Function) menyimpan data di Upstash Redis lewat REST. Butuh variabel `KV_REST_API_URL` dan `KV_REST_API_TOKEN`, terisi sendiri saat Upstash disambungkan ke project Vercel. Tanpa itu halaman peringkat hanya menampilkan pesan belum tersedia. Klien ada di `src/game/peringkat.js`; urutan lomba di kedua berkas harus sama. Angka dibatasi server menurut laju yang masuk akal, dan data tiap minggu terhapus setelah 15 hari.
 
 ## Jumlah kunjungan
 `src/ui/kunjung.js` memakai Abacus, layanan penghitung gratis tanpa akun. Web dan APK menambah angka yang sama. Di web hanya jalan di `gowes-nusantara.vercel.app`, dan angkanya disembunyikan kalau layanannya mati. Untuk menampilkannya, beri elemen atribut `data-kj` lalu panggil `kunjungan()`.

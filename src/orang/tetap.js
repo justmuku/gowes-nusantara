@@ -21,7 +21,7 @@ export class Tetap {
       if (q.t === 'alun') { for (const [a, b] of [[-3, 30], [2.6, 22], [-2, 10], [3, -12], [-3.4, -26], [12, 3], [-13, -2], [21, 1], [-22, 2]]) { const p = ke(q, a, b); obrol(p[0], p[1], r() < 0.3 ? 3 : 2); } for (const [a, b] of [[1, 34], [-1.5, 17], [4.2, 8.4], [-8.4, 4]]) { const p = ke(q, a, b); add('orang8', p[0], p[1], r() * 6.28); } }
     }
   }
-  langkah(dt, p, tr) { this.T -= dt; if (this.T <= 0) { this.T = 0.4; const R = 95, n = this.L.filter((q) => Math.abs(q.x - p.x) < R && Math.abs(q.z - p.z) < R && Math.hypot(q.x - p.x, q.z - p.z) < R); n.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)); this.near = n.slice(0, tr.malam ? 9 : 18); tr.tetap = this.near; } for (const q of this.near) q.ph = (q.ph + dt * 0.25 * q.k) % 1; this.senggol(p, tr); }
+  langkah(dt, p, tr) { this.T -= dt; if (this.T <= 0) { this.T = 0.4; const R = 95, n = this.L.filter((q) => Math.abs(q.x - p.x) < R && Math.abs(q.z - p.z) < R && Math.hypot(q.x - p.x, q.z - p.z) < R); n.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)); this.near = n.slice(0, this.pesta && Math.hypot(this.pesta.x - p.x, this.pesta.z - p.z) < 120 ? 60 : tr.malam ? 9 : 18); tr.tetap = this.near; } for (const q of this.near) q.ph = (q.ph + dt * 0.25 * q.k) % 1; this.senggol(p, tr); }
   // didekati sepeda yang melaju: orang di tepi jalan jadi warga biasa (bisa menghindar, jatuh, bangun); yang jauh dari jalan cukup menahan
   senggol(p, tr) {
     for (const q of this.near) { const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz) || 1e-3; if (d > 3) continue; if (p.kaki) { if (d < 0.46) { p.x += dx / d * (0.46 - d); p.z += dz / d * (0.46 - d); } continue; }

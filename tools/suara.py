@@ -162,7 +162,27 @@ def buat_air():
     for i in range(70): u=g.gamma(1.5,.06); m=T(.03); pukul(x,min(u,.75),lp(g.normal(size=len(m)),g.uniform(900,2600))*np.exp(-m/g.uniform(.003,.008)),g.gamma(1.3,.6)*np.exp(-u*4)*3)
     simpan('ciprat_badan',np.tanh(x)+.5*tetesan(g,24,.8,.12,.1,900,3200,.4))
     for i,(f,d) in enumerate(((1180,.030),(1720,.021),(860,.040))): x=np.zeros(int(.22*SR)); pukul(x,0,gelembung(f,d,.35),1.); pukul(x,.018,gelembung(f*1.7,d*.5,.3),.4); s=T(.01); pukul(x,0,hp(G(121+i).normal(size=len(s)),3000)*np.exp(-s/.0016),.25); simpan('tetes%d'%(i+1),x)
+# ---------- pesta tahun baru: kembang api, terompet kertas, tepuk tangan ----------
+def buat_pesta():
+    g=G(201); d=1.25; t=T(d); u=t/d # roket naik: desir api yang meredup + siulan tipis
+    x=bp(g.normal(size=len(t)),700,5200)*(1-u)**.8*np.minimum(1,t/.02)*.55; f=1500+900*u-260*u*u+18*np.sin(2*np.pi*9*t); x+=np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*np.minimum(1,u*1.02))**1.4*.16; simpan('kembang_naik',x,.6)
+    def ledak(sd,d,f0,tau): # pukulan udara, lalu gema panjang dari gedung dan bukit
+        g=G(sd); t=T(d); b=np.sin(2*np.pi*np.cumsum(f0*(.55+.45*np.exp(-t/.09)))/SR)*np.exp(-t/tau); n=lp(g.normal(size=len(t)),900)*np.exp(-t/(tau*.55)); n/=np.abs(n).max(); r=lp(g.normal(size=len(t)),420)*np.exp(-t/(tau*2.6)); r/=np.abs(r).max(); k=hp(g.normal(size=len(t)),1500)*np.exp(-t/.012); k/=np.abs(k).max(); x=np.tanh(1.7*(b+.8*n+.25*k))+.32*r*(1+.5*np.sin(2*np.pi*3.1*t)); return x*np.minimum(1,(d-t)/.3)
+    simpan('kembang_dor1',ledak(203,2.6,74,.30),.95); simpan('kembang_dor2',ledak(205,2.2,96,.22),.95)
+    g=G(207); d=1.9; x=np.zeros(int(d*SR)) # bunga api kecil yang meretih
+    for i in range(330): c=T(g.uniform(.004,.012)); t0=.05+1.55*g.beta(1.5,2.2); pukul(x,t0,hp(g.normal(size=len(c)),1400)*np.exp(-c/g.uniform(.0008,.0028)),g.gamma(1.2,.5)*(1-t0/d))
+    simpan('kembang_retih',lp(np.tanh(x*.8),8200),.7)
+    for n,f,L,sd in (('terompet1',392,((0,.55),),211),('terompet2',466,((0,.2),(.27,.62)),213)): # lidah plastik di dalam corong kertas: sengau, nadanya melorot di ujung
+        d=max(a+b for a,b in L)+.05; x=np.zeros(int(d*SR))
+        for i,(a,b) in enumerate(L):
+            t=T(b); g=G(sd+i); ff=f*(1+.05*np.exp(-t/.03)-.06*np.clip((t-b+.13)/.13,0,1)**2)*(1+.006*np.sin(2*np.pi*5.6*t+i)); q=2*np.pi*np.cumsum(ff)/SR; y=sum((.25+1.6*lonceng(np.array(f*h*1.),1250,.35)+.9*lonceng(np.array(f*h*1.),2900,.3))/h**.7*np.sin(h*q+g.uniform(0,6.28)) for h in range(1,24)); y=np.tanh(1.6*y/np.abs(y).max())+.05*bp(g.normal(size=len(t)),1500,6000); pukul(x,a,y*np.minimum(1,t/.018)*np.minimum(1,(b-t)/.035))
+        simpan(n,lp(x,6200),.7)
+    g=G(217); d=5.0; x=np.zeros(int(d*SR)) # tepuk tangan orang banyak: tiap orang punya irama dan bunyi telapak sendiri
+    for o in range(46):
+        f=g.uniform(750,1900); per=g.uniform(.17,.27); t0=g.uniform(0,.7); ak=g.uniform(3.0,4.6); k=g.uniform(.25,1.)**1.6; c=T(.03); s=bp(g.normal(size=len(c)),f*.6,f*1.9)*np.exp(-c/g.uniform(.003,.007)); s/=np.abs(s).max()
+        while t0<ak: pukul(x,t0,s,k*g.uniform(.6,1.)*min(1,(ak-t0)/1.2+.1)); t0+=per*g.uniform(.86,1.15)
+    simpan('tepuk',np.tanh(x*.7),.7)
 if __name__=='__main__':
-    F=dict(mesin=buat_mesin,jalan=buat_jalan,sepeda=buat_sepeda,klakson=buat_klakson,alam=buat_alam,orang=buat_orang,air=buat_air)
+    F=dict(mesin=buat_mesin,jalan=buat_jalan,sepeda=buat_sepeda,klakson=buat_klakson,alam=buat_alam,orang=buat_orang,air=buat_air,pesta=buat_pesta)
     for k,f in F.items():
         if len(sys.argv)<2 or k in sys.argv: f()

@@ -442,6 +442,7 @@ Kata abangnya, bayar kapan-kapan saja.|"Pay me some other time," says the repair
 Ban sudah keras lagi.|The tyre is firm again.
 Ambil pesanan|Pick up order
 Serahkan koran (* dari *)|Hand over paper ({1} of {2})
+Serahkan jagung bakar (* dari *)|Hand over corn ({1} of {2})
 Serahkan ke *|Hand over to {1}
 Jajan di *|Eat at {1}
 Bekal: *|Snack: {1}
@@ -1021,7 +1022,7 @@ Tampilkan FPS|Show FPS
 Angka kelancaran di bawah layar. Berguna untuk membandingkan mutu grafis|Smoothness readout at the bottom of the screen. Handy for comparing graphics quality
 Acara musiman|Seasonal events
 Acara|Events
-Agustusan, Ramadan, dan Lebaran datang sesuai tanggalnya|Independence Day, Ramadan and Eid arrive on their real dates
+Agustusan, Ramadan, Lebaran, dan Tahun Baru datang sesuai tanggalnya|Independence Day, Ramadan, Eid and New Year arrive on their real dates
 Tidak ada hiasan dan kegiatan musiman|No seasonal decorations or activities
 Berlangsung terus sampai diganti|Stays on until you change it
 Ikut tanggal|Follow the date
@@ -1075,7 +1076,7 @@ Semua saudara sudah dikunjungi. Hati jadi ringan.|You have visited every relativ
 Dapat ketupat dan THR *. * dari * rumah.|You get ketupat and a holiday gift of {1}. {2} of {3} homes.
 tiang bendera terdekat|nearest flagpole
 lapak takjil|iftar snack stall
-Belum ada acara hari ini. Agustusan, Ramadan, dan Lebaran datang sesuai tanggalnya, atau pilih sendiri di Setelan, bagian Dunia.|No event today. Independence Day, Ramadan and Eid arrive on their dates, or pick one in Settings, under World.
+Belum ada acara hari ini. Agustusan, Ramadan, Lebaran, dan Tahun Baru datang sesuai tanggalnya, atau pilih sendiri di Setelan, bagian Dunia.|No event today. Independence Day, Ramadan, Eid and New Year arrive on their dates, or pick one in Settings, under World.
 Sudah selesai untuk hari ini. Besok bisa diulang.|Done for today. You can do it again tomorrow.
 Teman-temanmu diajak berkumpul. Menghadap kamera ya!|Your friends are invited to gather. Face the camera!
 Foto bareng|Group photo
@@ -2456,4 +2457,88 @@ Isi angin *|Add air {1}
 Ban kurang angin bikin gowesan berat dan gampang bocor.|Low pressure makes pedalling heavy and punctures likely.
 Habis|Empty
 "Rapi sekali, kayak di bengkel!" +*|"So neat, like a real workshop!" +{1}
+Tahun Baru|New Year
+Tahun Baru *|New Year {1}
+Selamat Tahun Baru|Happy New Year
+Menuju *|Countdown to {1}
+Terompet kerucut|Cone trumpet
+Terompet naga|Dragon trumpet
+Terompet gulung|Curled trumpet
+Terompet rumbai|Tassel trumpet
+Topi kerucut kertas|Paper party hat
+Terompet setang|Handlebar trumpet
+Topi kerucut|Party hat
+Cat Malam Tahun Baru|New Year's Eve paint
+Bapak-bapak ronda|Night watch dads
+Anak-anak kos|Boarding house friends
+Keluarga Bu Narti|Bu Narti's family
+Karang taruna|Youth club
+Mbah Karso|Grandpa Karso
+Lapak jagung bakar|Grilled corn stall
+Garis start gowes pagi|Morning ride start line
+Anak-anak di alun-alun|Children at the town square
+alun-alun|town square
+Panitia Tahun Baru|New Year committee
+Beli lima mainan dari penjual terompet di pinggir jalan, lalu bagikan ke anak-anak di alun-alun.|Buy five toys from the roadside trumpet sellers, then share them with the children at the town square.
+Ambil jagung bakar di dekat alun-alun, antar ke lima kelompok yang begadang, lalu saksikan kembang api.|Pick up grilled corn near the town square, deliver it to five groups staying up late, then watch the fireworks.
+Jalan kota ditutup untuk mobil. Kayuh santai bersama warga, semua yang sampai finis dapat hadiah.|City streets are closed to cars. Take an easy ride with the locals, everyone who finishes gets a prize.
+Tahun Baru sebentar lagi. Penjual terompet sudah buka lapak di pinggir jalan, dan anak-anak menunggu di alun-alun.|New Year is almost here. Trumpet sellers have set up by the road, and children are waiting at the town square.
+Malam pergantian tahun! Bantu antar jagung bakar, lalu tunggu hitung mundur di alun-alun.|It's New Year's Eve! Help deliver grilled corn, then wait for the countdown at the town square.
+Selamat Tahun Baru! Gowes pagi mulai dari dekat alun-alun, jalan kota bebas mobil. Ikut, yuk.|Happy New Year! The morning ride starts near the town square on car-free streets. Come along.
+Kamu ada di detik pergantian tahun. +*|You were here the second the year changed. +{1}
+Nyalakan kembang api|Light the fireworks
+Mundur sedikit, lalu lihat ke atas!|Step back a little, then look up!
+Semua mainan sudah ada. Bagikan ke anak-anak di alun-alun.|You have every toy. Share them with the children at the town square.
+* masuk tas. * dari * mainan.|{1} is in your bag. {2} of {3} toys.
+Bagikan ke anak-anak|Share with the children
+Anak-anak bersorak. Alun-alun langsung ramai suara terompet. +*|The children cheer. The square fills with the sound of trumpets. +{1}
+Antar jagung bakar|Deliver grilled corn
+Jagung bakar 5 bungkus|5 packs of grilled corn
+Warga begadang|Night owls
+Jagung bakar diterima, masih hangat. * dari * tempat.|Grilled corn delivered, still warm. {1} of {2} stops.
+Jagung bakar habis dibagikan. Sekarang ke alun-alun, tunggu tengah malam. +*|All the corn is shared out. Now head to the square and wait for midnight. +{1}
+Ikut gowes pagi|Join the morning ride
+Gowes Pagi Tahun Baru|New Year Morning Ride
+Paling depan di hari pertama. Tahun yang bagus!|First across on the first day. Looks like a good year!
+Finis bersama warga. Awal tahun yang sehat!|Finished with the locals. A healthy start to the year!
+Terompet setang jadi milikmu. Pasang di Garasi, bagian Aksesori.|The handlebar trumpet is yours. Fit it in the Garage, under Accessories.
+Topi kerucut masuk lemari. Pakai di Karakter, bagian Kepala.|The party hat is in your wardrobe. Wear it in Character, under Head.
+Cat Malam Tahun Baru jadi milikmu. Pakai di Garasi, bagian Warna.|New Year's Eve paint is yours. Use it in the Garage, under Colour.
+Pergantian tahun * hari * jam lagi|The year changes in {1} days {2} hours
+Pergantian tahun * jam * menit lagi|The year changes in {1} h {2} min
+Pergantian tahun * menit lagi|The year changes in {1} min
+Hadiah yang disimpan|Prizes to keep
+Hadiah ini hanya dibagikan 28 Desember sampai 1 Januari.|These prizes are only given from 28 December to 1 January.
+Bel diganti suara terompet Tahun Baru|Your bell becomes a New Year trumpet
+Hadiah Tahun Baru|New Year prize
+Biru tengah malam bertabur kilau emas|Midnight blue with flecks of gold
+Peringkat|Leaderboard
+ke-*|#{1}
+Catatanku|My stats
+Peringkat minggu ini|This week's leaderboard
+Berganti tiap Senin 00.00 WIB, * lagi. Tiap peserta dapat hadiah, juara satu *.|Resets every Monday 00:00 Jakarta time, {1} left. Everyone who joins gets a prize, {2} for first place.
+* hari * jam|{1} d {2} h
+* jam|{1} h
+Ikut peringkat|Join the leaderboard
+Yang terlihat orang lain hanya nama panggilan, level, dan angka minggu ini.|Others only see your nickname, level and this week's numbers.
+Nama panggilan|Nickname
+Ikut|Join
+Tanjakan|Climbing
+Lomba|Race
+* order|{1} orders
+Terbuka di level *.|Unlocks at level {1}.
+Waktu terbaikmu dari menu Balap masuk ke sini.|Your best time from the Race menu goes here.
+* Terbuka di level *.|{1} Unlocks at level {2}.
+* Waktu terbaikmu dari menu Balap masuk ke sini.|{1} Your best time from the Race menu goes here.
+Belum ada catatan waktu minggu ini. Jadilah yang pertama.|No times recorded this week yet. Be the first.
+Belum ada yang tercatat minggu ini. Jadilah yang pertama.|Nobody is on the board this week yet. Be the first.
+Mengambil peringkat…|Loading the leaderboard…
+Peringkat butuh internet. Sambungkan dulu, lalu buka lagi halaman ini.|The leaderboard needs internet. Connect first, then open this page again.
+Peringkat belum tersedia.|The leaderboard is not available yet.
+Server peringkat sedang penuh. Coba lagi nanti.|The leaderboard server is busy. Try again later.
+* peserta minggu ini.|{1} riders this week.
+Berhenti ikut|Leave the leaderboard
+Panitia Peringkat|Leaderboard committee
+Peringkat * dari * untuk * minggu lalu. Hadiah *.|You came #{1} of {2} for {3} last week. Prize {4}.
+Waktumu dikirim ke peringkat minggu ini.|Your time was sent to this week's leaderboard.
 `;
