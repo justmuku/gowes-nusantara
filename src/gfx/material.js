@@ -79,10 +79,10 @@ ivec2 vatU(float k){ int a=int(k); // selalu bilangan bulat; +0.5 akan membulat 
 // satu titik pada satu bingkai: xyz = letak (-8..8 m), w = arah permukaan (segi delapan, 8+8 bit). Kolom 0 = letak, kolom 1 = normal
 mat2x3 vatT(float k){ uvec4 q=texelFetch(uVP,vatU(k),0); vec2 o=vec2(float(q.w&255u),float(q.w>>8))/127.5-1.0; vec3 n=vec3(o,1.0-abs(o.x)-abs(o.y)); float t=max(-n.z,0.0); n.x+=n.x>=0.0?-t:t; n.y+=n.y>=0.0?-t:t; return mat2x3(vec3(q.xyz)/4095.9375-8.0,normalize(n)); }
 uniform float uTime;
-// warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari, 3 melambai) + bobot. aSw.w = 12 + laju: orang yang bekerja (klip 1 = pekerjaannya, tanpa klip lari dan lambai)
+// warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari, 3 melambai) + bobot. aSw.w = 11 + n + laju: orang yang bekerja (klip 1 = pekerjaannya, 8n bingkai, laju < 1 putaran per detik; tanpa klip lari dan lambai)
 mat2x3 vatA(float f0,float f1,float w){ return vatT(aSw.x+f0*aSw.z)*(1.0-w)+vatT(aSw.x+f1*aSw.z)*w; }
 mat2x3 vatW(){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); mat2x3 a=vatA(f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
-  bool kj=aSw.w>11.95; if(k>1.5&&k<2.5){ if(kj) return a; return a*(1.0-w)+vatA(32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0)*w; } float q=fract(uTime*(k<0.5?0.16:kj?aSw.w-12.0:k<2.0?0.30:0.80)+fract(iTint.r*13.7+iTint.b*7.3))*8.0,g=floor(q),o=k<0.5?16.0:(k<2.0||kj)?24.0:48.0; return a*(1.0-w)+vatA(o+g,o+mod(g+1.0,8.0),q-g)*w; }
+  bool kj=aSw.w>11.95; if(k>1.5&&k<2.5){ if(kj) return a; return a*(1.0-w)+vatA(32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0)*w; } float nk=kj&&k>0.5?floor(aSw.w-11.0+0.001)*8.0:8.0,q=fract(uTime*(k<0.5?0.16:kj?fract(aSw.w):k<2.0?0.30:0.80)+fract(iTint.r*13.7+iTint.b*7.3))*nk,g=floor(q),o=k<0.5?16.0:(k<2.0||kj)?24.0:48.0; return a*(1.0-w)+vatA(o+g,o+mod(g+1.0,nk),q-g)*w; }
 // pengendara: 10 = mengayuh 16 bingkai; 10.1 = itu + 8 bingkai kaki turun saat berhenti; 10.3 = dua pose saja (motor: melaju, berhenti). iBl = bobot berhenti
 mat2x3 vatK(){ float b=clamp(iBl,0.0,1.0); if(aSw.w>10.2) return vatA(0.0,1.0,b); float c=fract(iPh*aSw.y), fr=c*16.0, f0=floor(fr); mat2x3 a=vatA(f0,mod(f0+1.0,16.0),fr-f0); if(aSw.w>10.05&&b>0.004){ float q=c*8.0, g=floor(q); a=a*(1.0-b)+vatA(16.0+g,16.0+mod(g+1.0,8.0),q-g)*b; } return a; }
 mat2x3 vatO(){ if(aSw.w>10.5) return vatW(); return vatK(); }

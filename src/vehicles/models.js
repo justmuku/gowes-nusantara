@@ -4,7 +4,7 @@ import { Geo } from '../gfx/geo.js';
 import { U, MUTU } from '../gfx/material.js';
 import { K, muatKendaraan, geoDari } from './muat.js';
 import { muatHewan, buatHewan, kudaTarik } from '../satwa/model.js';
-import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL } from '../orang/tambahan.js';
+import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang/tambahan.js';
 import { W, muatWarga, muatWarga2, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 export const V = {};
 // posisi duduk per kendaraan (meter, ruang kendaraan)
@@ -45,7 +45,7 @@ const D = {
   orang2: { ped: 1, v: 0.98, opsi: [[['bapak', RMB, { celana: '#4a4640', kulit: 'gelap' }, { am: 0.8, ay: [0, 0], kaki: 0.3, lebar: 0.02, L: -0.05, lentur: 0.1, pinggul: 1.1, tg: [{ p: [0.0, 0.985, -0.185], el: [-0.9, -0.1, -0.55], f: [0, 0.2, -1] }, { p: [0.02, 1.0, -0.165], el: [0.9, -0.1, -0.55], f: [0, 0.2, -1] }] }, null, BCG]]] },
   orang3: { ped: 1, v: 1.02, opsi: [[['ibu', HIJ, { kepala: '#d8c8b8' }, { am: 0.78, ay: [0.8, 0.22], siku: 0.02, berat: [0, 1], kaki: 0.16, pinggul: 1.5, lentur: 0.12, L: 0.02 }, null, BHR]]], benda: 'kresek' },
   orang4: { ped: 1, v: 1.28, anak: 1, opsi: [[['sd', ['badan', 'rambut', 'tas', 'topi'], { baju: '#f4f4f4', celana: '#a82020', kepala: '#b02020', aksen: '#2a50a0' }, { am: 1.08, ay: [0, 0], lompat: 0.03, kaki: 0.12, pinggul: 1.3, L: 0.05, tali: 1 }, null, KL]]] },
-  orang5: { ped: 1, v: 1.08, opsi: [[['petani', CAP, { celana: '#5a5048', kulit: 'gelap' }, { am: 0.92, ay: [0, 0.8], kaki: 0.2, lebar: 0.02, L: 0.1, lentur: 0.22, pinggul: 0.9, tg: [{ p: [-0.1693, 1.379, 0.35], ke: [-0.15, 1.812, -0.72], el: [-0.5, -1, 0.1], sr: 0.1 }, null] }, null, BCG]]], benda: 'cangkul' },
+  orang5: { ped: 1, v: 1.08, opsi: [[['petani', CAP, { celana: '#5a5048', kulit: 'gelap', sepatu: '#1e2723', kaus: '#232d28' }, { am: 0.92, ay: [0, 0.8], kaki: 0.2, lebar: 0.02, L: 0.1, lentur: 0.22, pinggul: 0.9, tg: [{ p: [-0.1693, 1.379, 0.35], ke: [-0.15, 1.812, -0.72], el: [-0.5, -1, 0.1], sr: 0.1 }, null] }, null, BCG]]], benda: 'cangkul' },
   orang6: { ped: 1, v: 0.56, tua: 1, opsi: [[['bapak', RMB, { celana: '#5c564c', kulit: 'gelap', rambut: '#c8c4bc' }, { am: 0.5, ay: [0, 0.55], tekuk: 0.2, kaki: 0.26, lebar: 0.03, L: 0.24, lentur: 0.52, pinggul: 1.3, angguk: 0.12, tongkat: 1 }, null, BCG]]], benda: 'tongkat' },
   orang7: { ped: 1, v: 0.66, tua: 1, opsi: [[['ibu', HIJ, { kepala: '#b8b0c8', kulit: 'gelap' }, { am: 0.52, ay: [0.25, 0.25], siku: 0.35, tekuk: 0.16, kaki: 0.2, lebar: 0.02, L: 0.3, lentur: 0.5, pinggul: 1.5, angguk: 0.1 }, null, BHR]]], benda: 'bakul' },
   orang8: { ped: 1, v: 1.42, kantor: 1, opsi: [[['pria', RMB, { baju: '#e8ecf0', celana: '#22262e', sepatu: '#141210' }, { am: 1.0, ay: [0, 0.75], kaki: 0.08, pinggul: 0.8, angguk: 0.42, lentur: 0.16, hp: 1, tg: [{ hp: [-0.03, -0.25, 0.3], el: [-0.45, -1, -0.25] }, null] }, null, BC]]], benda: 'hp' },
@@ -127,15 +127,15 @@ function rakitWarga(v, o, l) {
 function panggangWarga(v, o, l) { const g = wargaG(v, o, l); let r; while (!(r = g.next()).done); return r.value; }
 function* wargaG(v, o, l, langsung = 0) {
   const [n, g, w, p, , tint] = o, b = boneka(n); if (!p.lari && !p.am1) { p.am1 = 1; p.am = v.tua ? Math.max(p.am, amAlami(b, v.v) * 0.86) : amAlami(b, v.v) * (n === 'ibu' ? 0.92 : 1); if (n === 'ibu' && !v.giat) p.rok = 1; } if (p.tali && !p.tg) { const R = b.C.R; p.tg = TALI.map((q, i) => ({ ...q, p: [q.p[0] * 0.9, R['upperarm01.L'].y - 0.12, R['upperarm01.L'].z + 0.115] })); } const s = susun(n, g, l ? 1 : 0, w, tint), F = v.F ||= klip(v, p), bg = [s]; if (v.benda && l < 2) for (const n of [v.benda].flat()) bg.push(benda(n));
-  if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...(yield* panggangG(bg, b, F, undefined, 1, v.giat ? 12 + v.laju : 11, langsung)));
+  if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...(yield* panggangG(bg, b, F, undefined, 1, v.giat ? 11 + (NK[v.giat] || 8) / 8 + v.laju : 11, langsung)));
 }
 // ---- orang tambahan: dipanggang sesudah game berjalan, sedikit tiap bingkai (lama = milidetik per bingkai), lalu satu per satu ikut dipakai ----
-const TITIK = { hemat: 65000, biasa: 85600, hd: 157000 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
+const TITIK = { hemat: 70600, biasa: 91500, hd: 163800 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
 export const jenisAda = (t) => { while (!V[t]) t = D2[t]?.asal || 'orang0'; return t; };
 export async function muatTambahan(siap, lama = () => 4, daftar = Object.keys(D2)) {
   if (!VAT.A) return; await muatWarga2(); const sela = () => new Promise((ok) => { let s = 0; const f = () => { if (!s) { s = 1; ok(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); let t0 = performance.now();
   for (const n of daftar) {
-    if (V[n]) continue; const d = D2[n], v = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }, org = d.opsi[0], a0 = VAT.n, geo = []; const [nm, gr] = org[0], perlu = [0, 1].reduce((s, l) => s + gr.reduce((q, g) => q + W[nm].g[g][l].n, 0) * (v.giat ? 32 : 56) + (l ? 0 : 25000), 0); if (VAT.n + perlu > VAT.isi) { console.warn('tempat orang tambahan habis', n); break; }
+    if (V[n]) continue; const d = D2[n], v = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }, org = d.opsi[0], a0 = VAT.n, geo = []; const [nm, gr] = org[0], perlu = [0, 1].reduce((s, l) => s + gr.reduce((q, g) => q + W[nm].g[g][l].n, 0) * (v.giat ? 24 + (NK[v.giat] || 8) : 56) + (l ? 0 : 25000), 0); if (VAT.n + perlu > VAT.isi) { console.warn('tempat orang tambahan habis', n); break; }
     for (const l of [0, 1]) { const g = wargaG(v, org[0], l, 1); let r; while (!(r = g.next()).done) if (performance.now() - t0 > lama()) { await sela(); t0 = performance.now(); } geo.push(r.value); }
     if (window.__uji) (window.__vat ||= []).push([n, VAT.n - a0]); const b0 = Math.floor(a0 / LEBAR), b1 = Math.floor((VAT.n - 1) / LEBAR); for (let b = b0; b <= b1; b++) VAT.x.addUpdateRange(b * LEBAR * 4, LEBAR * 4); VAT.x.needsUpdate = true; v.opsi = [{ org, geo: [geo[0], geo[1], geo[1]] }]; V[n] = v; siap(n, v); await sela(); t0 = performance.now();
   }

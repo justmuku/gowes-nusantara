@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Petani mencangkul dengan gerakan yang alami: genggaman tangan benar, ayunan dari atas, tanah tercongkel dan terciprat. Mereka sekarang bekerja di petak sawah berlumpur, bukan di tengah padi yang sudah menguning.
 - Main online: satu tombol di menu utama, langsung bertemu pemain lain di jalan. Satu server sampai 10 orang, tanpa akun dan tanpa kode. Main dengan teman lewat kode tetap ada.
 - Warga baru dengan umur, badan, dan pakaian yang lebih beragam. Mereka punya jadwal sendiri: menyapu, menjemur, menanam padi, ngopi, main layangan, sampai ronda malam.
 - Sebelas kejadian baru di jalan: layangan putus, bola menggelinding, motor kehabisan bensin, jeruk tumpah, kambing menyeberang dan kambing lepas, orang tersesat, bekal ketinggalan, rantang ke sawah, rombongan gowes, dan dahan tumbang.
@@ -13,6 +14,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Farmers hoe with natural movements: a proper grip, a full swing, and soil that lifts and splashes. They now work in the muddy paddies instead of among ripe rice.
 - Play online: one button in the main menu and you meet other riders right away. Up to 10 people per server, no account and no code. Playing with friends by code is still there.
 - New villagers of many ages, builds and outfits. They follow their own day: sweeping, hanging laundry, planting rice, sipping coffee, flying kites, even the night watch.
 - Eleven new things can happen on the road: a runaway kite, a rolling ball, a motorbike out of petrol, spilled oranges, goats crossing, a loose goat, a lost traveller, a forgotten lunch box, a lunch delivery to the rice field, a group ride and a fallen branch.
