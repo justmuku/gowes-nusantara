@@ -834,6 +834,7 @@ Kelincahan|Agility
 Dari sepeda butut sampai Raja Puncak. Kota, sawah, kebun teh, dan pantai menunggu.|From a rusty old bike to King of the Summit. Cities, rice paddies, tea fields and beaches await.
 Mulai gowes|Start riding
 Tentang game|About the game
+Tentang game ini|About this game
 Pasang|Install
 Tersimpan di slot *|Saved in slot {1}
 Penyimpanan HP penuh, gagal menyimpan.|Storage is full, could not save.
@@ -2541,4 +2542,252 @@ Berhenti ikut|Leave the leaderboard
 Panitia Peringkat|Leaderboard committee
 Peringkat * dari * untuk * minggu lalu. Hadiah *.|You came #{1} of {2} for {3} last week. Prize {4}.
 Waktumu dikirim ke peringkat minggu ini.|Your time was sent to this week's leaderboard.
+Main online|Play online
+Main dengan teman|Play with friends
+Langsung gowes bersama pemain lain. Tidak perlu kode, tidak perlu menunggu.|Ride with other players right away. No code, no waiting.
+Mencari pemain lain…|Looking for other players…
+Kamu online|You are online
+Kamu online.|You are online.
+* pemain|{1} players
+* online|{1} online
+Kamu online. Belum ada pemain lain, nanti muncul sendiri begitu ada yang masuk.|You are online. Nobody else is here yet, they will appear as soon as they join.
+Main online ditahan sementara karena banyak laporan pemain. Coba lagi minggu depan.|Online play is paused because many players reported you. Try again next week.
+Kamu diam cukup lama, jadi kembali main sendiri.|You were idle for a while, so you are back to playing solo.
+Laporan terkirim. Kamu dipindahkan ke pemain lain.|Report sent. You are being moved to other players.
+Kamu tidak lagi online.|You are no longer online.
+* ikut online|{1} came online
+* dan * pemain lain sedang gowes|{1} and {2} other players are riding
+* sedang gowes|{1} is riding
+Langsung ke tempatnya, atau lanjut gowes di sini dulu.|Go straight to them, or keep riding here for now.
+Pemain lain terlihat di jalan dan di peta. Ngobrol memakai kalimat siap pakai, supaya aman untuk semua umur.|Other players show up on the road and on the map. Chat uses ready-made phrases, so it is safe for all ages.
+Belum ada pemain lain. Lanjut gowes saja, nanti muncul sendiri begitu ada yang masuk.|No other players yet. Just keep riding, they will appear as soon as they join.
+Berhenti online|Go offline
+Laporkan|Report
+Kalian tidak akan dipertemukan lagi, dan kamu langsung dipindahkan ke pemain lain.|You will not be matched again, and you will be moved to other players right away.
+Halo semua!|Hello everyone!
+Ikut aku, yuk|Come with me
+Ke pantai, yuk|Let's go to the beach
+Ke gunung, yuk|Let's go to the mountains
+Kumpul di alun-alun|Meet at the town square
+Sepedamu keren|Nice bike
+Maaf, ya|Sorry
+Sampai jumpa!|See you!
+pelanggan|customer
+Pesepeda|Cyclist
+Luruskan setang|Straighten handlebar
+Setel ruji pelek|True the wheel
+Pelek mulai oleng, rodanya bergoyang.|The rim is starting to wobble.
+Pelek oleng parah. Rujinya harus disetel!|The rim wobbles badly. The spokes need adjusting!
+Setelan gigi mulai meleset.|The gears are drifting out of tune.
+Giginya loncat-loncat. Setel dulu, ya.|The gears keep skipping. Tune them first.
+Kunci ruji|Spoke key
+Meluruskan pelek oleng sendiri, dipakai terus|Trues a wobbly rim yourself, reusable
+Setangmu miring gara-gara jatuh. Turun lalu luruskan.|The crash knocked your handlebar crooked. Get off and straighten it.
+Setang miring|Crooked handlebar
+Pelek oleng|Wobbly rim
+Gigi loncat-loncat|Skipping gears
+Lumayan, tapi setangnya masih miring sedikit.|Better, but the handlebar is still slightly crooked.
+Setangnya lurus sempurna.|The handlebar is perfectly straight.
+Setangnya sudah lurus lagi.|The handlebar is straight again.
+Peleknya lurus seperti baru!|The rim runs true, good as new!
+Roda tidak oleng lagi.|The wheel no longer wobbles.
+Pindah giginya mulus sekali.|The gears shift beautifully.
+Gigi sudah tidak loncat lagi.|The gears no longer skip.
+Aduh, kambingnya kaget!|Oh no, you startled the goat!
+Setang|Handlebar
+Lurus|Straight
+Oleng parah|Badly wobbly
+Oleng|Wobbly
+Luruskan|Straighten
+Setel ruji|True it
+Setang miring menarik sepeda ke satu sisi.|A crooked handlebar pulls the bike to one side.
+Pelek oleng bikin roda bergoyang dan berat.|A wobbly rim makes the wheel sway and drag.
+Setelan yang meleset bikin gigi loncat sendiri.|Gears out of tune skip on their own.
+Layangan seorang anak putus! Lihat jatuhnya di mana.|A kid's kite broke loose! Watch where it lands.
+Layanganku putus! Tolong ambilkan, Kak!|My kite broke loose! Can you get it for me?
+Yeay, layanganku! Makasih, Kak!|Yay, my kite! Thank you!
+Anaknya senang sekali.|The kid is overjoyed.
+Ambil layangan|Pick up the kite
+Kembalikan ke anak yang tadi.|Take it back to the kid.
+Bolaku!|My ball!
+Awas, ada bola menggelinding ke jalan!|Look out, a ball is rolling into the road!
+Refleksmu bagus. Kamu sempat menahan diri.|Good reflexes. You held back in time.
+Yah, bolaku!|Aw, my ball!
+Makasih, Kak! Tendangannya keren!|Thanks! Great kick!
+Bolanya kembali ke anak itu.|The kid has the ball back.
+Tendang bolanya ke anak itu|Kick the ball to the kid
+Motor di depan sepertinya mogok.|A motorbike ahead seems to have broken down.
+Bensinnya habis, Kak. Warungnya masih jauh.|I ran out of petrol. The shop is still far.
+Belikan bensin|Fetch some petrol
+Wah, makasih banyak, Kak! Saya tunggu di sini.|Oh, thank you so much! I will wait here.
+Bensin eceran di *|Bottled petrol at {1}
+Beli bensin *|Buy petrol, $1
+Sebotol bensin di tangan. Antar ke motor yang mogok.|You have a bottle of petrol. Take it to the stranded motorbike.
+Motor mogok|Stranded motorbike
+Isi bensinnya|Fill the tank
+Hidup lagi! Ini uangnya, lebihnya buat jajan.|It runs again! Here is the money, keep the change for a snack.
+Motornya hidup lagi.|The motorbike runs again.
+Jeruk seorang nenek tumpah ke jalan!|A grandma's oranges spilled onto the road!
+Aduh, jeruknya! Tolong punguti, Nak.|Oh dear, my oranges! Please help me pick them up.
+Jeruk */9|Oranges $1/9
+Terima kasih, Nak. Ini sedikit buat jajan.|Thank you, dear. Here is a little snack money.
+Semua jeruk terkumpul.|All the oranges are collected.
+* jeruk terkumpul.|$1 oranges collected.
+Sudah cukup, Nak. Sisanya biar saja.|That is enough, dear. Leave the rest.
+Sebentar ya, Kak. Kambingnya mau lewat.|One moment, please. The goats are crossing.
+Rombongan kambing menyeberang. Tunggu dulu, ya.|A herd of goats is crossing. Wait a moment.
+Aduh, kambingnya jadi kaget semua!|Oh no, now all the goats are scared!
+Kambingnya kaget. Lain kali tunggu sampai lewat.|The goats got scared. Next time, wait until they pass.
+Makasih sudah sabar, Kak!|Thanks for being patient!
+Kamu sabar menunggu sampai semua kambing lewat.|You waited patiently until every goat had crossed.
+Seseorang di depan kelihatan kebingungan.|Someone ahead looks lost.
+Permisi, Kak. Numpang tanya jalan.|Excuse me. Could I ask for directions?
+Bantu tunjukkan arah|Help with directions
+Numpang tanya|Asking the way
+"Kak,|"Excuse me,
+itu ke arah mana ya dari sini?"|- which way is it from here?"
+Kalau ragu, lihat peta dulu. Bagian atas peta adalah utara.|Not sure? Check the map first. The top of the map is north.
+Ke utara|North
+Ke timur|East
+Ke selatan|South
+Ke barat|West
+utara|north
+timur|east
+selatan|south
+barat|west
+Lihat peta|Open the map
+Oh, ke sana. Makasih banyak, Kak!|Oh, that way. Thank you so much!
+Oke, saya coba ke sana. Makasih, Kak.|Okay, I will try that way. Thanks.
+Arahmu benar.|You pointed the right way.
+Sebenarnya * ada di arah *. Semoga dia bertanya lagi.|{1} is actually to the {2}. Hopefully they will ask again.
+Seorang ibu melambai di depan. Sepertinya butuh bantuan.|A mother is waving ahead. She seems to need help.
+Kak, bekal anak saya ketinggalan!|My child forgot the lunch box!
+Anaknya sudah keburu sampai di sekolah.|The child already made it to school.
+Antar bekalnya|Deliver the lunch box
+Dia baru saja jalan ke arah sana. Makasih ya, Kak!|My child just walked that way. Thank you!
+Susul anaknya sebelum sampai di sekolah.|Catch up with the child before school.
+Berikan bekalnya|Hand over the lunch box
+Wah, bekalku! Makasih, Kak!|Oh, my lunch! Thank you!
+Bekalnya sampai tepat waktu.|The lunch box arrived in time.
+Seorang ibu membawa rantang di pinggir jalan.|A woman is holding a food carrier by the road.
+Kak, titip makan siang buat bapaknya di sawah.|Could you take lunch to my husband in the rice field?
+Terima titipan rantang|Take the food carrier
+Pelan-pelan ya, ada sayur asemnya.|Go gently, there is soup inside.
+Bapak di sawah|Farmer in the field
+Serahkan rantangnya|Hand over the food carrier
+Wah, masih hangat dan utuh. Makasih, Nak!|Oh, still warm and nothing spilled. Thank you!
+Kuahnya tumpah sedikit, tapi tidak apa-apa. Makasih, Nak!|A little soup spilled, but never mind. Thank you!
+Makan siangnya sampai dengan utuh.|Lunch arrived intact.
+Makan siangnya sampai, walau tumpah sedikit.|Lunch arrived, with a small spill.
+Rombongan gowes menyusul dari belakang. Ikut, yuk!|A group ride is coming up behind you. Join in!
+Ikut rombongan */40 detik|Riding with the group $1/40 seconds
+Kompak! Gowes bareng bikin napas lebih panjang.|Nicely done! Riding together helps your stamina last.
+Rombongannya melaju duluan.|The group rode on ahead.
+Ada kambing lepas! Giring ke pemiliknya di depan.|A goat got loose! Herd it to its owner ahead.
+Kambingku lepas! Tolong giring ke sini!|My goat got loose! Please herd it over here!
+Nah, dapat! Makasih, Kak!|There, got it! Thank you!
+Kambingnya sudah aman.|The goat is safe.
+Ada dahan patah melintang di depan. Pelan-pelan!|A broken branch is blocking the road ahead. Slow down!
+Jalannya aman lagi. Pengendara lain berterima kasih.|The road is clear again. Other riders thank you.
+Turun untuk menggeser dahan|Get off to move the branch
+Geser dahannya|Move the branch
+Roda depan dijepit lutut. Geser sampai setangnya lurus, lalu lepas.|Front wheel between your knees. Slide until the bar is straight, then let go.
+Tahan untuk mengencangkan bautnya. Lepas di daerah hijau.|Hold to tighten the bolt. Let go in the green zone.
+Digoyang sedikit. Sudah kokoh.|A little shake. It holds firm.
+Rodanya diputar pelan. Ketuk saat bagian yang oleng lewat di daerah hijau.|The wheel turns slowly. Tap when the wobbly spot passes the green zone.
+Putar ruji|Turn the spoke
+Putaran rodanya sudah lurus.|The wheel spins true.
+Putar baut penyetelnya. Cari yang bunyi rantainya paling halus, lalu lepas.|Turn the adjuster. Find where the chain runs quietest, then let go.
+Tahan untuk memutar pedal dan mencoba semua gigi.|Hold to turn the pedals and try every gear.
+Pindah giginya sudah mulus.|The gears shift smoothly.
+Lurus!|Straight!
+Masih miring sedikit|Still slightly crooked
+Masih bisa diputar. Kencangkan lagi.|It still turns. Tighten it more.
+Bagus!|Good!
+Sedikit lagi!|Almost!
+Bukan di situ|Not there
+Halus!|Smooth!
+Lumayan|Not bad
+Masih berisik. Geser lagi sampai halus.|Still noisy. Keep sliding until it is quiet.
+Mulus semua!|All smooth!
+Pagi, Kak! Semangat gowesnya!|Good morning! Enjoy your ride!
+Wah, pagi-pagi sudah gowes.|Wow, riding this early.
+Udaranya segar ya, Kak.|The air is so fresh.
+Panas begini masih gowes? Jangan lupa minum.|Riding in this heat? Remember to drink.
+Mampir dulu, Kak, ngadem.|Stop by and cool off.
+Hati-hati di jalan ya!|Take care on the road!
+Sore, Kak! Mau ke mana?|Good afternoon! Where to?
+Gowes sore memang paling enak.|Afternoon rides are the best.
+Mampir, Kak, ngeteh dulu.|Stop by for some tea.
+Malam-malam masih gowes? Hati-hati, Kak.|Still riding at night? Be careful.
+Lampunya jangan lupa dinyalakan ya.|Remember to turn your light on.
+Pelan-pelan saja, Kak. Jalannya gelap.|Take it slow. The road is dark.
+Neduh dulu, Kak, hujannya deras!|Take shelter, it is pouring!
+Awas licin, Kak!|Careful, it is slippery!
+Aduh, kehujanan juga ya?|Oh, caught in the rain too?
+Waduh! Tidak apa-apa, Kak?|Oh no! Are you all right?
+Pelan-pelan bangunnya, Kak.|Get up slowly.
+Ada yang sakit? Duduk dulu.|Does anything hurt? Sit down first.
+Kak, sepedanya keren!|Your bike is so cool!
+Kak, bunyikan belnya dong!|Ring your bell, please!
+Balapan yuk, Kak!|Let's race!
+Aku juga punya sepeda di rumah!|I have a bike at home too!
+Dulu Kakek kuat gowes sampai kota, lho.|I used to ride all the way to the city, you know.
+Hati-hati ya, Nak.|Be careful, dear.
+Sehat terus ya, Nak.|Stay healthy, dear.
+Sudah makan belum, Nak?|Have you eaten yet, dear?
+Baru disapu, eh, daunnya jatuh lagi.|I just swept, and more leaves fell.
+Awas debunya, Kak.|Mind the dust.
+Permisi, Kak, lagi bersih-bersih halaman.|Excuse me, just cleaning the yard.
+Mumpung panas, jemur dulu.|Sunny day, time to hang the laundry.
+Semoga tidak hujan hari ini.|I hope it does not rain today.
+Cucian menumpuk dari kemarin, Kak.|The laundry piled up since yesterday.
+Tanamannya haus, Kak.|The plants are thirsty.
+Awas kena air ya!|Watch out for the water!
+Bunga di depan ini baru mekar.|These flowers just bloomed.
+Doakan panennya bagus ya, Kak!|Wish us a good harvest!
+Habis tanam, tinggal menunggu hujan.|Planting done, now we wait for rain.
+Awas jalannya licin, banyak lumpur.|Careful, the road is muddy and slippery.
+Ngopi dulu, Kak!|Come have a coffee!
+Kopi panas, udara segar. Mantap.|Hot coffee, fresh air. Perfect.
+Santai dulu, Kak. Jangan ngebut.|Take it easy. No speeding.
+Sebentar lagi temboknya jadi, Kak.|The wall is almost done.
+Awas kena semen, Kak!|Mind the cement!
+Kerja dulu, Kak. Semangat!|Back to work. Have a good one!
+Sst, ikannya nanti kabur.|Shh, you will scare the fish.
+Dari tadi baru dapat satu, Kak.|Only one catch so far.
+Sabar itu kuncinya.|Patience is the key.
+Kak, ikut main bola yuk!|Come play ball with us!
+Oper, oper!|Pass, pass!
+Awas bolanya, Kak!|Watch the ball!
+Kak, lihat layang-layangku, tinggi banget!|Look at my kite, it is so high!
+Anginnya lagi bagus!|The wind is great!
+Jangan sampai putus!|Don't let the string snap!
+Ayo ikut senam, Kak!|Join our workout!
+Satu, dua, tiga, empat!|One, two, three, four!
+Badan sehat, hati senang!|Healthy body, happy heart!
+Selamat jalan, Kak. Hati-hati menyeberang.|Safe travels. Careful crossing the road.
+Sepedanya parkir di sini aman, Kak.|Your bike is safe parked here.
+Silakan lewat, Kak.|Go ahead, please.
+Aman, Kak. Kampung kami jaga.|All safe. We watch over the village.
+Pulang malam ya, Kak? Hati-hati.|Heading home late? Take care.
+Kalau lelah, istirahat di pos saja, Kak.|If you are tired, rest at our post.
+Gorengannya baru diangkat, Kak!|Fritters fresh from the pan!
+Es tehnya segar, Kak. Mampir!|Fresh iced tea. Come on in!
+Beli apa, Kak?|What would you like?
+Duluan ya, Kak!|I'm off, see you!
+Aduh, hampir terlambat!|Oh no, I'm almost late!
+Berangkat dulu, Kak.|Off I go.
+Akhirnya pulang juga.|Finally heading home.
+Capek, tapi senang.|Tired, but happy.
+Pulang dulu, Kak.|Heading home now.
+Selamat Tahun Baru, Kak!|Happy New Year!
+Nanti malam lihat kembang api, yuk!|Let's watch the fireworks tonight!
+Merdeka, Kak!|Happy Independence Day!
+Ikut lomba tujuh belasan, yuk!|Join the Independence Day games!
+Selamat berpuasa, Kak.|Have a blessed fast.
+Sudah beli takjil belum, Kak?|Got your iftar snacks yet?
+Mohon maaf lahir dan batin, Kak!|Eid blessings to you!
+Mampir, Kak, ada ketupat.|Stop by, we have ketupat.
+* +Rp *|{1} +Rp $2
 `;

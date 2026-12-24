@@ -18,7 +18,7 @@ export function letak(b, C) {
 }
 // tangan di setang. M = matriks dunia sepeda, sd = sisi orangnya (+1 kiri). Belokan setang dibaca dari sepedanya
 export function diStang(M, b, sd, o = {}) {
-  const G = b.grips[0], sq = b.steer ? Q.copy(b.steer.quaternion) : Q.identity(), g = V(G.p.x * sd, G.p.y, G.p.z).applyQuaternion(sq).add(b.hb).applyMatrix4(M), W = Q2.setFromRotationMatrix(M).multiply(sq).clone(), a = V(G.a.x * sd, G.a.y, G.a.z).applyQuaternion(W);
+  const G = b.grips[0], sq = b.steer ? (b.stang ? Q.copy(b.steer.quaternion).multiply(b.stang.quaternion) : Q.copy(b.steer.quaternion)) : Q.identity(), g = V(G.p.x * sd, G.p.y, G.p.z).applyQuaternion(sq).add(b.hb).applyMatrix4(M), W = Q2.setFromRotationMatrix(M).multiply(sq).clone(), a = V(G.a.x * sd, G.a.y, G.a.z).applyQuaternion(W);
   if (G.t && (!o.R || o.R.gg.length > 1)) return { id: 'hood' + sd, hood: { g, G, W }, el: o.el || [sd * 0.6, -0.65, -0.45], lama: o.lama };
   return { id: 'stang' + sd, tk: { g, x: G.t ? a : a.negate() }, serong: o.serong ?? 0.5, el: o.el || [sd * 0.55, -0.75, -0.4], lama: o.lama };
 }

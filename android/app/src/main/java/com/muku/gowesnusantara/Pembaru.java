@@ -79,12 +79,12 @@ final class Pembaru {
         } finally { h.disconnect(); }
     }
 
-    /** ikuti pengalihan GitHub sendiri supaya tujuan tetap diperiksa: harus HTTPS dan milik GitHub */
+    /** ikuti pengalihannya sendiri supaya tujuan tetap diperiksa: harus HTTPS, dari situs game atau penyimpanan rilisnya */
     private static HttpURLConnection buka(String url, long mulai) throws java.io.IOException {
         URL u = new URL(url);
         for (int i = 0; i < 6; i++) {
             String h = u.getHost();
-            if (!"https".equals(u.getProtocol()) || !(h.equals("github.com") || h.endsWith(".githubusercontent.com"))) throw new java.io.IOException("alamat");
+            if (!"https".equals(u.getProtocol()) || !(h.equals("gowes-nusantara.vercel.app") || h.equals("github.com") || h.endsWith(".githubusercontent.com"))) throw new java.io.IOException("alamat");
             HttpURLConnection c = (HttpURLConnection) u.openConnection();
             c.setInstanceFollowRedirects(false); c.setConnectTimeout(15000); c.setReadTimeout(20000);
             c.setRequestProperty("User-Agent", "GowesNusantara"); c.setRequestProperty("Accept-Encoding", "identity");

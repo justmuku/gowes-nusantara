@@ -1,13 +1,14 @@
 // Warga & kendaraan yang sama untuk semua orang di ruang main bareng.
 // Satu pemain menjadi penggerak (host lebih dulu, kalau jauh dari host: teman terdekat yang paling lama di ruang). Penggerak menjalankan lalu lintas
 // seperti biasa dan membagikan letaknya empat kali sedetik; pemain lain di dekatnya menampilkan itu, bukan membuat lalu lintas sendiri.
-import { V } from '../vehicles/models.js';
+import { V, jenisAda } from '../vehicles/models.js';
+import { D2 } from '../orang/tambahan.js';
 import { nearestRoad } from '../world/map.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
 const N = 19, DEKAT = 165, LEPAS = 205, KIRIM = 230, MAKS = 58, KELAS = 1, bs = (a) => { let s = ''; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }, bb = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const w8 = (v) => clamp(Math.round(v), 0, 255), s8 = (v) => clamp(Math.round(v), -127, 127), s16 = (v) => clamp(Math.round(v), -32767, 32767);
 export class Npc {
-  constructor(B) { this.B = B; this.G = B.G; this.J = Object.keys(V).sort(); this.sidik = this.J.length; this.no = 1; this.peta = new Map(); this.S = []; this.dari = null; this.t = 0; this.cek = 0; this.kabar = new Map(); }
+  constructor(B) { this.B = B; this.G = B.G; this.J = [...new Set([...Object.keys(V), ...Object.keys(D2)])].sort(); this.sidik = this.J.length; this.no = 1; this.peta = new Map(); this.S = []; this.dari = null; this.t = 0; this.cek = 0; this.kabar = new Map(); }
   get tr() { return this.G.traffic; }
   // urutan penggerak: host, lalu yang lebih dulu masuk
   pangkat(id) { const r = this.B.r; if (id === r.host) return [0, id]; return [id === r.id ? r.sejak || 9e15 : r.orang.get(id)?.sj || 9e15, id]; }
@@ -29,7 +30,7 @@ export class Npc {
   pesan(d, id) {
     if (d.v !== KELAS || d.n !== this.sidik || typeof d.b !== 'string' || d.b.length > 4000 || !Array.isArray(d.o) || d.o.some((v) => typeof v !== 'number' || !isFinite(v)) || !isFinite(+d.t)) return; const kini = performance.now(); this.kabar.set(id, kini); if (id !== this.dari) return; let b; try { b = bb(d.b); } catch { return; }
     const o = kini - d.t; if (this.off === null || o < this.off || kini - (this.oT || 0) > 15000) { this.off = o; this.oT = kini; } if (this.S.length && d.t <= this.S[this.S.length - 1].t) return; const D = new DataView(b.buffer), M = new Map(), sq = (v) => (v / 255) ** 2;
-    for (let q = 0; q + N <= b.length; q += N) { const t = this.J[b[q + 2]], f = b[q + 3]; if (!t) continue; M.set(D.getUint16(q), { t, op: f & 7, sein: (f >> 3 & 3) - 1, brk: !!(f & 32), korban: !!(f & 64), henti: !!(f & 128), tint: [sq(b[q + 4]), sq(b[q + 5]), sq(b[q + 6])], x: d.o[0] + D.getInt16(q + 7) / 50, z: d.o[2] + D.getInt16(q + 9) / 50, y: d.o[1] + D.getInt16(q + 11) / 50, yaw: D.getInt16(q + 13) / 10000, v: b[q + 15] / (V[t].ped ? 40 : 10), st: D.getInt8(q + 16) / 190, gr: D.getInt8(q + 17) / 300, cl: b[q + 18] >> 6, cw: (b[q + 18] & 63) / 63 }); }
+    for (let q = 0; q + N <= b.length; q += N) { const f = b[q + 3], t = this.J[b[q + 2]] && jenisAda(this.J[b[q + 2]]); if (!t) continue; M.set(D.getUint16(q), { t, op: f & 7, sein: (f >> 3 & 3) - 1, brk: !!(f & 32), korban: !!(f & 64), henti: !!(f & 128), tint: [sq(b[q + 4]), sq(b[q + 5]), sq(b[q + 6])], x: d.o[0] + D.getInt16(q + 7) / 50, z: d.o[2] + D.getInt16(q + 9) / 50, y: d.o[1] + D.getInt16(q + 11) / 50, yaw: D.getInt16(q + 13) / 10000, v: b[q + 15] / (V[t].ped ? 40 : 10), st: D.getInt8(q + 16) / 190, gr: D.getInt8(q + 17) / 300, cl: b[q + 18] >> 6, cw: (b[q + 18] & 63) / 63 }); }
     this.S.push({ t: d.t, w: +d.w || 0, M }); if (this.S.length > 12) this.S.shift(); this.sinkron(M);
   }
   // munculkan yang baru, buang yang sudah tidak ada di kabar terakhir
@@ -54,7 +55,7 @@ export class Npc {
   lepasSendiri() { const tr = this.tr, L = (o) => o.jauh || o.korban || o.acak || o === this.G.acak?.e?.bc?.n || !tr.luarPandang(o, 70); tr.list = tr.list.filter(L); tr.pj.list = tr.pj.list.filter(L); }
   // penggerak pergi atau menjauh: teruskan sendiri dari letak terakhir supaya tidak ada yang mendadak hilang
   mandiri() {
-    const tr = this.tr; for (const o of this.peta.values()) { o.jauh = 0; o.tk = 0; if (o.korban) continue; const r = nearestRoad(o.x, o.z); if (!r.e || r.edge > 14) { o.mati = 1; continue; } const i = Math.min(r.e.n, Math.round(r.s / r.e.ds)), sm = r.d * (r.side || 1); o.e = r.e; o.dir = Math.sin(o.yaw) * r.e.tx[i] + Math.cos(o.yaw) * r.e.tz[i] >= 0 ? 1 : -1; if (V[o.t].ped) { o.s = clamp(r.s, 3.5, r.e.len - 3.5); o.o = sm; o.sd = Math.sign(sm) || 1; o.base = Math.max(r.e.t.hw + 0.6, Math.abs(sm)); o.jd = Math.abs(sm) < r.e.t.hw ? 'seberang' : 'jalan'; o.arah = o.sd; o.tm = 8; o.vs = 0; } else { o.nx = o.turn = null; o.shv = 0; o.want = 0; o.off = tr.lane(r.e, o); const bt = r.e.t.hw - 0.4; o.sh = o.off + clamp(sm, -bt, bt) * o.dir; o.s = r.s; tr.kb.tempat(o); } }
+    const tr = this.tr; for (const o of this.peta.values()) { o.jauh = 0; o.tk = 0; if (o.korban) continue; const r = nearestRoad(o.x, o.z); if (!r.e || r.edge > 14) { o.mati = 1; continue; } const i = Math.min(r.e.n, Math.round(r.s / r.e.ds)), sm = r.d * (r.side || 1); o.e = r.e; o.dir = Math.sin(o.yaw) * r.e.tx[i] + Math.cos(o.yaw) * r.e.tz[i] >= 0 ? 1 : -1; if (V[o.t].ped) { if (V[o.t].giat) o.t = jenisAda(V[o.t].asal); o.s = clamp(r.s, 3.5, r.e.len - 3.5); o.o = sm; o.sd = Math.sign(sm) || 1; o.base = Math.max(r.e.t.hw + 0.6, Math.abs(sm)); o.jd = Math.abs(sm) < r.e.t.hw ? 'seberang' : 'jalan'; o.arah = o.sd; o.tm = 8; o.vs = 0; } else { o.nx = o.turn = null; o.shv = 0; o.want = 0; o.off = tr.lane(r.e, o); const bt = r.e.t.hw - 0.4; o.sh = o.off + clamp(sm, -bt, bt) * o.dir; o.s = r.s; tr.kb.tempat(o); } }
     this.peta.clear();
   }
   // ---- kejadian yang harus diketahui yang lain ----

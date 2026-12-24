@@ -4,7 +4,7 @@ import sys, glob, numpy as np, mh, wajah, aksesori as ak
 from busana import *
 from PIL import Image, ImageDraw
 from scipy.spatial.transform import Rotation as Rt
-OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/char/'); D=mh.DATA
+OUT=os.environ.get('KR_OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/char/'); D=mh.DATA
 save=lambda im,n,q=86:Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save(OUT+n+'.webp',quality=q,method=6)
 rd=lambda p:np.asarray(Image.open(D+p).convert('RGB')).astype(np.float32); rs=lambda x,w,h:np.asarray(Image.fromarray(np.clip(x,0,255).astype(np.uint8)).resize((w,h),Image.LANCZOS)).astype(float)
 R2={'asian':.72,'african':.14,'caucasian':.14}
@@ -93,7 +93,7 @@ def buat(n):
     ao([rb],[rb,kepala],jarak=.06); ao([helm],[helm,kepala],jarak=.05,ray=40); ao([aero],[aero,kepala],jarak=.05,ray=40); ao([topi],[topi,kepala],jarak=.06); kepala.A=.35+.65*kepala.A
     ex={}
     if n=='wanita':
-        h=kerudung(b,kaos,.235); ao([h],[h,kepala,kaos],jarak=.12); h.T=np.c_[h.P[:,0]*2.4+h.P[:,2]*1.4,h.P[:,1]*2.4]; O['kerudung']=h; h2=h.cp(); h2.potong(h2.P[:,1]-(J['neck01'][0][1]+.012)); h2.tebal(.002,.01); O['kerudung2']=h2
+        kl=kaos.cp(); kl.P=kl.P+kl.N*.008; h=lemas(kerudung(b,kl,.265,.10,1)); ao([h],[h,kepala,kaos],jarak=.12); kb=h.P[:,1]<J['neck01'][0][1]+.02; h.A[kb,0]=np.maximum(h.A[kb,0],.8); h.T=np.c_[h.P[:,0]*2.4+h.P[:,2]*1.4,h.P[:,1]*2.4]; O['kerudung']=h; k2=gabung(kaos.cp(),kemeja.cp(),jaket.cp()); k2.P=k2.P+k2.N*.006; h2=lemas(kerudung(b,k2,.265,.10,1)); ao([h2],[h2,kepala,kaos],jarak=.12); kb=h2.P[:,1]<J['neck01'][0][1]+.02; h2.A[kb,0]=np.maximum(h2.A[kb,0],.8); h2.T=np.c_[h2.P[:,0]*2.4+h2.P[:,2]*1.4,h2.P[:,1]*2.4]; O['kerudung2']=h2
     # uv ke tekstur bersama
     crop(kaos,0,.585,.94,1-.585); crop(celana,0,1-.86,.77,.43); crop(panjang,0,1-.86,.77,.43); kepala.T=(kepala.T-[KUV[0],KUV[1]])/[KUV[2],KUV[3]]
     rata=[172.,135.,111.]
@@ -109,7 +109,7 @@ def buat(n):
     if n=='pria': tulis()
     if n!='pria':
         # kerudung & penutup kepala terlalu padat: disederhanakan tanpa mengubah bentuk
-        pd=[q for q in (isi.get('kerudung'),isi.get('kerudung2'),helm,aero,topi) if q is not None]; tg=[6500 if q is isi.get('kerudung') else 4200 if q is isi.get('kerudung2') else 5200 for q in pd]; hs=sederhana([(q,np.c_[q.N,q.T*0 if q.A.shape[1]<2 else np.c_[q.A[:,1],q.A[:,1]]*2.],[.5,.5,.5,1,1],[t],.05) for q,t in zip(pd,tg)])
+        pd=[q for q in (isi.get('kerudung'),isi.get('kerudung2'),helm,aero,topi) if q is not None]; tg=[6500 if q in (isi.get('kerudung'),isi.get('kerudung2')) else 5200 for q in pd]; hs=sederhana([(q,np.c_[q.N,q.T*0 if q.A.shape[1]<2 else np.c_[q.A[:,1],q.A[:,1]]*2.],[.5,.5,.5,1,1],[t],.02 if q in (isi.get('kerudung'),isi.get('kerudung2')) else .05) for q,t in zip(pd,tg)])
         for q,I in zip(pd,hs): q.I=I[0]; q.rapikan()
         tulis()
         for q,p in dict(helm=helm,aero=aero,tali=tali,topi=topi,kacamata=kcm).items(): w.tambah(q,p,False)

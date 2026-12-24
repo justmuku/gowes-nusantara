@@ -13,7 +13,7 @@ npm run dev
 Setiap push ke `main`, GitHub Actions membuat APK dan menaruhnya di halaman Releases (`.github/workflows/android.yml`). Tidak perlu secret apa pun. Kunci tanda tangan ada di `android/app/gowes.keystore`; jangan diganti supaya APK baru bisa dipasang menimpa yang lama.
 
 ## Versi baru
-Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan pop-up kalau ada versi lebih baru. Daftar "yang baru" diambil dari baris berpoin di `RELEASE_NOTES.md`, jadi tulis perubahan di sana sebelum push. Repo harus publik.
+Saat menu utama terbuka, APK bertanya ke `api/rilis.js` di situs dan menampilkan pop-up kalau ada versi lebih baru. Tombol unduh di web dan di APK memakai `api/unduh.js`, yang mengalihkan ke berkas APK terbaru di Releases. Keduanya selalu mengikuti rilis terbaru, jadi tidak ada yang perlu diubah saat merilis. Daftar "yang baru" diambil dari baris berpoin di `RELEASE_NOTES.md`; bagian bahasa Inggris ditulis sesudah baris `English`. Repo harus publik. Jangan menaruh alamat repo di tampilan web atau aplikasi.
 
 ## Tekstur dan karakter
 - Tekstur jalan, bangunan, dan kendaraan dibuat oleh `tools/gen_textures.py`.
@@ -31,7 +31,15 @@ Saat menu utama terbuka, APK mengecek rilis terbaru di GitHub dan menampilkan po
 Bab ada di `src/game/cerita.js` (babak satu) dan `src/game/babak2.js` (babak dua). Tiap bab berisi larik misi `L` dan `rk`, ringkasan bab yang tampil di aplikasi Cerita. Misi antar punya `ulang`, kalimat pemberi tugas kalau antarannya telat. Kalau susunan misi berubah, naikkan `VR` di `cerita.js` dan tambah tabel pindahan seperti `LAMA3` supaya simpanan lama tetap berada di titik yang sama. Pesan sampingan (langganan, usaha, Togar) menunggu `cerita.tenang`.
 
 ## Servis sendiri
-Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/game/tambal.js` (ban) dan `src/game/urus.js` (rantai dan rem): masukan pemain memajukan waktu gerakan, jadi tangan hanya bergerak karena jari pemain.
+Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/game/tambal.js` (ban), `src/game/urus.js` (rantai dan rem), dan `src/game/setel.js` (setang, ruji, pindah gigi): masukan pemain memajukan waktu gerakan, jadi tangan hanya bergerak karena jari pemain. Tombol Otomatis dan montir bengkel memakai `src/game/otomatis.js`, jadi gerakan montir sama persis dengan pemain. Kerusakan karena jatuh dan lubang diatur `benturan()` dan `guncang()` di `src/game/rawat.js`.
+
+## Warga dan kegiatannya
+- Rupa warga tambahan (`orang10` sampai `orang19`) dan yang sedang bekerja (`g_*`) didaftarkan di `src/orang/tambahan.js`. Badannya dibuat `tools/karakter/warga2.py` (tambah `hd` untuk Ultra). Dimuat menyusul lewat `wargaDatang()` supaya game cepat terbuka; ukuran tekstur geraknya ada di `TITIK` (`src/vehicles/models.js`), jadi naikkan angka itu kalau menambah jenis baru.
+- Pose semua warga ada di satu tekstur bilangan bulat `uVP`: letak 16 bit dan arah permukaan 8 bit.
+- `src/orang/kegiatan.js` mengatur penduduk per petak 80 m: rumah asal, jadwal menurut jam, tempat kerja, jalan yang dilewati, berteduh, dan menyapa. Kalimat sapaannya di `src/orang/sapaan.js`.
+
+## Kejadian acak
+`src/game/acak.js` memilih kejadian dan mengurus tandanya. Kejadian baru cukup ditulis sebagai satu kelas di `src/game/kejadian.js` dengan `bisa()`, `mulai()`, `step()`, dan `aksi()`, lalu didaftarkan di `KEJADIAN`.
 
 ## Roda, jalan, dan genggaman
 - Data roda `aSw = (y, z, 1/r, mode)` dibuat di `src/vehicles/muat.js` dan dibaca di `src/gfx/material.js`. Mode 2 = roda berputar, 2.32 sampai 2.48 = pedal. Titik tengah roda depan disimpan sebagai `2 + x * 0.25`; jangan sampai masuk rentang pedal.
@@ -59,6 +67,9 @@ Panel, masukan jari, dan kameranya di `src/ui/servis.js`. Pekerjaannya di `src/g
 
 ## Acara dan jam server
 Acara musiman ada di `src/game/acara.js`, Tahun Baru di `src/game/tahunbaru.js`, kembang api di `src/world/kembangapi.js`. Tanggalnya dari `src/core/waktu.js`: selama daring jamnya diambil dari `api/waktu.js`, luring memakai jam HP. Untuk mencoba tanggal lain di server dev, buka konsol lalu `(await import('/src/core/waktu.js')).andai('2026-12-31T23:59')`.
+
+## Main online
+Ruang berkode dan ruang umum memakai jalur yang sama: MQTT publik, isi pesan dienkripsi dengan kunci dari kode ruang (`src/net/ruang.js`). Satu ruang paling banyak `MAKS` orang. Main online tidak menyimpan daftar ruang: pencari bertanya di topik lobi, ruang umum yang masih punya tempat menjawab, dan kalau tidak ada yang menjawab dibuat ruang umum baru. Obrolan di ruang umum hanya kalimat siap pakai, dan nama disaring oleh `src/net/saring.js`. Laporan pemain lewat `api/lapor.js` disimpan di Upstash yang sama dengan peringkat; tanpa Upstash main online tetap jalan, hanya laporannya yang tidak tercatat.
 
 ## Peringkat mingguan
 `api/peringkat.js` (Vercel Function) menyimpan data di Upstash Redis lewat REST. Butuh variabel `KV_REST_API_URL` dan `KV_REST_API_TOKEN`, terisi sendiri saat Upstash disambungkan ke project Vercel. Tanpa itu halaman peringkat hanya menampilkan pesan belum tersedia. Klien ada di `src/game/peringkat.js`; urutan lomba di kedua berkas harus sama. Angka dibatasi server menurut laju yang masuk akal, dan data tiap minggu terhapus setelah 15 hari.

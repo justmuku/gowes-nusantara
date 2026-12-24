@@ -108,7 +108,7 @@ def buat(n):
             t.potong(t.P[:,1]-(b.hip[1]+.06)); r=b.ketat(.012,4,b.rok); r.potong(b.hip[1]+.12-r.P[:,1]); q=sm(b.hip[1],.1,r.P[:,1]); f=np.sin(np.arctan2(r.P[:,0],r.P[:,2])*9)*.010*q; r.P+=r.N*(.014*q+f)[:,None]; r.N=vnormal(r.P,r.I); r.tebal(.002,.015); lr=.5+.5*np.tanh(r.P[:,0]/.05); g=sm(b.hip[1]-.05,b.hip[1]-.35,r.P[:,1])[:,None]; WL=np.zeros_like(r.W); s=sm(b.kn[1]+.12,b.kn[1]-.15,r.P[:,1]); 
             for sd,a in (('.L',lr),('.R',1-lr)): WL[:,IX['upperleg02'+sd]]+=a*(1-s*.75); WL[:,IX['lowerleg01'+sd]]+=a*s*.75
             r.W=r.W*(1-g)+WL*g; B.append((polaXY(t),'kain','baju',.9)); B.append((polaXY(r),'kain','baju',.9)); B.append((rata(b.kaki(.30)),'org1','kulit',.62))
-        B.append((rata(b.lengan(1.80)),'org1','kulit',.62)); h=kerudung(b,t,.255 if n=='mbak' else .31); G['hijab']=[(polaXY(h),'kain','kepala',.88)]
+        B.append((rata(b.lengan(1.80)),'org1','kulit',.62)); h=kerudung(b,t,.27 if n=='mbak' else .32); G['hijab']=[(polaXY(h),'kain','kepala',.88)]
         if n=='mbak': pass
     elif n=='gowes':
         Z=json.load(open(CH+'pemain.json'))['bagian']; buf=open(CH+'pemain.bin','rb').read()

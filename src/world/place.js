@@ -19,11 +19,17 @@ export class World {
     tahapAwal(true); this.scatter(); isiSitus(this); this.susulan(); this.rapikan(); this.papanNama(); for (const q of this.kopdes) this.sapu(q.x + Math.sin(q.yaw) * 5, q.z + Math.cos(q.yaw) * 5, 17, 17.2, q.yaw); for (const q of this.rumahku) if (q.tanah) { const d = (q.R.zb + 7) / 2; this.sapu(q.x + Math.sin(q.yaw) * d, q.z + Math.cos(q.yaw) * d, q.R.x + 1.2, (7 - q.R.zb) / 2 + 1, q.yaw); }
     // halaman warung singgah dan bengkel: tanpa semak, pohon, dan pagar pengaman di depannya
     for (const [q, hw, hd, dp] of [...(this.singgah || []).map((o) => [o, 3.3, 4.4, 1.5]), ...this.bengkel.filter((b) => !b.toko).map((b) => [b, 3, 3.6, 1.7])]) { const s = Math.sin(q.yaw), c = Math.cos(q.yaw); this.sapu(q.x + s * dp, q.z + c * dp, hw, hd, q.yaw); this.cabut(/^guard$/, q.x + s * 3.4, q.z + c * 3.4, hw + 1.6, 3.6, q.yaw); }
-    isiLahan(this, this.lahan); this.batches(renderer);
+    this.posKampung(); isiLahan(this, this.lahan); this.batches(renderer);
+  }
+  // pos ronda di tiap kampung. Dipasang paling akhir dengan undian sendiri, jadi letak bangunan lain tidak bergeser
+  posKampung() {
+    const q = {}, p = P.posronda, ada = []; for (const e of edges) { if (e.t.layang || e.t.id < 2 || e.t.id > 4) continue; for (let s0 = 70 + 60 * hash2(e.i, 3); s0 < e.len - 40; s0 += 380) for (let k = 0; k < 22; k++) { const s = s0 + (k >> 1) * 6; if (s > e.len - 24) break; const sd = (k + e.i) % 2 ? 1 : -1; pointAt(e, s, sd * (e.t.hw + 1.75 + p.d / 2), q); if (region(q.x, q.z).kampung < 0.45) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); if (ada.some((o) => Math.hypot(o[0] - q.x, o[1] - q.z) < 260) || Math.abs(terrainH(q.x, q.z) - q.y) > 0.9 || !this.free(q.x, q.z, p.w, p.d, yaw, 0.9, 0.35)) continue; if (this.build('posronda', q.x, q.z, yaw, W1, 0.9, null, 0.35)) { ada.push([q.x, q.z]); this.sapu(q.x + Math.sin(yaw) * 1.2, q.z + Math.cos(yaw) * 1.2, 2.3, 3.2, yaw); break; } } }
   }
   // toko sepeda bisa dimasuki: yang padat hanya dinding, meja kasir, dan sepeda pajangan
   badanToko(l) { const c = Math.cos(l[4]), s = Math.sin(l[4]), T = (a, b, hw, hd, h, k, y = 0) => this.hit(l[2] + c * a + s * b, l[3] - s * a + c * b, hw, hd, l[4] + y, h, k); for (const a of [-7.9, 7.9]) T(a, 0, 0.12, 6, 7, 'bangunan'); T(0, -5.75, 8, 0.4, 7, 'bangunan'); T(5.6, -3.6, 1.8, 0.45, 1.1, 'pagar'); T(7.4, 1.4, 0.4, 1.5, 1, 'pagar'); for (const [, a, b, y] of TS.pajang) T(a, b, 0.25, 0.8, 1, 'pagar', y); }
   warna(h) { return rgb(h); }
+  // isi peta per petak 80 m, dipakai penduduk (orang/kegiatan.js) untuk mencari rumah, warung, dan sawah
+  petakDi(x, z) { return [Math.floor((x + OX) / CELL), Math.floor((z + OZ) / CELL)]; } adaPetak(i, j) { return i >= 0 && j >= 0 && i < GNX && j < GN; } isiPetak(i, j) { return this.adaPetak(i, j) ? this.cells[i * GN + j] : []; } pusatPetak(i, j) { return [(i + 0.5) * CELL - OX, (j + 0.5) * CELL - OZ]; }
   put(t, x, z, yaw = 0, s = 1, tint = W1, y = null, pitch = 0) { const i = Math.floor((x + OX) / CELL), j = Math.floor((z + OZ) / CELL); if (i < 0 || j < 0 || i >= GNX || j >= GN) return null; const o = { t, x, z, y: y ?? terrainH(x, z), yaw, s, tint, pitch }; this.cells[i * GN + j].push(o); this.count++; return o; }
   hit(x, z, hw, hd, yaw, h, kind) { const o = { x, z, hw, hd, c: Math.cos(yaw), s: Math.sin(yaw), r: Math.hypot(hw, hd), h, kind }; const a0 = Math.floor((x - o.r) / HC), a1 = Math.floor((x + o.r) / HC), b0 = Math.floor((z - o.r) / HC), b1 = Math.floor((z + o.r) / HC); for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { const k = a * 100003 + b; if (!this.col.has(k)) this.col.set(k, []); this.col.get(k).push(o); } return o; }
   // cabut satu benda padat (perabot yang dipindah)

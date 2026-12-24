@@ -20,8 +20,10 @@ class Busana:
     def lengan(s,dari): p=s.badan.cp(); p.potong(np.where(wl(p,ARM[1:])>.5,s.tl(p.P)-dari,-1)); return p
     def kepala(s,leher=.128):
         p=s.badan.cp(); y0=s.neck[1]-.10*s.k; p.potong(np.where(wl(p,ARM[1:])>.2,-1,p.P[:,1]-y0)); r=np.hypot(p.P[:,0],(p.P[:,2]-.01*s.k)*1.1); p.potong(np.where(p.P[:,1]>s.neck[1]+.01,1,leher*s.k-r)); return p
-    def levelset(s,srcs,off,lo,hi,res=.0065,sig=1.2,cut=None,wfrom=None):
-        P=np.concatenate([p.P[p.I].mean(1) for p in srcs]+[p.P for p in srcs]); N=np.concatenate([np.cross(p.P[p.I[:,1]]-p.P[p.I[:,0]],p.P[p.I[:,2]]-p.P[p.I[:,0]]) for p in srcs]+[p.N for p in srcs]); N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12); lo,hi=np.array(lo,float),np.array(hi,float); n=np.ceil((hi-lo)/res).astype(int)+1; g=np.stack(np.meshgrid(*[lo[i]+np.arange(n[i])*res for i in range(3)],indexing='ij'),-1); q=g.reshape(-1,3); t=cKDTree(P); d,i=t.query(q,k=4); sg=np.sign(((q[:,None]-P[i])*N[i]).sum(-1)).sum(1); f=np.where(sg<0,-d[:,0],d[:,0])-off; f=f.reshape(n); f=gf(f,sig)
+    def levelset(s,srcs,off,lo,hi,res=.0065,sig=1.2,cut=None,wfrom=None,tambah=None):
+        P=np.concatenate([p.P[p.I].mean(1) for p in srcs]+[p.P for p in srcs]); N=np.concatenate([np.cross(p.P[p.I[:,1]]-p.P[p.I[:,0]],p.P[p.I[:,2]]-p.P[p.I[:,0]]) for p in srcs]+[p.N for p in srcs]); N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12); lo,hi=np.array(lo,float),np.array(hi,float); n=np.ceil((hi-lo)/res).astype(int)+1; g=np.stack(np.meshgrid(*[lo[i]+np.arange(n[i])*res for i in range(3)],indexing='ij'),-1); q=g.reshape(-1,3); t=cKDTree(P); d,i=t.query(q,k=4); sg=np.sign(((q[:,None]-P[i])*N[i]).sum(-1)).sum(1); f=np.where(sg<0,-d[:,0],d[:,0])-off; f=f.reshape(n)
+        if tambah is not None: f=np.minimum(f,tambah(g))
+        f=gf(f,sig)
         if cut is not None: f=np.maximum(f,cut(g))
         f[0]=f[-1]=1; f[:,0]=f[:,-1]=1; f[:,:,0]=f[:,:,-1]=1; v,F,nn,_=marching_cubes(f,0.); v=v*res+lo; w=wfrom or srcs[0]; _,k=cKDTree(w.P).query(v); W=w.W[k]; N=vnormal(v,F); c=((v[F].mean(1)-v.mean(0))*np.cross(v[F[:,1]]-v[F[:,0]],v[F[:,2]]-v[F[:,0]])).sum()
         if c<0: F=F[:,::-1]; N=-N
@@ -39,13 +41,25 @@ def sederhana(tugas,mode=''): # tugas: [(Part, atribut nx, bobot, [target segiti
         out.append(L)
     os.remove(a); os.remove(c); return out
 # ---- dipakai pemain & warga ----
-def kerudung(b,dalam,pj=.255):
-    hx=b.head; k=b.k; yc=hx[1]+.034*k
+def kerudung(b,dalam,pj=.255,sisi=.10,rapi=0): # rapi: lipatan dulu, lalu tepi muka diberi tebal, terakhir tepi bawahnya dipotong bersih # kain jatuh dari pipi ke bahu dan dada, leher tidak tercetak; tepi bawah melengkung mulus
+    hx=b.head; k=b.k; yc=hx[1]+.034*k; dg=yc-.088*k; bw=hx[1]-pj*k-.09*k; D=dalam.P; dd=D[(np.abs(D[:,0])<.10*k)&(np.abs(D[:,1]-(hx[1]-.24*k))<.03*k)]; zd,zb=dd[:,2].max(),dd[:,2].min(); lr=lambda a,c,t:a+(c-a)*t
+    def tepi(x,z): return hx[1]-pj*k-.085*k*np.exp(-(x/(.115*k))**2)*np.where(z>0,1.,.55)+sisi*k*sm(.09*k,.20*k,np.abs(x))
+    def jatuh(g): # corong kain dari dagu ke dada
+        x,y,z=g[...,0],g[...,1],g[...,2]; t=np.clip((dg-y)/(dg-(hx[1]-.25*k)),0,1); s1=t*t*(3-2*t); rx=lr(.080*k,.148*k,t**.8); zf=lr(hx[2]+.094*k,zd+.012,s1); zr=lr(hx[2]-.085*k,zb-.010,s1); cz,rz=(zf+zr)/2,(zf-zr)/2; r=np.sqrt((x/rx)**2+((z-cz)/rz)**2); return np.maximum((r-1)*np.minimum(rx,rz)*.9,y-dg)
     def cut(g):
-        x,y,z=g[...,0],g[...,1],g[...,2]; e=np.sqrt((x/(.070*k))**2+((y-yc)/(.103*k))**2); face=np.where(z>hx[2]+.012,(1.-e)*.07,-1); low=(hx[1]-pj*k-.09*k*np.exp(-(x/(.10*k))**2)*(z>0))-y; return np.maximum(low,np.abs(x)-.168*k)
-    h=b.levelset([b.badan,dalam],.0135*k,(-.2,hx[1]-(pj+.13)*k,-.2),(.2,hx[1]+.25*k,.25),cut=cut,res=.0062); 
-    e=np.sqrt((h.P[:,0]/(.073*k))**2+((h.P[:,1]-yc)/(.104*k))**2); h.potong(np.where(h.P[:,2]>hx[2]-.0,e-1,.5)); h.tebal(.003,.010)
-    y=h.P[:,1]; w=sm(hx[1]-.10*k,hx[1]-.02*k,y)[:,None]; H1=np.zeros_like(h.W); H1[:,IX['head']]=1; h.W=h.W*(1-w)+H1*w; fold=np.sin(np.arctan2(h.P[:,0],h.P[:,2]-hx[2]+.02)*17+y*30)*.0028*(1-sm(hx[1]-.09*k,hx[1]-.03*k,y)); h.P+=h.N*fold[:,None]; return h
+        x,y,z=g[...,0],g[...,1],g[...,2]; low=tepi(x,z)-y; return np.maximum(low*.8,np.abs(x)-.205*k)
+    h=b.levelset([b.badan,dalam],.0135*k,(-.24*k,bw-.05*k,min(-.2*k,zb-.05)),(.24*k,hx[1]+.25*k,max(.25*k,zd+.06)),cut=cut,res=.0062*max(k,.75),tambah=jatuh)
+    e=np.sqrt((h.P[:,0]/(.071*k))**2+((h.P[:,1]-yc)/(.100*k))**2); h.potong(np.where(h.P[:,2]>hx[2]-.0,e-1,.5)); pt=lambda:h.potong(h.P[:,1]-tepi(h.P[:,0],h.P[:,2])-.004)
+    if not rapi: pt(); h.tebal(.003,.010)
+    y=h.P[:,1]; w=sm(hx[1]-.10*k,hx[1]-.02*k,y)[:,None]; H1=np.zeros_like(h.W); H1[:,IX['head']]=1; h.W=h.W*(1-w)+H1*w; q=1-sm(hx[1]-.12*k,hx[1]-.04*k,y); th=np.arctan2(h.P[:,0],h.P[:,2]-hx[2]+.02); fold=(np.sin(th*13+1.2*np.sin(th*3)+y*14)*.0036+np.sin(th*7-y*9)*.003)*q; h.P+=h.N*fold[:,None]; h.N=vnormal_halus(h); 
+    if rapi: h.tebal(.003,.010); pt()
+    return h
+def lemas(p,it=30,lengan=.35): # bobot tulang kain dihaluskan, dan sebagian bobot lengan dipindah ke punggung supaya ujung kain tidak ikut terangkat
+    k=np.round(p.P*1e5).astype(np.int64); _,w=np.unique(k,axis=0,return_inverse=True); w=w.reshape(-1); n=w.max()+1; W=np.zeros((n,p.W.shape[1])); W[w]=p.W; ar=[i for t,i in IX.items() if t.startswith(('upperarm','lowerarm','wrist'))]; s=W[:,ar].sum(1); W[:,ar]*=lengan; W[:,IX['spine01']]+=s*(1-lengan); import scipy.sparse as sp; I=w[p.I]; e=np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[2,0]]]; A=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(n,n)).tocsr(); A.data[:]=1; dg=np.asarray(A.sum(1)).ravel()[:,None]
+    for _ in range(it): W=.5*W+.5*(A@W)/dg
+    p.W=W[w]/W[w].sum(1,keepdims=True); return p
+def vnormal_halus(p): # normal dihitung ulang dengan titik kembar disatukan
+    q=np.round(p.P*1e5).astype(np.int64); _,w=np.unique(q,axis=0,return_inverse=True); w=w.reshape(-1); P=np.zeros((w.max()+1,3)); P[w]=p.P; return vnormal(P,w[p.I])[w]
 def polaXY(p,s=2.4): p.T=np.c_[p.P[:,0]*s+p.P[:,2]*s*.6,p.P[:,1]*s]; return p
 def suit06(b,lengan=None): su=b.prox('clothes','male_casualsuit06'); up=su.T[:,1]>.57; k=su.cp(); k.buang(~up); j=su.cp(); j.buang(up); return k,j
 def longgar(b,p,q,it): # haluskan kuat di bagian bawah supaya kain jatuh lurus, tidak mencetak tubuh

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Boneka, V as V3, Q } from '../orang/boneka.js';
 import { W, susun } from '../orang/warga.js';
+import { warnaKode } from '../gfx/material.js';
 import { Rangka } from '../bike/karakter.js';
 import { Ragdoll } from '../bike/ragdoll.js';
 import { V, poseOrang, kendaraanDari, payungLepas } from './models.js';
@@ -18,7 +19,7 @@ const RK = { bebek: { r: 0.285, f: 0.635, b: -0.605, lb: 0.17 }, matik: { r: 0.2
 const rk = (v) => RK[v.m] || { r: 0.29, f: v.L * 0.32, b: -v.L * 0.31, lb: 0.17 };
 export const bisaJatuh = (v) => v.ped ? !v.animal : !!(v.motor && !v.dorong && v.n !== 'becak' && v.n !== 'bajaj');
 const col = new THREE.Color(), tmp = V3(), M = new THREE.Matrix4();
-function geoKulit(o, tint) { const g = new THREE.BufferGeometry(), f = (k, a, n, u) => g.setAttribute(k, new THREE.BufferAttribute(a, n, u)); const C = o.C.slice(), Mt = o.M.slice(); for (let i = 0; i < o.n; i++) if (Mt[i * 4 + 1] && tint) { for (let k = 0; k < 3; k++) C[i * 3 + k] *= tint[k]; Mt[i * 4 + 1] = 0; } f('position', o.P, 3); f('normal', o.N, 3); f('uv', o.T, 2); f('aCol', C, 3); f('aMat', Mt, 4); f('aSw', new Float32Array(o.n * 4), 4); f('skinIndex', o.si, 4); f('skinWeight', o.sw, 4); g.setIndex(new THREE.BufferAttribute(o.I, 1)); return g; }
+function geoKulit(o, tint) { const g = new THREE.BufferGeometry(), f = (k, a, n, u) => g.setAttribute(k, new THREE.BufferAttribute(a, n, u)); const C = o.C.slice(), Mt = o.M.slice(); { const w = {}; for (let i = 0; i < o.n; i++) { const j = Mt[i * 4 + 1]; if (!j || (!tint && j < 2.5)) continue; const t = w[j] ||= warnaKode(j, tint || [1, 1, 1]); for (let k = 0; k < 3; k++) C[i * 3 + k] *= t[k]; Mt[i * 4 + 1] = 0; } } f('position', o.P, 3); f('normal', o.N, 3); f('uv', o.T, 2); f('aCol', C, 3); f('aMat', Mt, 4); f('aSw', new Float32Array(o.n * 4), 4); f('skinIndex', o.si, 4); f('skinWeight', o.sw, 4); g.setIndex(new THREE.BufferAttribute(o.I, 1)); return g; }
 // badan kendaraan & orang yang berdiri sendiri (di luar kerumunan instance)
 export function buatKend(v, tint, mat) {
   const g = geoDari(kendaraanDari(v, 0)), C = g.attributes.aCol, Mt = g.attributes.aMat; if (tint) for (let i = 0; i < C.count; i++) if (Mt.getY(i)) { C.setXYZ(i, C.getX(i) * tint[0], C.getY(i) * tint[1], C.getZ(i) * tint[2]); Mt.setY(i, 0); } const mesh = new THREE.Mesh(g, mat); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;

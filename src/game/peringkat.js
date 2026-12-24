@@ -10,6 +10,9 @@ export const mingguWIB = (t = kini()) => Math.floor((Math.floor((t + 7 * 36e5) /
 export class Peringkat {
   constructor(G) { this.G = G; this.k = 'jarak'; this.T = 3; this.D = null; this.tD = -1e9; this.tK = -1e9; this.kabar = ''; this.sibuk = 0; }
   get s() { const S = this.G.S; return (S.prk ||= { m: 0 }); }
+  // kunci rahasia pemain ini, dipakai peringkat dan laporan; yang terlihat orang lain hanya sidiknya
+  get id() { return (this.s.id ||= [...crypto.getRandomValues(new Uint8Array(24))].map((q) => 'abcdefghijklmnopqrstuvwxyz234567'[q & 31]).join('')); }
+  async sidik() { return (this.sdk ||= Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gowes-nusantara:' + this.id))), (v) => v.toString(16).padStart(2, '0')).join('').slice(0, 12)); }
   get lomba() { return LOMBA[mingguWIB() % LOMBA.length]; }
   // angka minggu ini = selisih dari awal minggu
   minggu() { const s = this.s, m = mingguWIB(), T = this.G.S.stat; if (s.m !== m || !s.b) { if (s.m && s.kr === s.m) s.lalu = s.m; s.m = m; s.b = { m: T.m, naik: T.naik, order: T.order }; delete s.lb; delete s.p; this.D = null; } if (T.m < s.b.m || T.order < s.b.order) s.b = { m: T.m, naik: T.naik, order: T.order }; return s; }
@@ -18,7 +21,7 @@ export class Peringkat {
   hasil(b, t) { if (b.id !== this.lomba || !(t > 20)) return; const s = this.minggu(), v = Math.round(t * 1000); if (s.lb && s.lb <= v) return; s.lb = v; if (s.ikut) { this.tK = Math.min(this.tK, performance.now() - 5.9e5); setTimeout(() => this.G.toast('Waktumu dikirim ke peringkat minggu ini.', 'ok', 3600), 7000); } }
   step(dt) { if ((this.T -= dt) > 0) return; this.T = 6; const s = this.minggu(); if (s.ikut && this.G.jalan && !this.sibuk && performance.now() - this.tK > 6e5) { const v = this.nilai(); if (v.jarak > 200 || v.order || v.lomba || s.lalu) this.kirim(false); } }
   async kirim(r = true) {
-    const s = this.minggu(), S = this.G.S; if (!s.ikut || !JARINGAN || this.sibuk) return false; this.sibuk = 1; this.tK = performance.now(); if (!s.id) s.id = [...crypto.getRandomValues(new Uint8Array(24))].map((q) => 'abcdefghijklmnopqrstuvwxyz234567'[q & 31]).join('');
+    const s = this.minggu(), S = this.G.S; if (!s.ikut || !JARINGAN || this.sibuk) return false; this.sibuk = 1; this.tK = performance.now(); this.id;
     let ok = false; try { const q = await ambil('/api/peringkat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: s.id, nama: S.set.nama || 'Pesepeda', lv: S.lv, m: s.m, v: this.nilai(), lb: this.lomba, ...(r ? { r: 1 } : {}), ...(s.lalu ? { lalu: s.lalu } : {}) }) }), d = await q.json(); if (q.ok) { ok = true; s.h = d.h; s.kr = d.m; if (d.p) s.p = d.p; if (s.lalu) { if (d.lalu) this.bagi(d.lalu); delete s.lalu; } this.G.save(); } else if (q.status !== 429) this.kabar = d.e || 'sibuk'; } catch { this.kabar = 'luring'; } this.sibuk = 0; return ok;
   }
   async lihat() {

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { clamp, damp, smooth } from '../core/util.js';
 import { kbd } from './kendali.js';
+import { otomatis } from '../game/otomatis.js';
 const UTAMA = () => kbd('Spasi', 'A'), ARAH = () => kbd('← →', '◄ ►'); // tombol untuk pekerjaan yang diketuk/ditahan, dan yang digeser
 const _t = new THREE.Vector3(), BUSUR = 270, sudut = (f) => (-BUSUR / 2 + BUSUR * f) * Math.PI / 180, busur = (a, b, r) => { const p = (f) => `${(50 + Math.sin(sudut(f)) * r).toFixed(2)} ${(50 - Math.cos(sudut(f)) * r).toFixed(2)}`; return `M${p(a)}A${r} ${r} 0 ${(b - a) * BUSUR > 180 ? 1 : 0} 1 ${p(b)}`; };
 export class Servis {
@@ -27,11 +28,11 @@ export class Servis {
   selesai() { const v = this.sl; this.sl = 0; return !!v; }
   // ---- alur ----
   mulai(o) { this.o = o; this.on = true; this.oto = 0; this.Q = []; this.w = 0; this.K = null; this.lz = 1 + 0.08 * (this.G.S.ahli?.mekanik || 0); this.q.judul.textContent = o.judul; this.q.nilai.textContent = ''; this.el.classList.remove('oto', 'tkn'); this.el.classList.add('on'); this.G.hud.kunci(false); this.G.hud.el.classList.add('foto'); this.G.hud.in.jx = this.G.hud.in.jy = 0; this.ke(0); }
-  // j: ketuk | tahan | zona | geser | gosok | pompa | tunggu
+  // j: ketuk | bidik | tahan | zona | geser | gosok | pompa | tunggu
   ke(i) { const L = this.o.L[i], q = this.q; this.i = i; this.j = L.j; this.tk = this.kt = this.lp = this.gd = this.gs = this.sl = 0; this.gx = L.x0 ?? 0; this.z = null; this.sas = undefined; this.tO = 0; q.titik.innerHTML = this.o.L.map((_, n) => `<i class="${n < i ? 'ok' : n === i ? 'on' : ''}"></i>`).join(''); q.p.textContent = L.p; q.teks.textContent = L.b || ''; q.tuts.innerHTML = L.j === 'gosok' ? ARAH() : L.j === 'geser' ? ARAH() + UTAMA() : UTAMA(); this.el.dataset.j = L.j; q.usai.style.visibility = L.c ? 'visible' : 'hidden'; q.usai.disabled = true; this.isi(0); this.knop(); }
   ket(t) { this.q.p.textContent = t; }
   zona(a, b) { const m = (a + b) / 2, h = (b - a) / 2 * this.lz; this.z = [m - h, Math.min(0.98, m + h)]; const [x, y] = this.z; this.q.z.style.cssText = `left:${x * 100}%;width:${(y - x) * 100}%`; this.q.zona.setAttribute('d', busur(x, y, 42)); return this.z; }
-  isi(v, teks) { this.v = v; const f = clamp(v); this.q.i.style.transform = this.j === 'zona' ? `translateX(${f * 100}%)` : `scaleX(${f})`; if (this.j === 'pompa') { this.q.jarum.style.transform = `rotate(${-BUSUR / 2 + BUSUR * f}deg)`; if (teks !== undefined && this.pt !== teks) this.q.psi.textContent = this.pt = teks; } const d = !!this.z && v >= this.z[0] && v <= this.z[1]; if (d !== this.dz) { this.dz = d; this.el.classList.toggle('pas', d); if (d && !this.oto) this.G.audio.blip(1040, 0.05, 0.05, 'triangle'); } }
+  isi(v, teks) { this.v = v; const f = clamp(v); this.q.i.style.transform = this.j === 'zona' || this.j === 'bidik' ? `translateX(${f * 100}%)` : `scaleX(${f})`; if (this.j === 'pompa') { this.q.jarum.style.transform = `rotate(${-BUSUR / 2 + BUSUR * f}deg)`; if (teks !== undefined && this.pt !== teks) this.q.psi.textContent = this.pt = teks; } const d = !!this.z && v >= this.z[0] && v <= this.z[1]; if (d !== this.dz) { this.dz = d; this.el.classList.toggle('pas', d); if (d && !this.oto) this.G.audio.blip(1040, 0.05, 0.05, 'triangle'); } }
   knop() { this.q.knop.style.left = `calc(26px + ${this.gx} * (100% - 52px))`; }
   // nilai satu langkah, 0..1
   nilai(q, teks) { if (this.oto) q = Math.min(q, 0.6); this.Q.push(q); const e = this.q.nilai; e.textContent = teks; e.className = q > 0.85 ? 'b2' : q > 0.5 ? 'b1' : 'b0'; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (q > 0.85) { this.G.audio.blip(880, 0.1, 0.09, 'triangle', 1320); } else this.G.audio.blip(q > 0.5 ? 620 : 300, 0.12, 0.08, 'triangle', q > 0.5 ? 620 : 240); }
@@ -39,7 +40,7 @@ export class Servis {
   // dipanggil pekerjaannya tiap langkah waktu, sebelum masukan dibaca
   step(dt) {
     if (!this.oto) { const k = (this.kunci[1] || 0) - (this.kunci[-1] || 0); if (k && this.j === 'geser') this.gx = clamp(this.gx + k * dt * 0.42); this.knop(); return; }
-    const t = (this.tO += dt), J = this.j, tk = (v) => this.tekan(v); if (J === 'ketuk') { if (t > 0.42) { this.tO = 0; this.kt = 1; } } else if (J === 'tahan') tk(1); else if (J === 'zona') { if (this.z) tk(this.v < (this.z[0] + this.z[1]) / 2 ? 1 : 0); } else if (J === 'geser') { const s = this.sas ?? 1, d = s - this.gx; tk(1); this.gx += clamp(d, -dt * 0.55, dt * 0.55); this.knop(); if (Math.abs(d) < 0.004) { if (t > 0.35) tk(0); } else this.tO = 0; } else if (J === 'gosok') { this.gosok(Math.sin(t * 13) - (this.gs || 0)); } else if (J === 'pompa') { tk(t % 0.8 < 0.38 ? 1 : 0); if (this.z && this.v > this.z[0] + 0.02) { tk(0); this.sl = 1; } }
+    otomatis(this, dt);
   }
   henti() { const o = this.o; if (!this.on) return; this.tutup(); o.henti?.(); }
   tutup() { if (!this.on) return; this.on = false; this.el.classList.remove('on'); this.G.hud.el.classList.remove('foto'); this.G.audio.desisAtur?.(0); this.keluar = 1; this.G.ck.snap = 1; this.G.cam.clearViewOffset(); this.G.aT = 0; }

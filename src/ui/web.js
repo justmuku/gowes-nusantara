@@ -1,7 +1,7 @@
 // Pilihan saat game dibuka lewat web: pasang APK, pasang sebagai aplikasi (PWA), atau main langsung di browser. Juga mengurus berkas luring.
 import { WEB, android, ios, terpasang, meja } from '../core/alat.js';
 import { T } from '../i18n/bahasa.js';
-const APK = 'https://github.com/justmuku/gowes-nusantara/releases/latest/download/GowesNusantara.apk', KUNCI = 'gowes-web', HARI = 864e5;
+const APK = '/api/unduh', KUNCI = 'gowes-web', HARI = 864e5;
 const S = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IK = { apk: S('<path d="M12 3.500v11M7.500 10.500 12 15l4.500-4.500M4.500 19.500h15"/>'), pwa: S('<rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 8v7M8.500 11.500h7"/>'), main: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>') };
 let ajakan = null, el = null;
@@ -19,15 +19,17 @@ async function klik(k, ket) {
   else if (ajakan) { const a = ajakan; ajakan = null; a.prompt(); const r = await a.userChoice.catch(() => null); if (r?.outcome === 'accepted') tulis('Sedang dipasang. Buka Gowes Nusantara dari ikon barunya, atau lanjut main di sini.'); }
   else tulis(cara());
 }
-let rilis = null; // versi & ukuran APK terbaru, dari GitHub
-const versi = (e) => { rilis ||= fetch('https://api.github.com/repos/justmuku/gowes-nusantara/releases/latest').then((r) => (r.ok ? r.json() : null)).catch(() => null); rilis.then((j) => { const a = j?.assets?.find((q) => q.name === 'GowesNusantara.apk'); if (a) for (const s of e.querySelectorAll('[data-w=apk] small')) s.textContent = `${T('Versi')} ${String(j.tag_name).replace(/^v/i, '').replace(/[^0-9.]/g, '')}, ${Math.round(a.size / 1048576)} MB. ${T(TK.apk[1])}`; }); };
+let rilis = null; // versi & ukuran APK terbaru
+const versi = (e) => { rilis ||= fetch('/api/rilis').then((r) => (r.ok ? r.json() : null)).catch(() => null); rilis.then((j) => { if (j?.v && j.besar) for (const s of e.querySelectorAll('[data-w=apk] small')) s.textContent = `${T('Versi')} ${String(j.v).replace(/[^0-9.]/g, '')}, ${Math.round(j.besar / 1048576)} MB. ${T(TK.apk[1])}`; }); };
 export function pilihan() {
   if (!WEB) return; el?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="pilihw" data-asli role="dialog" aria-modal="true" aria-labelledby="pwJ"><div class="rambu"><h2 id="pwJ">${T('Mau main lewat apa?')}</h2><div class="pilw">${URUT.map((k, i) => tombol(k, !i)).join('')}</div><p class="pwc" hidden></p></div></div>`);
   el = document.getElementById('pilihw'); el.addEventListener('click', (e) => { const k = e.target.closest('[data-w]')?.dataset.w; if (k) klik(k, el.querySelector('.pwc')); }); versi(el);
 }
 // halaman pembuka: penjelasan game beserta tiga pilihan yang sama
 let ttg = null;
-export async function tentang(ui) { if (!WEB) return; const m = (ttg = await import('./tentang.js')); m.bukaTentang({ urut: URUT, tombol, klik, versi, bahasa: () => (ui || window.G?.ui)?.segarBahasa?.() }); }
+// di APK dan PWA yang sudah terpasang pilihannya diganti satu tombol kembali ke menu
+export async function tentang(ui) { const m = (ttg = await import('./tentang.js')), bahasa = () => (ui || window.G?.ui)?.segarBahasa?.(); m.bukaTentang(!WEB || terpasang() ? { app: 1, bahasa } : { urut: URUT, tombol, klik, versi, bahasa }); }
+export function tutupHalaman() { if (!ttg?.terbuka()) return false; ttg.tutupTentang(); return true; }
 function tutup() { ttg?.tutupTentang(); const e = el; el = null; if (!e) return; e.classList.add('pergi'); setTimeout(() => e.remove(), 260); }
 // dipanggil paling awal, jadi pilihannya sudah tampil selagi dunia dimuat
 export function awalWeb() {

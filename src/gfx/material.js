@@ -5,9 +5,11 @@ import { Padat } from './padat.js';
 import { SILUET, KAMAR } from './pantul.js';
 import { KB, KB_FN } from './kubus.js';
 import { RG, RG_FN, RG_KODE, peta } from './ruangan.js';
-export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5', 'papan6', 'papan7', 'papan8', 'jati', 'parket', 'tegel', 'rajut', 'sprei', 'rotan', 'batik', 'karpet', 'karpet2', 'benda1', 'benda2', 'daunrumah', 'papan9', 'spandek', 'papan10'];
+export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', 'brick', 'concrete', 'seng', 'ijuk', 'ubin', 'paving', 'jendela', 'pintu', 'rolling', 'ruko2', 'tower', 'office', 'warung', 'papan1', 'papan2', 'baktruk', 'sayur', 'terpal', 'karung', 'karat', 'ban', 'kulit', 'kain', 'rumput', 'tanah', 'batu', 'pasir', 'hutan', 'kerikil', 'aspal', 'org1', 'org2', 'baju1', 'baju2', 'baju3', 'jrs', 'detail', 'kaca', 'papan3', 'papan4', 'bulu', 'sisik', 'hide', 'papan5', 'papan6', 'papan7', 'papan8', 'jati', 'parket', 'tegel', 'rajut', 'sprei', 'rotan', 'batik', 'karpet', 'karpet2', 'benda1', 'benda2', 'daunrumah', 'papan9', 'spandek', 'papan10', 'org3', 'org4'];
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
-export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: null }, uVN: { value: null }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uAwan: { value: new THREE.Vector4(0, 0, 0.4, 0) }, uRiak: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
+// isian sementara 1 piksel: pohon jauh dipotret sebelum tekstur gerak orang jadi, dan jenis teksturnya harus sudah cocok
+const kosongVP = () => { const x = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAIntegerFormat, THREE.UnsignedShortType); x.internalFormat = 'RGBA16UI'; x.minFilter = x.magFilter = THREE.NearestFilter; x.needsUpdate = true; return x; };
+export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: kosongVP() }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uAwan: { value: new THREE.Vector4(0, 0, 0.4, 0) }, uRiak: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
 const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
   for(int i=0;i<10;i++){ if(i>=uKn) break; vec3 kl=uKl[i]-vCw; float d2=dot(kl,kl); kl*=inversesqrt(d2); float nl=dot(kn,kl); if(nl<=0.0) continue; vec3 kh=normalize(kl+kv); float nh=dot(kn,kh), q=nh*nh*(k2-1.0)+1.0, D=k2/(3.1416*q*q), F=0.03+0.97*pow(1.0-max(dot(kh,kv),0.0),5.0), G=0.5/(nl*sqrt(nv*nv*(1.0-k2)+k2)+nv*sqrt(nl*nl*(1.0-k2)+k2)); ks+=uKc[i]*min(D*F*G*nl/d2,3.0); }
@@ -57,6 +59,10 @@ export async function loadTextures(renderer, size, prog) {
   const mk = async (s, srgb, rep) => { const x = new THREE.Texture(await img(s)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = MUTU.hd ? 16 : 4; x.needsUpdate = true; return x; };
   leafTex = await (MUTU.hd ? mk('./hd/tex/daun.webp', true, false).catch(() => mk('./tex/daun.webp', true, false)) : mk('./tex/daun.webp', true, false)); U.uNoise.value = await mk('./tex/noise.png', false, true); waterN = await mk('./tex/air.png', false, true);
 }
+// celana (3), kerudung (4), baju pengendara (6): warna yang lazim dipakai, linear
+const PALET = { 3: [[0.069, 0.107, 0.188], [0.012, 0.013, 0.016], [0.069, 0.107, 0.188], [0.07, 0.058, 0.046], [0.26, 0.19, 0.115], [0.03, 0.045, 0.09], [0.15, 0.16, 0.17], [0.1, 0.105, 0.06]], 4: [[0.74, 0.62, 0.5], [0.82, 0.81, 0.78], [0.02, 0.032, 0.08], [0.25, 0.02, 0.045], [0.24, 0.33, 0.22], [0.013, 0.013, 0.015], [0.6, 0.32, 0.32], [0.04, 0.2, 0.21]], 6: [[0.3, 0.05, 0.04], [0.05, 0.12, 0.28], [0.45, 0.42, 0.36], [0.03, 0.035, 0.045], [0.08, 0.2, 0.12], [0.5, 0.3, 0.06], [0.22, 0.24, 0.27], [0.28, 0.16, 0.09]] };
+const KG = [0.507, 0.368, 0.258], KK = [1.325, 1.153, 0.836], KG2 = [0.44, 0.31, 0.21], KK2 = [0.95, 0.72, 0.5];
+export function warnaKode(k, t) { if (k < 1.0001) return [0, 1, 2].map((i) => 1 + (t[i] - 1) * k); if (k < 2.5) return [t[2] * 0.8 + 0.08, t[0] * 0.8 + 0.08, t[1] * 0.8 + 0.08]; const q = [0, 1, 2].map((i) => Math.floor(Math.sqrt(t[i]) * 255 + 0.5)), j = Math.floor(k + 0.01), x = (q[0] * 0.1031 + q[1] * 0.2157 + q[2] * 0.3719) * (j - 1.6), h = x - Math.floor(x); if (PALET[j]) return PALET[j][Math.floor(h * 8)]; const [a, b] = k < 5.01 ? [KG, KK] : [KG2, KK2]; return a.map((v, i) => v + (b[i] - v) * h); }
 const VP = `
 attribute vec3 aCol; attribute vec4 aMat; attribute vec4 aSw;
 #ifdef USE_INSTANCING
@@ -67,15 +73,23 @@ uniform vec3 iTint; uniform float iPh;
 #define iLm 0.0
 #endif
 varying vec3 vC; varying vec4 vM; varying vec2 vU; flat varying float vSeed; varying float vLp; varying vec2 vLk;
-uniform highp sampler2D uVP; uniform highp sampler2D uVN;
-ivec2 vatU(float k){ int a=int(k+0.5); return ivec2(a%2048,a/2048); }
+uniform highp usampler2D uVP;
+ivec2 vatU(float k){ int a=int(k); // selalu bilangan bulat; +0.5 akan membulat salah di atas 8,3 juta
+  return ivec2(a&4095,a>>12); }
+// satu titik pada satu bingkai: xyz = letak (-8..8 m), w = arah permukaan (segi delapan, 8+8 bit). Kolom 0 = letak, kolom 1 = normal
+mat2x3 vatT(float k){ uvec4 q=texelFetch(uVP,vatU(k),0); vec2 o=vec2(float(q.w&255u),float(q.w>>8))/127.5-1.0; vec3 n=vec3(o,1.0-abs(o.x)-abs(o.y)); float t=max(-n.z,0.0); n.x+=n.x>=0.0?-t:t; n.y+=n.y>=0.0?-t:t; return mat2x3(vec3(q.xyz)/4095.9375-8.0,normalize(n)); }
 uniform float uTime;
-// warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari) + bobot
-vec3 vatA(highp sampler2D t,float f0,float f1,float w){ return mix(texelFetch(t,vatU(aSw.x+f0*aSw.z),0).xyz,texelFetch(t,vatU(aSw.x+f1*aSw.z),0).xyz,w); }
-vec3 vatW(highp sampler2D t){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
-  if(k>1.5) return mix(a,vatA(t,32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0),w); float q=fract(uTime*(k>0.5?0.30:0.16)+fract(iTint.r*13.7+iTint.b*7.3))*8.0,g=floor(q),o=k>0.5?24.0:16.0; return mix(a,vatA(t,o+g,o+mod(g+1.0,8.0),q-g),w); }
+// warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari, 3 melambai) + bobot. aSw.w = 12 + laju: orang yang bekerja (klip 1 = pekerjaannya, tanpa klip lari dan lambai)
+mat2x3 vatA(float f0,float f1,float w){ return vatT(aSw.x+f0*aSw.z)*(1.0-w)+vatT(aSw.x+f1*aSw.z)*w; }
+mat2x3 vatW(){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); mat2x3 a=vatA(f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
+  bool kj=aSw.w>11.95; if(k>1.5&&k<2.5){ if(kj) return a; return a*(1.0-w)+vatA(32.0+f0,32.0+mod(f0+1.0,16.0),fr-f0)*w; } float q=fract(uTime*(k<0.5?0.16:kj?aSw.w-12.0:k<2.0?0.30:0.80)+fract(iTint.r*13.7+iTint.b*7.3))*8.0,g=floor(q),o=k<0.5?16.0:(k<2.0||kj)?24.0:48.0; return a*(1.0-w)+vatA(o+g,o+mod(g+1.0,8.0),q-g)*w; }
 // pengendara: 10 = mengayuh 16 bingkai; 10.1 = itu + 8 bingkai kaki turun saat berhenti; 10.3 = dua pose saja (motor: melaju, berhenti). iBl = bobot berhenti
-vec3 vatK(highp sampler2D t){ float b=clamp(iBl,0.0,1.0); if(aSw.w>10.2) return vatA(t,0.0,1.0,b); float c=fract(iPh*aSw.y), fr=c*16.0, f0=floor(fr); vec3 a=vatA(t,f0,mod(f0+1.0,16.0),fr-f0); if(aSw.w>10.05&&b>0.004){ float q=c*8.0, g=floor(q); a=mix(a,vatA(t,16.0+g,16.0+mod(g+1.0,8.0),q-g),b); } return a; }
+mat2x3 vatK(){ float b=clamp(iBl,0.0,1.0); if(aSw.w>10.2) return vatA(0.0,1.0,b); float c=fract(iPh*aSw.y), fr=c*16.0, f0=floor(fr); mat2x3 a=vatA(f0,mod(f0+1.0,16.0),fr-f0); if(aSw.w>10.05&&b>0.004){ float q=c*8.0, g=floor(q); a=a*(1.0-b)+vatA(16.0+g,16.0+mod(g+1.0,8.0),q-g)*b; } return a; }
+mat2x3 vatO(){ if(aSw.w>10.5) return vatW(); return vatK(); }
+// kode warna (aMat.y) per orang, diundi dari warnanya sendiri supaya sama di semua layar; padanannya di JS: warnaKode()
+vec3 warnaKode(float k){ if(k<1.0001) return mix(vec3(1.0),iTint,k); if(k<2.5) return iTint.brg*0.8+0.08; vec3 q=floor(sqrt(iTint)*255.0+0.5); float h=fract(dot(q,vec3(0.1031,0.2157,0.3719))*(floor(k+0.01)-1.6)); int i=int(h*8.0);
+  ${[3, 4, 6].map((j) => `if(k>${j}.0-0.5&&k<${j}.0+0.5){ ${PALET[j].map((c, i) => `if(i==${i}) return vec3(${c.map((v) => v.toFixed(3))});`).join(' ')} }`).join('\n  ')}
+  if(k<5.01) return mix(vec3(0.507,0.368,0.258),vec3(1.325,1.153,0.836),h); return mix(vec3(0.44,0.31,0.21),vec3(0.95,0.72,0.50),h); }
 // 2.3 + panjang engkol/2 = pedal: ikut berputar mengelilingi poros tetapi tetap datar
 // kaki dua ruas: 3/4 = paha/betis pesepeda, 5/6 = becak, 7/8 = pejalan. aSw.xy = pinggul (y,z), aSw.z = sisi
 vec2 rt2(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y, s*p.x+c*p.y); }
@@ -100,13 +114,13 @@ export function uber(opts = {}) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, envMapIntensity: 1, ...opts });
   const own = { iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }; m.userData.u = own;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP, uVN: U.uVN }, own);
+    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
-      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n if(aSw.w>10.5) objectNormal=vatW(uVN); else if(aSw.w>9.5)objectNormal=vatK(uVN); else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5&&(aSw.w<2.32||aSw.w>2.48)){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat2x3 vT; if(aSw.w>9.5){ vT=vatO(); objectNormal=vT[1]; } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5&&(aSw.w<2.32||aSw.w>2.48)){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5)transformed=vatK(uVP); else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>2.32&&aSw.w<2.48){ vec2 c=vec2((position.x>0.0?2.3-aSw.w:aSw.w-2.3)*2.0,0.0); transformed.yz+=swR()*c-c; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.25,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
+        if(aSw.w>9.5) transformed=vT[0]; else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>2.32&&aSw.w<2.48){ vec2 c=vec2((position.x>0.0?2.3-aSw.w:aSw.w-2.3)*2.0,0.0); transformed.yz+=swR()*c-c; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.25,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
         vLp = aMat.w>2.25&&aMat.w<2.55 ? step(abs(mod(iLm,3.0)-(position.x>0.0?1.0:2.0)),0.5) : floor(iLm/3.0+0.01);
-        vC = aCol*mix(vec3(1.0), aMat.y>1.5 ? iTint.brg*0.8+0.08 : iTint, min(aMat.y,1.0)); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
+        vC = aCol*warnaKode(aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING
         vSeed = fract(instanceMatrix[3].x*0.137+instanceMatrix[3].z*0.071);
         #else
@@ -132,8 +146,8 @@ export function uber(opts = {}) {
   m.customProgramCacheKey = () => 'uber'; return m;
 }
 // bayangan utk orang beranimasi (kaki & kayuhan ikut bergerak di bayangan)
-export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uTime: U.uTime, uVP: U.uVP, uVN: U.uVN, iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP).replace('#include <begin_vertex>', `#include <begin_vertex>
-  if(aSw.w>10.5) transformed=vatW(uVP); else if(aSw.w>9.5)transformed=vatK(uVP);`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
+export function uberDalam() { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uTime: U.uTime, uVP: U.uVP, iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP).replace('#include <begin_vertex>', `#include <begin_vertex>
+  if(aSw.w>9.5) transformed=vatO()[0];`); }; m.customProgramCacheKey = () => 'uberDalam'; return m; }
 // di kejauhan (tingkat mip tinggi) rata-rata tembus pandang tekstur daun turun; dinaikkan lagi supaya tajuk pohon tidak menipis
 export const TEBAL = 'vec2 tx=vMapUv*vec2(textureSize(map,0)); float lv=0.5*log2(max(max(dot(dFdx(tx),dFdx(tx)),dot(dFdy(tx),dFdy(tx))),1.0)); diffuseColor.a*=1.0+lv*0.22; ';
 // hijau daun & rumput yang lebih alami: tidak menyala, condong ke zaitun. Dipakai daun, rumpun, dan tanah berumput supaya warnanya tetap menyatu

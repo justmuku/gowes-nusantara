@@ -56,7 +56,7 @@ export class Urus extends Dasar {
     if (this.tp) this.pasangTutup(); if (this.tp && (this.f === 'tutup' || (this.f === 'akhir' && this.u - this.t0 > (this.btl ? 0.46 : 0.1)))) W = this.poseTutup(D, pg, buka, L); else if (this.J === 'rem') W = this.poseRem(D, pg, buka, L, dt); else W = this.J === 'rantai' ? this.poseOli(D, pg, buka, L, up) : this.poseKait(D, pg, buka, L); D.kpl = this.tatap(W); D.tg = tg; D.tn = tn; this.jangkau(D, dt); this.halus(D, dt, 8); this.tnA = tn; return D;
   }
   // sepeda kecil atau bagian yang rendah: badan condong lebih dalam sampai tangannya sampai
-  jangkau(D, dt) { const id = D.tn.map((q) => q?.id).join(); if (id !== this.idT) { this.idT = id; this.tT = 0.5; } if ((this.tT -= dt) < 0) { let k = 0; for (const i of [0, 1]) { const g = this.tnA?.[i]?.tk?.g; if (g) k = Math.max(k, this.G.rider.tgn[i].position.distanceTo(g)); } this.cd = clamp((this.cd || 0) + dt * (k > 0.012 ? Math.min(1, k * 8) : 0), 0, 0.42); } const c = this.cd || 0; D.L += c; D.gz += c * 0.16; D.lentur += c * 0.35; }
+  jangkau(D, dt) { const id = D.tn.map((q) => q?.id).join(); if (id !== this.idT) { this.idT = id; this.tT = 0.5; } if ((this.tT -= dt) < 0) { let k = 0; for (const i of [0, 1]) { const g = this.tnA?.[i]?.tk?.g; if (g) k = Math.max(k, (this.o.orang?.() || this.G.rider).tgn[i].position.distanceTo(g)); } this.cd = clamp((this.cd || 0) + dt * (k > 0.012 ? Math.min(1, k * 8) : 0), 0, 0.42); } const c = this.cd || 0; D.L += c; D.gz += c * 0.16; D.lentur += c * 0.35; }
   // kaki-tangan saat mengurus rantai: tangan kanan ke arah engkol, tangan kiri ke arah roda belakang
   // tepi luar pedal kanan
   pedal() { const b = this.o.bk, a = this.G.p.crank; return this.d(-0.155, b.bb.y + C(a) * b.cl, b.bb.z + S(a) * b.cl); }

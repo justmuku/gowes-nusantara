@@ -4,7 +4,7 @@
 
 Game bersepeda 3D dunia terbuka di jalanan kota dan desa Indonesia. Mulai dari sepeda butut berkarat, kumpulkan uang dari gowesan, lalu jadi Raja Puncak.
 
-**[Main di browser](https://gowes-nusantara.vercel.app)** · **[Unduh APK Android](https://github.com/justmuku/gowes-nusantara/releases/latest/download/GowesNusantara.apk)**
+**[Main di browser](https://gowes-nusantara.vercel.app)** · **[Unduh APK Android](https://gowes-nusantara.vercel.app/api/unduh)**
 
 Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga bisa dipasang sebagai aplikasi dan dibuka tanpa internet.
 
@@ -26,9 +26,10 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 
 ## Jalanan yang hidup
 - Angkot, bajaj, becak, delman, bentor, ojol, bus, truk, ambulans, tukang sayur, tukang kerupuk, dan pedagang keliling.
-- Warga berjalan, mengobrol, menyeberang, jajan, dan bereaksi pada bel.
+- Warga punya jadwal sendiri: menyapu halaman, menjemur baju, menanam padi, ngopi di teras, main layangan, sampai ronda malam. Saat hujan mereka berteduh, dan yang kamu lewati kadang menyapa.
+- Puluhan rupa warga dengan umur, badan, dan pekerjaan berbeda, dari anak SD sampai kakek bersarung.
 - Tabrakan memakai fisika tubuh: kamu dan warga bisa sama-sama jatuh, lalu bangun lagi.
-- Kejadian di jalan: menolong pesepeda yang bannya bocor, menyeberangkan nenek, menemukan dompet, atau ditantang adu sprint.
+- Lima belas kejadian acak di jalan: mengembalikan layangan putus, membelikan bensin, menggiring kambing lepas, mengantar rantang ke sawah, menunjukkan arah, menggeser dahan tumbang, ikut rombongan gowes, dan lainnya.
 
 ## Cerita Sepeda Bapak
 - 18 bab dengan 75 misi: kenalan, latihan, membantu orang, mengantar titipan, sampai lomba di ujung babnya.
@@ -42,7 +43,8 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Sepeda dan karakter
 - 10 sepeda: butut, ontel, city, lipat, fixie, MTB, gravel, road, enduro, dan aero. Tiap sepeda punya rasa, gir, ban, dan rem sendiri.
 - Ganti warna dan part, dari ban sampai pannier. Beli sepeda baru langsung di toko sepeda.
-- Ban, angin ban, rantai, dan kampas rem berkurang karena dipakai. Kerjakan sendiri di pinggir jalan: cari lubang di ban dalam, tempel tambalan, pompa, lumasi rantai, atau setel kampas. Bisa juga otomatis, atau diserahkan ke bengkel.
+- Ban, angin ban, rantai, dan kampas rem berkurang karena dipakai. Jatuh atau menghantam lubang bisa membuat setang miring, pelek oleng, dan gigi loncat-loncat.
+- Kerjakan sendiri di pinggir jalan: tambal dan pompa ban, lumasi rantai, setel kampas, luruskan setang, setel ruji, atau setel pindah gigi. Bisa juga otomatis, atau diserahkan ke montir bengkel.
 - Ban bocor jauh dari rumah? Tuntun sepedanya ke bengkel terdekat, atau bayar ojek atau pickup.
 - Pilih karakter, rambut, baju, sepatu, dan helm sendiri.
 - Wheelie, lompat, mundur, atau turun dan jalan kaki.
@@ -62,7 +64,9 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain. Permainan baru dan adegan pembuka bisa diputar kapan saja dari menu Simpanan.
 
 ## Main bareng
-- Buat ruang atau gabung dengan kode 6 huruf, sampai 6 orang. Tidak perlu akun, cukup tulis nama.
+- Main online: satu tombol di menu utama, langsung gowes bersama pemain lain. Satu server berisi sampai 10 orang, dan yang berikutnya otomatis masuk ke server lain.
+- Main dengan teman: buat ruang atau gabung dengan kode 6 huruf, juga sampai 10 orang. Tidak perlu akun, cukup tulis nama.
+- Saat main online, obrolan memakai kalimat siap pakai. Pemain lain bisa dibisukan atau dilaporkan.
 - Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.
 - Gerakan untuk menyapa: lambai, tepuk tangan, hormat, sampai joget.
 - Foto bareng dengan hitung mundur, dan papan peringkat ruang untuk jarak, order, elevasi, sampai kecepatan tertinggi.

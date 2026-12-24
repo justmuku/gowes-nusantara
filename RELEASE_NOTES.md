@@ -1,11 +1,25 @@
 Yang baru di versi ini:
 
-- Acara Tahun Baru, 28 Desember sampai 1 Januari: penjual terompet di pinggir jalan, antar jagung bakar, panggung di alun-alun, dan gowes pagi di jalan bebas mobil.
-- Hitung mundur dan kembang api tepat pukul 00.00 sesuai jam di daerahmu. Tanggalnya diambil dari server, jadi tetap benar walau jam HP salah.
-- Tiga hadiah Tahun Baru yang bisa disimpan: terompet setang, topi kerucut, dan cat Malam Tahun Baru.
-- Peringkat mingguan online: jarak, tanjakan, order, dan satu lomba pilihan. Buka Catatan, lalu Peringkat minggu ini. Semua peserta dapat hadiah tiap Senin.
-- Acara Tahun Baru juga bisa dinyalakan kapan saja di Setelan, bagian Dunia.
-- Setelah menabrak pemotor lawan arah, kamu selalu bisa bangun lagi.
-- Petunjuk tombol joystick muncul di layar servis sepeda, dan model warung lebih utuh dari semua sisi.
+- Main online: satu tombol di menu utama, langsung bertemu pemain lain di jalan. Satu server sampai 10 orang, tanpa akun dan tanpa kode. Main dengan teman lewat kode tetap ada.
+- Warga baru dengan umur, badan, dan pakaian yang lebih beragam. Mereka punya jadwal sendiri: menyapu, menjemur, menanam padi, ngopi, main layangan, sampai ronda malam.
+- Sebelas kejadian baru di jalan: layangan putus, bola menggelinding, motor kehabisan bensin, jeruk tumpah, kambing menyeberang dan kambing lepas, orang tersesat, bekal ketinggalan, rantang ke sawah, rombongan gowes, dan dahan tumbang.
+- Perbaikan sepeda baru: luruskan setang, setel ruji pelek, dan setel pindah gigi. Jatuh atau menghantam lubang sekarang ada akibatnya.
+- Montir di bengkel mengerjakan sepedamu dengan gerakan yang sama seperti saat kamu mengerjakannya sendiri.
+- Tombol Tentang game ini di menu awal, untuk membaca fitur, cara main, dan tanya jawab langsung di dalam aplikasi.
+- Kerudung pemain lebih rapi dan jatuh alami di atas kaos, jersey, kemeja, dan jaket.
+- Mengembalikan dompet yang jatuh sekarang selalu bisa diselesaikan.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
+
+English
+
+- Play online: one button in the main menu and you meet other riders right away. Up to 10 people per server, no account and no code. Playing with friends by code is still there.
+- New villagers of many ages, builds and outfits. They follow their own day: sweeping, hanging laundry, planting rice, sipping coffee, flying kites, even the night watch.
+- Eleven new things can happen on the road: a runaway kite, a rolling ball, a motorbike out of petrol, spilled oranges, goats crossing, a loose goat, a lost traveller, a forgotten lunch box, a lunch delivery to the rice field, a group ride and a fallen branch.
+- New bike repairs: straighten the handlebar, true a wobbly wheel and tune the gears. Crashes and potholes now have consequences.
+- The workshop mechanic now works on your bike with the same movements you use yourself.
+- An About this game button in the main menu, to read the features, controls and common questions right inside the app.
+- The player's headscarf drapes naturally over T-shirts, jerseys, shirts and jackets.
+- Returning a lost wallet can always be completed now.
+
+Install the APK below over the old version. Your money, bikes and progress stay safe.
