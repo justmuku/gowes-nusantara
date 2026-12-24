@@ -2,8 +2,9 @@
 // Semua grafis yang memakai relief: kaca & bodi mengilap memantulkan siluet kota/pepohonan, dan di balik kaca ada ruangan.
 import * as THREE from 'three';
 export const S = { uSs: { value: null }, uSp: { value: new THREE.Matrix4() }, uSk: { value: 0 } };
+// langkah pertama dijauhkan menurut jarak dari kamera: di kejauhan satu piksel sudah selebar beberapa meter, jadi permukaan jangan sampai memantulkan dirinya sendiri
 const FN = `uniform highp sampler2D uSs; uniform highp mat4 uSp; uniform float uSk;
-vec4 pantulLayar(vec3 p,vec3 r,float lod){ float t=0.30, dt=0.42, pt=0.0; for(int i=0;i<16;i++){ vec4 c=uSp*vec4(p+r*t,1.0); if(c.w<0.1) break; vec2 q=c.xy/c.w*0.5+0.5; if(q.x<0.0||q.y<0.0||q.x>1.0||q.y>1.0) break; float e=c.w-textureLod(uSs,q,0.0).a; if(e>0.0&&e<dt*1.6+0.25){ float a=pt,b=t; for(int k=0;k<4;k++){ float m=(a+b)*0.5; vec4 d=uSp*vec4(p+r*m,1.0); vec2 u=d.xy/d.w*0.5+0.5; if(d.w>textureLod(uSs,u,0.0).a) b=m; else a=m; q=u; }
+vec4 pantulLayar(vec3 p,vec3 r,float lod){ float w0=(uSp*vec4(p,1.0)).w, t=0.30+0.012*w0, dt=0.42+0.006*w0, pt=0.0; for(int i=0;i<16;i++){ vec4 c=uSp*vec4(p+r*t,1.0); if(c.w<0.1) break; vec2 q=c.xy/c.w*0.5+0.5; if(q.x<0.0||q.y<0.0||q.x>1.0||q.y>1.0) break; float e=c.w-textureLod(uSs,q,0.0).a; if(e>0.0012*c.w&&e<dt*1.6+0.25){ float a=pt,b=t; for(int k=0;k<4;k++){ float m=(a+b)*0.5; vec4 d=uSp*vec4(p+r*m,1.0); vec2 u=d.xy/d.w*0.5+0.5; if(d.w>textureLod(uSs,u,0.0).a) b=m; else a=m; q=u; }
  float w=smoothstep(0.0,0.10,q.x)*smoothstep(1.0,0.90,q.x)*smoothstep(0.0,0.04,q.y)*smoothstep(1.0,0.86,q.y); return vec4(min(textureLod(uSs,q,lod).rgb,vec3(12.0)),w); } pt=t; dt*=1.32; t+=dt; } return vec4(0.0); }`;
 export const pakaiPantul = (s) => { s.uniforms.uSs = S.uSs; s.uniforms.uSp = S.uSp; s.uniforms.uSk = S.uSk; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + FN); };
 // siluet deretan bangunan & pohon di cakrawala pantulan; berganti sesuai letak benda, jadi bergeser saat kendaraan lewat

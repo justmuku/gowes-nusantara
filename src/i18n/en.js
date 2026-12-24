@@ -1304,6 +1304,7 @@ Pesan baru dari Mbah Karyo. Cerita dimulai!|New message from Mbah Karyo. The sto
 Cerita|Story
 Cerita selesai|Story complete
 Selesai|Done
+Spasi|Space
 Cerita selesai. Dari sepeda butut di gudang sampai puncak gunung, kamu mengayuh sejauh * km.|The story is complete. From a rusty bike in the shed to the top of the mountain, you pedalled $1 km.
 Bab * selesai|Chapter {1} complete
 Bab *: *|Chapter {1}: {2}
