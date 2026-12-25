@@ -14,6 +14,8 @@ export const tempat = () => (TP ||= { mancing: SPOT, layang: isi(LAPANG), domino
 export const terdekat = (k, p) => { let b = null, bd = 1e9; for (const q of tempat()[k] || []) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; b = q; } } return b && { ...b, d: bd }; };
 // jam = kapan warganya ada, adu = jam boleh diadu dengan pemain lain (tanpa isian = kapan saja), di = peta tempatnya, kering = bubar saat hujan
 export const JAM = { mancing: {}, layang: { jam: [[14.6, 17.4]], adu: [6, 18], kering: 1 }, domino: { jam: [[9.8, 12.2], [13.4, 17.9], [19.2, 22.8]], di: 'sumbar', kering: 1 }, pukek: { jam: [[6, 9.6], [15.2, 18.1]], di: 'sumbar', kering: 1 } };
+// jam yang ditulis ke pemain dibulatkan ke seperempat jam, ke arah yang pasti sudah ada orangnya
+export const bulat = ([a, b]) => [Math.ceil(a * 4 - 0.01) / 4, Math.floor(b * 4 + 0.01) / 4];
 export const teksJam = (j) => `${String(Math.floor(j)).padStart(2, '0')}.${String(Math.round((j % 1) * 60)).padStart(2, '0')}`;
 export const adaWarga = (k, j) => !JAM[k].jam || JAM[k].jam.some(([a, b]) => j >= a && j < b);
-export const berikut = (k, j) => { const L = JAM[k].jam; return L && (L.find(([a]) => a > j) || L[0])[0]; };
+export const berikut = (k, j) => { const L = JAM[k].jam; return L && (L.find(([a]) => a > j) || L[0]).slice(); };

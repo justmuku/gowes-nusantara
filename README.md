@@ -59,6 +59,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - 22 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
 - Mancing di laut, danau, dan sungai. Tiap ikan punya jam, cuaca, dan umpan kesukaannya.
 - Ikut kegiatan warga: main domino di lapau, maelo pukek di pantai, dan adu layangan sore hari.
+- Menu Kegiatan menunjukkan di mana dan jam berapa semuanya bisa dimainkan, dan tempatnya bertanda di peta.
 - Beli sepeda rongsok di tepi jalan, amplas karatnya, cat sendiri, lalu simpan atau jual lagi.
 - Jaga tenaga dan perut dengan mampir ke warung, belanja lebih murah di koperasi desa, atau membawa bekal.
 - Foto dan selfie dengan kamera HP.
@@ -76,6 +77,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Main dengan teman: buat ruang atau gabung dengan kode 6 huruf, sampai 10 orang, dan temanmu ikut ke peta yang sama. Tidak perlu akun, cukup tulis nama.
 - Obrolan diketik sendiri. Pesannya muncul di layar dan sebagai gelembung di atas kepala pengirimnya. Saat main online, kata kasar, nomor HP, dan tautan disamarkan, dan pemain lain bisa dibisukan atau dilaporkan.
 - Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.
+- Adu mancing sampai 8 orang, domino semeja sampai 4 orang, dan adu layangan satu lawan satu. Yang ikut langsung dibawa ke tempatnya, lalu kembali ke tempat semula. Hadiahnya XP, tanpa taruhan uang.
 - Gerakan untuk menyapa: lambai, tepuk tangan, hormat, sampai joget.
 - Foto bareng dengan hitung mundur, dan papan peringkat ruang untuk jarak, order, elevasi, sampai kecepatan tertinggi.
 - Peringkat mingguan online: jarak, tanjakan, order, dan satu lomba pilihan yang berganti tiap Senin. Ikut atau tidak terserah kamu, dan semua peserta dapat hadiah.
