@@ -1,5 +1,65 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Lihat sepeda tuanya|Look at the old bike
+Amplas karatnya|Sand off the rust
+Cat ulang|Repaint it
+Amplas karat|Sanding rust
+Cat rangka|Painting the frame
+Amplas|Sand
+Geser bolak-balik untuk mengamplas karatnya sampai besinya terlihat.|Swipe back and forth to sand the rust down to bare metal.
+Besinya sudah bersih. Tinggal dicat.|Bare metal at last. Now it needs paint.
+Lapisan pertama. Geser pelan dan rata sampai ujung.|First coat. Slide slowly and evenly to the end.
+Lapisan kedua. Geser pelan kembali ke belakang.|Second coat. Slide slowly back again.
+Ditunggu kering sebentar.|Letting it dry.
+Terlalu cepat, catnya jadi tipis. Pelan sedikit.|Too fast, the paint is thin. Slow down a little.
+Jangan berhenti di satu tempat, catnya bisa meleleh.|Keep moving, or the paint will run.
+Rata sekali!|Perfectly even!
+Lumayan rata|Fairly even
+Agak belang|A bit patchy
+Ada sepeda tua dijual warga di pinggir jalan. Berhenti kalau mau melihatnya.|Someone is selling an old bike by the road. Stop if you want a look.
+Sepeda tua dijual|Old bike for sale
+Dijual warga|Sold by a local
+Sepeda butut tua|Old beater
+Ontel klasik tua|Old roadster
+Commuter tua|Old commuter
+Sepeda lipat tua|Old folding bike
+Fixie tua|Old fixie
+"Ko dulu dipakai Apak ka sawah. Lah lamo di bawah rumah."|"Dad used to ride this to the paddies. It's been under the house for ages."
+"Dulu untuak amai pai ka pasa."|"Mum used to ride it to the market."
+"Punyo anak den, inyo lah marantau."|"It's my son's. He moved away for work."
+"Dibali katiko sadang rami, sudah tu dibiakan sajo."|"Bought when everyone was cycling, then never touched again."
+"Ini peninggalan kakek. Sudah lama berkarat di gudang."|"It was my grandfather's. It's been rusting in the shed for years."
+"Dulu dipakai ibu saya ke pasar. Sekarang cuma jadi sarang laba-laba."|"My mother used to ride it to the market. Now only spiders use it."
+"Dibawa pulang anak saya dari kota, lalu kehujanan setahun."|"My son brought it home from the city, then it sat in the rain for a year."
+"Dibeli waktu sedang ramai-ramainya. Sesudah itu tidak pernah dipakai."|"Bought when everyone was cycling. Never ridden since."
+Berkarat, *, *, *. Kalau sudah dipulihkan, bisa laku sampai *, atau dipakai sendiri.|Rusty, {1}, {2}, {3}. Once restored it can sell for up to $4, or you can ride it yourself.
+bannya bocor|flat tyre
+rantainya lepas|chain off
+setangnya miring|crooked handlebar
+peleknya oleng|wobbly wheel
+kampas remnya habis|worn brake pads
+rantainya kering|dry chain
+berkarat|rust
+belum dicat|unpainted
+Tawar|Haggle
+"Ya sudah, * saja, buat kamu."|"All right, $1, just for you."
+"Boleh, *. Asal dirawat baik-baik."|"Deal, $1. Just take good care of it."
+"Wah, belum bisa kurang. Itu sudah murah."|"Sorry, I can't go lower. That's already cheap."
+Sepedanya jadi milikmu. Yang lama dititipkan di rumah.|The bike is yours. Your old one is being kept at home.
+Perbaiki satu per satu lewat tombol di dekat sepedanya, lalu amplas dan cat. Penjualnya sekalian memberi suku cadangnya.|Fix things one by one with the buttons near the bike, then sand and paint it. The seller threw in the spare parts.
+Pilih warna cat|Pick a paint colour
+Satu kaleng cukup untuk seluruh rangka.|One can covers the whole frame.
+Beli dan cat, *|Buy and paint, $1
+Karatnya habis. Sekarang tinggal dicat.|The rust is gone. Now it just needs paint.
+Catnya sudah kering. Tinggal *, *, *, *.|The paint is dry. Still to fix: {1}, {2}, {3}, {4}.
+Catnya sudah kering. Tinggal *, *, *.|The paint is dry. Still to fix: {1}, {2}, {3}.
+Catnya sudah kering. Tinggal *, *.|The paint is dry. Still to fix: {1}, {2}.
+Catnya sudah kering. Tinggal *.|The paint is dry. Still to fix: {1}.
+Sepedanya sudah seperti baru! Bisa dijual ke bengkel mana saja, atau disimpan di rumah.|It looks like new! Sell it at any workshop, or keep it at home.
+Jual *?|Sell the {1}?
+* berani membayar *. Sepedamu yang lain akan diantar ke sini.|$1 will pay $2. Your other bike will be brought here.
+Simpan saja|Keep it
+Terjual *!|Sold for $1!
 Adu layangan|Kite duel
 Ada anak main layangan. Turun dan dekati dia kalau mau adu benang.|A kid is flying a kite. Hop off and walk over if you want a line-cutting duel.
 Menyiapkan layangan…|Getting the kite ready…
