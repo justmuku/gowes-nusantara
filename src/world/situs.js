@@ -48,8 +48,8 @@ export const RUMAH = [
 ];
 const NB = ['Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
 export const ke = (q, a, b) => { const c = Math.cos(q.yaw), s = Math.sin(q.yaw); return [q.x + c * a + s * b, q.z - s * a + c * b]; };
-function hapusBenda(w, uji) { const buang = []; for (let i = 0; i < w.cells.length; i++) { const c = w.cells[i]; if (c.length && c.some(uji)) w.cells[i] = c.filter((o) => { if (!uji(o)) return true; buang.push(o); w.count--; return false; }); } return buang; }
-function hapusPadat(w, uji) { for (const [k, l] of w.col) if (l.some(uji)) w.col.set(k, l.filter((h) => !uji(h))); }
+export function hapusBenda(w, uji) { const buang = []; for (let i = 0; i < w.cells.length; i++) { const c = w.cells[i]; if (c.length && c.some(uji)) w.cells[i] = c.filter((o) => { if (!uji(o)) return true; buang.push(o); w.count--; return false; }); } return buang; }
+export function hapusPadat(w, uji) { for (const [k, l] of w.col) if (l.some(uji)) w.col.set(k, l.filter((h) => !uji(h))); }
 // daerah tanpa perkampungan (kebun teh): cari tanah yang rata di tepi jalan
 function tanahKosong(w, R, hw, zb) {
   if (!R.tanah) return null; let b = null, bs = 1e9; for (const e of edges) { if (e.t.layang || e.t.id > 3) continue; for (let s = 20; s < e.len - 20; s += 5) { const c = pointAt(e, s, 0, {}), D = Math.hypot(c.x - R.dekat[0], c.z - R.dekat[1]); if (D > 620 || w.LM.some((l) => Math.hypot(l[2] - c.x, l[3] - c.z) < 45)) continue;

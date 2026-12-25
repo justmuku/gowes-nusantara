@@ -132,7 +132,7 @@ function* wargaG(v, o, l, langsung = 0) {
   if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...(yield* panggangG(bg, b, F, undefined, 1, v.giat ? 11 + (NK[v.giat] || 8) / 8 + v.laju : 11, langsung)));
 }
 // ---- orang tambahan: dipanggang sesudah game berjalan, sedikit tiap bingkai (lama = milidetik per bingkai), lalu satu per satu ikut dipakai ----
-const TITIK = { hemat: 78900, biasa: 99900, hd: 172800 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
+const TITIK = { hemat: 75500, biasa: 96500, hd: 168300 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
 export const jenisAda = (t) => { while (!V[t]) t = D2[t]?.asal || 'orang0'; return t; };
 export async function muatTambahan(siap, lama = () => 4, daftar = Object.keys(D2)) {
   if (!VAT.A) return; await muatWarga2(); const sela = () => new Promise((ok) => { let s = 0; const f = () => { if (!s) { s = 1; ok(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); let t0 = performance.now();

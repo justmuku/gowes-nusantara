@@ -31,7 +31,7 @@ export const D2 = {
   g_layang: { v: 1.25, anak: 1, asal: 'g_bocah', giat: 'layang', laju: 0.5, benda: 'kaleng', opsi: [[['sd', RMB, { sepatu: '#4a3626' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, null, BC]]] },
   g_senam: { v: 1.1, asal: 'orang3', giat: 'senam', laju: 0.26, opsi: [[['mbak', HIJ, { kulit: 'kuning', sepatu: '#e8e8e2' }, { ...JLN, am: 0.86, kaki: 0.06, pinggul: 1.6 }, null, BH]]] },
   g_mancing: { v: 1.0, asal: 'orang0', giat: 'mancing', laju: 0.12, benda: ['dingklik', 'joran'], opsi: [[['pria', CAP.slice(0, 2), { sepatu: '#3c3024' }, { ...JLN, am: 0.9, ay: [0, 0.8] }, null, BC]]] },
-  g_aduk: { v: 1.05, asal: 'orang18', giat: 'aduk', laju: 0.4, benda: ['sekop', 'adukan', 'gumpal', 'proyek'], opsi: [[['pria', RMB, { kulit: 'gelap', sepatu: '#2b2620', kaus: '#2f2a24' }, { ...JLN, am: 0.9, ay: [0, 0.8], kaki: 0.2, lebar: 0.02, lentur: 0.14 }, null, BCG]]] },
+  g_aduk: { v: 1.05, asal: 'orang18', giat: 'aduk', laju: 0.4, benda: ['sekop', 'gumpal', 'proyek'], opsi: [[['pria', RMB, { kulit: 'gelap', sepatu: '#2b2620', kaus: '#2f2a24' }, { ...JLN, am: 0.9, ay: [0, 0.8], kaki: 0.2, lebar: 0.02, lentur: 0.14 }, null, BCG]]] },
   g_ronda: { v: 0.92, asal: 'orang0', giat: 'ronda', laju: 0.4, benda: ['senter', 'kentongan', 'tabuh'], opsi: [[['pria', RMB, { sepatu: '#3c3024' }, { ...JLN, am: 0.82, ay: [0, 0.7], kaki: 0.16 }, null, BC]]] },
 };
 for (const [n, d] of Object.entries(D2)) Object.assign(d, { ped: 1, n, tambahan: 1 });
@@ -56,8 +56,6 @@ export const BENDA2 = {
   joran: () => { const g = new Geo().s('wood', 0x8a6a38, 0.6); g.cyl([0, 0.12, 0], [0, -0.75, 0], 0.0125, 0.0095, 7).cyl([0, -0.75, 0], [0, -1.7, 0], 0.0095, 0.0055, 6).cyl([0, -1.7, 0], [0, -2.7, 0], 0.0055, 0.002, 5); return g; },
   // sekop: gagang silang di y = 0, ujung daun di y = -1,14; cekungannya menghadap +z
   sekop: () => { const g = new Geo().s('wood', 0xb08a5a, 0.8); stk(g, 0, -0.86, 0.0155); g.cyl([-0.064, 0, 0], [0.064, 0, 0], 0.0145, 0.0145, 9); g.s('white', 0x6d7278, 0.42, 0.55).cyl([0, -0.76, 0], [0, -0.92, -0.004], 0.0195, 0.021, 9); const R = [[-0.88, 0.052, 0.0], [-0.9, 0.098, 0.004], [-1.0, 0.108, 0.006], [-1.08, 0.1, 0.004], [-1.135, 0.052, 0.0], [-1.143, 0.01, -0.001]], n = 6, P = R.map(([y, w, c]) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n * 2 - 1; return [u * w, y, -0.012 + (c + 0.016) * u * u * (w / 0.1)]; })); for (let k = 0; k < R.length - 1; k++) for (let i = 0; i < n; i++) { const A = P[k + 1][i], B = P[k + 1][i + 1], C = P[k][i + 1], D = P[k][i], b = (q) => [q[0], q[1], q[2] - 0.004]; g.quad(A, B, C, D, [i / n, 0, (i + 1) / n, 1]).quad(b(B), b(A), b(D), b(C), [i / n, 0, (i + 1) / n, 1]); } return g; },
-  // tempat mengaduk: tripleks, adukan basah dengan lekuk di tengah, dan ember di sampingnya. Asalnya di tengah adukan
-  adukan: () => { const u = (i) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); }, bg = (x, z) => 0.5 * Math.sin(x * 31 + 1.3 * Math.sin(z * 23)) * Math.sin(z * 37 + 0.7) + 0.32 * Math.sin(x * 67 + z * 41) + 0.22 * Math.sin(x * 23 - z * 83 + 2), g = new Geo().s('wood', 0x8a7658, 0.9).box(0.02, -0.012, 0.03, 1.24, 0.024, 0.98), n = 34, RR = [[0.5, 0.0], [0.49, 0.022], [0.46, 0.045], [0.42, 0.068], [0.37, 0.088], [0.32, 0.1], [0.26, 0.1], [0.2, 0.086], [0.14, 0.066], [0.08, 0.052], [0.02, 0.048]]; g.s('white', 0x5a5853, 0.62).loft(RR.map(([r, y], k) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.2832, q = 1 + 0.1 * Math.sin(a * 2 + 1) + 0.07 * Math.sin(a * 5 + 0.6) + 0.035 * Math.sin(a * 11 + k * 0.5), x = Math.cos(a) * r * q * 1.06, z = Math.sin(a) * r * q * 0.8, t = Math.min(1, k / 3); return [x, Math.max(0.001, y * (1 + 0.28 * Math.sin(a - 0.6)) + t * 0.021 * bg(x, z)), z]; })), { capA: false }); for (let i = 0; i < 26; i++) { const a = i * 2.4 + 0.4, q = 0.62 + 0.5 * u(i + 7), s = 0.012 + 0.022 * u(i + 31); g.s('white', [0x5e5c57, 0x514f4b, 0x66635d][i % 3], 0.66).push(Math.cos(a) * q * 0.5, 0.004 + 0.075 * Math.max(0, 1.08 - q), Math.sin(a) * q * 0.4, u(i) * 6, u(i + 3) * 3, 0).ball(0, 0, 0, s * 1.4, s * 0.7, s, 5, 4).pop(); } g.s('white', 0x23262a, 0.7).push(-0.60, 0, 0.36).cyl([0, 0, 0], [0, 0.25, 0], 0.105, 0.14, 14).s('white', 0x4c5458, 0.12).cyl([0, 0.2, 0], [0, 0.204, 0], 0.132, 0.132, 14).pop(); return g; },
   // segumpal adukan di daun sekop
   gumpal: () => { const g = new Geo(), u = (i) => { const v = Math.sin(i * 45.33 + 2) * 9871.31; return v - Math.floor(v); }; for (let i = 0; i < 7; i++) { const s = 0.034 + 0.018 * u(i); g.s('white', [0x5a5853, 0x64615b][i % 2], 0.6).ball((u(i + 3) - 0.5) * 0.11, (u(i + 5) - 0.5) * 0.12, 0.016 + 0.018 * u(i + 9), s * 1.2, s * 1.15, s * 0.7, 6, 4); } return g; },
   senter: () => new Geo().s('white', 0x24282e, 0.35, 0.3).cyl([0, -0.05, 0], [0, 0.1, 0], 0.0155, 0.0155, 10).cyl([0, 0.1, 0], [0, 0.135, 0], 0.016, 0.027, 12).s('white', 0xfff2cc, 0.2, 2).cyl([0, 0.1352, 0], [0, 0.137, 0], 0.0245, 0.0245, 12),
@@ -122,7 +120,7 @@ const jepitKe = (b, i, T, el, f) => { const p = V(...T), t = V(...T); for (let n
 const gantungkan = (b, k, T, h, r) => { const m = ((b.bd ||= {})[k] ||= new THREE.Matrix4()).makeRotationFromEuler(r), o = V(...h).applyMatrix4(m); m.setPosition(T.x - o.x, T.y - o.y, T.z - o.z); return m; };
 const GB = [0, 0.052, -0.02], EU = (x, y = 0, z = 0) => new THREE.Euler(x, y, z, 'YXZ');
 // menuang dari gembor: tangan kanan menggenggam pegangannya
-const pegangGembor = (b, G, rx, ry) => { const m = gantungkan(b, 'gembor', G, GB, EU(rx, ry)); b.pegang(0, G, V(0, 0, 1).transformDirection(m), V(-0.7, -0.7, -0.4), 0.12, 0.0125); return m; };
+const pegangGembor = (b, G, rx, ry) => { const m = gantungkan(b, 'gembor', G, GB, EU(rx, ry)); b.pegang(0, G, V(0, 0, 1).transformDirection(m), V(-0.75, -0.5, -0.5), 0.04, 0.0125, V(0, -1, 0)); return m; };
 // kaleng gulungan benang digenggam tangan kiri
 const kaleng = (b, G) => { const X = V(-0.35, 0.9, 0.25).normalize(); b.pegang(1, G, X, V(0.8, -0.8, -0.3), 0.1, 0.0395); const z = V(0, 0, 1).addScaledVector(X, -X.z).normalize(); ((b.bd ||= {}).kaleng ||= new THREE.Matrix4()).makeBasis(X, V().crossVectors(z, X), z).setPosition(G); };
 // mulut, di ruang badan
@@ -174,8 +172,9 @@ const GIAT = {
     kerja(b, f, p) { const [c, s] = S(f); poseDiam(b, f / 8, { ...p, kpl: [-0.16, 0.1 * s, 0], L: 0.03 }); const A = jepitKe(b, 0, [-0.215 + 0.025 * s, 1.645 + 0.01 * c, 0.465], [-0.8, -0.8, -0.1], [-0.35, -0.2, -0.9]), B = jepitKe(b, 1, [0.215 + 0.02 * c, 1.645 + 0.01 * s, 0.465], [0.8, -0.8, -0.1], [0.35, -0.2, -0.9]); taruh(b, 'cucian', (A.x + B.x) / 2, (A.y + B.y) / 2 + 0.014, (A.z + B.z) / 2, 0.03 * s, 0.04 * c - 0.02); },
   },
   siram: {
-    jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'airsiram'); gantungkan(b, 'gembor', b.tgn[0].position, GB, EU(0.03)); },
-    diam(b, f, p) { poseDiam(b, f / 8, { ...p, berat: [1, 0] }); hilang(b, 'airsiram'); gantungkan(b, 'gembor', b.tgn[0].position, GB, EU(0.03)); },
+    // dijinjing agak menjauh dari paha
+    jalan(b, f, p) { const s = Math.sin(f / 16 * 6.2832); poseJalan(b, f / 16, p); hilang(b, 'airsiram'); pegangGembor(b, V(-0.375, 0.77, 0.05 + 0.05 * s), 0.02 + 0.05 * s, 0); b.kulitkan(0); },
+    diam(b, f, p) { poseDiam(b, f / 8, p); hilang(b, 'airsiram'); pegangGembor(b, V(-0.375, 0.77, 0.06), 0.02, 0); b.kulitkan(0); },
     kerja(b, f, p) { const [c, s] = S(f); poseDiam(b, f / 8, { ...p, L: 0.12, lentur: 0.22, kpl: [0.34, 0.15 * s, 0], py: 0.12 * s }); const m = pegangGembor(b, V(-0.14 + 0.14 * s, 0.96 + 0.012 * c, 0.43 + 0.03 * c), 0.56 + 0.05 * c, 0.12 * s); b.kulitkan(0); const h = V(0, -0.045, 0.285).applyMatrix4(m); taruh(b, 'airsiram', h.x, h.y, h.z, 0.12 * s); },
   },
   ngopi: {
@@ -201,11 +200,11 @@ const GIAT = {
     kerja(b, f, p, k = 1) { const [, s] = S(f); duduk(b, f / 8, { L: 0.1, look: 0.12 * s, angguk: 0.14, tangan: [[-0.1, 0.72, 0.36], [0.14, 0.66, 0.3]] }); const a = V(0.01, 0.7, 0.2), e = V(-0.04, 1.35 + 0.05 * s * k, 2.6); genggamAlat(b, 0, a, e, 0.19, V(-0.9, -0.6, -0.2), 0.0125); genggamAlat(b, 1, a, e, 0.05, V(0.9, -0.6, -0.2), 0.0125); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); pasang(b, 'joran', a, e); },
   },
   aduk: {
-    jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.27, 0.86, 0.08], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); hilang(b, 'adukan', 'gumpal'); const a = V(-0.27, 1.02, -0.42), e = V(-0.28, 0.66, 0.72); genggamAlat(b, 0, a, e, 0.5, V(-0.5, -0.6, -0.6)); b.kulitkan(0); pasang(b, 'sekop', a, e); },
-    diam(b, f, p) { poseDiam(b, f / 8, p); taruh(b, 'adukan', 0.04, 0.012, 0.98); hilang(b, 'gumpal'); const e = V(-0.3, 0, 0.26), a = V(-0.25, 1.14, 0.22); pasang(b, 'sekop', a, e); b.pegang(0, a, V(1, 0, 0), V(-0.8, -0.6, -0.3), 0.1, 0.0145); b.kulitkan(0); },
-    // sorong sekop ke bawah adukan, angkat, balikkan, tepuk, lalu tarik lagi
+    jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.27, 0.86, 0.08], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); hilang(b, 'gumpal'); const a = V(-0.27, 1.02, -0.42), e = V(-0.28, 0.66, 0.72); genggamAlat(b, 0, a, e, 0.5, V(-0.5, -0.6, -0.6)); b.kulitkan(0); pasang(b, 'sekop', a, e); },
+    diam(b, f, p) { poseDiam(b, f / 8, p); hilang(b, 'gumpal'); const e = V(-0.3, 0, 0.26), a = V(-0.25, 1.14, 0.22); pasang(b, 'sekop', a, e); b.pegang(0, a, V(1, 0, 0), V(-0.8, -0.6, -0.3), 0.1, 0.0145); b.kulitkan(0); },
+    // sorong sekop ke bawah adukan, angkat, balikkan, tepuk, lalu tarik lagi. Adukannya benda diam di tanah (world/proyek.js), 0,98 m di depannya
     kerja(b, f, p) {
-      const u = f / NK.aduk, K = kunci(ADUK, u); ayunAduk(b, p, K); b.kulitkan(0); taruh(b, 'adukan', 0.04, 0.012, 0.98); const s = Math.min(1, Math.max(0, (u - 0.24) / 0.08)) * Math.min(1, Math.max(0, (0.66 - u) / 0.05)), jt = Math.max(0, u - 0.52) * 2.5, m = (b.bd.gumpal ||= new THREE.Matrix4()).copy(b.bd.sekop).multiply(new THREE.Matrix4().makeTranslation(0, -1.0, 0.004));
+      const u = f / NK.aduk, K = kunci(ADUK, u); ayunAduk(b, p, K); b.kulitkan(0); const s = Math.min(1, Math.max(0, (u - 0.24) / 0.08)) * Math.min(1, Math.max(0, (0.66 - u) / 0.05)), jt = Math.max(0, u - 0.52) * 2.5, m = (b.bd.gumpal ||= new THREE.Matrix4()).copy(b.bd.sekop).multiply(new THREE.Matrix4().makeTranslation(0, -1.0, 0.004));
       if (jt > 0) m.elements[13] = Math.max(0.12, m.elements[13] - 4.9 * jt * jt); m.scale(V(1, 1, 1).multiplyScalar(Math.max(1e-3, s)));
     },
   },

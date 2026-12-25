@@ -16,6 +16,7 @@ const S = {
   sawah: ['Doakan panennya bagus ya, Kak!', 'Habis tanam, tinggal menunggu hujan.', 'Awas jalannya licin, banyak lumpur.'],
   ngopi: ['Ngopi dulu, Kak!', 'Kopi panas, udara segar. Mantap.', 'Santai dulu, Kak. Jangan ngebut.'],
   aduk: ['Sebentar lagi temboknya jadi, Kak.', 'Awas kena semen, Kak!', 'Kerja dulu, Kak. Semangat!'],
+  awasi: ['Rumah ini rencananya selesai bulan depan, Kak.', 'Hati-hati, Kak, banyak bahan bangunan.', 'Pasirnya baru datang tadi pagi.'],
   mancing: ['Sst, ikannya nanti kabur.', 'Dari tadi baru dapat satu, Kak.', 'Sabar itu kuncinya.'],
   main: ['Kak, ikut main bola yuk!', 'Oper, oper!', 'Awas bolanya, Kak!'],
   layang: ['Kak, lihat layang-layangku, tinggi banget!', 'Anginnya lagi bagus!', 'Jangan sampai putus!'],

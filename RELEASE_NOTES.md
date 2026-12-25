@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Rumah yang sedang dibangun kini ada di kampung dan kota, lengkap dengan perancah bambu, pasir, bata, dan sak semen. Tukang mengaduk semen hanya bekerja di sana, dan adukannya tidak lagi hilang atau ikut bergeser.
+- Warga tidak bisa ditembus atau didorong lagi. Kalau terpaksa menyingkir, mereka kembali ke pekerjaannya.
+- Kamera orang pertama saat berjalan kaki: tarik ke bawah untuk mundur, ke samping untuk menyamping. Berbalik badan cukup dengan memutar kamera.
+- Warga yang menyiram sekarang menyiram petak bunga di depan rumahnya, bukan trotoar atau rumput.
+- Kunci ruji sudah ada sejak awal, tidak perlu dibeli. Yang pernah membelinya mendapat uangnya kembali. Kalau kit tambal, oli, atau kampas rem habis, game memberi tahu di mana membelinya.
 - Memperbarui game langsung dari aplikasi berfungsi lagi. Kalau tombol Perbarui di versi lama gagal, unduh sekali ini saja lewat browser di gowes-nusantara.vercel.app.
 - Kamera orang pertama: menengok ke belakang sekarang jelas, tas dan barang bawaan tidak lagi menutupi layar.
 - Main online pindah ke server baru yang lebih kuat. Satu server muat 25 orang, dan server baru terbuka sendiri kalau semua penuh.
@@ -19,11 +24,17 @@ Yang baru di versi ini:
 - Tombol Tentang game ini di menu awal, untuk membaca fitur, cara main, dan tanya jawab langsung di dalam aplikasi.
 - Kerudung pemain lebih rapi dan jatuh alami di atas kaos, jersey, kemeja, dan jaket.
 - Mengembalikan dompet yang jatuh sekarang selalu bisa diselesaikan.
+- Bel hanya berbunyi saat kamu memegang setang, tidak lagi saat terjatuh atau berjalan kaki.
 
 Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Houses under construction now stand in villages and towns, with bamboo scaffolding, sand, bricks and cement bags. Workers only mix cement there, and the mix no longer vanishes or slides around.
+- You can no longer walk through villagers or push them away. If they have to step aside, they return to their work.
+- First-person view on foot: pull down to walk backwards, sideways to sidestep. Turn the camera to turn around.
+- Villagers now water the flower bed in front of their house instead of the pavement or the grass.
+- You own the spoke key from the start, no need to buy it. If you bought one, your money is returned. When you run out of puncture kits, oil or brake pads, the game tells you where to buy them.
 - Updating the game from inside the app works again. If the Update button in an older version fails, download it just this once in your browser at gowes-nusantara.vercel.app.
 - First-person camera: looking back is clear now, your bag and cargo no longer cover the screen.
 - Play online moved to a new, stronger server. One server fits 25 people, and a new one opens by itself when all are full.
@@ -43,5 +54,6 @@ English
 - An About this game button in the main menu, to read the features, controls and common questions right inside the app.
 - The player's headscarf drapes naturally over T-shirts, jerseys, shirts and jackets.
 - Returning a lost wallet can always be completed now.
+- The bell only rings while you hold the handlebar, no longer after a crash or on foot.
 
 Install the APK below over the old version. Your money, bikes and progress stay safe.

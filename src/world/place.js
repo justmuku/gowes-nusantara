@@ -7,7 +7,8 @@ import { tahapAwal, edges, nodes, nearestRoad, pointAt, region, terrainH, BATAS,
 import { jalanTampak } from './roads.js';
 import { isiLandmark, bangunKhusus, LM_BARU } from './tempat.js';
 import { hadapkan, isiLahan, TS } from './gedung.js';
-import { isiSitus } from './situs.js';
+import { isiSitus, hapusBenda, hapusPadat } from './situs.js';
+import { pasangProyek } from './proyek.js';
 import { diLantai } from './lantai.js';
 import { rng, smooth, fbm, clamp, hash2 } from '../core/util.js';
 import { DANAU } from './wilayah.js';
@@ -19,7 +20,7 @@ export class World {
     tahapAwal(true); this.scatter(); isiSitus(this); this.susulan(); this.rapikan(); this.papanNama(); for (const q of this.kopdes) this.sapu(q.x + Math.sin(q.yaw) * 5, q.z + Math.cos(q.yaw) * 5, 17, 17.2, q.yaw); for (const q of this.rumahku) if (q.tanah) { const d = (q.R.zb + 7) / 2; this.sapu(q.x + Math.sin(q.yaw) * d, q.z + Math.cos(q.yaw) * d, q.R.x + 1.2, (7 - q.R.zb) / 2 + 1, q.yaw); }
     // halaman warung singgah dan bengkel: tanpa semak, pohon, dan pagar pengaman di depannya
     for (const [q, hw, hd, dp] of [...(this.singgah || []).map((o) => [o, 3.3, 4.4, 1.5]), ...this.bengkel.filter((b) => !b.toko).map((b) => [b, 3, 3.6, 1.7])]) { const s = Math.sin(q.yaw), c = Math.cos(q.yaw); this.sapu(q.x + s * dp, q.z + c * dp, hw, hd, q.yaw); this.cabut(/^guard$/, q.x + s * 3.4, q.z + c * 3.4, hw + 1.6, 3.6, q.yaw); }
-    this.posKampung(); isiLahan(this, this.lahan); this.batches(renderer);
+    this.posKampung(); pasangProyek(this, hapusBenda, hapusPadat); isiLahan(this, this.lahan); this.batches(renderer);
   }
   // pos ronda di tiap kampung. Dipasang paling akhir dengan undian sendiri, jadi letak bangunan lain tidak bergeser
   posKampung() {

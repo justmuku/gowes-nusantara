@@ -2583,12 +2583,12 @@ pelanggan|customer
 Pesepeda|Cyclist
 Luruskan setang|Straighten handlebar
 Setel ruji pelek|True the wheel
-Pelek mulai oleng, rodanya bergoyang.|The rim is starting to wobble.
-Pelek oleng parah. Rujinya harus disetel!|The rim wobbles badly. The spokes need adjusting!
+Pelek mulai oleng. Berhenti untuk menyetel rujinya, alatnya sudah ada.|The rim is starting to wobble. Stop to adjust the spokes, you already have the tool.
+Pelek oleng parah. Berhenti lalu setel rujinya!|The rim wobbles badly. Stop and adjust the spokes!
 Setelan gigi mulai meleset.|The gears are drifting out of tune.
 Giginya loncat-loncat. Setel dulu, ya.|The gears keep skipping. Tune them first.
-Kunci ruji|Spoke key
-Meluruskan pelek oleng sendiri, dipakai terus|Trues a wobbly rim yourself, reusable
+Kunci ruji sekarang bawaan. Uangmu * kembali.|The spoke key now comes with your bike. Your {1} is back.
+Kamu belum punya *. Bisa dibeli di bengkel atau di Garasi, bagian Servis.|You have no {1} yet. Buy one at a repair shop, or in the Garage under Service.
 Setangmu miring gara-gara jatuh. Turun lalu luruskan.|The crash knocked your handlebar crooked. Get off and straighten it.
 Setang miring|Crooked handlebar
 Pelek oleng|Wobbly rim
@@ -2760,6 +2760,9 @@ Kopi panas, udara segar. Mantap.|Hot coffee, fresh air. Perfect.
 Santai dulu, Kak. Jangan ngebut.|Take it easy. No speeding.
 Sebentar lagi temboknya jadi, Kak.|The wall is almost done.
 Awas kena semen, Kak!|Mind the cement!
+Rumah ini rencananya selesai bulan depan, Kak.|This house should be done next month.
+Hati-hati, Kak, banyak bahan bangunan.|Careful, lots of building materials here.
+Pasirnya baru datang tadi pagi.|The sand only arrived this morning.
 Kerja dulu, Kak. Semangat!|Back to work. Have a good one!
 Sst, ikannya nanti kabur.|Shh, you will scare the fish.
 Dari tadi baru dapat satu, Kak.|Only one catch so far.
