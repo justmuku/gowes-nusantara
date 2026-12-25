@@ -13,7 +13,7 @@ def nilai(t,th,ph): # interpolasi; nan bila salah satu tetangganya kosong
     return mc(np.where(np.isnan(t),1e3,t),[(th/(2*np.pi)*NT)%NT,np.clip((ph-PH0)/(np.pi/2-PH0),0,1)*(NP-1)],order=1,mode='grid-wrap')
 def isi(t): # tambal arah yang kosong dari tetangga terdekat
     from scipy.ndimage import distance_transform_edt as edt; z=np.concatenate([t,t,t]); i=edt(np.isnan(z),return_distances=False,return_indices=True); return z[tuple(i)][NT:2*NT]
-for f in('char/warga','char/warga2','hd/warga','hd/warga2'):
+for f in('char/warga','char/warga2','hd/warga','hd/warga2','char/ranah','hd/ranah'):
     J=json.load(open(R0+f+'.json')); B=bytearray(open(R0+f+'.bin','rb').read())
     if J.get('rapi'): print(f,'sudah'); continue
     sl=J['slot']; print(f)
@@ -89,7 +89,7 @@ for f in('char/warga','char/warga2','hd/warga','hd/warga2'):
                 Tk=isi(tabel(P,I[(A[I][:,:,2]==sl['kulit']).all(1)],c)); T=tabel(H,Ih,c); from scipy.ndimage import distance_transform_edt as edt, binary_opening
                 bk=np.isnan(T)&(np.abs((TT+np.pi)%(2*np.pi)-np.pi)<1.25)&(FF>-1.05)&(FF<.75); z=np.concatenate([bk]*3); jr=edt(~z,sampling=(2*np.pi/NT,PH[1]-PH[0]))[NT:2*NT]*.09
                 th,ph,rr,d=polar(H,c); w=1-np.clip((nilai(jr,th,ph)-.010)/.024,0,1); w=w*w*(3-2*w); w=np.where((rr<.16*k+.02),w,0); tj=nilai(Tk,th,ph)+.0035; H2=c+d*(rr+(np.minimum(rr,tj)-rr)*w)[:,None]; tulis(G['hijab'][l],H2); th,ph,rr,d=polar(P,c); e=(A[:,2]==sl['baju'])&(np.abs(P[:,0])<.075)&(P[:,2]>c[2]-.02)&(rr<.215*k+.02)&(P[:,1]>c[1]-.215*k); P[e]+=[0,-.040,-.022]; A2=A.copy(); A2[(A[:,2]==sl['baju'])&(np.abs(P[:,0])<.09)&(P[:,2]>c[2]-.03)&(P[:,1]>c[1]-.31*k),2]=sl['kepala']; B[mb['a']:mb['a']+mb['n']*4]=A2.tobytes(); tulis(mb,P); t.append(f'tepi:{int((w>.5).sum())} kerah:{int(e.sum())}')
-            tp=next((g for g in('topi','peci') if g in G),None)
+            tp=next((g for g in('topi','peci','deta') if g in G),None)
             if tp: # rambut di bawah penutup kepala
                 H,Ih,_=baca(G[tp][l]); T=tabel(H,Ih,c,False); To=tabel(H,Ih,c); T=np.where(np.isnan(T),To,T); P,I,A=baca(G['rambut'][l]); th,ph,rr,d=polar(P,c); q=nilai(T,th,ph); m=(q<.5)&(rr>q-.004); P=P.copy(); P[m]=c+d[m]*np.minimum(rr[m],q[m]-.004)[:,None]; t.append(f'{tp}{l}:{int(m.sum())}')
                 if n=='sd': G.setdefault('rambut2',[]).append(salin(G['rambut'][l],P))

@@ -1,12 +1,14 @@
 // Warga & pengendara: satu data berkulit utk semua, dipanggang jadi pose diam (motor), animasi (jalan/kayuh), atau ragdoll.
 import { bin } from '../core/unduh.js';
+import { DAERAH } from '../world/daerah.js';
 import * as THREE from 'three';
 import { Boneka, siapkan, V, Q, M4 } from './boneka.js';
 import { L as LY, MUTU } from '../gfx/material.js';
 export const W = {}; // nama -> { C, g, J, B }
+const KHAS = { sumbar: 'ranah' }[DAERAH]; // tubuh dan pakaian khas wilayah ini (tools/karakter/warga3.py)
 const col = new THREE.Color(), half = (h) => THREE.DataUtils.fromHalfFloat(h);
 const daftar = (J, B) => { for (const [n, v] of Object.entries(J.v)) W[n] = { C: Object.assign(siapkan(v, J.tulang), { id: n }), g: v.g, J, B }; };
-export async function muatWarga(ambil) { const [J, B] = ambil ? await ambil() : await Promise.all([fetch(MUTU.hd ? './hd/warga.json' : './char/warga.json').then((r) => r.json()), bin(MUTU.hd ? './hd/warga.bin' : './char/warga.bin')]); daftar(J, B); }
+export async function muatWarga(ambil) { const [J, B] = ambil ? await ambil() : await Promise.all([fetch(MUTU.hd ? './hd/warga.json' : './char/warga.json').then((r) => r.json()), bin(MUTU.hd ? './hd/warga.bin' : './char/warga.bin')]); daftar(J, B); if (KHAS) { const d = `./${MUTU.hd ? 'hd' : 'char'}/${KHAS}`, [J2, B2] = await Promise.all([fetch(d + '.json').then((r) => r.json()), bin(d + '.bin')]); daftar(J2, B2); } }
 // orang tambahan (tools/karakter/warga2.py), diunduh setelah game berjalan supaya pembukaan tidak bertambah lama
 let mw2 = null; export const muatWarga2 = () => (mw2 ||= unduhWarga2().catch((e) => { mw2 = null; throw e; }));
 async function unduhWarga2() { const [J, B] = await Promise.all([fetch(MUTU.hd ? './hd/warga2.json' : './char/warga2.json').then((r) => r.json()), bin(MUTU.hd ? './hd/warga2.bin' : './char/warga2.bin')]); daftar(J, B); }
