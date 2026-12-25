@@ -20,6 +20,8 @@ export class Adu {
   // catatan: [main, menang] tiap permainan
   catat(k, mn) { const d = ((this.G.S.adu ||= {})[k] ||= [0, 0]); d[0]++; if (mn) d[1]++; }
   rekor(k) { return this.G.S.adu?.[k] || [0, 0]; }
+  // sedang di dalam rumah, di bengkel, jajan, memotret, atau memperbaiki sepeda
+  get sibuk() { const G = this.G; return !!(G.rumah?.di || G.srv?.on || G.jajan?.on || G.bengkel?.on || G.tata?.on || G.kamera?.on || G.kk.kerja && !G.akt || G.rawat?.on); }
   teman() { return this.B.on ? this.B.teman.filter((t) => t.adu && t.ada && !t.bisu && t.wl === INI.no) : []; }
   nama(i) { return i === this.id ? 'Kamu' : this.B.T.get(i)?.nama || 'Pemain'; }
   kirim(a, d, ke) { this.r?.kirim('adu', { a, s: this.s?.id, ...d }, ke); }
@@ -28,7 +30,7 @@ export class Adu {
   // ---- mengajak ----
   // alasan belum bisa mengajak, atau kosong kalau boleh
   alasan(k) {
-    const G = this.G, j = JAM[k]; if (!this.B.on) return 'Nyalakan Main online dulu, lewat menu Bareng.'; if (j.di === 'sumbar' && !SUMBAR) return 'Domino hanya ada di Sumatera Barat.'; const h = this.B.tahan(); if (h) return h; if (this.s || this.nt || G.akt || G.p.crash > 0) return 'Selesaikan yang sekarang dulu.';
+    const G = this.G, j = JAM[k]; if (!this.B.on) return 'Nyalakan Main online dulu, lewat menu Bareng.'; if (j.di === 'sumbar' && !SUMBAR) return 'Domino hanya ada di Sumatera Barat.'; const h = this.B.tahan(); if (h) return h; if (this.s || this.nt || G.akt || this.sibuk || G.p.crash > 0) return 'Selesaikan yang sekarang dulu.';
     if (!this.teman().length) return this.B.T.size ? 'Pemain lain di sini masih memakai versi lama atau sedang di peta lain.' : 'Belum ada pemain lain di peta ini.'; if (j.adu && !(G.S.jam >= j.adu[0] && G.S.jam < j.adu[1])) return 'Terlalu gelap untuk main layangan. Tunggu pagi, ya.'; if (k === 'layang' && (G.traffic.hujan || 0) > 0.1) return 'Tunggu hujannya reda dulu.'; if (performance.now() - this.aT < 15000) return 'Tunggu sebentar sebelum mengajak lagi.'; return '';
   }
   // tombol di tempatnya, di samping tombol main dengan warga
@@ -48,8 +50,8 @@ export class Adu {
   // ---- diajak ----
   diajak(t, d, id) {
     const G = this.G, k = d.k, x = angka(d.x, 9e4), z = angka(d.z, 9e4), w = angka(d.w, 99) ?? 0, t0 = angka(d.t0, 9e15), sisa = t0 === null ? 0 : (t0 - this.r.waktu()) / 1000, kini = performance.now(); if (!Object.hasOwn(ISI, k) || x === null || z === null || typeof d.s !== 'string' || !(sisa > 3 && sisa < 40) || t.bisu || G.S.set.ajakan === 0) return;
-    if (this.s || this.nt || !G.jalan || G.akt || G.balap || G.pembuka?.on || G.cerita?.bc || G.p.crash > 0 || kini - (t.adT || -9e9) < 25000 || kini - this.dT < 12000 || (JAM[k].di === 'sumbar' && !SUMBAR)) return; if (G.ponsel.tw) { this.an = [t, d, id]; return; } /* sedang ada tawaran lain: tunggu sampai ditutup */ t.adT = this.dT = kini; const nm = this.namaSp(k, x, z), h = this.B.tahan(); if (h) return G.toast(`${t.nama} mengajak kamu ke ${nm}. ${h}`, '', 5200);
-    G.ponsel.tawaran({ judul: JUDUL[k], harga: `${Math.ceil(sisa)} detik lagi`, isi: `${t.nama} mengajak kamu ke ${nm}`, kecil: 'Gratis. Kamu langsung dibawa ke sana, dan kembali ke sini setelah selesai.', ya: 'Ikut', tidak: 'Lewat', cb: () => { G.ponsel.tutupTawaran(); if (!this.B.on || this.s || G.akt || this.B.tahan()) return; this.nt = { s: d.s, id, k, sp: { x, z, yaw: w }, t0, nama: nm, u: 0 }; this.r.kirim('adu', { a: 'ikut', s: d.s }, id); } });
+    if (this.s || this.nt || !G.jalan || G.akt || G.balap || G.pembuka?.on || G.cerita?.bc || G.p.crash > 0 || kini - (t.adT || -9e9) < 25000 || kini - this.dT < 12000 || (JAM[k].di === 'sumbar' && !SUMBAR)) return; if (G.ponsel.tw || this.sibuk) { this.an = [t, d, id]; return; } /* sedang ada tawaran lain: tunggu sampai ditutup */ t.adT = this.dT = kini; const nm = this.namaSp(k, x, z), h = this.B.tahan(); if (h) return G.toast(`${t.nama} mengajak kamu ke ${nm}. ${h}`, '', 5200);
+    G.ponsel.tawaran({ judul: JUDUL[k], harga: `${Math.ceil(sisa)} detik lagi`, isi: `${t.nama} mengajak kamu ke ${nm}`, kecil: 'Gratis. Kamu langsung dibawa ke sana, dan kembali ke sini setelah selesai.', ya: 'Ikut', tidak: 'Lewat', cb: () => { G.ponsel.tutupTawaran(); if (!this.B.on || this.s || G.akt || this.sibuk || this.B.tahan()) return; if (t0 - this.r.waktu() < 500) return G.toast('Ajakannya sudah tidak berlaku.'); this.nt = { s: d.s, id, k, sp: { x, z, yaw: w }, t0, nama: nm, u: 0 }; this.r.kirim('adu', { a: 'ikut', s: d.s }, id); } });
   }
   pesan(d, id) {
     const G = this.G, t = this.B.T.get(id), s = this.s, n = this.nt; if (!t || typeof d.a !== 'string') return; if (d.a === 'ajak') return this.diajak(t, d, id);
@@ -88,7 +90,7 @@ export class Adu {
   // selama menunggu, tombol aksinya milik ajakan ini
   aksi(L) { const s = this.s; if (!s || s.f !== 'lobi') return; L.length = 0; if (this.tuan && s.P.length > 1) L.push({ t: 'Mulai sekarang', k: '', f: () => this.mulai() }); L.push({ t: this.tuan ? 'Batalkan ajakan' : 'Tidak jadi ikut', k: 'dua', f: () => this.usai() }); }
   step(dt) {
-    const G = this.G, s = this.s, n = this.nt; if (n && (n.u += dt) > 6) { this.nt = null; G.toast('Ajakannya sudah tidak berlaku.'); } if (this.an && !G.ponsel.tw && (this.anT = (this.anT || 0) - dt) < 0) { this.anT = 0.5; const q = this.an; this.an = null; if (this.B.T.get(q[2]) === q[0]) this.diajak(...q); } if (!s) return; if (!this.B.on) return this.putus();
+    const G = this.G, s = this.s, n = this.nt; if (n && (n.u += dt) > 6) { this.nt = null; G.toast('Ajakannya sudah tidak berlaku.'); } if (this.an && !G.ponsel.tw && !this.sibuk && (this.anT = (this.anT || 0) - dt) < 0) { this.anT = 0.5; const q = this.an; this.an = null; if (this.B.T.get(q[2]) === q[0]) this.diajak(...q); } if (!s) return; if (!this.B.on) return this.putus();
     if (s.f === 'lobi') { if (G.misi || G.balap || G.p.crash > 0 || G.pjl?.on) { this.usai(); return; } const sisa = (s.t0 - this.r.waktu()) / 1000; this.panel.jam(clamp(sisa / TUNGGU), Math.max(0, Math.ceil(sisa))); if (this.tuan) { if (sisa <= 0) { if (s.P.length > 1) this.mulai(); else { this.usai(); G.toast('Belum ada yang bisa ikut. Coba lagi nanti, atau main dengan warga dulu.', '', 4600); } } } else if (sisa < -6) this.usai(); return; }
     // pemain yang lama tidak terdengar (HP-nya tertidur) dianggap pergi. Kalau HP ini sendiri yang baru bangun, tunggu dulu kabar yang lain
     { const k = performance.now(), d = Date.now(); if (k - (this.lk ?? k) > 2500) this.bk = k; this.lk = k; if (k - (this.bk || 0) > 16000 && k - (this.pk || 0) > 1000) { this.pk = k; for (const i of [...s.P]) if (i !== this.id && d - (this.r.orang.get(i)?.t ?? d) > 16000) this.pergi(i); if (this.s !== s) return; } }

@@ -1,5 +1,9 @@
 Yang baru di versi ini:
 
+- Adu antar pemain saat Main online! Lomba mancing tiga menit sampai 8 orang, domino satu meja sampai 4 orang, dan adu layangan satu lawan satu. Ajakannya muncul di layar. Yang ikut langsung dibawa ke tempatnya, lalu kembali ke tempat semula.
+- Adunya adil: joran, umpan, dan urutan ikannya sama untuk semua, kursi domino yang kosong diisi warga, dan adu layangan tetap seimbang walau sinyalnya berbeda. Hadiahnya XP dan catatan menang, tanpa taruhan uang.
+- Menu baru, Kegiatan. Isinya tempat terdekat, jamnya, dan tombol Tunjukkan jalan untuk mancing, layangan, domino, maelo pukek, dan sepeda rongsok. Semua tempatnya juga bertanda di peta.
+- Tidak ingin diajak pemain lain? Matikan ajakannya di Setelan, bagian Dunia.
 - Mancing! Pinjam joran lama Bapak dan berdiri di tepi laut, danau, atau sungai mana saja. Tahan untuk mengayun, lepas untuk melempar, lalu sentak saat pelampung tenggelam. Tiap ikan punya jam, cuaca, dan umpan kesukaannya. Hasilnya dijual di warung dan tercatat di Buku Nusantara.
 - Ikut main domino di lapau Sumatera Barat. Duduk bareng tiga warga dan main satu putaran penuh dengan aturan aslinya. Yang kalah telinganya dijepit jemuran, dan tidak ada taruhan uang.
 - Ikut maelo pukek di pantai Sumatera Barat: pegang talinya, tarik seirama dengan warga, tahan saat ombak besar, lalu bawa pulang bagian ikanmu.
@@ -57,6 +61,10 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Challenge other players while you play online! A three-minute fishing contest for up to 8, dominoes for up to 4 at one table, and one-on-one kite duels. The invitation shows up on screen. Everyone who joins is taken straight there, then back to where they were.
+- The games are fair: everyone gets the same rod, bait and order of fish, villagers fill empty domino seats, and kite duels stay balanced even on different connections. You win XP and a place in your records, never money.
+- New menu: Activities. It shows the nearest place, the hours, and a Show the way button for fishing, kites, dominoes, net hauling and scrap bikes. Every place is marked on the map too.
+- Rather not be invited by other players? Turn invitations off in Settings, under World.
 - Fishing! Take Dad's old rod and stand at the edge of the sea, a lake or any river. Hold to swing back, let go to cast, then strike when the float goes under. Every fish has its own favourite hours, weather and bait. Sell your catch at a food stall and collect them in the Nusantara Album.
 - Join a game of dominoes at a coffee stall in West Sumatra. Sit down with three villagers and play a full round by the real rules. The loser wears a clothespin on the ear, and no money is involved.
 - Join the net haulers on the beach in West Sumatra: hold the rope, pull in time with the others, stand firm when a big wave comes, then take home your share of the fish.
