@@ -1,9 +1,9 @@
 // Peta: graf jalan, ketinggian tanah, bioma, titik penting, dan pencarian rute.
 // Satuan meter. +x = timur, +z = selatan.
 import { clamp, smooth, lerp, fbm } from '../core/util.js';
-import { BATAS, SAMBUNG, SEA_Z, laut, mukaAir, jalanBaru, tinggiBaru, tinggiPulau, wilayahBaru } from './wilayah.js';
+import { BATAS, SAMBUNG, SEA_Z, laut, mukaAir, rataBandara, jalanBaru, tinggiBaru, tinggiPulau, wilayahBaru } from './wilayah.js';
 import { SUMBAR } from './daerah.js';
-import { jalanSB, tinggiSB, sifatSB, sawahSB, alurSB } from './sumbar.js';
+import { jalanSB, tinggiSB, sifatSB, sawahSB, alurSB, terasDi } from './sumbar.js';
 
 export { BATAS, SEA_Z, laut, mukaAir };
 let awal = false;
@@ -92,18 +92,18 @@ export const nodes = N, edges = E;
 const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
 const spot = (x, z, cx, cz, r) => 1 - smooth(r * 0.75, r * 1.1, Math.hypot(x - cx, z - cz));
 export function region(x, z) {
-  if (SUMBAR) return sifatSB(x, z);
+  if (SUMBAR) { const r = sifatSB(x, z); r.bandara = rataBandara(x, z); return r; }
   const kota = boxf(x, z, -540, 540, -420, 420, 60);
   const kampung = Math.max(spot(x, z, 1260, 230, 330), spot(x, z, 780, 660, 330), spot(x, z, 1980, -100, 250), spot(x, z, 640, 1630, 260), spot(x, z, -1070, 60, 130), spot(x, z, 40, -900, 150), spot(x, z, -1640, 1440, 170)) * (1 - kota);
   const gunung = smooth(-950, -1500, z);
   const teh = spot(x, z, 1180, -1500, 720) * smooth(-800, -950, z);
   const hutan = Math.max(gunung * (1 - teh), smooth(-900, -1350, x) * smooth(1250, 950, z)) * (1 - kota) * (1 - kampung);
   const pantai = smooth(1560, 1700, z), sawit = !awal && x < -200 && x > -1100 && z > 480 && z < 1300 ? boxf(x, z, -985, -330, 610, 1165, 34) * (1 - kampung) : 0;
-  return wilayahBaru(x, z, { sawit, kota, kampung, gunung, teh, hutan, pantai, abu: 0, sabana: 0, karst: 0, kota2: 0, kota3: 0 });
+  return wilayahBaru(x, z, { sawit, kota, kampung, gunung, teh, hutan, pantai, abu: 0, sabana: 0, karst: 0, kota2: 0, kota3: 0, bandara: awal ? 0 : rataBandara(x, z) });
 }
 // sawah hanya di tanah yang cukup datar (dihitung sekali per petak 32 m)
 const LD = new Map(); function landai(x, z) { const i = Math.floor(x / 32), j = Math.floor(z / 32), k = i * 8192 + j; let v = LD.get(k); if (v === undefined) { const a = (i + 0.5) * 32, b = (j + 0.5) * 32; v = Math.hypot(rawH(a + 22, b) - rawH(a - 22, b), rawH(a, b + 22) - rawH(a, b - 22)) / 44 < 0.085; LD.set(k, v); } return v; }
-export const isSawah = (x, z, r = region(x, z)) => (SUMBAR ? sawahSB(x, z, r) && landai(x, z) : r.kota < 0.05 && !(r.sawit > 0.02) && r.kampung < 0.15 && r.gunung < 0.1 && r.hutan < 0.1 && r.teh < 0.1 && r.sabana < 0.1 && r.abu < 0.1 && r.karst < 0.1 && z < 1480 && fbm(x / 520 + 9, z / 520 - 4, 2) > -0.28 && landai(x, z));
+export const isSawah = (x, z, r = region(x, z)) => (r.bandara > 0.1 ? false : SUMBAR ? sawahSB(x, z, r) && (landai(x, z) || terasDi(x, z) > 0.4) : r.kota < 0.05 && !(r.sawit > 0.02) && r.kampung < 0.15 && r.gunung < 0.1 && r.hutan < 0.1 && r.teh < 0.1 && r.sabana < 0.1 && r.abu < 0.1 && r.karst < 0.1 && z < 1480 && fbm(x / 520 + 9, z / 520 - 4, 2) > -0.28 && landai(x, z));
 
 // kebun sawit menyusul belakangan: selama kota & desa disusun ia disembunyikan, supaya letak bangunan (termasuk rumah pemain) sama seperti di simpanan lama
 export function tahapAwal(v) { awal = v; for (const e of E) if (e.t.id === 6) for (const k of [e.a, e.b]) { const n = N[k]; n.edges = n.edges.filter((q) => q !== e); if (!v) n.edges.push(e); } }
@@ -126,6 +126,7 @@ export function rawH(x, z) {
   // pantai & laut
   const c = SEA_Z + fbm(x / 340, 7, 2) * 46; const t = smooth(c - 190, c + 60, z);
   h = lerp(h, lerp(3.4, -5, smooth(c - 60, c + 90, z)), t); if (z > c + 60) h -= Math.min(26, (z - c - 60) * 0.02); h = tinggiPulau(x, z, h);
+  if (!awal) { const k = rataBandara(x, z); if (k > 0) h = lerp(h, 12, k); }
   return h;
 }
 

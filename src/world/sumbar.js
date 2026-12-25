@@ -73,7 +73,7 @@ export function tinggiSB(x, z) {
   // Kota Muaro Ameh, bandara, dan Kota Bukik Ambun diratakan
   { const k = boxf(x, z, -2330, -1400, 830, 1640, 150); if (k > 0) h = lerp(h, 6.2 + fbm(x / 160, z / 160, 2) * 0.5, k); const b = boxf(x, z, -2160, -1640, -1010, -170, 90); if (b > 0) h = lerp(h, 6, b); const t = boxf(x, z, 372, 930, -640, -70, 130); if (t > 0) h = lerp(h, 238 + fbm(x / 170, z / 170, 2) * 0.8, t); const n = boxf(x, z, 1500, 2060, 230, 640, 170); if (n > 0) h = lerp(h, 232 + fbm(x / 200, z / 200, 2) * 1.6, n); const p = boxf(x, z, -2290, -2010, 2260, 2520, 60) * smooth(-10, 40, dr); if (p > 0) h = lerp(h, 3.6, p); }
   // Lembah Ngalau: dasar rata, dinding tegak; lereng tempat jalan layang turun
-  { const e = boxf(x, z, 2030, 2560, -330, 40, 60); if (e > 0) h = lerp(h, 222 - 104 * smooth(2060, 2500, x) - 6 * fbm(x / 60, z / 60, 2), e); }
+  { const e = boxf(x, z, 2040, 2540, -310, 30, 46); if (e > 0) { const t = clamp((x - 2058) / 442); h = lerp(h, 222 - 98.5 * t - 25 * Math.sin(Math.PI * t) ** 0.8 - 4 * Math.abs(fbm(x / 60, z / 60, 2)) - smooth(0.05, 0.2, t) * smooth(1, 0.9, t) * 3, e); } }
   // lereng ujung ngarai: jalan kecil naik berkelok
   { const e = boxf(x, z, 345, 560, -985, -790, 40); if (e > 0) h = lerp(h, 156 + 99 * clamp((x - 348) / 205), e); }
   // sawah berundak
@@ -134,7 +134,7 @@ export function jalanSB(node, edge) {
   edge('utaraS', 'talagoS', 'desa', [[-2200, -1620], [-2250, -1830], [-2200, -2020]], 'Jl. Lintas Pantai'); edge('talagoS', 'talagoU', 'jbtdesa', [], 'Jembatan Batang Talago');
   node('pasieB', -2290, 250); edge('pasieS', 'pasieB', 'gang', [[-2282, 400]], 'Nagari Pasie'); edge('pasieB', 'pasieU', 'gang', [[-2284, 110]], 'Nagari Pasie');
   // terminal bandara & pelabuhan: jalan masuk melingkar
-  node('termB', -1716, -560); node('termB2', -1700, -330); edge('bandaraJ', 'termB2', 'kota', [[-1640, -350]], 'Jl. Terminal Bandara'); edge('termB2', 'termB', 'kota', [[-1744, -440]], 'Jl. Terminal Bandara'); edge('termB', 'bandaraJ', 'kota', [[-1650, -585], [-1585, -520]], 'Jl. Terminal Bandara');
+  node('termB', -1716, -650); node('termB2', -1716, -462); edge('bandaraJ', 'termB2', 'kota', [[-1610, -424], [-1680, -428]], 'Jl. Terminal Bandara'); edge('termB2', 'termB', 'kota', [], 'Jl. Terminal Bandara'); edge('termB', 'koto', 'kota', [[-1680, -688], [-1610, -740]], 'Jl. Terminal Bandara');
   // ---- lembah: jalan raya ke Bukik Ambun ----
   node('lubuk', -1010, 1400, 20); node('anau', -738, 1172); node('aiaB', -128, 868, 90.5); node('aiaT', -64, 842, 91.5); node('batuLimo', 610, 1040); node('ambunS', 830, 150);
   edge(m(3, 1), 'lubuk', 'raya', [[-1290, 1140], [-1140, 1280]], 'Jl. Raya Muaro Ameh'); edge('lubuk', 'anau', 'desa', susur(0, [-900, 1440], [-800, 1340], 30).sort((a, b) => a[0] - b[0]), 'Jl. Lembah Anau'); edge('anau', 'aiaB', 'desa', susur(0, [-170, 900], [-620, 1160], 27).sort((a, b) => a[0] - b[0]), 'Jl. Lembah Anau'); edge('aiaB', 'aiaT', 'jbtdesa', [], 'Jembatan Aia Tajun');
