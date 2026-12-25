@@ -1,5 +1,144 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Rangkanya masih berkarat|The frame is still rusty
+Rangkanya belum dicat|The frame isn't painted yet
+Turun dari sepeda, lalu amplas dan cat sendiri lewat tombol di dekatnya.|Get off the bike, then sand and paint it yourself with the buttons beside it.
+Turun dari sepeda, lalu cat sendiri lewat tombol di dekatnya.|Get off the bike, then paint it yourself with the button beside it.
+Telaga Sunyi, sepanjang hari|Quiet Lake, all day
+Ikan|Fish
+Pemancing Sejati|True Angler
+Kembung|Mackerel scad
+Selar kuning|Yellowstripe scad
+Baronang|Rabbitfish
+Kakap merah|Red snapper
+Kerapu macan|Tiger grouper
+Tongkol|Little tuna
+Tenggiri|Spanish mackerel
+Layur|Ribbonfish
+Kuwe gerong|Giant trevally
+Nila|Nile tilapia
+Mujair|Tilapia
+Tawes|Silver barb
+Ikan mas|Carp
+Lele|Catfish
+Gabus|Snakehead
+Gurame|Giant gourami
+Garing|Mahseer
+Baung|River catfish
+Asang|Asang barb
+Bilih|Bilih minnow
+Mbah Kumis|Old Whiskers
+Laut, sepanjang hari|Sea, all day
+Laut, paling ramai di pagi hari|Sea, busiest in the morning
+Laut berkarang, siang hari|Coral sea, daytime
+Laut, menjelang malam. Suka udang|Sea, towards night. Likes shrimp
+Di antara karang|Among the coral
+Laut, pagi hari. Mengejar umpan besi|Sea, morning. Chases metal lures
+Laut, subuh. Butuh umpan besi|Sea, dawn. Needs a metal lure
+Laut, malam hari|Sea, night
+Laut, sore hari. Tarikannya paling keras|Sea, afternoon. The hardest fighter
+Danau dan sungai|Lakes and rivers
+Danau dan sungai, pagi hari|Lakes and rivers, morning
+Telaga, malam atau setelah hujan|Lakes, at night or after rain
+Telaga, saat hujan. Mengejar umpan besi|Lakes, in the rain. Chases metal lures
+Danau, sore hari|Lakes, afternoon
+Sungai di Sumatera Barat, pagi hari|Rivers of West Sumatra, morning
+Sungai di Sumatera Barat, malam hari|Rivers of West Sumatra, night
+Danau dan sungai di Sumatera Barat|Lakes and rivers of West Sumatra
+Danau Talago, pagi hari. Kecil, tapi mahal|Lake Talago, morning. Tiny but pricey
+Lele tua penunggu danau. Konon hanya muncul malam hari, waktu hujan|The old catfish that guards the lake. They say it only shows up on rainy nights
+Cacing|Worms
+Udang|Shrimp
+Umpan besi|Metal lure
+Tinggal menggali, tidak perlu beli|Just dig them up, no need to buy
+Lebih cepat disambar, disukai ikan besar|Quicker bites, and big fish like it
+Berkilau seperti ikan kecil, untuk ikan pemangsa|Flashes like a small fish, for predators
+Joran lama Bapak|Dad's old rod
+Gabusnya sudah kusam, tapi rilnya masih licin.|The cork is worn, but the reel still runs smoothly.
+Joran fiber|Fibreglass rod
+Lebih lentur, kuat menahan ikan tiga kilo.|More flexible, holds a three-kilo fish.
+Joran karbon|Carbon rod
+Ringan dan sangat kuat, untuk ikan besar.|Light and very strong, for big fish.
+* gram|$1 g
+Jual * ikan, *|Sell $1 fish, $2
+Mancing|Fish here
+Turun, lalu mancing|Get off and fish
+*: tempat bagus untuk mancing. Joran lama Bapak ada di tasmu.|{1}: a good fishing spot. Dad's old rod is in your bag.
+Air kawah terlalu panas dan asam. Tidak ada ikannya di sini.|Crater water is too hot and acidic. No fish live here.
+Tahan tombolnya untuk mengayun, lepas untuk melempar.|Hold the button to swing back, let go to cast.
+Ikannya lepas. Umpannya habis dimakan.|It got away, and it took the bait.
+Kailnya jatuh di darat. Coba lagi.|The hook landed on the ground. Try again.
+Terlalu cepat. Tunggu sampai pelampungnya tenggelam.|Too soon. Wait until the float goes under.
+* habis. Kembali memakai cacing.|{1} ran out. Back to worms.
+Senarnya putus! Ikannya terlalu kuat untuk joran ini.|The line snapped! That fish is too strong for this rod.
+Senarnya putus! Lepas tombolnya saat ikan berontak.|The line snapped! Let go when the fish fights.
+Senarnya terlalu kendur. Kailnya lepas.|The line went too slack. The hook came out.
+Lepas dulu, senarnya terlalu tegang!|Let go, the line is too tight!
+Ikannya berontak!|It's fighting!
+Bagus, gulung terus.|Good, keep reeling.
+Tahan untuk menggulung.|Hold to reel in.
+Mbah Kumis kembali ke danau. Warga menitipkan * sebagai terima kasih.|Old Whiskers is back in the lake. The locals left you $1 as thanks.
+Ikannya dilepas lagi. +* XP|You let the fish go. +$1 XP
+Embermu penuh. Saatnya menjual ikan di warung.|Your bucket is full. Time to sell the fish at a food stall.
+Jual ikan di *?|Sell the fish at $1?
+Jual semua, *|Sell all, $1
+Nanti dulu|Not now
+* ikan terjual. +*|$1 fish sold. +$2
+Merah|Red
+Biru|Blue
+Hijau|Green
+Kuning|Yellow
+Hitam|Black
+Putih|White
+Jingga|Orange
+Ungu|Purple
+Merah muda|Pink
+Toska|Turquoise
+Pantai Muaro|Muaro Beach
+Pantai Pasie|Pasie Beach
+Tepi Danau Talago|Lake Talago shore
+Danau Talago Barat|West Lake Talago
+Danau Talago Timur|East Lake Talago
+Hilir Air Terjun|Below the waterfall
+Batang Aia Putiah|Aia Putiah River
+Sungai Ngarai Lembayung|Lembayung Canyon River
+Teluk Karang|Coral Bay
+Tanjung Mercusuar Karang|Coral Lighthouse Cape
+Pantai Utara Karang|North Coral Beach
+Terberat *|Heaviest $1
+Pancing sendiri di laut, danau, dan sungai. Tiap ikan punya jam dan umpan kesukaannya.|Catch them yourself in the sea, lakes, and rivers. Every fish has its favourite hours and bait.
+Arahkan dengan menggeser layar, lalu tahan tombol untuk mengayun.|Drag the screen to aim, then hold the button to swing back.
+Lempar|Cast
+Lepas saat jaraknya pas.|Let go at the right distance.
+Perhatikan pelampungnya. Sentak saat tenggelam.|Watch the float. Strike when it goes under.
+Gulung|Reel
+Pelampungnya tenggelam!|The float went under!
+Sentak!|Strike!
+Tahan untuk menggulung, lepas saat terlalu tegang.|Hold to reel in, let go when the line is too tight.
+Ganti umpan|Change bait
+Umpan: *. *.|Bait: {1}. {2}.
+Beli umpan?|Buy some bait?
+Sekarang kamu memakai cacing. Umpan lain memancing ikan yang berbeda.|You're using worms. Other bait attracts different fish.
+Umpan besi * buah, *|$1 metal lures, $2
+Udang * buah, *|$1 shrimp, $2
+Lepaskan|Let it go
+Rekor barumu|Your new record
+Lele tua penunggu danau. Kata orang, ia harus dikembalikan.|The old catfish that guards the lake. They say it must go back.
+Laku sekitar * di warung. Ember terisi * dari 12.|Worth about $1 at a food stall. Bucket: $2 of 12.
+Masukkan ember|Keep it
+Uangnya kurang *.|You need $1 more.
+Udang * buah dibeli.|Bought $1 shrimp.
+Umpan besi * buah dibeli.|Bought $1 metal lures.
+Joran|Rods
+Umpan|Bait
+Tempat mancing ditandai di peta dengan gambar ikan. Kamu juga bisa mancing di tepi air mana saja. Ikannya dijual di warung.|Fishing spots are marked with a fish on the map. You can also fish from any shore. Sell your catch at food stalls.
+Kekuatan|Strength
+Jarak lempar|Casting distance
+* buah, *|$1 pcs, $2
+Selalu ada|Always there
+Alat pancing|Fishing gear
+Tempat mancing|Fishing spot
+Berhenti mancing|Stop fishing
 Lihat sepeda tuanya|Look at the old bike
 Amplas karatnya|Sand off the rust
 Cat ulang|Repaint it

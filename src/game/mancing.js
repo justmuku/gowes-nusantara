@@ -20,7 +20,7 @@ const kunci = (K, t) => { let i = 0; while (i < K.length - 2 && K[i + 1][0] < t)
 export const jenisAir = (x, z) => { if (laut(x, z) > -60) return 'laut'; const m = mukaAir(x, z); if (m < -1e8) return null; if (!SUMBAR && Math.hypot(x - KAWAH.x, z - KAWAH.z) < KAWAH.r) return 'kawah'; return !SUMBAR || DANAU.some((d) => Math.abs(d.y - m) < 0.5 && Math.hypot(x - d.x, z - d.z) < d.r * 1.35) ? 'telaga' : 'sungai'; };
 const dalamnya = (x, z) => { const m = mukaAir(x, z); return m < -1e8 ? -9 : m - terrainH(x, z); };
 export class Mancing extends Aktif {
-  constructor(G) { super(G); this.ui = null; this.spT = 0; this.geserL = [0.15, 0]; this.geserP = [0, 0.1]; }
+  constructor(G) { super(G); this.kode = 1; this.ui = null; this.spT = 0; this.geserL = [0.15, 0]; this.geserP = [0, 0.1]; }
   get D() { const s = this.G.S; const d = (s.pancing ||= {}); d.joran ||= 'tua'; d.milik ||= { tua: 1 }; d.umpan ||= {}; d.pk ||= 'cacing'; d.rekor ||= {}; d.n ||= 0; s.ikan ||= []; return d; }
   // ---- tempat ----
   // arah ke air terdekat dari tempat berdiri: { yaw, air } atau null

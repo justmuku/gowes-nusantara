@@ -51,7 +51,7 @@ const maju = (k) => V(-S(k * PI / 2), 0, -C(k * PI / 2)), kiri = (k) => V(-C(k *
 const keMeja = (k, x, y, z) => kursi(k).addScaledVector(kiri(k), x).addScaledVector(maju(k), z).setY(y), keBadan = (k, p) => { const d = p.clone().sub(kursi(k)); return [d.dot(kiri(k)), p.y, d.dot(maju(k))]; };
 const berdiri = (k, balik) => basis(V(0, balik ? -1 : 1, 0), maju(k).negate()), slot = (k, j) => keMeja(k, (3 - j) * JARAK, H + P / 2, BARIS);
 export class Domino extends Aktif {
-  constructor(G) { super(G); this.sisa = null; this.hT = 0; }
+  constructor(G) { super(G); this.kode = 2; this.sisa = null; this.hT = 0; }
   get D() { return (this.G.S.domino ||= { main: 0, menang: 0 }); }
   dekat(r) { const p = this.G.p; let b = null, bd = r; for (const o of this.G.giat?.dr || []) { if (o.k !== 'meja') continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < bd) { bd = d; b = o; } } return b; }
   warga(o) { return this.G.traffic.pj.list.filter((q) => q.t === 'g_domino' && !q.mati && Math.hypot(q.x - o.x, q.z - o.z) < 1.05 && (q.cw || 0) > 0.5); }
@@ -99,6 +99,7 @@ export class Domino extends Aktif {
   // pilihan pemain dari panel: q = [a, b], s = sisi (boleh kosong kalau hanya satu)
   pilih(q, s = null) { const g = this.gp; if (!this.boleh) return 'tunggu'; const b = g.tg[0].find((x) => x[0] === q[0] && x[1] === q[1]); if (!b) return 'tunggu'; const L = g.sisi(b); if (!L.length) return 'salah'; if (L.length > 1 && s === null) return 'sisi'; this.main(this.O[0], b, s ?? L[0]); return 'ok'; }
   main(r, q, s) {
+    if (!r.k) this.nT = (this.nT || 0) + 1;
     this.gil = -1; const g = this.gp, w = g.pasang(q, s), l = this.lt.tambah(w), o = this.batu.cari(q), G = this.G; r.sisa--; r.f = 'ambil'; r.u = 0; r.o = o; const rot = l.r + (w.q[0] === o.a ? 0 : PI), A = keBadan(r.k, o.p), Z = keBadan(r.k, V(l.x, H + T / 2, l.z)), qz = rebah(rot), ky = wrapPi(rot + PI / 2 - (r.k * PI / 2 + PI)); /* arah sumbu panjang di ruang badan: 0 = depan, + = kiri */
     const ar = Math.atan2(Z[0] + 0.18, Z[2] - 0.1) + 0.24; let g1 = 0, tb = L, bd = 9; /* jepitan searah lengannya, boleh serong sedikit terhadap batunya */ for (let n = 0; n < 4; n++) { const a = wrapPi(ky + n * PI / 2), d = Math.abs(a - ar); if (d < bd) { bd = d; g1 = a; tb = n % 2 ? L : P; } } g1 += clamp(ar - g1, -0.42, 0.42); const kr = w.balak && w.q[0] > 3 || R() < 0.3 || r.sisa < 2; r.J = { A, Z, q0: o.q.clone(), qz, g1, tb, kr, h: kr ? 0.3 + R() * 0.06 : 0.1 + R() * 0.05, T: [0.34, 0.5, kr ? 0.98 : 0.86, kr ? 1.1 : 1.06, kr ? 1.34 : 1.24, 1.75], bunyi: 0 };
     if (r.k && w.awal && w.balak && q[0] === 6) this.ucap(r.k, KATA.balak[0]); else if (r.k && r.sisa === 1) this.ucap(r.k, satu(KATA.satu)); else if (r.k && kr && R() < 0.35) this.ucap(r.k, satu(KATA.banting)); this.ui.main(r.k); if (!r.k) G.getar(12);
@@ -155,7 +156,7 @@ export class Domino extends Aktif {
   // malam: cahaya petromaks di atas meja, memakai lampu sorot sepeda yang sedang diparkir
   lampu(s, nt) { if (nt < 0.02) return; s.intensity = nt * (4.4 + 0.3 * S(this.t * 13) + 0.2 * S(this.t * 31)); s.angle = 1.05; s.position.copy(V(-0.1, H + 1.3, -0.14).applyMatrix4(this.M)); s.target.position.copy(V(0, H, 0.02).applyMatrix4(this.M)); s.target.updateMatrixWorld(); }
   // ---- tombol ----
-  tekan(v) { if (v) this.ui.oke(); }
+  tekan(v) { this.nT = (this.nT || 0) + 1; if (v) this.ui.oke(); }
   tuts(k) { if (/^Digit[1-7]$/.test(k)) this.ui.pilihKe(+k[5] - 1); else if (k === 'ArrowLeft' || k === 'KeyA') this.ui.geser(-1); else if (k === 'ArrowRight' || k === 'KeyD') this.ui.geser(1); }
   tombol(tekan) { if (tekan(14)) this.ui.geser(-1); if (tekan(15)) this.ui.geser(1); }
 }

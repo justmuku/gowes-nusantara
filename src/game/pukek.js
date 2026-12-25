@@ -26,7 +26,7 @@ let kulitJ = null; const jala = () => { if (kulitJ) return kulitJ; const c = doc
 // kantong jaring: gundukan yang melebar ke arah pantai
 const kantong = () => { const g = new THREE.SphereGeometry(1, 28, 14, 0, PI * 2, 0, PI * 0.56), A = g.attributes.position; for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i), z = A.getZ(i), n = 1 + 0.09 * S(x * 7 + z * 3) + 0.07 * S(z * 9 - x * 4) + 0.05 * S(x * 15) * C(z * 13); A.setXYZ(i, x * 1.15 * n * (1 - 0.18 * z), Math.max(-0.02, y * 0.4 * n * (1 + 0.25 * z)), z * 0.86 * n); } g.computeVertexNormals(); return g; };
 export class Pukek extends Aktif {
-  constructor(G) { super(G); this.hT = 0; this.geserL = [0.1, 0]; this.geserP = [0, 0.12]; this.sisa = null; }
+  constructor(G) { super(G); this.kode = 3; this.hT = 0; this.geserL = [0.1, 0]; this.geserP = [0, 0.12]; this.sisa = null; }
   ujung(o) { const n = o.T.length; return { x: o.T[n - 1][0] - S(o.yaw) * JRK, z: o.T[n - 1][2] - C(o.yaw) * JRK }; }
   warga(o) { const L = this.G.traffic.pj.list.filter((q) => q.t === 'g_pukek' && !q.mati && (q.cw || 0) > 0.5); return o.T.map((t) => L.find((q) => Math.hypot(q.x - t[0], q.z - t[2]) < 0.6) || null); }
   dekat(r) { const p = this.G.p; let b = null, bd = r; for (const o of this.G.giat?.pkd || []) { const e = this.ujung(o), d = Math.min(Math.hypot(e.x - p.x, e.z - p.z), ...o.T.map((t) => Math.hypot(t[0] - p.x, t[2] - p.z) + 0.3)); if (d < bd) { bd = d; b = o; } } return b; }

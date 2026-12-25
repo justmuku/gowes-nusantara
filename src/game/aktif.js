@@ -9,7 +9,9 @@ export class Aktif {
   lepas() { const G = this.G, k = G.kk; if (G.akt !== this) return; G.akt = null; G.hud.el.classList.remove('foto'); if (k.on) { k.kerja = null; k.lebur0(0.45); k.cy = k.yaw; } Object.assign(G.ck, { snap: 1, tr: 1, tp: G.cam.position.clone(), tq: G.cam.quaternion.clone() }); G.cam.clearViewOffset(); G.aT = 0.3; this.tutup?.(); }
   henti() { this.lepas(); }
   // tombol utama (layar, spasi, tombol A)
-  tekan(v) { if (v && !this.tk) { this.kt = Math.min(2, this.kt + 1); this.tT = 0; } if (!v && this.tk) this.lp = 1; this.tk = v ? 1 : 0; }
+  // berubah tiap kali pemain menekan sesuatu: dipakai supaya yang asyik main tidak dianggap diam saat online
+  get tT0() { return this.nT || 0; }
+  tekan(v) { this.nT = (this.nT || 0) + 1; if (v && !this.tk) { this.kt = Math.min(2, this.kt + 1); this.tT = 0; } if (!v && this.tk) this.lp = 1; this.tk = v ? 1 : 0; }
   ketuk() { if (!this.kt) return false; this.kt--; return true; }
   terlepas() { const v = this.lp; this.lp = 0; return !!v; }
   // kamera menuju (P, T) dengan halus. laju = kecepatan menyusul
