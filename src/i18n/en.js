@@ -2696,6 +2696,34 @@ Nah, dapat! Makasih, Kak!|There, got it! Thank you!
 Kambingnya sudah aman.|The goat is safe.
 Ada dahan patah melintang di depan. Pelan-pelan!|A broken branch is blocking the road ahead. Slow down!
 Jalannya aman lagi. Pengendara lain berterima kasih.|The road is clear again. Other riders thank you.
+Ada kecelakaan di depan. Pelan-pelan!|There's been an accident ahead. Slow down!
+Pelan-pelan! Ada yang jatuh di depan!|Slow down! Someone fell up ahead!
+Lubangnya tidak kelihatan. Tahu-tahu sudah terjungkal.|I never saw the pothole. Next thing I knew, I was on the ground.
+Lubang di depan itu dalam sekali, Kak.|That pothole back there is really deep.
+Jalannya licin. Baru direm, bannya langsung selip.|The road is slippery. I touched the brake and the tyre slid.
+Baru kena rem, tahu-tahu sudah di aspal.|I barely braked and I was already on the asphalt.
+Kami bersenggolan. Sama-sama buru-buru.|We bumped into each other. We were both in a hurry.
+Setangnya tersangkut waktu mau menyalip.|Our handlebars caught while I was overtaking.
+Lututnya lecet. Aku bawa kotak obat, tapi tanganku gemetar.|The knee is scraped. I have a first-aid box, but my hands are shaking.
+Motornya masih di jalan. Bahaya kalau tertabrak.|The motorbike is still on the road. Someone could hit it.
+Turun untuk menolong|Get off to help
+Obati lututnya|Treat the knee
+Pinggirkan motornya|Move the motorbike aside
+Lukanya sudah bersih dan diplester.|The wound is clean and bandaged.
+Sudah tidak perih. Terima kasih, Kak.|It doesn't sting any more. Thank you.
+Motornya sudah di tepi. Jalannya lancar lagi.|The motorbike is off the road. Traffic is flowing again.
+Wah, makasih sudah dipinggirkan, Kak.|Oh, thank you for moving it.
+Korban sudah aman, jalannya lancar lagi.|The rider is safe and traffic is flowing again.
+Terima kasih banyak, Kak. Aku istirahat sebentar, baru jalan lagi.|Thank you so much. I'll rest for a bit before I ride on.
+* terjungkal kena lubang!|{1} was thrown off by a pothole!
+Menabrak motor yang rebah!|You hit the fallen motorbike!
+Tidak apa-apa? Pelan-pelan bangunnya.|Are you all right? Get up slowly.
+Waduh! Ada yang luka?|Oh no! Are you hurt?
+Lubangnya memang dalam. Bisa berdiri?|That pothole really is deep. Can you stand?
+Sini, saya bantu.|Here, let me help.
+Hati-hati di jalan, ya.|Take care on the road.
+Pelan-pelan saja, banyak lubang.|Take it slow, there are lots of potholes.
+Syukurlah tidak parah.|Thank goodness it's nothing serious.
 Turun untuk menggeser dahan|Get off to move the branch
 Geser dahannya|Move the branch
 Roda depan dijepit lutut. Geser sampai setangnya lurus, lalu lepas.|Front wheel between your knees. Slide until the bar is straight, then let go.

@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Simpang tidak macet lagi saat mobil, bus, dan truk datang bersamaan. Mereka menunggu di garis yang memberi ruang belok, mengalah bergantian, dan mundur sedikit kalau saling mengunci. Satu jalan raya yang menekuk aneh di simpang juga diluruskan.
+- Pengendara lain sekarang melihat lubang jalan: mengelak, mengerem, atau telat dan ikut terjungkal seperti kamu. Lawan lomba juga begitu. Warga di dekatnya datang menolong.
+- Kejadian baru: kecelakaan di jalan. Warga mengatur kendaraan supaya lewat bergantian. Kamu bisa berhenti, mengobati lutut korban, lalu mendirikan motornya dan menuntunnya ke tepi.
 - Rumah yang sedang dibangun kini ada di kampung dan kota, lengkap dengan perancah bambu, pasir, bata, dan sak semen. Tukang mengaduk semen hanya bekerja di sana, dan adukannya tidak lagi hilang atau ikut bergeser.
 - Warga tidak bisa ditembus atau didorong lagi. Kalau terpaksa menyingkir, mereka kembali ke pekerjaannya.
 - Kamera orang pertama saat berjalan kaki: tarik ke bawah untuk mundur, ke samping untuk menyamping. Berbalik badan cukup dengan memutar kamera.
@@ -30,6 +33,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Junctions no longer jam when cars, buses and trucks arrive together. They wait at a line that leaves room to turn, take turns, and back up a little if they block each other. One main road that bent oddly at a junction is now straight.
+- Other riders now see potholes: they swerve, brake, or notice too late and get thrown off, just like you. So do race rivals. Villagers nearby come to help.
+- New event: road accidents. Villagers let vehicles through one side at a time. You can stop, treat the rider's knee, then lift the motorbike and wheel it to the roadside.
 - Houses under construction now stand in villages and towns, with bamboo scaffolding, sand, bricks and cement bags. Workers only mix cement there, and the mix no longer vanishes or slides around.
 - You can no longer walk through villagers or push them away. If they have to step aside, they return to their work.
 - First-person view on foot: pull down to walk backwards, sideways to sidestep. Turn the camera to turn around.

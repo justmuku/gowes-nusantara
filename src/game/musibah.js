@@ -13,7 +13,8 @@ export class Musibah {
   constructor(G) { this.G = G; this.m = null; }
   get rem() { return this.m?.f === 'rem'; }
   // dipanggil sesudah peserta lomba disiapkan
-  mulai(b) { this.bersih(); const G = this.G; if (b.duel || b.trail || G.balap?.mp || !G.rivals.length) return; if (b.jatuh) this.m = { ...b.jatuh, f: 'nanti' }; else if (!b.cerita && b.n > 4 && (G.S.stat.menang > 0 || G.S.lv > 2) && R() < 0.34) this.m = { di: 0.38 + R() * 0.24, f: 'nanti' }; }
+  mulai(b) { this.bersih(); const G = this.G; if (b.duel || b.trail || G.balap?.mp || !G.rivals.length) return; if (b.jatuh) { this.m = { ...b.jatuh, f: 'nanti' }; const r = G.rivals[b.jatuh.i]; if (r) r.kebal = 1; } // tokohnya jatuh menurut cerita, bukan karena lubang
+    else if (!b.cerita && b.n > 4 && (G.S.stat.menang > 0 || G.S.lv > 2) && R() < 0.34) this.m = { di: 0.38 + R() * 0.24, f: 'nanti' }; }
   bersih() { const m = this.m; if (!m) return; m.tk?.hapus(); if (m.kg) { m.kg.removeFromParent(); m.kg.traverse((q) => q.geometry?.dispose()); } this.m = null; }
   // korban duduk di tepi jalan memegangi lutut
   jatuh(r) {
@@ -24,8 +25,8 @@ export class Musibah {
   step(dt) {
     const G = this.G, B = G.balap, m = this.m; if (!m) return; if (!B || B.fase === 'selesai') { if (m.f !== 'nanti' && B) m.tk?.step(dt); return; } const L = B.P[B.P.length - 1].s, p = G.p;
     if (m.f === 'nanti') {
-      if (B.fase !== 'jalan' || B.s < L * (m.di - 0.16)) return; let r = null; if (m.n) { r = G.rivals[m.i]; const g = r.s - B.s; if (g < 62) r.v = Math.max(r.v, p.v * 1.5 + 2.5); if (B.s < L * m.di || g < 45) return; if (g > 125) { r.s = B.s + 115; G.rivPos(r); } } else { if (B.s < L * m.di) return; if (B.s > L * 0.82) { this.m = null; return; } r = G.rivals.filter((q) => !q.fin && q.s - B.s > 28 && q.s - B.s < 120).sort((a, b) => a.s - b.s)[0]; if (!r) return; }
-      if (!r.fin && r.s < L - 60) this.jatuh(r); else this.m = null; return;
+      if (B.fase !== 'jalan' || B.s < L * (m.di - 0.16)) return; let r = null; if (m.n) { r = G.rivals[m.i]; const g = r.s - B.s; if (g < 62) r.v = Math.max(r.v, p.v * 1.5 + 2.5); if (B.s < L * m.di || g < 45) return; if (g > 125) { r.s = B.s + 115; G.rivPos(r); } } else { if (B.s < L * m.di) return; if (B.s > L * 0.82) { this.m = null; return; } r = G.rivals.filter((q) => !q.fin && !q.jt && q.s - B.s > 28 && q.s - B.s < 120).sort((a, b) => a.s - b.s)[0]; if (!r) return; }
+      if (!r.fin && !r.jt && r.s < L - 60) this.jatuh(r); else this.m = null; return;
     }
     m.tk.step(dt); const d = (m.d = Math.hypot(m.x - p.x, m.z - p.z)), lewat = B.s - m.s;
     if (m.f === 'tunggu' && d < 16 && !m.sp) { m.sp = 1; m.tk.sapa(1.8); } if (m.f === 'tunggu' && lewat > 15) { m.f = 'lewat'; this.catat('lewat'); G.toast(m.n ? 'Bang Togar melambai dari pinggir jalan.' : `${m.nama} tertinggal di belakang.`, '', 3600); }

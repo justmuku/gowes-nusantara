@@ -11,7 +11,7 @@ import { clamp, damp, lerp, rupiah, smooth } from '../core/util.js';
 const R = Math.random, acak = (L) => L[Math.floor(R() * L.length)], P = {}, WR = ['#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#e89a78', '#2f6f6a'];
 const siang = (G) => G.S.jam > 6 && G.S.jam < 17.8 && !G.traffic.malam, kering = (G) => (G.traffic.hujan || 0) < 0.15, tk = (e, s, o) => { const q = pointAt(e, clamp(s, 1, e.len - 1), o, {}); return q; };
 const warnai = (g, c) => { const C = g.attributes.aCol, M = g.attributes.aMat; for (let i = 0; i < C.count; i++) { if (M.getY(i) === 1) C.setXYZ(i, C.getX(i) * c[0], C.getY(i) * c[1], C.getZ(i) * c[2]); M.setY(i, 0); } return g; };
-class Kejadian {
+export class Kejadian {
   constructor(A, T) { this.A = A; this.G = A.G; Object.assign(this, T); this.t = 0; this.f = 'tunggu'; this.hw = T.e.t.hw; this.B = []; }
   static bisa() { return true; }
   orang(t, s, o, tint = acak(WR)) { const p = this.A.orang(jenisAda(t), this.e, s, Math.sign(o) || 1, Math.abs(o), tint); this.A.e.org.push(p); p.tw = R(); return p; }
@@ -160,7 +160,7 @@ class Dahan extends Kejadian {
   }
   mulai() {
     const { e, s, sd } = this, G = this.G; if (this.hw > 4.6) return 0; let ok = 0; for (const d of [this.dir, -this.dir]) { if (![0, 1.5, 3, 4.3].every((a) => { const q = tk(e, s + d * a, sd * (this.hw + 1.7)); return G.giat.bebas(q.x, q.z, 0.55) && Math.abs(this.ty(q.x, q.z) - q.y) < 0.7; })) continue; this.ar = d; ok = 1; break; } if (!ok) return 0;
-    const q = tk(e, s, sd * this.hw * 0.8), u = tk(e, s + 0.35, sd * (this.hw * 0.8 - PJ)); this.pk = { x: q.x, z: q.z }; const l = Math.hypot(u.x - q.x, u.z - q.z); this.uj = { x: q.x + (u.x - q.x) / l * PJ, z: q.z + (u.z - q.z) / l * PJ }; this.m = this.mesh(Dahan.rupa(), 0, 0, 0); this.ak = 0; this.atur(); this.q = { x: (q.x + this.uj.x) / 2, z: (q.z + this.uj.z) / 2 }; this.hit = G.world.hit(this.q.x, this.q.z, PJ / 2, 0.3, Math.atan2(-(this.uj.z - q.z), this.uj.x - q.x), 0.5, 'pohon'); { const o = tk(e, s, sd * (this.hw * 0.8 - 0.85)); G.traffic.rintang = { x: o.x, z: o.z, W: 1.7, yaw: Math.atan2(o.tx * -sd, o.tz * -sd) }; } G.toast('Ada dahan patah melintang di depan. Pelan-pelan!', 'bad', 4200); return 1;
+    const q = tk(e, s, sd * this.hw * 0.8), u = tk(e, s + 0.35, sd * (this.hw * 0.8 - PJ)); this.pk = { x: q.x, z: q.z }; const l = Math.hypot(u.x - q.x, u.z - q.z); this.uj = { x: q.x + (u.x - q.x) / l * PJ, z: q.z + (u.z - q.z) / l * PJ }; this.m = this.mesh(Dahan.rupa(), 0, 0, 0); this.ak = 0; this.atur(); this.q = { x: (q.x + this.uj.x) / 2, z: (q.z + this.uj.z) / 2 }; this.hit = G.world.hit(this.q.x, this.q.z, PJ / 2, 0.3, Math.atan2(-(this.uj.z - q.z), this.uj.x - q.x), 0.5, 'pohon'); { const o = tk(e, s, sd * (this.hw * 0.8 - 0.85)); G.traffic.rintang = { x: o.x, z: o.z, W: 1.7, yaw: Math.atan2(o.tx * -sd, o.tz * -sd) }; G.traffic.tutupJalan({ e, s, dir: -sd, lt: this.hw * 0.8 - 1.55, hl: 1.55, v: 3.2 }); } G.toast('Ada dahan patah melintang di depan. Pelan-pelan!', 'bad', 4200); return 1;
   }
   // letak batang dari pangkal dan ujungnya; ak = tinggi angkatan di genggaman
   atur() { const a = this.pk, b = this.uj, ya = this.ty(a.x, a.z) + this.ak * PJ / (PJ - PG), yb = this.ty(b.x, b.z), X = new THREE.Vector3(b.x - a.x, yb - ya, b.z - a.z).normalize(), Z = new THREE.Vector3(0, 1, 0).cross(X).negate().normalize(), Y = new THREE.Vector3().crossVectors(Z, X); this.m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); this.m.position.set(a.x, ya + 0.02, a.z); this.m.updateMatrixWorld(true); }
@@ -189,7 +189,7 @@ class Dahan extends Kejadian {
     const kaki = (i) => { const sb = i ? 1 : -1, f = ((this.jj || 0) + i * 0.5) % 1, A = 0.222, st = f < 0.6, z = st ? lerp(-A, A, f / 0.6) : lerp(A, -A, smooth(0, 1, (f - 0.6) / 0.4)), y = st ? 0 : 0.075 * Math.sin((f - 0.6) / 0.4 * Math.PI); return [sb * 0.14, y * w, lerp(i ? 0.1 : -0.12, z - 0.06, w), (st ? 0 : 0.22 * Math.sin((f - 0.6) / 0.4 * Math.PI)) * w, sb * 0.16, [sb * 0.2, 0.1, 1]]; }, rd = 1 - ang;
     const D = { jongkok: lerp(0.16, 0.66, rd * pg), L: lerp(0.3, 1.3, rd * pg), lentur: lerp(0.32, 0.9, rd * pg), gz: lerp(-0.05, -0.04, rd * pg) - 0.05 * ang * w, gy: -0.012 * w * Math.cos((this.jj || 0) * 12.566), py: 0.05 * w * Math.sin((this.jj || 0) * 6.283), tapak: [kaki(0), kaki(1)], kpl: [lerp(0.25, 0.5, rd), 0.25 * w * Math.sin(u * 1.3), 0], tg, tn }; this.o = {}; Urus.prototype.jangkau.call(this, D, 1 / 60); this.tnA = tn; return D;
   }
-  lepasHit() { this.G.traffic.rintang = null; if (this.hit) { this.G.world.lepasHit(this.hit); this.hit = null; } }
+  lepasHit() { this.G.traffic.rintang = null; this.G.traffic.tutupJalan(null); if (this.hit) { this.G.world.lepasHit(this.hit); this.hit = null; } }
   tutup() { this.lepasHit(); const kk = this.G.kk; if (this.f === 'geser') kk.kerja = null; if (this.f === 'dekati') kk.tj = null; }
 }
 export const KEJADIAN = { layangan: Layangan, bola: Bola, bensin: Bensin, jeruk: Jeruk, kambing: Kambing, tersesat: Tersesat, bekal: Bekal, rantang: Rantang, rombongan: Rombongan, lepas: Lepas, dahan: Dahan };

@@ -11,6 +11,7 @@ import { pasangLantai } from '../world/lantai.js';
 import { mukaAir } from '../world/wilayah.js';
 import { clamp, damp, lerp, rng, wrapPi } from '../core/util.js';
 import { sapaan } from './sapaan.js';
+import { pusat, kataTolong } from './pejalan.js';
 const v3 = new THREE.Vector3(), tP = {}, SEJAM = 100; // satu jam di dalam game = 100 detik
 const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0', '#7a8f3c', '#a8506a'].map(rgb);
 const PINTU = [0, 1.12, 0, -1.75, -0.1]; // letak pintu tiap jenis rumah
@@ -151,7 +152,7 @@ export class Kegiatan {
     if (a.ck <= 0) { a.ck = 0.8 + Math.random() * 0.5; if (!a.usai) { const s = this.slot(w); if (!s || s.i !== a.st || (hj > 0.25 && hangus.test(a.k) && !(a.q?.atap && a.tiba))) { const lain = s && s.i !== a.st && !(hj > 0.25 && hangus.test(s.k)); if (lain && !D2[a.p.t]?.giat && w.b && !/berangkat|pulang|jalan/.test(s.k)) { const q = this.tempat(w, s.k); if (q && this.jenis(w, s.k) === a.p.t) { Object.assign(a, { k: s.k, st: s.i, q, L: this.rute(w, p, q), i: 0, tiba: 0 }); return; } } a.buru = hj > 0.25; this.pulang(a); } } const n = nearestRoad(p.x, p.z); if (n.e) { p.e = n.e; p.s = n.s; p.o = n.d * (n.side || 1); p.sd = n.side || 1; p.base = n.d; } }
     let vt = 0, hadap = null, kl = 0, cw = 1, tx = 0, tz = 0; const jrP = Math.hypot(p.x - pl.x, p.z - pl.z); a.jp = jrP;
     if (p.jd === 'tolong') { // ada yang jatuh di dekatnya: berlari menghampiri, lalu kembali ke pekerjaannya
-      p.tm = Math.min(p.tm, 14); p.tm -= dt; const cx = pl.crash > 0 ? pl.rx ?? pl.x : pl.x, cz = pl.crash > 0 ? pl.rz ?? pl.z : pl.z; tx = cx + p.tj[0]; tz = cz + p.tj[1]; const d = Math.hypot(tx - p.x, tz - p.z); if (D2[p.t]?.giat && jrP > 3 && d > 3 && p.t !== w.t && V[w.t]) p.t = w.t; if (d > 0.35 && d < 45) vt = d > 3 ? a.p.v * 2 : a.p.v; else hadap = Math.atan2(cx - p.x, cz - p.z); if (p.tm <= 0 || (pl.crash <= 0 && (p.tm < 9 || jrP > 9))) { p.jd = 'gt'; p.tm = 1e9; if (a.q) { a.L = this.rute(w, p, a.q); a.i = 0; a.tiba = 0; } else if (a.usai) this.pulang(a); }
+      p.tm = Math.min(p.tm, p.tv ? 19 : 14); p.tm -= dt; const { x: cx, z: cz, jt } = pusat(p, pl); tx = cx + p.tj[0]; tz = cz + p.tj[1]; const d = Math.hypot(tx - p.x, tz - p.z); if (D2[p.t]?.giat && jrP > 3 && d > 3 && p.t !== w.t && V[w.t]) p.t = w.t; if (d > 0.35 && d < 45) vt = d > 3 ? a.p.v * 2 : a.p.v; else hadap = Math.atan2(cx - p.x, cz - p.z); kataTolong(tr, p, d, jt); if (p.tm <= 0 || (!jt && (p.tv || p.tm < 9 || jrP > 9))) { p.tv = null; p.jd = 'gt'; p.tm = 1e9; if (a.q) { a.L = this.rute(w, p, a.q); a.i = 0; a.tiba = 0; } else if (a.usai) this.pulang(a); }
     } else if (a.i < a.L.length) {
       const q = a.L[a.i], d = Math.hypot(q.x - p.x, q.z - p.z), akhir = a.i === a.L.length - 1; tx = q.x; tz = q.z; a.seb = q.seb;
       if (d < (akhir ? 0.12 : q.dalam ? 0.3 : 0.7)) { if (q.tunggu && !(a.dm > 0.6 && tr.pj.aman(p, a.dm > 6 ? 0.6 : 1.3, pl))) { a.dm += dt; const s = a.L[a.i + 1]; hadap = Math.atan2(s.x - p.x, s.z - p.z); vt = 0; if (a.dm > 25) { a.dm = 0; a.i++; } } else { a.dm = 0; a.i++; a.mc = 0; if (a.i >= a.L.length) { if (a.usai || !a.q) { p.mati = 1; return; } this.sampai(a); } vt = a.v; } }

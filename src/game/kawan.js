@@ -16,12 +16,14 @@ export class Kawan {
   hapus() { if (this.r) this.G.rivals = this.G.rivals.filter((q) => q !== this.r); this.r = this.n = this.f = null; this.lama = 0; }
   // ada kendaraan dari depan atau jalan sempit: mundur ke belakang pemain dulu
   sempit() { const p = this.G.p, sx = Math.sin(p.yaw), cx = Math.cos(p.yaw), n = nearestRoad(p.x, p.z); if (n.e && n.e.t.hw < 1.6) return true; return this.G.traffic.near.some((v) => { if (v.korban || v.sepeda) return false; const dx = v.x - p.x, dz = v.z - p.z, f = dx * sx + dz * cx, l = -(dx * cx - dz * sx); return f > -7 && f < 9 + v.v * 1.6 && l > -0.2 && l < 3.4; }); }
+  // lubang di garisnya: geser sedikit ke sisi yang lebih dekat
+  elak(b) { const r = this.r, sx = Math.sin(r.yaw), cx = Math.cos(r.yaw); let g = 0; for (const h of this.G.p.hol || []) { const dx = h.x - r.x, dz = h.z - r.z, f = dx * sx + dz * cx, m = 0.42 * (h.s || 1) + 0.25, l = dx * cx - dz * sx - (this.o - b); if (f > -0.4 && f < 3 + r.v * 1.3 && Math.abs(l) < m) g = l < 0 ? -m - l : m - l; } return g; }
   letak(dt) { const G = this.G, r = this.r, q = this.titik(this.u), x = q.x - Math.cos(q.yaw) * this.o, z = q.z + Math.sin(q.yaw) * this.o, y = G.kk.tanah(x, z), v = Math.hypot(x - r.x, z - r.z) / dt; if (r.x) { r.v = damp(r.v, Math.min(v, 22), 6, dt); r.gr = damp(r.gr, clamp((y - r.y) / Math.max(0.05, Math.hypot(x - r.x, z - r.z)), -0.25, 0.25), 3, dt); } r.x = x; r.z = z; r.y = r.y ? damp(r.y, y, 14, dt) : y; const w = wrapPi(q.yaw - r.yaw); r.lean = damp(r.lean, clamp(-w / dt * r.v * 0.05, -0.4, 0.4), 4, dt); r.yaw = wrapPi(r.yaw + w * Math.min(1, dt * 9)); r.ph += r.v * dt; }
   step(dt) {
     const G = this.G, p = G.p; if (G.balap) { if (this.r) this.hapus(); this.T.length = 0; return; } if (G.kk.on || p.crash > 0) { if (this.r && this.fase !== 'pergi') { this.diam = (this.diam || 0) + dt; if (this.fase === 'datang' || this.diam > 25) { this.fase = 'pergi'; } } if (!this.r) return; } else { this.diam = 0; this.jejak(); }
     if (!this.r) return; const f = this.fase;
     if (f === 'datang') { this.u -= dt * clamp(this.u * 0.35, 1.6, 5.2); const s = this.sempit(); this.o = damp(this.o, this.u < 6 && !s ? 1.3 : 0.4, 2, dt); if (this.u < 0.5 || (s && this.u < 2.6)) { this.u = Math.max(this.u, 0.4); this.fase = 'iring'; const g = this.f; this.f = null; g?.(); if (!this.lama) this.lama = 22; } }
-    else if (f === 'iring') { const s = this.sempit(); this.u = damp(this.u, s ? 2.7 : 0.35 + 0.35 * Math.sin(G.now * 0.4), 1.2, dt); this.o = damp(this.o, s ? 0.25 : 1.3, 1.6, dt); if ((this.lama -= dt) <= 0) this.pulang(); }
+    else if (f === 'iring') { const s = this.sempit(); this.u = damp(this.u, s ? 2.7 : 0.35 + 0.35 * Math.sin(G.now * 0.4), 1.2, dt); this.o = damp(this.o, (s ? 0.25 : 1.3) + this.elak(s ? 0.25 : 1.3), 2.4, dt); if ((this.lama -= dt) <= 0) this.pulang(); }
     else { this.u += dt * clamp(p.v * 0.35, 1.4, 3); this.o = damp(this.o, 0.5, 1, dt); if (this.u > 55 || this.u > this.s - (this.T[0]?.s ?? 0) - 1) return this.hapus(); }
     if (this.r) this.letak(dt);
   }

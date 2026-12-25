@@ -26,10 +26,11 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 
 ## Jalanan yang hidup
 - Angkot, bajaj, becak, delman, bentor, ojol, bus, truk, ambulans, tukang sayur, tukang kerupuk, dan pedagang keliling.
+- Pengendara lain melihat lubang jalan lalu mengelak atau mengerem. Yang telat bisa terjungkal, dan warga datang menolong. Lawan lomba kena aturan yang sama.
 - Warga punya jadwal sendiri: menyapu halaman, menjemur baju, menanam padi, ngopi di teras, main layangan, sampai ronda malam. Saat hujan mereka berteduh, dan yang kamu lewati kadang menyapa.
 - Puluhan rupa warga dengan umur, badan, dan pekerjaan berbeda, dari anak SD sampai kakek bersarung.
 - Tabrakan memakai fisika tubuh: kamu dan warga bisa sama-sama jatuh, lalu bangun lagi.
-- Lima belas kejadian acak di jalan: mengembalikan layangan putus, membelikan bensin, menggiring kambing lepas, mengantar rantang ke sawah, menunjukkan arah, menggeser dahan tumbang, ikut rombongan gowes, dan lainnya.
+- Enam belas kejadian acak di jalan: menolong korban kecelakaan, mengembalikan layangan putus, membelikan bensin, menggiring kambing lepas, mengantar rantang ke sawah, menunjukkan arah, menggeser dahan tumbang, ikut rombongan gowes, dan lainnya.
 
 ## Cerita Sepeda Bapak
 - 18 bab dengan 75 misi: kenalan, latihan, membantu orang, mengantar titipan, sampai lomba di ujung babnya.
