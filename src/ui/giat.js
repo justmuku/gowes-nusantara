@@ -6,7 +6,7 @@ import { I } from './icons.js';
 const jr = (d) => (d > 950 ? (d / 1000).toFixed(1).replace('.', ',') + '\u00a0km' : Math.max(5, Math.round(d / 5) * 5) + '\u00a0m'), jam = (L) => L.map(bulat).map(([a, b]) => `${teksJam(a)}–${teksJam(b)}`).join(', ');
 // tanda di peta untuk tiap kegiatan
 export const IKON = { mancing: 'ikan', layang: 'layang', domino: 'domino', pukek: 'pukat', rongsok: 'rongsok' };
-export const NAMA = { mancing: 'Mancing', layang: 'Adu layangan', domino: 'Main domino', pukek: 'Maelo pukek', rongsok: 'Sepeda rongsok' };
+export const NAMA = { mancing: 'Memancing', layang: 'Adu layangan', domino: 'Main domino', pukek: 'Maelo pukek', rongsok: 'Sepeda rongsok' };
 const APA = {
   mancing: 'Lempar kail, tunggu pelampungnya tenggelam, lalu gulung ikannya. Tiap ikan punya jam dan umpan kesukaannya.', layang: 'Silangkan benang dengan layangan anak kampung, lalu tarik dan ulur sampai benangnya putus.',
   domino: 'Duduk di lapau dan main satu putaran bersama tiga warga. Yang kalah telinganya dijepit.', pukek: 'Pegang talinya dan tarik jaring dari laut seirama dengan warga. Hasilnya dibagi.', rongsok: 'Beli sepeda tua dari warga, betulkan, amplas, cat, lalu simpan atau jual lagi.' };

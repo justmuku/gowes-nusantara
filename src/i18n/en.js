@@ -5,7 +5,7 @@ Domino bareng|Dominoes together
 Adu mancing online|Fishing contest online
 Domino online|Dominoes online
 Adu layangan online|Kite duel online
-Nyalakan Main online dulu, lewat menu Bareng.|Turn on Play online first, in the Together menu.
+Nyalakan Main online dulu, lewat menu Bareng.|Turn on Play online first, in the Friends menu.
 Domino hanya ada di Sumatera Barat.|Dominoes are only in West Sumatra.
 Selesaikan yang sekarang dulu.|Finish what you are doing first.
 Pemain lain di sini masih memakai versi lama atau sedang di peta lain.|The other players here are on an older version or on another map.
@@ -80,6 +80,7 @@ Ajak pemain lain dari menu Kegiatan. Yang ikut langsung dibawa ke tempatnya.|Inv
 Buka Kegiatan|Open Activities
 Tinggal kamu dan warga.|Only you and the villagers are left.
 Main domino|Dominoes
+Memancing|Fishing
 Sepeda rongsok|Scrap bikes
 Lempar kail, tunggu pelampungnya tenggelam, lalu gulung ikannya. Tiap ikan punya jam dan umpan kesukaannya.|Cast your line, wait for the float to go under, then reel in the fish. Every fish has its own hours and favourite bait.
 Silangkan benang dengan layangan anak kampung, lalu tarik dan ulur sampai benangnya putus.|Cross lines with a village kid's kite, then pull and let out until their line snaps.
