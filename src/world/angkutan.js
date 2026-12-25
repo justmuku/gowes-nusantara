@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { P, dua, RC } from './props.js';
-import { jendela } from './bagian.js';
+import { dinding, jendela } from './bagian.js';
 import { SUMBAR, INI } from './daerah.js';
 import { terrainH, nearestRoad, pointAt } from './map.js';
 import { LAPANGAN } from './wilayah.js';
@@ -82,7 +82,7 @@ dua(() => { const g = G(); g.s('concrete', 0xe8e6de, 0.8).cyl([0, -1, 0], [0, 19
 dua(() => { daftar('bdpesawat', pesawat(G(), { rinci: RC, warna: 0xc62a22 }), 31, 35, 1800); }); dua(() => { daftar('bdpesawat2', pesawat(G(), { rinci: RC, warna: 0x1f7a5c }), 31, 35, 1800); });
 dua(() => { daftar('bdkapal', kapal(G(), { rinci: RC }), 16, 90, 2400); });
 dua(() => { // terminal pelabuhan
-  const g = G(), w = 38, d = 14, h = 4.6; g.s('concrete', 0xd6d3ca, 0.9).box(0, -2.4, 0, w + 4, 2.6, d + 6, 3); g.s('ubin', 0xffffff, 0.35).box(0, 0.2, 0, w + 3.8, 0.04, d + 5.8, 1.2, 't'); g.s('plaster', 0xe8eef0, 0.85).box(0, 0.24, -0.8, w, h, d - 3, 3, 'fblr'); const z = d / 2 - 2.3; if (RC) for (const x of [-15, -10.5, -4, 4, 10.5, 15]) jendela(g, x - 1, 1.2, z, 2, 1.7, { n: 3, kus: 0x1f4a78, tex: 'white' }); g.s('white', 0x1a242c, 0.2, 0.3); for (const x of [-7.2, 7.2]) g.box(x, 0.24, z + 0.02, 2.6, 2.8, 0.04, 0, 'f'); g.s('white', 0xf6f4ec, 0.6); for (let i = 0; i < 8; i++) g.box(-w / 2 + 0.6 + i * (w - 1.2) / 7, 0.24, d / 2 + 1.6, 0.3, h - 0.1, 0.3);
+  const g = G(), w = 38, d = 14, h = 4.6; g.s('concrete', 0xd6d3ca, 0.9).box(0, -2.4, 0, w + 4, 2.6, d + 6, 3); g.s('ubin', 0xffffff, 0.35).box(0, 0.2, 0, w + 3.8, 0.04, d + 5.8, 1.2, 't'); const z = d / 2 - 2.3; g.s('plaster', 0xe8eef0, 0.85).box(0, 0.24, -0.8, w, h, d - 3, 3, RC ? 'blr' : 'fblr'); if (RC) dinding(g, -w / 2, w / 2, 0.24, 0.24 + h, z, [-15, -10.5, -4, 4, 10.5, 15].map((x) => [x - 1, 1.2, 2, 1.7]), 3, 0.8, 0.94); if (RC) for (const x of [-15, -10.5, -4, 4, 10.5, 15]) jendela(g, x - 1, 1.2, z, 2, 1.7, { n: 3, kus: 0x1f4a78, tex: 'white' }); g.s('white', 0x1a242c, 0.2, 0.3); for (const x of [-7.2, 7.2]) g.box(x, 0.24, z + 0.02, 2.6, 2.8, 0.04, 0, 'f'); g.s('white', 0xf6f4ec, 0.6); for (let i = 0; i < 8; i++) g.box(-w / 2 + 0.6 + i * (w - 1.2) / 7, 0.24, d / 2 + 1.6, 0.3, h - 0.1, 0.3);
   if (SUMBAR) { gonjong(g, { y: h, L: 13, Lt: 16.5, W: d / 2 + 3, H: 4.4, U: 4.0, tex: 'seng', col: 0x7a3a30 }); for (const s of [-1, 1]) gonjong(g, { x: s * 15, y: h - 0.1, L: 5.6, Lt: 7.6, W: d / 2 + 2.6, H: 3.6, U: 3.0, tex: 'seng', col: 0x7a3a30 }); } else { const y0 = h, y1 = h + 3.6, a = w / 2 + 2, b = d / 2 + 2.6, c = w / 2 - 6; g.s('genteng', 0x5a86a8, 0.8); g.quad([-a, y0, b], [a, y0, b], [c, y1, 0], [-c, y1, 0], [0, 0, 18, 4]).quad([a, y0, -b], [-a, y0, -b], [-c, y1, 0], [c, y1, 0], [0, 0, 18, 4]).quad([a, y0, b], [a, y0, -b], [c, y1, 0.01], [c, y1, 0], [0, 0, 8, 4]).quad([-a, y0, -b], [-a, y0, b], [-c, y1, 0], [-c, y1, 0.01], [0, 0, 8, 4]); g.s('white', 0xf0ede4, 0.7).box(0, h - 0.12, 0, w + 4, 0.14, d + 5.2, 0, 'u'); }
   tulis(g, TX, NP, 3.55, d / 2 + 1.78, 11, 1.15); for (const x of [-12.6, 12.6]) { g.s('wood', 0x9a6a40, 0.6).box(x, 0.24, d / 2 - 0.6, 4.4, 1.02, 0.7, 1.2); g.s('white', 0xf2f0ea, 0.3).box(x, 1.26, d / 2 - 0.55, 4.6, 0.06, 0.86); tulis(g, 'papan11', 4, 3.0, d / 2 - 2.2, 3.6, 0.5, x); } daftar('bdpelabuhan', g, 42, 20, 1500);
 });
