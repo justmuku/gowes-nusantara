@@ -1,11 +1,12 @@
 // Peta: graf jalan, ketinggian tanah, bioma, titik penting, dan pencarian rute.
 // Satuan meter. +x = timur, +z = selatan.
 import { clamp, smooth, lerp, fbm } from '../core/util.js';
-import { BATAS, SAMBUNG, jalanBaru, tinggiBaru, tinggiPulau, wilayahBaru } from './wilayah.js';
+import { BATAS, SAMBUNG, SEA_Z, laut, mukaAir, jalanBaru, tinggiBaru, tinggiPulau, wilayahBaru } from './wilayah.js';
+import { SUMBAR } from './daerah.js';
+import { jalanSB, tinggiSB, sifatSB, sawahSB, alurSB } from './sumbar.js';
 
-export { BATAS };
+export { BATAS, SEA_Z, laut, mukaAir };
 let awal = false;
-export const SEA_Z = 1800; // garis pantai kira-kira
 
 // ---- jenis jalan: hw = setengah lebar, surf = permukaan, lanes = lajur per arah ----
 export const RT = {
@@ -17,14 +18,19 @@ export const RT = {
   trail:  { id: 5, hw: 1.0, surf: 'tanah', lanes: 0, speed: 0, flat: 9 },
   kebun:  { id: 6, hw: 2.7, surf: 'tanah', lanes: 1, speed: 6, flat: 8 }, // jalan tanah merah berjejak roda
   jembatan: { id: 0, hw: 7.2, surf: 'aspal', lanes: 2, speed: 14, flat: 0, layang: 1 }, // tidak menyentuh tanah
+  jbtkota: { id: 1, hw: 4.4, surf: 'aspal', lanes: 1, speed: 10.5, flat: 0, layang: 2 }, // jembatan sungai: datar, tidak menyentuh tanah
+  jbtdesa: { id: 2, hw: 3.4, surf: 'aspal', lanes: 1, speed: 11, flat: 0, layang: 2 },
+  jbtgang: { id: 3, hw: 1.5, surf: 'beton', lanes: 1, speed: 5, flat: 0, layang: 2 }, // jembatan kayu
+  viaduk: { id: 2, hw: 3.8, surf: 'aspal', lanes: 1, speed: 11, flat: 0, layang: 3 }, // jalan layang berliku di atas tiang
   sirkuit: { id: 8, hw: 5.6, surf: 'aspal', lanes: 1, speed: 0, flat: 12 },
 };
 
 const N = {}; // simpul
 const E = []; // ruas
-const node = (id, x, z) => { N[id] = { id, x, z, y: 0, edges: [], r: 0 }; };
+const node = (id, x, z, y) => { N[id] = { id, x, z, y: y || 0, tetap: !!y, edges: [], r: 0 }; };
 const edge = (a, b, type, pts = [], name = '') => { E.push({ i: E.length, a, b, type, t: RT[type], pts, name }); };
 
+function jalanAwal() {
 const GX = [-480, -240, 0, 240, 480], GZ = [-360, -120, 120, 360];
 const gid = (i, j) => 'k' + i + j;
 GX.forEach((x, i) => GZ.forEach((z, j) => node(gid(i, j), x, z)));
@@ -73,10 +79,12 @@ edge('hutanU', 'barat', 'trail', [[-1080, -1240], [-1130, -1080], [-960, -960], 
 edge('pantaiC', 'nelayan2', 'trail', [[180, 1500], [380, 1480], [620, 1440]], 'Setapak Kelapa');
 
 jalanBaru(node, edge);
+}
+if (SUMBAR) jalanSB(node, edge); else jalanAwal();
 // pecah ruas yang disambung di tengah
 for (const [a, b, m] of SAMBUNG) { const e = E.find((e) => e.a === a && e.b === b), n = N[m]; let k = e.pts.length, bd = 1e9; const P = [[N[a].x, N[a].z], ...e.pts, [N[b].x, N[b].z]]; for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(n.x - P[i][0], n.z - P[i][1]) + Math.hypot(n.x - P[i + 1][0], n.z - P[i + 1][1]) - Math.hypot(P[i][0] - P[i + 1][0], P[i][1] - P[i + 1][1]); if (d < bd) { bd = d; k = i; } } const sisa = e.pts.slice(k); e.pts = e.pts.slice(0, k); e.b = m; edge(m, b, e.type, sisa, e.name); }
 // kebun sawit di barat daya kota: tiga jalan tanah bertemu di tengahnya (ditambahkan paling akhir supaya nomor ruas lama tidak bergeser)
-node('sawit', -640, 850); edge('selatan', 'sawit', 'kebun', [[-140, 942], [-320, 880], [-480, 905]], 'Jalan Kebun Sawit'); edge('sawit', 'barat', 'kebun', [[-745, 700], [-690, 540], [-800, 390], [-960, 260]], 'Jalan Kebun Sawit'); edge('sawit', 'pantaiB', 'kebun', [[-790, 960], [-900, 1130], [-1130, 1210], [-1400, 1370]], 'Jalan Kebun Sawit');
+if (!SUMBAR) { node('sawit', -640, 850); edge('selatan', 'sawit', 'kebun', [[-140, 942], [-320, 880], [-480, 905]], 'Jalan Kebun Sawit'); edge('sawit', 'barat', 'kebun', [[-745, 700], [-690, 540], [-800, 390], [-960, 260]], 'Jalan Kebun Sawit'); edge('sawit', 'pantaiB', 'kebun', [[-790, 960], [-900, 1130], [-1130, 1210], [-1400, 1370]], 'Jalan Kebun Sawit'); }
 
 export const nodes = N, edges = E;
 
@@ -84,6 +92,7 @@ export const nodes = N, edges = E;
 const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
 const spot = (x, z, cx, cz, r) => 1 - smooth(r * 0.75, r * 1.1, Math.hypot(x - cx, z - cz));
 export function region(x, z) {
+  if (SUMBAR) return sifatSB(x, z);
   const kota = boxf(x, z, -540, 540, -420, 420, 60);
   const kampung = Math.max(spot(x, z, 1260, 230, 330), spot(x, z, 780, 660, 330), spot(x, z, 1980, -100, 250), spot(x, z, 640, 1630, 260), spot(x, z, -1070, 60, 130), spot(x, z, 40, -900, 150), spot(x, z, -1640, 1440, 170)) * (1 - kota);
   const gunung = smooth(-950, -1500, z);
@@ -94,12 +103,13 @@ export function region(x, z) {
 }
 // sawah hanya di tanah yang cukup datar (dihitung sekali per petak 32 m)
 const LD = new Map(); function landai(x, z) { const i = Math.floor(x / 32), j = Math.floor(z / 32), k = i * 8192 + j; let v = LD.get(k); if (v === undefined) { const a = (i + 0.5) * 32, b = (j + 0.5) * 32; v = Math.hypot(rawH(a + 22, b) - rawH(a - 22, b), rawH(a, b + 22) - rawH(a, b - 22)) / 44 < 0.085; LD.set(k, v); } return v; }
-export const isSawah = (x, z, r = region(x, z)) => (r.kota < 0.05 && !(r.sawit > 0.02) && r.kampung < 0.15 && r.gunung < 0.1 && r.hutan < 0.1 && r.teh < 0.1 && r.sabana < 0.1 && r.abu < 0.1 && r.karst < 0.1 && z < 1480 && fbm(x / 520 + 9, z / 520 - 4, 2) > -0.28 && landai(x, z));
+export const isSawah = (x, z, r = region(x, z)) => (SUMBAR ? sawahSB(x, z, r) && landai(x, z) : r.kota < 0.05 && !(r.sawit > 0.02) && r.kampung < 0.15 && r.gunung < 0.1 && r.hutan < 0.1 && r.teh < 0.1 && r.sabana < 0.1 && r.abu < 0.1 && r.karst < 0.1 && z < 1480 && fbm(x / 520 + 9, z / 520 - 4, 2) > -0.28 && landai(x, z));
 
 // kebun sawit menyusul belakangan: selama kota & desa disusun ia disembunyikan, supaya letak bangunan (termasuk rumah pemain) sama seperti di simpanan lama
 export function tahapAwal(v) { awal = v; for (const e of E) if (e.t.id === 6) for (const k of [e.a, e.b]) { const n = N[k]; n.edges = n.edges.filter((q) => q !== e); if (!v) n.edges.push(e); } }
 // tinggi tanah alami (sebelum diratakan jalan)
 export function rawH(x, z) {
+  if (SUMBAR) return tinggiSB(x, z);
   const kotaF = boxf(x, z, -600, 600, -480, 480, 200);
   const g = smooth(-900, -2250, z), w = smooth(-1000, -1900, x) * smooth(1300, 700, z) * (1 - 0.8 * smooth(-2300, -3000, x) * smooth(-900, -400, z));
   let h = 13 + fbm(x / 620, z / 620, 3) * 10 * (1 - kotaF);
@@ -127,7 +137,7 @@ function crom(p, t) {
   for (let k = 0; k < 2; k++) o[k] = 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u * u * u);
   return o;
 }
-for (const n of Object.values(N)) { let s = 0, c = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { s += rawH(n.x + i * 14, n.z + j * 14); c++; } n.y = Math.max(s / c, 2.8); }
+for (const n of Object.values(N)) { if (n.tetap) continue; let s = 0, c = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { s += rawH(n.x + i * 14, n.z + j * 14); c++; } n.y = Math.max(s / c, 2.8); }
 // jari-jari aspal persimpangan dan letak tengah zebra cross, dihitung dari simpul
 export const simpangR = (n) => n.r * (n.edges.length > 2 ? 1.38 : 1) + 0.1, zebraS = (n) => simpangR(n) + 1.65;
 export const samples = []; // semua titik jalan {x,z,y,e,s}
@@ -147,10 +157,12 @@ for (const e of E) {
   for (let q = 0; q < pass; q++) { const o = h.slice(); for (let i = 1; i < n; i++) h[i] = (o[i - 1] + o[i] * 2 + o[i + 1]) / 4; }
   const mg = (e.type === 'trail' ? 0.2 : e.type === 'gravel' ? 0.12 : 0.1) * e.ds, pin = Math.min(3, (n >> 1) - 1);
   for (let i = 0; i <= pin; i++) { h[i] = A.y; h[n - i] = B.y; }
+  // Sumatera Barat: tanjakannya panjang-panjang, jadi batasnya dihitung langsung (rata-rata selubung atas dan bawah yang selandai mg)
+  if (SUMBAR && !e.t.layang) { const p0 = pin, p1 = n - pin, g = Math.max(mg * 0.86, Math.abs(B.y - A.y) / Math.max(1, p1 - p0) * 1.02), lo = new Float64Array(n + 1), hi = new Float64Array(n + 1); for (let i = p0; i <= p1; i++) lo[i] = hi[i] = Math.min(Math.max(h[i], A.y - g * (i - p0), B.y - g * (p1 - i)), A.y + g * (i - p0), B.y + g * (p1 - i)); for (let i = p0 + 1; i <= p1; i++) { lo[i] = Math.max(lo[i], lo[i - 1] - g); hi[i] = Math.min(hi[i], hi[i - 1] + g); } for (let i = p1 - 1; i >= p0; i--) { lo[i] = Math.max(lo[i], lo[i + 1] - g); hi[i] = Math.min(hi[i], hi[i + 1] + g); } for (let i = p0; i <= p1; i++) h[i] = (lo[i] + hi[i]) / 2; }
   for (let q = 0; q < 5000; q++) { let bad = 0; for (let j = 0; j < n; j++) { const i = q & 1 ? n - 1 - j : j, d = h[i + 1] - h[i], x = Math.abs(d) - mg; if (x > 1e-3) { bad = 1; const m = Math.sign(d) * x, l = i <= pin ? 0 : 1, r = i + 1 >= n - pin ? 0 : 1; if (l + r) { h[i] += m * l / (l + r); h[i + 1] -= m * r / (l + r); } } } if (!bad) break; }
   for (let q = 0; q < 6; q++) { const o = h.slice(); for (let i = 1; i < n; i++) h[i] = (o[i - 1] + o[i] * 2 + o[i + 1]) / 4; }
   if (!e.t.layang) for (let i = 0; i <= n; i++) h[i] = Math.max(h[i], 2.6); // jalan pantai tetap di atas air
-  if (e.t.layang) for (let i = 0; i <= n; i++) { const u = i / n, s = Math.sin(u * Math.PI); h[i] = lerp(A.y, B.y, u) + 26 * s * s * (3 - 2 * s) * 0.9; } // lengkung jembatan
+  if (e.t.layang) for (let i = 0; i <= n; i++) { const u = i / n, s = Math.sin(u * Math.PI); h[i] = lerp(A.y, B.y, u) + (e.t.layang === 1 ? 26 * s * s * (3 - 2 * s) * 0.9 : e.t.layang === 2 ? 0.012 * e.len * s * s : 0); } // lengkung jembatan
   e.y.set(h);
   for (let i = 0; i <= n; i++) { const a = Math.max(0, i - 1), b = Math.min(n, i + 1), dx = e.x[b] - e.x[a], dz = e.z[b] - e.z[a], l = Math.hypot(dx, dz) || 1; e.tx[i] = dx / l; e.tz[i] = dz / l; }
 }
@@ -178,7 +190,8 @@ export function nearestRoad(x, z, out = R, collect = false) {
 const R2 = { ...R };
 const kotaRuas = (e) => (e._kt ??= !e.t.layang && region(e.x[e.n >> 1], e.z[e.n >> 1]).kota >= 0.6);
 // tinggi tanah yang sudah menyesuaikan jalan
-export function terrainH(x, z) {
+export function terrainH(x, z) { return SUMBAR ? alurSB(x, z, tinggiJalan(x, z), R2.edge) : tinggiJalan(x, z); }
+function tinggiJalan(x, z) {
   const h = rawH(x, z); nearestRoad(x, z, R2, true); if (!R2.e) return h;
   let sw = 0, sh = 0, m = 0;
   for (const i of touched) { const t = E[i].t; if (t.layang) continue; const d = Math.max(0, bestD[i] - t.hw), f = 1 - smooth(t.flat, t.flat + 27, d); if (f <= 0) continue; const w = f / (1 + d * d * 0.35 + d * d * d * d * 0.03); sw += w; sh += w * (bestY[i] - (t.id > 3 ? 0.08 : 0.16) + (t.id < 2 && d > 0.8 && kotaRuas(E[i]) ? 0.285 * smooth(0.8, 2.5, d) : 0)); // halaman kota rata dengan trotoar

@@ -1,7 +1,9 @@
 // Air laut & danau: warna mengikuti kedalaman, buih di tepi, riak dari angin, dan pantulan langit (grafis Tinggi: juga pantulan sekitarnya).
 import * as THREE from 'three';
-import { terrainH, SEA_Z } from './map.js';
-import { DANAU } from './wilayah.js';
+import { terrainH, laut } from './map.js';
+import { SUMBAR } from './daerah.js';
+import { DANAU, mukaAir } from './wilayah.js';
+import { sungaiDekat } from './sumbar.js';
 import { U, waterN, MUTU } from '../gfx/material.js';
 import { pakaiPantul } from '../gfx/pantul.js';
 import { KB, KB_FN } from '../gfx/kubus.js';
@@ -10,10 +12,10 @@ export const UK = { uKd: { value: null }, uKp: { value: new THREE.Vector4(0, 0, 
 // peta kedalaman kecil di sekitar pemain, dihitung bertahap hanya bila ada air di dekatnya
 export class Kedalaman {
   constructor() { this.d = new Uint16Array(N * N); this.b = new Uint16Array(N * N); const t = (this.t = new THREE.DataTexture(this.d, N, N, THREE.RedFormat, THREE.HalfFloatType)); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; UK.uKd.value = t; this.x = 1e9; this.z = 1e9; this.j = null; }
-  dekat(p) { if (p.z > SEA_Z - 420) return true; for (const d of DANAU) if (Math.hypot(p.x - d.x, p.z - d.z) < d.r + 260) return true; return false; }
+  dekat(p) { if (SUMBAR) for (const o of sungaiDekat(p.x, p.z)) if (!o.kr && o.d < 230) return true; if (laut(p.x, p.z) > (SUMBAR ? -900 : -420)) return true; for (const d of DANAU) if (Math.hypot(p.x - d.x, p.z - d.z) < d.r + 260) return true; return false; }
   langkah(p, penuh) {
     this.ada = this.dekat(p); if (!this.j) { if (!this.ada || Math.hypot(p.x - this.x, p.z - this.z) < 70) return; this.j = { r: 0, ox: Math.round(p.x / C) * C - S / 2, oz: Math.round(p.z / C) * C - S / 2, x: p.x, z: p.z }; }
-    const J = this.j, t0 = performance.now(), H = THREE.DataUtils.toHalfFloat; while (J.r < N) { const z = J.oz + (J.r + 0.5) * C; for (let i = 0; i < N; i++) { const x = J.ox + (i + 0.5) * C; let a = LAUT; for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r) a = d.y; this.b[J.r * N + i] = H(Math.max(-2, Math.min(20, a - terrainH(x, z)))); } J.r++; if (!penuh && performance.now() - t0 > 0.9) return; }
+    const J = this.j, t0 = performance.now(), H = THREE.DataUtils.toHalfFloat; while (J.r < N) { const z = J.oz + (J.r + 0.5) * C; for (let i = 0; i < N; i++) { const x = J.ox + (i + 0.5) * C; let a = SUMBAR ? Math.max(LAUT, mukaAir(x, z)) : LAUT; if (!SUMBAR) for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r) a = d.y; this.b[J.r * N + i] = H(Math.max(-2, Math.min(20, a - terrainH(x, z)))); } J.r++; if (!penuh && performance.now() - t0 > 0.9) return; }
     this.d.set(this.b); this.t.needsUpdate = true; UK.uKp.value.set(J.ox, J.oz, 1 / S, 1); this.x = J.x; this.z = J.z; this.j = null;
   }
 }

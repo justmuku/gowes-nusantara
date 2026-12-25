@@ -1,4 +1,5 @@
 // Usaha kurir bareng Sari: kios Gowes Ekspres di alun-alun, kurir yang direkrut dan dijaga semangatnya, cabang, dan kiriman antarkota.
+import { SUMBAR } from '../world/daerah.js';
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { sign } from '../world/props.js';
@@ -28,7 +29,7 @@ export class Usaha {
   get s() { return this.G.S.ush; }
   get siap() { const c = this.G.S.crt; return !!c && (c.usai || c.b >= 9); }
   // sejajar dengan tenda-tenda di tepi alun-alun, di celah antara papan nama dan tenda, supaya tulisan alun-alun tetap terlihat utuh
-  cari() { const l = this.G.world.LM.find((q) => q[1] === 'Tugu Merdeka'), x = l[2] + 10.6, z = l[3] + 40.4, j = this.G.cerita.tepi(x, z + 4); return { x, z, yaw: 0, jx: j.jx, jz: j.jz, jy: j.jy }; }
+  cari() { if (SUMBAR) return null; const l = this.G.world.LM.find((q) => q[1] === 'Tugu Merdeka'), x = l[2] + 10.6, z = l[3] + 40.4, j = this.G.cerita.tepi(x, z + 4); return { x, z, yaw: 0, jx: j.jx, jz: j.jz, jy: j.jy }; }
   // ---- hitungan ----
   get slot() { const u = this.s.up; return 4 + (u.samudra ? 2 : 0) + (u.lawas ? 2 : 0); }
   get muat() { const s = this.s; return bulat((200000 + 60000 * s.k.length) * (s.up.brankas ? 2.5 : 1)); }

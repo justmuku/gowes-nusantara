@@ -1,7 +1,8 @@
 // Tanah: potongan dekat (petak 8 m), jala tengah (20 m), dan jala jauh (60 m), dgn tekstur campuran & sawah.
 // Tepi tiap lapis melebur perlahan ke bentuk lapis di luarnya (aK = tinggi & arah permukaan yang lebih kasar), jadi bukit tidak meloncat bentuknya dan tidak ada celah.
 import * as THREE from 'three';
-import { terrainH, region, nearestRoad, SEA_Z, isSawah } from './map.js';
+import { terrainH, region, nearestRoad, SEA_Z, laut, isSawah } from './map.js';
+import { SUMBAR } from './daerah.js';
 import { DANAU, jarakPulau } from './wilayah.js';
 import { clamp, smooth, fbm } from '../core/util.js';
 import { U, L, terang, relief, MUTU, HJ } from '../gfx/material.js';
@@ -10,7 +11,7 @@ export const CS = 160, Q = 20, D = CS / Q; // potongan 160 m, petak 8 m
 const key = (a, b) => (a + 100) * 1000 + b + 100;
 function splat(x, z, h, slope, o, i) { // bobot: rumput, tanah, hutan, sawah | pasir, batu, paving, basah
   const r = region(x, z), n = fbm(x / 34, z / 34, 3), rd = nearestRoad(x, z), nr = rd.edge < 1e8 ? 1 - smooth(1, 7, rd.edge) : 0; const sw = isSawah(x, z, r) ? 1 : 0;
-  let pas = z > 2300 ? smooth(0.80, 0.90, jarakPulau(x, z) + n * 0.05) : smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = Math.max(r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), r.sawit * (0.34 + 0.4 * smooth(-0.1, 0.45, n))), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3 + r.sawit * 0.36);
+  let pas = SUMBAR ? smooth(-150, -62, laut(x, z) + n * 30) : z > 2300 ? smooth(0.80, 0.90, jarakPulau(x, z) + n * 0.05) : smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = smooth(0.62, 0.95, slope) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = Math.max(r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), r.sawit * (0.34 + 0.4 * smooth(-0.1, 0.45, n))), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3 + r.sawit * 0.36);
   if (r.teh > 0.3 && !sawah && rd.edge > 3) { o.set([tn * 0.4, 0, -smooth(0.3, 0.6, r.teh), 0], i); return [bt * 0.5, 0, 0, 0]; } o.set([tn * (1 - r.sabana * 0.35), ht, sawah, pas], i); return [Math.max(bt, r.karst * smooth(0.42, 0.8, slope)), pav, r.sabana * (1 - pas), r.abu * (0.75 + 0.25 * smooth(-0.2, 0.3, n))];
 }
 // tinggi untuk jala kasar: titik di dekat jalan diturunkan ke bawah jalannya, supaya lereng yang disederhanakan tidak menelan jalan
@@ -62,13 +63,13 @@ export class Terrain {
         vec3 tP=vec3(0.0),tT=vec3(0.0); bool aP=false,aT=false;
         if(wL>0.004){ tP=T(${L.pasir}.0,p,d); aP=true; c+=tP*wL; sisa=1.0-wL; }
         if(wV*sisa>0.004){ c+=texture(uArr,vec3(p*0.231,${L.paving}.0)).rgb*mix(vec3(0.74,0.735,0.72),vec3(1.02),n2.r*0.6+nz.g*0.4)*(1.0-0.16*smoothstep(0.55,0.8,texture2D(uNoise,p*0.017+0.4).g))*wV*sisa; sisa*=1.0-wV; }
-        if(wB*sisa>0.004){ vec3 b=vec3(0.0); if(cur<0.996) b+=T(${L.batu}.0,p,d)*(1.0-cur); if(cur>0.004) b+=T(${L.batu}.0,vec2(p.x*0.8+p.y*0.6,vW.y*0.9),d)*cur; c+=b*0.95*wB*sisa; sisa*=1.0-wB; }
+        if(wB*sisa>0.004){ vec3 b=vec3(0.0); if(cur<0.996) b+=T(${L.batu}.0,p,d)*(1.0-cur); if(cur>0.004) b+=T(${L.batu}.0,vec2(p.x*0.8+p.y*0.6,vW.y*0.9),d)*cur; c+=b*${SUMBAR ? 'mix(vec3(1.22,1.04,0.80),vec3(1.02,0.93,0.78),nz.g)' : '0.95'}*wB*sisa; sisa*=1.0-wB; }
         if(wA*sisa>0.004){ vec3 ab=vec3(0.0); if(cur<0.996){ if(!aP) tP=T(${L.pasir}.0,p,d); ab+=tP*(1.0-cur); } if(cur>0.004) ab+=T(${L.batu}.0,vec2(p.x*0.8+p.y*0.6,vW.y*0.9)*0.55,d)*1.15*cur; float lu=dot(ab,vec3(0.33)); c+=vec3(0.215,0.195,0.185)*(0.45+lu*1.25)*mix(0.78,1.22,al)*wA*sisa; sisa*=1.0-wA; }
         if(wE*sisa>0.004){ float q=abs(fract((p.y*0.94+p.x*0.34)/1.8)-0.5)*2.0; q=mix(q,0.5,smoothstep(0.35,0.9,fwidth((p.y*0.94+p.x*0.34)/1.8))); vec3 t=mix(vec3(0.045,0.095,0.02),vec3(0.13,0.24,0.045),smoothstep(0.15,0.8,q))*(0.75+0.5*n2.g); c+=mix(t,vec3(0.085,0.165,0.032)*(0.8+0.4*n2.g),d*0.7)*wE*sisa; sisa*=1.0-wE; }
         if(max(wP,wT)*sisa>0.004){ tT=T(${L.tanah}.0,p,d); aT=true; }
         if(wP*sisa>0.004){ vec3 pd = sh<0.42? vec3(0.17,0.33,0.045) : sh<0.66? vec3(0.30,0.42,0.07) : sh<0.84? vec3(0.52,0.42,0.12) : vec3(0.13,0.12,0.075); pd*=(0.62+0.6*row)*(0.8+0.4*n2.b); if(sh<0.84) pd=mix(tT*vec3(0.50,0.46,0.36)*(0.7+0.5*row)+pd*0.22,pd,smoothstep(0.12,0.62,d)); else pd=tT*mix(vec3(0.50,0.45,0.37),vec3(0.27,0.24,0.18),gen)*(0.8+0.4*n2.b); /* lumpur: bagian tinggi agak kering, cekungannya tergenang */ pd=mix(pd,tT*vec3(0.62,0.85,0.45),bund); c+=pd*wP*sisa; sisa*=1.0-wP; }
         if(wT*sisa>0.004){ c+=tT*mix(vec3(0.88,0.79,0.71),vec3(1.06,0.92,0.80),n2.b)*wT*sisa; sisa*=1.0-wT; }
-        if(wH*sisa>0.004){ c+=T(${L.hutan}.0,p,d)*mix(vec3(0.62,0.70,0.68),vec3(0.80,0.86,0.80),nz.r)*wH*sisa; sisa*=1.0-wH; }
+        if(wH*sisa>0.004){ c+=T(${L.hutan}.0,p,d)*${SUMBAR ? 'mix(vec3(0.42,0.74,0.36),vec3(0.62,0.98,0.44),nz.r)' : 'mix(vec3(0.62,0.70,0.68),vec3(0.80,0.86,0.80),nz.r)'}*wH*sisa; sisa*=1.0-wH; }
         if(sisa>0.004){ vec3 sv=T(${L.rumput}.0,p,d), g=hj(sv*mix(vec3(0.80,0.95,0.62),vec3(1.22,1.12,0.8),nz.r)*(0.82+0.36*n2.g)); if(wS>0.0) g=mix(g,mix(vec3(0.52,0.40,0.17),vec3(0.78,0.64,0.32),n2.g)*(dot(sv,vec3(0.35,0.5,0.15))*3.2+0.25),wS); c+=g*sisa; } else c/=max(1.0-sisa,0.5);
         float wl=(1.0-smoothstep(0.15,1.1,vW.y))*vS.w; c*=1.0-0.42*wl; if(vS.w>0.4&&vW.y<1.3&&vW.y>-0.4){ float ay=0.42+0.24*sin(uTime*0.6+nz.r*11.0)+0.08*sin(uTime*1.3+nz.g*23.0), bs=smoothstep(0.17,0.0,abs(vW.y-ay)+(texture2D(uNoise,p*0.21+uTime*0.01).r-0.5)*0.22)+0.55*smoothstep(0.09,0.0,abs(vW.y-ay+0.2)); c=mix(c,vec3(0.93,0.96,0.96),clamp(bs,0.0,1.0)*0.62*(1.0-d*0.6)); } wetK=max(wetK,wl*0.7);
         if(uWet>0.01){ float gn=smoothstep(0.60,0.70,n2.b*0.6+nz.g*0.4+0.10*vS.x)*smoothstep(0.3,0.9,uWet)*smoothstep(0.985,0.998,vNw)*(1.0-smoothstep(0.1,0.4,abs(vS.z))); c*=1.0-0.34*uWet; c=mix(c,c*0.55+vec3(0.02,0.014,0.008),gn); wetK=max(wetK,max(gn*0.95,0.34*uWet)); }
@@ -80,11 +81,11 @@ export class Terrain {
     this.tg = new Jala(scene, mk(1), 20, q.tengah, 120, 3); this.jh = new Jala(scene, mk(2), 60, q.farN, 360, 0);
     // laut & danau
     this.dalam = new Kedalaman();
-    const wg = new THREE.PlaneGeometry(12000, 6400, 1, 1).rotateX(-Math.PI / 2); this.sea = new THREE.Mesh(wg, bahanAir(0x0f4a5c, 1, MUTU.pantul)); this.sea.position.set(0, 0.35, SEA_Z - 60 + 3200); scene.add(this.sea);
+    const wg = new THREE.PlaneGeometry(12000, 6400, 1, 1).rotateX(-Math.PI / 2); this.sea = new THREE.Mesh(wg, bahanAir(0x0f4a5c, 1, MUTU.pantul)); this.sea.position.set(0, 0.35, SEA_Z - 60 + 3200); if (SUMBAR) { this.sea.rotation.y = Math.PI / 2; this.sea.position.set(-1000 - 3200, 0.35, 0); } scene.add(this.sea);
     this.danau();
   }
   // danau di dataran tinggi & kawah
-  danau() { this.dn = DANAU.map((d) => { const m = bahanAir(d.c, 0.14, MUTU.pantul), g = new THREE.CircleGeometry(d.r, 40).rotateX(-Math.PI / 2); const o = new THREE.Mesh(g, m); o.position.set(d.x, d.y, d.z); this.scene.add(o); return o; }); }
+  danau() { this.dn = DANAU.map((d) => { const m = bahanAir(d.c, 0.14, MUTU.pantul), g = new THREE.CircleGeometry(d.r, 40).rotateX(-Math.PI / 2); if (d.rz) g.scale(1, 1, d.rz / d.r); const o = new THREE.Mesh(g, m); o.position.set(d.x, d.y, d.z); this.scene.add(o); return o; }); }
   // satu potongan dibangun baris demi baris supaya tidak menahan bingkai
   mulai(a, b) { const N = Q + 1, M = N + 2; return { a, b, r: 0, x0: a * CS, z0: b * CS, hs: new Float32Array(M * M), P: new Float32Array(N * N * 3), No: new Float32Array(N * N * 3), S: new Float32Array(N * N * 4), S2: new Float32Array(N * N * 4), HK: new Float32Array(121), AK: new Float32Array(N * N * 4) }; }
   baris(J) { // -> true bila selesai
@@ -106,7 +107,7 @@ export class Terrain {
       for (const [k, c] of this.ch) if (Math.abs(c.a - ca) > R + 1 || Math.abs(c.b - cb) > R + 1) { this.scene.remove(c.m); c.m.geometry.setIndex(null); c.m.geometry.dispose(); this.ch.delete(k); }
       const hole = sisa.length ? sisa[0][0] : R + 1; U.uPl.value.set((ca + 0.5) * CS, 0, (cb + 0.5) * CS); this.uR.value = Math.max(0, (hole > R ? R + 0.5 : Math.max(0.5, Math.floor(hole / 1.42) - 0.5)) * CS);
     }
-    const semua = budget > 1 ? 1e9 : 0; this.tg.langkah(x, z, semua || 1.1); this.jh.langkah(x, z, semua || 0.7); { const L = this.tg.L; if (L) this.uTg.value.set(L.cx, L.cz, this.tg.jari); for (const u of this.uPm) { u.value.x = x; u.value.y = z; } } this.dalam.langkah({ x, z }, budget > 1); this.sea.position.x = Math.round(x / 300) * 300; return this.kurang;
+    const semua = budget > 1 ? 1e9 : 0; this.tg.langkah(x, z, semua || 1.1); this.jh.langkah(x, z, semua || 0.7); { const L = this.tg.L; if (L) this.uTg.value.set(L.cx, L.cz, this.tg.jari); for (const u of this.uPm) { u.value.x = x; u.value.y = z; } } this.dalam.langkah({ x, z }, budget > 1); this.sea.position[SUMBAR ? 'z' : 'x'] = Math.round((SUMBAR ? z : x) / 300) * 300; return this.kurang;
   }
   h(x, z) { // tinggi persis seperti segitiga yang terlihat
     const c = this.ch.get(key(Math.floor(x / CS), Math.floor(z / CS))); if (!c) return terrainH(x, z);

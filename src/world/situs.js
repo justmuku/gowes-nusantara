@@ -1,5 +1,7 @@
 // Tempat yang ditambahkan setelah dunia tersusun (undiannya sendiri, jadi bangunan lama tidak bergeser):
 // bengkel tambal ban di pinggir jalan dan rumah yang bisa dimasuki. Depan menghadap +z.
+import { SUMBAR } from './daerah.js';
+import { RUMAH_SB } from './sumbar_isi.js';
 import { Geo } from '../gfx/geo.js';
 import { P, sign, dua, RC } from './props.js';
 import { bohlam, kursi } from './bagian.js';
@@ -46,7 +48,8 @@ export const RUMAH = [
   { id: 'telaga', nama: 'Vila Telaga Sunyi', dekat: [1220, -3480], harga: 18000000, tint: '#f1efe8', besar: 1, ket: 'Rumah besar di dataran tinggi. Pagi berkabut, malam dingin.' },
   { id: 'samudra', nama: 'Rumah Besar Samudra', dekat: [3950, 250], harga: 28000000, tint: '#e6e8ea', besar: 1, ket: 'Rumah besar di kota pelabuhan, dekat order bayaran tinggi.' },
 ];
-const NB = ['Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
+export const RMH = SUMBAR ? RUMAH_SB : RUMAH; // rumah yang ada di wilayah ini
+const NB = SUMBAR ? ['Tambal Ban Da Pen', 'Bengkel Ajo Buyuang', 'Tambal Ban Uda Rizal', 'Bengkel Pak Datuak', 'Tambal Ban Mak Itam', 'Bengkel Da Eri', 'Tambal Ban Pak Sutan', 'Bengkel Ajo Manih', 'Tambal Ban Da Yon'] : ['Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
 export const ke = (q, a, b) => { const c = Math.cos(q.yaw), s = Math.sin(q.yaw); return [q.x + c * a + s * b, q.z - s * a + c * b]; };
 export function hapusBenda(w, uji) { const buang = []; for (let i = 0; i < w.cells.length; i++) { const c = w.cells[i]; if (c.length && c.some(uji)) w.cells[i] = c.filter((o) => { if (!uji(o)) return true; buang.push(o); w.count--; return false; }); } return buang; }
 export function hapusPadat(w, uji) { for (const [k, l] of w.col) if (l.some(uji)) w.col.set(k, l.filter((h) => !uji(h))); }
@@ -73,21 +76,21 @@ function taruhRumah(w, R) {
 }
 export function isiSitus(w) {
   const r = rng(60606), S = w.situs = []; w.bengkel = []; w.rumahku = [];
-  for (const R of RUMAH.slice(0, 3)) if (!R.tanah) taruhRumah(w, R); // tiga rumah pertama didahulukan supaya letak bengkel di simpanan lama tidak berubah
+  for (const R of RMH.slice(0, 3)) if (!R.tanah) taruhRumah(w, R); // tiga rumah pertama didahulukan supaya letak bengkel di simpanan lama tidak berubah
   // bengkel: berjarak cukup rata di jalan yang ramai
   const jarak = (x, z) => w.bengkel.reduce((m, q) => Math.min(m, Math.hypot(q.x - x, q.z - z)), 1e9), p = P.tambalban; let n = 0;
   for (const putar of [0, 1]) for (const e of edges) {
     if (e.t.layang || e.t.id > 4) continue; const A = nodes[e.a], B = nodes[e.b], hw = e.t.hw; for (let s = A.r + 16 + hash2(e.i, 7) * 20; s < e.len - B.r - 16; s += 9) {
-      const c = pointAt(e, s, 0, {}), g = region(c.x, c.z), ramai = g.kota > 0.5 || g.kampung > 0.4; if (!putar && !ramai) continue; if (g.pantai > 0.85 && c.z > 1500 && c.z < 2600) continue; if (jarak(c.x, c.z) < (ramai ? 520 : 1050)) continue;
+      const c = pointAt(e, s, 0, {}), g = region(c.x, c.z), ramai = g.kota > 0.5 || g.kampung > 0.4; if (!putar && !ramai) continue; if (g.pantai > 0.85 && (SUMBAR || c.z > 1500 && c.z < 2600)) continue; if (jarak(c.x, c.z) < (ramai ? 520 : 1050)) continue;
       for (const sd of r() < 0.5 ? [1, -1] : [-1, 1]) { const o = hw + (g.kota > 0.5 && e.t.id < 2 ? 3.2 : 1.35) + p.d / 2, q = pointAt(e, s, sd * o, {}), yaw = Math.atan2(q.tz * sd, -q.tx * sd); let lo = 1e9, hi = -1e9; for (const [a, b] of [[-2.2, -1.7], [2.2, -1.7], [-2.2, 1.7], [2.2, 1.7]]) { const h = terrainH(...ke({ x: q.x, z: q.z, yaw }, a, b)); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (hi - lo > 0.4 || Math.abs(hi - c.y) > 0.7 || lo < 1) continue; if (!w.free(q.x, q.z, p.w, p.d, yaw, g.kota > 0.5 ? 2.8 : 1, 0.2)) continue;
         const y = hi - 0.02, t = { j: 'bengkel', nama: NB[n++ % NB.length], x: q.x, z: q.z, yaw, y }; w.put('tambalban', q.x, q.z, yaw, 1, W1, y); const [hx, hz] = ke(t, 0, -1.15); w.hit(hx, hz, 2.15, 0.5, yaw, 2.3, 'bangunan'); const [ax, az] = ke(t, 1.72, 0.55); w.hit(ax, az, 0.32, 0.32, yaw, 0.5, 'pagar'); t.kunci = w.hit(q.x, q.z, p.w / 2, p.d / 2, yaw, 0.1, 'bangunan'); pasangLantai({ x: q.x, z: q.z, yaw, hw: 2.25, hd: 1.7, y: y + 0.05, landai: 0.5 }); const j = pointAt(e, s, sd * (hw - 0.7), {}); t.jx = j.x; t.jz = j.z; t.jy = j.y; { const [X, Z] = ke(t, 0, 0.3); w.lamps.push({ x: X, z: Z, y: y + 2.2, tr: 0.4 }); } S.push(t); w.bengkel.push(t); break; }
     }
   }
   // yang terdekat dari Rumah Bapak milik Mbah Karyo, tokoh cerita
-  { const h = w.rumahku.find((q) => q.id === 'bapak') || { x: 780, z: 960 }, b = [...w.bengkel].sort((a, c) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(c.x - h.x, c.z - h.z))[0]; if (b) { b.nama = 'Tambal Ban Mbah Karyo'; b.karyo = 1; } }
+  { const h = w.rumahku.find((q) => q.id === 'bapak') || { x: 780, z: 960 }, b = [...w.bengkel].sort((a, c) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(c.x - h.x, c.z - h.z))[0]; if (b && !SUMBAR) { b.nama = 'Tambal Ban Mbah Karyo'; b.karyo = 1; } }
   // warung Bu Tini di Kampung Rawa, sejalan antara rumah dan tambal ban
   { const h = w.rumahku.find((q) => q.id === 'bapak'), k = w.bengkel.find((q) => q.karyo), p0 = P.warung0; if (h && k) { let b = null, bs = 1e9; for (const e of edges) { if (e.t.layang || e.t.id > 4) continue; for (let s = 14; s < e.len - 14; s += 7) for (const sd of [1, -1]) { const q = pointAt(e, s, sd * (e.t.hw + 1.4 + p0.d / 2), {}), dk = Math.hypot(q.x - k.x, q.z - k.z), dh = Math.hypot(q.x - h.x, q.z - h.z), nilai = Math.abs(dk - 170) + Math.abs(dh - 110) * 0.7; if (dk < 100 || dk > 330 || dh > 330 || nilai > bs) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); if (Math.abs(terrainH(q.x, q.z) - q.y) > 0.8 || !w.free(q.x, q.z, p0.w, p0.d, yaw, 1, 0.2)) continue; bs = nilai; b = { x: q.x, z: q.z, yaw }; } } if (b && w.build('warung0', b.x, b.z, b.yaw, w.warna('#e9d7b4'), 1, null, 0.2)) w.tini = b; } }
-  for (const R of [...RUMAH.slice(3), RUMAH[2]]) taruhRumah(w, R);
+  for (const R of SUMBAR ? RMH.slice(3) : [...RMH.slice(3), RMH[2]]) taruhRumah(w, R);
   // warung singgah di jalan yang jauh dari permukiman (pegunungan, kawah, telaga): dari satu warung ke warung berikutnya paling jauh sekitar satu kilometer
   { const ADA = []; for (const c of w.cells) for (const o of c) if (/^(warung\d|ruko[12]|tenda)$/.test(o.t)) ADA.push(o); const jauh = (x, z, d) => ADA.every((o) => Math.hypot(o.x - x, o.z - z) > d), U = ['warung1', 'warung0', 'warung1', 'warung2'], K = []; let n = 0;
     for (const e of edges) { if (e.t.layang || e.t.id > 3) continue; for (let s = 16; s < e.len - 16; s += 9) for (const sd of [1, -1]) { const p = P.warung1, o = sd * (e.t.hw + 1.5 + p.d / 2), q = pointAt(e, s, o, {}); if (q.y < 2 || !jauh(q.x, q.z, 700)) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); let lo = 1e9, hi = -1e9; for (const [a, b] of [[-2.7, -2.7], [2.7, -2.7], [-2.7, 2.7], [2.7, 2.7], [0, 0]]) { const h = terrainH(...ke({ x: q.x, z: q.z, yaw }, a, b)); lo = Math.min(lo, h); hi = Math.max(hi, h); } const jl = pointAt(e, s, 0, {}).y; if (hi - lo > 1.25 || hi - jl > 0.75 || jl - hi > 0.5 || Math.abs(q.tx * 0 + (pointAt(e, s + 6, 0, {}).y - pointAt(e, s - 6, 0, {}).y) / 12) > 0.085) continue; K.push({ x: q.x, z: q.z, yaw, m: hi - lo + Math.abs(hi - jl) }); } }

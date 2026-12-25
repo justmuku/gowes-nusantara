@@ -1,4 +1,5 @@
 // Cerita dua babak: "Sepeda Bapak" (dari sepeda butut sampai Raja Puncak) dan "Rute Bapak" (enam cap keliling Nusantara). Tokohnya berdiri di tempatnya masing-masing.
+import { SUMBAR, disini } from '../world/daerah.js';
 import { kbd } from '../ui/kendali.js';
 import * as THREE from 'three';
 import { Tokoh } from '../orang/tokoh.js';
@@ -96,7 +97,7 @@ export class Cerita {
     const s = this.s, G = this.G; if (!s || s.vr === VR) return; const vr = s.vr; s.vr = VR; if (s.usai) return; let l = s.l, b = s.b, amb = 0; if (!vr) l = LAMA2[b]?.[l] ?? 0; const q = LAMA3[b]?.[l]; if (q) { [b, l, amb] = q; if (b > s.b) { const H = BAB[s.b].hadiah; G.uang(H.uang || 0); G.xp(H.xp || 0); } }
     const sama = b === s.b && l === s.l; s.b = b; s.l = clamp(l, 0, BAB[b].L.length - 1); if (!(this.lk.j === 'syarat' && this.lk.awal && (sama || !q)) && !(vr && sama)) { this.masukLangkah(); if (amb) this.telat(); }
   }
-  get bab() { return this.s && BAB[this.s.b]; }
+  get bab() { const b = this.s && BAB[this.s.b]; return b && disini(b) ? b : undefined; } // bab wilayah lain menunggu sampai pemain ke sana
   get lk() { return this.bab?.L[this.s.l]; }
   // siapa yang didatangi sekarang: kalau antarannya telat, pemberi barangnya dulu
   get ke() { const L = this.lk; return this.s?.amb && L?.dari ? L.dari : L?.di; }
@@ -109,6 +110,7 @@ export class Cerita {
   // berdiri di samping papan nama atau bangunan wisata, di sisi yang menghadap jalan, tanpa menutupi tulisannya
   dekatLM(x, z, r) { const n = jalan(x, z), a = pointAt(n.e, clamp(n.s, 2, n.e.len - 2), 0, {}), L = Math.hypot(a.x - x, a.z - z), dx = (a.x - x) / L, dz = (a.z - z) / L; for (const m of [1.4, 2.6, 0.4]) for (const s of [1, -1]) { const q = { x: x + dx * m - dz * r * s, z: z + dz * m + dx * r * s, yaw: Math.atan2(dx, dz) }; if (!this.bebas(q, 0.7)) continue; return { ...q, jx: q.x + dx * 3, jz: q.z + dz * 3 }; } return this.kosong(x, z); }
   tempat() {
+    if (SUMBAR) return {};
     const G = this.G, w = G.world, h = w.rumahku.find((q) => q.id === 'bapak'), kb = w.bengkel.find((b) => b.karyo), LM = (n) => { const l = w.LM.find((q) => q[1] === n); return [l[2], l[3]]; }, P = {}; if (h) { const [x, z] = ke(h, -0.75, 0.75); P.rumah = { x, z, yaw: h.yaw + Math.PI, jx: h.jx, jz: h.jz, jy: h.jy, rumah: h }; } if (kb) { const [x, z] = ke(kb, -0.55, 0.75); P.karyo = { x, z, yaw: kb.yaw, jx: kb.jx, jz: kb.jz, jy: kb.jy, bengkel: kb }; }
     const wr = G.kedai.L.filter((k) => k.nama === 'Warung Bu Tini').sort((a, b) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(b.x - h.x, b.z - h.z)).find((k) => Math.hypot(k.x - (kb?.x ?? 0), k.z - (kb?.z ?? 0)) > 90); if (wr) { const [x, z] = ke(wr, 1.5, 0.35); P.tini = { x, z, yaw: wr.yaw, jx: wr.jx, jz: wr.jz, jy: wr.jy }; } P.sari = this.tepi(64, 111, 0, 0, 1.6); P.togar = this.kosong(840, 0); P.sariK = this.kosong(0, -900); P.bapak = this.kosong(...LM('Kebun Teh Lembah Hijau')); P.bapakP = this.kosong(...LM('Menara Pandang Puncak'));
     // babak dua: rumah Bapak, garis start di alun-alun, dan enam pemberhentian
@@ -121,7 +123,7 @@ export class Cerita {
   letak(n) { return n === 'karyo' ? this.P.karyo : this.P[this.hadir()[n]]; }
   // tokoh yang sudah dikenal tetap ada di posnya; yang sedang dicari cerita diutamakan
   hadir() {
-    const s = this.s, H = {}; if (!s) return H; const kini = this.ke, u = s.usai, b = u ? 99 : s.b, F = b === 17, R = BABAK2; if (b >= 2) H.tini = 'tini'; if (b >= 3) H.sari = F ? 'sariA' : 'sari'; if (b >= 4) H.togar = F ? 'togarA' : 'togar'; if (b >= 7) H.bapak = F ? 'bapakA' : b >= R ? 'bapakR' : 'bapak';
+    const s = this.s, H = {}; if (!s || SUMBAR) return H; const kini = this.ke, u = s.usai, b = u ? 99 : s.b, F = b === 17, R = BABAK2; if (b >= 2) H.tini = 'tini'; if (b >= 3) H.sari = F ? 'sariA' : 'sari'; if (b >= 4) H.togar = F ? 'togarA' : 'togar'; if (b >= 7) H.bapak = F ? 'bapakA' : b >= R ? 'bapakR' : 'bapak';
     for (const [n, m] of [['ningsih', R + 1], ['dirman', R + 1], ['jaya', R + 2], ['sri', R + 3], ['umbu', R + 4], ['melati', R + 5], ['salim', R + 5]]) if (b >= m) H[n] = n; if (F || u) H.salim = F ? 'salimA' : 'salimR'; /* sebelum lomba terakhir Om Salim masih di mercusuar: pertemuannya dengan Bapak di garis start */ if (kini && !u && this.lk.j !== 'cari' && !['rumah', 'karyo'].includes(kini) && TOKOH[this.siapa(kini)]) H[this.siapa(kini)] = kini; const kw = this.G.kawan?.n; if (kw) delete H[kw]; delete H.karyo; return H;
   }
   orang(n) { if (n === 'karyo') { const b = this.P.karyo?.bengkel; return b && this.G.rawat.mt.get(b); } return this.T.get(n); }

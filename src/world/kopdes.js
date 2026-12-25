@@ -1,6 +1,8 @@
 // Koperasi Desa Merah Putih di pelosok desa. Bentuk & ukurannya mengikuti rancangan seragam yang dibangun di seluruh Indonesia: 30 x 20 m, atap spandek merah
 // melintang, enam petak gerai berpintu lipat merah di bawah kanopi, panel batu abu-abu bertulisan, dan teras bongkar muat dengan pintu gudang besar.
 // Depan menghadap +z, titik nolnya di tengah tapak setinggi halaman paving.
+import { SUMBAR } from './daerah.js';
+import { KOPDES_SB } from './sumbar_isi.js';
 import { Geo } from '../gfx/geo.js';
 import { P, dua, RC } from './props.js';
 import { pasangLantai } from './lantai.js';
@@ -62,7 +64,7 @@ dua(() => {
 });
 
 // ---- letak: tanahnya sudah rata, jauh dari kota, di tepi jalan kerikil dan jalan desa ----
-export const KOPDES = [['Kopdes Pematang Sawah', 1655, 441, -1], ['Kopdes Kampung Rawa', 390, 920, -1], ['Kopdes Jalur Kebun', -1031, -217, 1], ['Kopdes Lintas Barat', -1783, 1287, 1],
+export const KOPDES = SUMBAR ? KOPDES_SB : [['Kopdes Pematang Sawah', 1655, 441, -1], ['Kopdes Kampung Rawa', 390, 920, -1], ['Kopdes Jalur Kebun', -1031, -217, 1], ['Kopdes Lintas Barat', -1783, 1287, 1],
   ['Kopdes Sabana Timur', 5044, -30, -1], ['Kopdes Jalur Bambu', -2709, -234, -1], ['Kopdes Pantai Lawas', -3504, 1164, 1], ['Kopdes Pulau Karang', 1430, 3478, -1]];
 export const diKopdes = (q, a, b) => { const c = Math.cos(q.yaw), s = Math.sin(q.yaw); return [q.x + c * a + s * b, q.z - s * a + c * b]; };
 export function pasangKopdes(w, hapusBenda, hapusPadat) {
