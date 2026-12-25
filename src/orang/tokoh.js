@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { buatOrang } from '../vehicles/korban.js';
 import { Bangun } from './bangun.js';
+import { W, muatWarga2 } from './warga.js';
 import { Langkah, NS } from './langkah.js';
 import { melambai } from './gerak.js';
 import { clamp, damp, lerp, smooth, wrapPi } from '../core/util.js';
@@ -21,7 +22,7 @@ export class Tokoh {
   sapa(t = 2.4) { this.lambai = t; this.wv = 0; }
   // satu langkah; jarak pemain menentukan apakah tubuhnya perlu digambar
   step(dt) {
-    const G = this.G, p = G.p, d = this.d = Math.hypot(p.x - this.x, p.z - this.z); if (d > 75) { if (d > 90) this.buang(); if (!this.jl) return; } else if (!this.b && !this.mati) this.buat();
+    const G = this.G, p = G.p, d = this.d = Math.hypot(p.x - this.x, p.z - this.z); if (d > 75) { if (d > 90) this.buang(); if (!this.jl) return; } else if (!this.b && !this.mati) { if (W[this.o.org[0]]) this.buat(); else if (!this.mu || performance.now() - this.mu > 8000) { this.mu = performance.now(); muatWarga2().catch(() => {}); } } /* model tambahan diunduh setelah game berjalan */
     this.t += dt; let vt = 0; if (this.jl) { let q = this.jl[0], e = Math.hypot(q.x - this.x, q.z - this.z); if (e < 0.09 && this.jl.length > 1) { this.jl.shift(); q = this.jl[0]; e = Math.hypot(q.x - this.x, q.z - this.z); } if (e < 0.05) { const a = wrapPi((this.ty ?? this.yaw) - this.yaw); this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 7))); if (Math.abs(a) < 0.08) { this.jl = null; const f = this.f; this.f = null; f?.(); } } else { const a = wrapPi(Math.atan2(q.x - this.x, q.z - this.z) - this.yaw); this.yaw = wrapPi(this.yaw + clamp(a, -1, 1) * Math.min(1, dt * 9)); vt = Math.min(this.laju, 0.15 + e * 2.6) * smooth(1.7, 0.4, Math.abs(a)); this.v = this.v < vt ? Math.min(vt, this.v + dt * 4) : Math.max(vt, this.v - dt * 6); const s = Math.min(e, this.v * dt), u = Math.atan2(q.x - this.x, q.z - this.z); this.x += Math.sin(u) * s; this.z += Math.cos(u) * s; } } if (!vt) this.v = Math.max(0, this.v - dt * 5);
     // orang tidak bisa ditembus pemain
     if (p.crash <= 0 && d < 0.5 && d > 1e-3 && !G.kk.tj) { const k = (0.5 - d) / d; p.x += (p.x - this.x) * k; p.z += (p.z - this.z) * k; if (!p.kaki) p.v *= 0.8; }

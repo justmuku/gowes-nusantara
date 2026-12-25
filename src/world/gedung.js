@@ -3,6 +3,7 @@
 import { Geo } from '../gfx/geo.js';
 import { rng } from '../core/util.js';
 import { P, sign } from './props.js';
+import { SUMBAR } from './daerah.js';
 import { dinding, jendela, ac, kursi } from './bagian.js';
 let R = true; const G = () => new Geo(), dua = (n, w, d, far, f) => { R = true; const a = f(); R = false; const b = f(); R = true; P[n] = { geo: a.rapikan(0.007).build(), jauh: b.rapikan(0.022).build(), w, d, far, near: 0 }; };
 const PUT = 0xf5f2e8, HJ = 0x1f7a58, EMAS = 0xdcb450, KRM = 0xe9e2cf, C = Math.cos, S = Math.sin;
@@ -69,7 +70,7 @@ dua('gerbangmasjid', 9, 1, 900, () => { const g = G(); for (const s of [-1, 1]) 
 dua('taman', 0, 0, 500, () => { const g = G(); g.s('concrete', 0xd2ccc0, 0.85).box(0, -0.4, 0, 20, 0.54, 26, 2, 'fblrt'); g.s('rumput', 0xffffff, 0.95).box(0, -0.35, 0, 19.5, 0.52, 25.5, 2.6, 't'); return g; });
 dua('bangku', 1.8, 0.6, 240, () => { const g = G(); g.s('concrete', 0xb8b2a6, 0.9); for (const x of [-0.7, 0.7]) g.box(x, 0, 0, 0.14, 0.42, 0.44, 1); g.s('wood', 0xa8794c, 0.65); for (let i = 0; i < 4; i++) g.box(0, 0.42, -0.17 + i * 0.115, 1.7, 0.04, 0.095, 0.8); if (R) { g.s('white', 0x2a2e30, 0.5, 0.5); for (const x of [-0.7, 0.7]) g.cyl([x, 0.42, -0.2], [x, 0.86, -0.3], 0.02, 0.02, 6); g.s('wood', 0xa8794c, 0.65); for (let i = 0; i < 3; i++) g.box(0, 0.54 + i * 0.12, -0.235 - i * 0.026, 1.7, 0.095, 0.03, 0.8); } return g; });
 dua('lamputaman', 0.4, 0.4, 420, () => { const g = G(); g.s('white', 0x1f4a3a, 0.45, 0.4).cyl([0, 0, 0], [0, 0.5, 0], 0.12, 0.08, R ? 12 : 6).cyl([0, 0.5, 0], [0, 3.1, 0], 0.045, 0.04, R ? 10 : 5); for (const s of [-1, 1]) { g.path([[0, 2.95, 0], [s * 0.2, 3.12, 0], [s * 0.42, 3.05, 0]], 0.022, 5, false); g.s('white', 0xfff2d0, 0.3, 2).ball(s * 0.42, 3.26, 0, 0.16, 0.18, 0.16, R ? 14 : 7, R ? 9 : 5); g.s('white', 0x1f4a3a, 0.45, 0.4).cyl([s * 0.42, 3.42, 0], [s * 0.42, 3.5, 0], 0.1, 0.02, 8).cyl([s * 0.42, 3.04, 0], [s * 0.42, 3.12, 0], 0.06, 0.09, 8); } return g; });
-dua('papanalun', 7, 1, 700, () => { const g = G(); g.s('batu', 0xc8c0b2, 0.9).box(0, -0.4, 0, 7, 1.0, 0.9, 1.6); g.s('concrete', 0xe8e4da, 0.85).box(0, 0.6, 0, 7.2, 0.12, 1.1, 2); sign(g, 0, 0.82, 0.12, 6.4, 0.95, 28); g.push(0, 0, 0, Math.PI); sign(g, 0, 0.82, 0.12, 6.4, 0.95, 28); g.pop(); return g; });
+if (!SUMBAR) dua('papanalun', 7, 1, 700, () => { const g = G(); g.s('batu', 0xc8c0b2, 0.9).box(0, -0.4, 0, 7, 1.0, 0.9, 1.6); g.s('concrete', 0xe8e4da, 0.85).box(0, 0.6, 0, 7.2, 0.12, 1.1, 2); sign(g, 0, 0.82, 0.12, 6.4, 0.95, 28); g.push(0, 0, 0, Math.PI); sign(g, 0, 0.82, 0.12, 6.4, 0.95, 28); g.pop(); return g; });
 
 // ---- toko sepeda: muka terbuka, sepeda asli dipajang di dalam & di teras ----
 export const TS = { w: 16, d: 12, pajang: [['road', -5.6, 3.1, -0.5], ['aero', -3.3, 3.1, -0.5], ['gravel', -1.0, 3.1, -0.5], ['fixie', 1.3, 3.1, -0.5], ['lipat', 3.6, 3.1, -0.5], ['enduro', -5.4, -0.6, -0.5], ['mtb', -3.0, -0.6, -0.5], ['ontel', 4.6, 7.0, 1.1], ['city', -5.4, 7.0, -1.1]] };
