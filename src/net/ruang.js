@@ -1,5 +1,6 @@
 // Ruang main bareng lewat server MQTT publik. Isi pesan dienkripsi dengan kunci dari kode ruang; huruf pertama kode menunjuk servernya.
 import { Mqtt } from './mqtt.js';
+import { INI } from '../world/daerah.js';
 const uji = new URLSearchParams(location.search).get('mq');
 const SERVER = uji ? { A: uji } : { A: 'wss://broker.emqx.io:8084/mqtt', B: 'wss://broker.hivemq.com:8884/mqtt', C: 'wss://test.mosquitto.org:8081/mqtt', D: 'wss://mqtt.eclipseprojects.io/mqtt', E: 'wss://public:public@public.cloud.shiftr.io/mqtt' };
 export const HURUFSERVER = Object.keys(SERVER);
@@ -9,7 +10,8 @@ const E = new TextEncoder(), D = new TextDecoder(), hex = (b) => Array.from(new 
 export const MAKS = 10, rapikan = (k) => String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, 'Q').replace(/[I1L]/g, 'J').slice(0, 6);
 // ---- main online: bertemu pemain acak ----
 // Tidak ada daftar ruang yang disimpan. Yang mencari bertanya di satu topik bersama; ruang umum yang masih punya tempat menjawab langsung ke penanya.
-const LOBI = 'gowesnusantara/umum1/', jeda = (t) => new Promise((ok) => setTimeout(ok, t));
+// tiap peta punya topiknya sendiri
+const LOBI = 'gowesnusantara/umum1/' + (INI.no ? `w${INI.no}/` : ''), jeda = (t) => new Promise((ok) => setTimeout(ok, t));
 const bacaLobi = (d, h, bukan) => { try { const q = JSON.parse(D.decode(d)); return typeof q.k === 'string' && q.k.length === 6 && rapikan(q.k) === q.k && (!h || q.k[0] === h) && q.k !== bukan && Number.isInteger(q.n) && q.n > 0 && q.n < MAKS ? { k: q.k, n: q.n, s: +q.s || 9e15 } : null; } catch { return null; } };
 const urutLobi = (L) => [...new Map(L.map((q) => [q.k, q])).values()].sort((a, b) => b.n - a.n || a.s - b.s);
 // semua pemain memakai server pertama yang bisa dijangkau dengan urutan yang sama, supaya bertemu di tempat yang sama
@@ -25,10 +27,10 @@ export class Ruang {
   async kunci(kode) { const b = await crypto.subtle.importKey('raw', E.encode('gowes:' + kode), 'PBKDF2', false, ['deriveBits', 'deriveKey']), s = E.encode('gowes-nusantara-bareng-1'), o = { name: 'PBKDF2', hash: 'SHA-256', iterations: 60000 }; this.k = await crypto.subtle.deriveKey({ ...o, salt: s }, b, { name: 'AES-GCM', length: 128 }, false, ['encrypt', 'decrypt']); this.akar = 'gowesnusantara/' + hex(await crypto.subtle.deriveBits({ ...o, salt: E.encode('topik-1') }, b, 96)); }
   async buka(h) { const c = new Mqtt(SERVER[h], { id: 'gn' + this.id + acak(4), wasiat: this.akar ? [this.akar + '/w/' + this.id, new Uint8Array([1])] : null, pesan: (t, d) => this.terima(t, d), putus: () => this.terputus() }); await c.sambung(); return c; }
   // server di port web biasa (443) didahulukan karena bisa ditembus dari hampir semua jaringan; kalau tidak menjawab, pakai yang paling cepat
-  async buat(paksa) {
+  async buat(paksa, kode) {
     const coba = async (k, ms) => { const c = new Mqtt(SERVER[k], { id: 'gnc' + acak(8) }); await c.sambung(ms); c.akhiri(); return k; }, U = SERVER.E ? 'E' : 'A';
     const h = paksa || await coba(U, 3500).catch(() => Promise.any(Object.keys(SERVER).map((k) => coba(k, 8000)))).catch(() => { throw new Error('Tidak bisa menghubungi server. Cek internetmu.'); });
-    this.kode = h + acak(5); this.host = this.id; await this.kunci(this.kode); await this.masuk(h); return this.kode;
+    this.kode = kode || h + acak(5); this.host = this.id; await this.kunci(this.kode); await this.masuk(h); return this.kode;
   }
   async gabung(kode, batas = 8000) {
     kode = rapikan(kode); if (kode.length < 6 || !SERVER[kode[0]]) throw new Error('Kode ruang belum benar.'); this.kode = kode; await this.kunci(kode); try { await this.masuk(kode[0]); } catch { throw new Error('Tidak bisa menghubungi server. Cek internetmu.'); }

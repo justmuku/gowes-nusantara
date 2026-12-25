@@ -3,10 +3,11 @@
 //   Ruang : satu objek per server permainan, berisi sampai 25 orang. Kalau semua penuh, lobi membuat nama ruang baru.
 // Ruang memakai WebSocket yang bisa tidur (hibernasi) dan tidak punya pewaktu sendiri, jadi waktu diam tidak memakan jatah.
 // Yang dihitung Cloudflare hanya pesan masuk; pesan keluar gratis. Karena itu penyaringan jarak dilakukan di sini, bukan di HP pemain.
-// Posisi menyertakan nomor wilayah (w): pemain di wilayah lain dianggap jauh, jadi peta baru tidak memerlukan perubahan server.
+// Tiap peta punya kelompok ruangnya sendiri (/main?d=sumbar), dikenali dari huruf pertama nama ruang. Aplikasi lama yang tidak menyebut peta masuk ke Pulau Samudra.
 import { DurableObject } from 'cloudflare:workers';
 
-const MAKS = 25;
+const MAKS = 25, PETA = { samudra: 'R', sumbar: 'S' }, HURUFNYA = Object.values(PETA).join('');
+const RUANG = new RegExp(`^[${HURUFNYA}][A-Z0-9]{7}$`);
 const ASAL = /^(https:\/\/(gowes-nusantara(-[a-z0-9-]+)?\.vercel\.app|appassets\.androidplatform\.net)|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 const HURUF = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', acak = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) => HURUF[v % HURUF.length]).join('');
 const DEKAT = 700, WARGA = 260, JAUH = 1900, SEGAR = 72e4; // jarak posisi rapat, jarak kiriman warga, jeda kabar untuk yang jauh (md), umur catatan ruang (md)
@@ -21,11 +22,11 @@ export default {
     if (u.pathname !== '/main') return new Response('Server main online Gowes Nusantara.\n');
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('perlu websocket', { status: 426 });
     if (asal && !ASAL.test(asal)) return new Response('asal ditolak', { status: 403 });
-    const bukan = (u.searchParams.get('bukan') || '').split(',').filter((k) => /^R[A-Z0-9]{7}$/.test(k)).slice(0, 12), ke = u.searchParams.get('ke') || '';
+    const h = Object.hasOwn(PETA, u.searchParams.get('d') || '') ? PETA[u.searchParams.get('d')] : 'R', bukan = (u.searchParams.get('bukan') || '').split(',').filter((k) => RUANG.test(k)).slice(0, 12), ke = u.searchParams.get('ke') || '';
     try {
-      const lobi = env.LOBI.getByName('lobi'); let k = /^R[A-Z0-9]{7}$/.test(ke) && !bukan.includes(ke) ? ke : null;
+      const lobi = env.LOBI.getByName('lobi'); let k = RUANG.test(ke) && ke[0] === h && !bukan.includes(ke) ? ke : null;
       for (let i = 0; i < 6; i++) {
-        k ||= await lobi.pilih(bukan, req.headers.get('CF-Connecting-IP') || ''); if (!k) return new Response('terlalu sering', { status: 429 });
+        k ||= await lobi.pilih(bukan, req.headers.get('CF-Connecting-IP') || '', h); if (!k) return new Response('terlalu sering', { status: 429 });
         const t = new URL(req.url); t.searchParams.set('r', k); const r = await env.RUANG.getByName(k).fetch(new Request(t, req)); if (r.status !== 409) return r; bukan.push(k); k = null;
       }
       return new Response('penuh', { status: 503 });
@@ -39,17 +40,18 @@ export class Lobi extends DurableObject {
   // ruang yang lama tidak memberi kabar dianggap sudah kosong
   sapu(t) { for (const [k, v] of this.R) if (t - v.t > (v.n ? SEGAR : 6e4)) this.simpan(k, null); }
   // ruang terisi yang masih punya tempat didahulukan, supaya pemain berkumpul; kalau tidak ada, buka ruang baru
-  pilih(bukan, ip) {
+  pilih(bukan, ip, h = 'R') {
     const t = Date.now(); if (ip) { if (this.ip.size > 3000) this.ip.clear(); const q = this.ip.get(ip); if (!q || t - q[0] > 6e4) this.ip.set(ip, [t, 1]); else if (++q[1] > 60) return null; }
-    this.sapu(t); const L = [...this.R].filter(([k, v]) => v.n < MAKS && !bukan.includes(k)).sort((a, b) => b[1].n - a[1].n || a[1].s - b[1].s); if (L.length) return L[0][0];
-    const k = 'R' + acak(7); this.simpan(k, { n: 0, t, s: t }); return k;
+    this.sapu(t); const L = [...this.R].filter(([k, v]) => k[0] === h && v.n < MAKS && !bukan.includes(k)).sort((a, b) => b[1].n - a[1].n || a[1].s - b[1].s); if (L.length) return L[0][0];
+    const k = h + acak(7); this.simpan(k, { n: 0, t, s: t }); return k;
   }
   // kabar dari ruang: jumlah orangnya sekarang. Jawabannya: 1 = orang yang sendirian di situ sebaiknya pindah ke ruang yang lebih ramai
   lapor(k, n) {
     const t = Date.now(), v = this.R.get(k); if (!n) { this.simpan(k, null); return 0; } const s = v?.s ?? t; this.simpan(k, { n, t, s }); if (n > 1) return 0;
-    for (const [i, q] of this.R) if (i !== k && q.n && q.n < MAKS && t - q.t < 3e5 && (q.n > 1 || q.s < s || (q.s === s && i < k))) return 1; return 0;
+    for (const [i, q] of this.R) if (i !== k && i[0] === k[0] && q.n && q.n < MAKS && t - q.t < 3e5 && (q.n > 1 || q.s < s || (q.s === s && i < k))) return 1; return 0;
   }
-  jumlah() { const t = Date.now(); let n = 0, s = 0; for (const v of this.R.values()) if (v.n && t - v.t < SEGAR) { n += v.n; s++; } return { n, s }; }
+  // n = semua orang, s = jumlah ruang terisi, d = orang per peta
+  jumlah() { const t = Date.now(), d = {}; let n = 0, s = 0; for (const [p, h] of Object.entries(PETA)) { d[p] = 0; for (const [k, v] of this.R) if (k[0] === h && v.n && t - v.t < SEGAR) { d[p] += v.n; n += v.n; s++; } } return { n, s, d }; }
 }
 
 export class Ruang extends DurableObject {

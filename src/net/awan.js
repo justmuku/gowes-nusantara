@@ -6,13 +6,13 @@ const TUNGGU = { npc: 260, skor: 2200, dunia: 2200, dny: 2200 };
 export const MAKS_UMUM = 25;
 // kabar: sama dengan Ruang, ditambah pindah() = server menyarankan pindah karena sendirian, gagal() = server tidak bisa dihubungi lagi
 export class Awan {
-  constructor(aku, kabar) { this.aku = aku; this.kb = kabar; this.umum = true; this.awan = true; this.orang = new Map(); this.nyala = false; this.host = null; this.geser = 0; this.rtt = 0; this.id = ''; this.kode = ''; this.K = []; this.sejak = Date.now(); }
+  constructor(aku, kabar, peta) { this.aku = aku; this.kb = kabar; this.peta = peta || 'samudra'; this.umum = true; this.awan = true; this.orang = new Map(); this.nyala = false; this.host = null; this.geser = 0; this.rtt = 0; this.id = ''; this.kode = ''; this.K = []; this.sejak = Date.now(); }
   get akuHost() { return !!this.id && this.host === this.id; }
   waktu() { return Date.now() + this.geser; } // jam server
   // bukan = ruang yang tidak mau dimasuki, lagi = sambung ulang ke ruang dan tanda pengenal yang sama
   buka(bukan, lagi, batas) {
     return new Promise((ok, no) => {
-      const q = new URLSearchParams(); if (bukan?.length) q.set('bukan', bukan.join(',')); if (lagi && this.kode) { q.set('ke', this.kode); q.set('id', this.id); q.set('kc', this.kc); } let ws, beres = false; const gagal = (s) => { if (beres) return; beres = true; clearTimeout(t); try { ws?.close(); } catch { /* belum terbuka */ } no(new Error(s)); }, t = setTimeout(() => gagal('Waktu habis'), batas);
+      const q = new URLSearchParams({ d: this.peta }); if (bukan?.length) q.set('bukan', bukan.join(',')); if (lagi && this.kode) { q.set('ke', this.kode); q.set('id', this.id); q.set('kc', this.kc); } let ws, beres = false; const gagal = (s) => { if (beres) return; beres = true; clearTimeout(t); try { ws?.close(); } catch { /* belum terbuka */ } no(new Error(s)); }, t = setTimeout(() => gagal('Waktu habis'), batas);
       try { ws = new WebSocket(`${ALAMAT}/main?${q}`); } catch { return gagal('Tidak tersambung'); } ws.onerror = () => gagal('Tidak tersambung'); ws.onclose = () => gagal('Terputus');
       ws.onmessage = (e) => { let A; try { A = JSON.parse(e.data); } catch { return; } for (const [j, i] of A[0] === '' ? A[1] : []) { if (j === 'kamu') { this.id = i.id; this.kc = i.kc; this.kode = i.r; this.sejak = i.sj; ws.send(JSON.stringify([['hai', this.aku()]])); } else if (j === 'daftar' && !beres) { beres = true; clearTimeout(t); this.pakai(ws); this.daftar(i, lagi); ok(this); } } };
     });

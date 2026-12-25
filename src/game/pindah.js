@@ -1,6 +1,7 @@
 // Pindah wilayah: loket tiket di bandara dan pelabuhan, adegan terbang dan berlayar, geladak kapal yang bisa dijalani, dan kedatangan.
 import * as THREE from 'three';
-import { DAERAH, SUMBAR, WILAYAH, INI, sesiDaerah } from '../world/daerah.js';
+import { DAERAH, SUMBAR, WILAYAH, INI, TAMU, SESI, catatSesi } from '../world/daerah.js';
+import { nearestRoad, pointAt } from '../world/map.js';
 import { save } from '../core/save.js';
 import { Geo } from '../gfx/geo.js';
 import { U } from '../gfx/material.js';
@@ -18,9 +19,11 @@ const LAUT = SUMBAR ? { x: -6400, z: 1900, yaw: 0 } : { x: 3700, z: 6100, yaw: P
 
 // tempat pemain berdiri saat dunia selesai dimuat: posisi tersimpan di wilayah ini, atau tempat tiba
 export function titikMulai(G) {
-  const S = G.S, w = G.world; if (S.pos && (S.pos.d || 'samudra') === DAERAH) return S.pos;
-  if (!S.tiba && !SUMBAR) { const h = w.rumahku.find((q) => q.id === 'bapak'); return { x: h.jx, z: h.jz, yaw: h.yaw + PI / 2 }; }
-  const q = w.angkutan[S.tiba?.j] || w.angkutan.bandara, [x, z] = ke(q, 4, q.j === 'bandara' ? 27 : 24); return { x, z, yaw: q.yaw };
+  const S = G.S, w = G.world, tb = S.tiba?.j || SESI?.j;
+  if (TAMU && !tb) { const l = w.LM.find((q) => q[1] === (SUMBAR ? 'Menara Jam Gonjong' : 'Tugu Merdeka')), n = nearestRoad(l[2], l[3]), a = pointAt(n.e, clamp(n.s + (Math.random() - 0.5) * 24, 6, n.e.len - 6), -1.9, {}); return { x: a.x, z: a.z, yaw: Math.atan2(a.tx, a.tz) }; } // online di peta lain: mulai di pusat kotanya, tempat orang berkumpul
+  if (!tb && S.pos && (S.pos.d || 'samudra') === DAERAH) return S.pos;
+  if (!tb && !SUMBAR) { const h = w.rumahku.find((q) => q.id === 'bapak'); return { x: h.jx, z: h.jz, yaw: h.yaw + PI / 2 }; }
+  const q = w.angkutan[tb] || w.angkutan.bandara, [x, z] = ke(q, 4, q.j === 'bandara' ? 27 : 24); return { x, z, yaw: q.yaw };
 }
 export class Perjalanan {
   constructor(G) {
@@ -39,7 +42,7 @@ export class Perjalanan {
   loket(q) {
     const G = this.G, S = G.S, U0 = G.ui, h = this.halangan(), T = WILAYAH[LAIN], udara = q.j === 'bandara', gr = this.gratis(), hg = HARGA[q.j]; G.audio.klik(); this.T.get(q.j)?.sapa(1.6);
     const sore = !udara && S.jam < 16.4, brk = udara ? 'Sekarang' : S.jam > 17.4 ? 'Malam ini, naik sekarang' : 'Pukul 16.30', baris = [['Tujuan', T.nama], ['Turun di', udara ? T.bandara : T.pelabuhan], ['Berangkat', brk], ['Lama perjalanan', udara ? '1 jam 45 menit' : 'Semalam, tiba pagi'], ['Harga tiket', gr ? 'Gratis' : `${rupiah(hg)} pulang-pergi`]];
-    const ket = gr ? 'Kamu bebas bolak-balik ke sana. Sepedamu ikut.' : `Tiketnya sudah termasuk pulang. Sepedamu ikut. ${LAIN === 'sumbar' ? 'Cerita di sana baru terbuka setelah Gran Fondo Nusantara.' : ''}`;
+    const ket = G.bareng?.on ? `Selama online, perjalanan gratis dan kamu tetap online di sana.${LAIN === (S.daerah || 'samudra') ? '' : ` Selesai online, kamu kembali ke ${WILAYAH[S.daerah || 'samudra'].nama}.`}` : gr ? 'Kamu bebas bolak-balik ke sana. Sepedamu ikut.' : `Tiketnya sudah termasuk pulang. Sepedamu ikut. ${LAIN === 'sumbar' ? 'Cerita di sana baru terbuka setelah Gran Fondo Nusantara.' : ''}`;
     U0.dialog(`<h2>${q.nama}</h2>${h ? `<p>${h}</p>` : `<div class="rinci2">${baris.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><p>${ket}</p>`}`, h ? [['batal', 'Mengerti', '']] : [['ya', gr ? (udara ? 'Naik pesawat' : 'Naik kapal') : `Beli tiket`, ''], ['batal', 'Nanti saja', 'dua']], (a) => { if (a !== 'ya' || this.halangan()) return; if (!gr && !G.bayar(hg)) return; G.kawan?.hapus(); if (sore) S.jam = 16.4; this.berangkat(q, LAIN); });
   }
   // ---- adegan ----
@@ -50,7 +53,7 @@ export class Perjalanan {
   badan(jenis) {
     if (this.ms?.jenis === jenis) return this.ms.m; const naik = jenis === 'pesawat-terbang'; this.ms?.m.removeFromParent(); this.ms?.m.geometry.dispose(); const g = new Geo(), m = new THREE.Mesh((jenis !== 'kapal' ? pesawat(g, { rinci: 1, roda: naik ? 0 : 1 }) : kapal(g, { rinci: 1 })).build(), this.G.mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.rotation.order = 'YXZ'; this.G.sc.add(m); this.ms = { jenis, m }; return m;
   }
-  berangkat(q, tuju) { this.tuju = tuju; this.q = q; const udara = q.j === 'bandara'; this.G.save(); if (udara) this.badan('pesawat'); else { this.badan('kapal'); this.ikat(false); } this.film(udara ? 'terbang' : 'layar', q); this.step(0); }
+  berangkat(q, tuju) { this.tuju = tuju; this.q = q; const udara = q.j === 'bandara', B = this.G.bareng; this.G.save(); this.ol = B?.on ? (B.umum ? { u: 1 } : { k: B.r.kode }) : null; if (this.ol) B.keluar(1); /* keluar dari ruang dulu: jam di perjalanan tidak boleh mengubah jam pemain lain */ if (udara) this.badan('pesawat'); else { this.badan('kapal'); this.ikat(false); } this.film(udara ? 'terbang' : 'layar', q); this.step(0); }
   // kapal yang bersandar disembunyikan selama kapal adegan dipakai
   ikat(ada) { const w = this.G.world, k = w.angkutan.pelabuhan.kapal, [i, j] = w.petakDi(k.x, k.z), c = w.isiPetak(i, j); if (!ada) { const n = c.findIndex((o) => o.t === 'bdkapal'); if (n >= 0) this.kp0 = c.splice(n, 1)[0]; } else if (this.kp0) { c.push(this.kp0); this.kp0 = null; } w.last.set(1e9, 0, 0); }
   // pesawat di landasan: jarak s dari ujung, kemudian naik
@@ -89,7 +92,7 @@ export class Perjalanan {
     }, window.__uji ? 0 : 430);
   }
   bubar() { // kembali ke permainan biasa
-    const G = this.G; if (this.pb) G.pembuka = this.pb; this.pb = null; this.on = false; this.akh = 0; this.ms?.m.removeFromParent(); this.ms?.m.geometry.dispose(); this.ms = null; if (this.kp0) this.ikat(true); G.traffic.dens = this.dens ?? 1; document.body.classList.remove('sinema'); this.el.className = ''; this.layar(''); G.cam.up.set(0, 1, 0); G.pl.visible = true; G.p.aman = 0; const m = titikMulai(G); G.p.reset(m.x, m.z, m.yaw); G.ck.snap = 1; G.terr.update(m.x, m.z, 9); G.dkX = undefined; U.uAl.value.set(0, 0); G.S.tiba = null; G.save();
+    const G = this.G; if (this.pb) G.pembuka = this.pb; this.pb = null; this.on = false; this.akh = 0; this.ms?.m.removeFromParent(); this.ms?.m.geometry.dispose(); this.ms = null; if (this.kp0) this.ikat(true); G.traffic.dens = this.dens ?? 1; document.body.classList.remove('sinema'); this.el.className = ''; this.layar(''); G.cam.up.set(0, 1, 0); G.pl.visible = true; G.p.aman = 0; const m = titikMulai(G); G.p.reset(m.x, m.z, m.yaw); G.ck.snap = 1; G.terr.update(m.x, m.z, 9); G.dkX = undefined; U.uAl.value.set(0, 0); G.S.tiba = null; if (SESI) SESI.j = ''; G.save();
     if (this.sapaT) { G.toast(this.sapaT, 'ok', 5600); this.sapaT = ''; } G.hud.resize();
   }
   // ---- geladak: berjalan-jalan sementara kapal berlayar ----
@@ -111,13 +114,13 @@ export class Perjalanan {
   kabin() { const D = this.dek, G = this.G; if (!D || D.akh) return; D.akh = 1; G.S.energi = 1; tirai('Kapal berlayar semalaman…', () => this.muat('kapal', 6.1), 1200); }
   // simpan tujuan lalu muat dunia wilayah lain
   muat(j, jam) {
-    const G = this.G, S = G.S, ol = G.bareng?.on; this.pindahKan = 1; if (jam < S.jam) S.hari = (S.hari || 0) + 1; const T = { j: j === 'bandara' ? 'bandara' : 'pelabuhan' };
-    if (ol) { sesiDaerah(this.tuju); try { sessionStorage.setItem('gowes-tiba', JSON.stringify({ ...T, ol: 1 })); } catch {} G.save(); } else { S.jam = jam; S.pos = null; S.tiba = T; S.daerah = this.tuju; save(S); }
+    const G = this.G, S = G.S, ol = this.ol; this.pindahKan = 1; if (jam < S.jam) S.hari = (S.hari || 0) + 1; const T = { j: j === 'bandara' ? 'bandara' : 'pelabuhan' };
+    if (ol) { S.jam = jam; catatSesi(this.tuju === (S.daerah || 'samudra') ? null : this.tuju, { ...ol, ...T }); G.save(); } else { S.jam = jam; S.pos = null; S.tiba = T; S.daerah = this.tuju; save(S); }
     this.el.className = 'on gelap'; this.layar(''); document.getElementById('muat')?.classList.remove('off'); if (window.__uji === 2) return void (window.__pindah = { ...T, ke: this.tuju }); setTimeout(() => location.reload(), 60);
   }
   // baru tiba di wilayah ini: adegan mendarat atau merapat
   tiba() {
-    const G = this.G, S = G.S, T = S.tiba; if (!T) return false; this.q = G.world.angkutan[T.j]; this.sapaT = SUMBAR ? (S.kenalSB ? 'Selamat datang kembali di Sumatera Barat.' : 'Selamat datang di Sumatera Barat! Buka Peta untuk melihat tempat-tempatnya.') : 'Kembali di Pulau Samudra.'; if (SUMBAR) { S.kenalSB = 1; S.sb0 ??= S.stat.order; } const udara = T.j === 'bandara'; this.badan(udara ? 'pesawat' : 'kapal'); if (!udara) this.ikat(false); this.film(udara ? 'tibaU' : 'tibaL', this.q); this.step(0); return true;
+    const G = this.G, S = G.S, T = S.tiba || (SESI?.j && { j: SESI.j }); if (!T || !G.world.angkutan[T.j]) return false; this.q = G.world.angkutan[T.j]; this.sapaT = SUMBAR ? (S.kenalSB ? 'Selamat datang kembali di Sumatera Barat.' : 'Selamat datang di Sumatera Barat! Buka Peta untuk melihat tempat-tempatnya.') : 'Kembali di Pulau Samudra.'; if (SUMBAR) { S.kenalSB = 1; } const udara = T.j === 'bandara'; this.badan(udara ? 'pesawat' : 'kapal'); if (!udara) this.ikat(false); this.film(udara ? 'tibaU' : 'tibaL', this.q); this.step(0); return true;
   }
 }
 const _v = new THREE.Vector3(), wrapJam = (j) => (j >= 24 ? j - 24 : j);
