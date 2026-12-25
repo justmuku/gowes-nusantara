@@ -5,13 +5,14 @@ import { Tambal, MUNDUR, LANGKAH_BAN, LANGKAH_POMPA } from './tambal.js';
 import { Urus, langkah, MUNDUR_REM } from './urus.js';
 import { Setel, LANGKAH_SETEL, OLENG } from './setel.js';
 import { TanganMontir } from './otomatis.js';
+import { Poles, LANGKAH_POLES, JARAK } from './poles.js';
 import { Tokoh } from '../orang/tokoh.js';
 import { ke } from '../world/situs.js';
 import { route } from '../world/map.js';
 import { tirai } from '../ui/tirai.js';
 import { clamp, damp, rupiah, smooth } from '../core/util.js';
 const UMUR_REM = { karet: 5200, vbrake: 6500, kaliper: 7000, cakram: 11000 }, R = Math.random, bulat = (n, k = 500) => Math.round(n / k) * k;
-const JUDUL = { ban: 'Tambal ban', pompa: 'Pompa ban', rantai: 'Lumasi rantai', lepas: 'Pasang rantai', rem: 'Ganti kampas rem', stang: 'Luruskan setang', ruji: 'Setel ruji pelek', gir: 'Setel pindah gigi' }, SETEL = /^(stang|ruji|gir)$/;
+const JUDUL = { ban: 'Tambal ban', pompa: 'Pompa ban', rantai: 'Lumasi rantai', lepas: 'Pasang rantai', rem: 'Ganti kampas rem', stang: 'Luruskan setang', ruji: 'Setel ruji pelek', gir: 'Setel pindah gigi', amplas: 'Amplas karat', cat: 'Cat rangka' }, SETEL = /^(stang|ruji|gir)$/, POLES = /^(amplas|cat)$/;
 const AWAS = { pelek: ['Pelek mulai oleng. Berhenti untuk menyetel rujinya, alatnya sudah ada.', 'Pelek oleng parah. Berhenti lalu setel rujinya!'], gir: ['Setelan gigi mulai meleset.', 'Giginya loncat-loncat. Setel dulu, ya.'], rantai: ['Rantai mulai kering, gowesan jadi seret.', 'Rantai kering kerontang. Bisa lepas sewaktu-waktu!'], rem: ['Kampas rem mulai tipis.', 'Kampas rem hampir habis. Mengeremnya lebih awal!'], ban: ['Kembang ban mulai halus.', 'Ban sudah gundul, gampang selip dan bocor.'], angin: ['Ban mulai kurang angin, gowesan jadi berat.', 'Ban hampir kempes. Berhenti dan pompa dulu.'] };
 const MONTIR = [['bapak', ['badan', 'rambut'], { baju: '#35597a', celana: '#2c3038', kulit: 'gelap', rambut: '#2a2624' }], ['pria', ['badan', 'rambut'], { baju: '#8a3a2a', celana: '#30343c', kulit: 'sawo' }], ['petani', ['badan', 'rambut'], { baju: '#4a5a44', celana: '#3a3430', kulit: 'gelap' }], ['pria', ['badan', 'rambut'], { baju: '#c8c4b4', celana: '#3a4a5c', kulit: 'gelap' }]];
 // harga jasa di bengkel
@@ -71,7 +72,7 @@ export class Rawat {
   // ---- urus sendiri di pinggir jalan ----
   lokal(x, z) { const k = this.G.kk.park, c = Math.cos(k.yaw), s = Math.sin(k.yaw); return { x: k.x + x * c + z * s, z: k.z - x * s + z * c }; }
   // tempat orangnya untuk tiap pekerjaan: [samping, depan-belakang, arah hadap terhadap sepeda, sisi sepeda]
-  letak(k) { const b = this.G.bk; return k === 'stang' ? [0, b.fa.z + b.R + 0.13, Math.PI, 1] : k === 'rantai' || k === 'lepas' || k === 'gir' ? [-0.56, (b.bb.z + b.ra.z) / 2 + (k === 'gir' ? -0.05 : 0.03), Math.PI / 2, -1] : [0.6, k === 'rem' ? this.zRem() - MUNDUR_REM : b.ra.z - MUNDUR, -Math.PI / 2, 1]; }
+  letak(k) { const b = this.G.bk; return POLES.test(k) ? [JARAK[k], (b.pipa.P[0][2] + b.pipa.P[b.pipa.P.length - 1][2]) / 2, -Math.PI / 2, 1] : k === 'stang' ? [0, b.fa.z + b.R + 0.13, Math.PI, 1] : k === 'rantai' || k === 'lepas' || k === 'gir' ? [-0.56, (b.bb.z + b.ra.z) / 2 + (k === 'gir' ? -0.05 : 0.03), Math.PI / 2, -1] : [0.6, k === 'rem' ? this.zRem() - MUNDUR_REM : b.ra.z - MUNDUR, -Math.PI / 2, 1]; }
   jalurKe(k, p) { const [x, z] = this.letak(k), kk = this.G.kk; if (k !== 'stang') return kk.jalur(x, z, p); const jl = kk.jalur(0.8, 1.35, p); jl.push(kk.lokalP(0, z + 0.22), kk.lokalP(x, z)); return jl; }
   sendiri(k) { const G = this.G; this.turunDulu(() => { const kk = G.kk; if (kk.jarakSepeda() > 4 || (k === 'rem' && !G.bk.remP)) return; kk.dekati(this.jalurKe(k), kk.park.yaw + this.letak(k)[2], () => this.mulai(k), null); }); }
   // letak kampas depan sepanjang sepeda
@@ -80,9 +81,9 @@ export class Rawat {
   // benda kerja yang sama untuk pemain dan montir. T: montirnya (kosong = pemain)
   alatKerja(k, tangan, T) {
     const G = this.G, bk = G.bk, B = G.B, w = this.w, ban = k === 'ban' || k === 'pompa', q = T || { x: G.p.x, z: G.p.z, yaw: G.kk.yaw, tanah: G.kk.tanah }, o = { obj: bk.root, bk, x: q.x, z: q.z, yaw: q.yaw, tanah: q.tanah, k: tangan, ban: B.part.ban, sisi: this.letak(k)[3], orang: T && (() => T.b), putar: (d, dt) => this.putarEngkol(d, dt) };
-    if (ban) return new Tambal(G, { ...o, pompa: k === 'pompa', angin: k === 'pompa' ? this.angin0 ?? w.angin : 0 }); if (SETEL.test(k)) return new Setel(G, { ...o, jenis: k, a0: this.stang0 ?? w.stang, oleng: this.oleng0 ?? 1 - w.pelek, goyang: (v) => (this.olP = v), gigi: (i) => { G.p.gi = i; } }); return new Urus(G, { ...o, jenis: k, lepasRantai: (v) => (this.rL = v) });
+    if (ban) return new Tambal(G, { ...o, pompa: k === 'pompa', angin: k === 'pompa' ? this.angin0 ?? w.angin : 0 }); if (POLES.test(k)) return new Poles(G, { ...o, jenis: k, b: B, warna: G.rsk.warna }); if (SETEL.test(k)) return new Setel(G, { ...o, jenis: k, a0: this.stang0 ?? w.stang, oleng: this.oleng0 ?? 1 - w.pelek, goyang: (v) => (this.olP = v), gigi: (i) => { G.p.gi = i; } }); return new Urus(G, { ...o, jenis: k, lepasRantai: (v) => (this.rL = v) });
   }
-  langkahKerja(k) { return k === 'pompa' ? LANGKAH_POMPA : k === 'ban' ? LANGKAH_BAN : LANGKAH_SETEL[k] || langkah(k, this.G.bk); }
+  langkahKerja(k) { return k === 'pompa' ? LANGKAH_POMPA : k === 'ban' ? LANGKAH_BAN : LANGKAH_SETEL[k] || LANGKAH_POLES[k] || langkah(k, this.G.bk); }
   usaiKerja() { this.kpP = this.rL = this.olP = undefined; }
   mulai(k) {
     const G = this.G, kk = G.kk; kk.lebur0(0.55); const ban = k === 'ban' || k === 'pompa', q = (this.o = this.alatKerja(k, G.srv));
@@ -92,12 +93,12 @@ export class Rawat {
   putarEngkol(d, dt) { const G = this.G, b = G.bk, p = G.p; p.crank += d; b.crank.rotation.x = p.crank; b.peds.forEach((q, i) => { const s = i ? 1 : -1; q.position.set(s * 0.07, b.bb.y - s * Math.cos(p.crank) * b.cl, b.bb.z - s * Math.sin(p.crank) * b.cl); }); b.drive.update(p.gi, p.crank, dt); }
   // n: kerapian 0..1; pekerjaan yang rapi membuat sepeda lebih awet, yang asal-asalan ada akibatnya
   beres(k, n = 0.6, rapi = 0, q) {
-    const G = this.G, B = G.B, S = G.S, w = this.w, T = (t, j = 'ok', d = 4200) => G.toast(t, j, d);
+    const G = this.G, B = G.B, S = G.S, w = this.w, T = (t, j = 'ok', d = 4200) => G.toast(t, j, d); if (POLES.test(k)) G.rsk.usai(k, n);
     if (k === 'ban') { B.bocor = 0; G.p.bocor = false; w.angin = q?.angin ?? 1; w.rembes = 0; w.aman = 0; if (!(G.ahl?.kit && R() < 0.5)) S.tambal--; else T('Kit tambalnya masih bisa dipakai lagi.'); if (rapi) { w.aman = 8000; T('Tambalanmu rapi sekali! Aman dari bocor sampai 8 km ke depan.'); } else if (n < 0.45) { w.rembes = 1; T('Ban sudah bisa dipakai, tapi tambalannya kurang rapat. Anginnya bisa rembes pelan-pelan.', '', 5200); } else T(w.angin < 0.8 ? 'Ban sudah ditambal, tapi masih kurang angin.' : 'Ban sudah keras lagi. Siap gowes!'); }
     if (k === 'pompa') { if (q?.letus) { w.angin = 0.06; this.bocor('letus'); this.segar(); return; } w.angin = q?.angin ?? 1; T(w.angin > 1.12 ? 'Bannya agak terlalu keras. Hati-hati di jalan licin.' : w.angin < 0.85 ? 'Lumayan, tapi masih kurang angin.' : 'Tekanannya pas. Gowesan jadi ringan!'); }
     if (k === 'rantai') { S.oli--; w.rantai = Math.max(w.rantai, 0.76 + 0.24 * n); B.lepas = 0; T(rapi ? 'Rantainya bersih dan licin merata.' : 'Rantai licin lagi.'); } if (k === 'rem') { S.kampas--; w.rem = 0.78 + 0.22 * n; T(rapi ? 'Rem pakem, setelannya pas sekali.' : 'Rem pakem lagi.'); } if (k === 'lepas') { B.lepas = 0; T(w.rantai < 0.2 ? 'Rantai terpasang. Lumasi supaya tidak lepas lagi.' : 'Rantai terpasang lagi.'); }
     if (k === 'stang') { w.stang = q?.hasil?.() || 0; T(w.stang ? 'Lumayan, tapi setangnya masih miring sedikit.' : rapi ? 'Setangnya lurus sempurna.' : 'Setangnya sudah lurus lagi.', w.stang ? '' : 'ok'); } if (k === 'ruji') { w.pelek = 0.72 + 0.28 * n; T(rapi ? 'Peleknya lurus seperti baru!' : 'Roda tidak oleng lagi.'); } if (k === 'gir') { w.gir = 0.7 + 0.3 * n; T(rapi ? 'Pindah giginya mulus sekali.' : 'Gigi sudah tidak loncat lagi.'); }
-    S.stat.rawat = (S.stat.rawat || 0) + 1; G.xp(Math.round((k === 'ban' ? 25 : k === 'ruji' ? 24 : k === 'pompa' ? 8 : 15) * (rapi ? 2 : 1))); this.segar(); G.save();
+    S.stat.rawat = (S.stat.rawat || 0) + 1; G.xp(Math.round((k === 'ban' ? 25 : k === 'ruji' ? 24 : k === 'pompa' ? 8 : POLES.test(k) ? 28 : 15) * (rapi ? 2 : 1))); this.segar(); G.save();
   }
   // berhenti di tengah pekerjaan (pindah tempat, jatuh)
   batal() { this.G.srv?.tutup(); this.o?.buang(); this.o = null; this.usaiKerja(); this.nanti = null; }
