@@ -1,5 +1,31 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Bagus.|Good.
+Ikut maelo pukek|Join the net hauling
+Memegang ujung talinya…|Taking the end of the rope…
+Maelo pukek|Net hauling
+Warga sedang maelo pukek, menarik jaring dari laut. Turun dan pegang ujung talinya kalau mau ikut.|Locals are hauling a fishing net out of the sea. Hop off and take the end of the rope to join in.
+Embermu sudah penuh. Jual dulu ikannya di warung.|Your bucket is full. Sell the fish at a food stall first.
+Lepaskan talinya|Let go of the rope
+Tahan tombolnya selama penanda di daerah kuning, lepas sesudahnya.|Hold the button while the marker is in the yellow zone, then let go.
+Ombak besar datang! Tahan terus tombolnya.|A big wave is coming! Keep holding.
+Kurang seirama.|A little off the beat.
+Tarik bersamaan dengan yang lain.|Pull together with the others.
+Kuat! Talinya tidak lepas.|Strong! The rope held.
+Talinya sempat tertarik ombak.|The wave pulled some rope back.
+Bagianmu * ikan|Your share: $1 fish
+Tarikanmu paling seirama. Laku sekitar * di warung. +* XP|You kept the beat better than anyone. Worth about $1 at a food stall. +$2 XP
+Tarikanmu cukup seirama. Laku sekitar * di warung. +* XP|You kept the beat well enough. Worth about $1 at a food stall. +$2 XP
+Lain kali ikuti aba-abanya, bagianmu bisa lebih banyak. Laku sekitar * di warung. +* XP|Follow the call next time for a bigger share. Worth about $1 at a food stall. +$2 XP
+Ciek…|One…
+duo…|two…
+Elo!|Pull!
+Tahan! Tahan!|Hold! Hold!
+Ombak gadang! Tahan!|Big wave! Hold on!
+Rami ikannyo hari ko!|So many fish today!
+Alhamdulillah, panuah kantongnyo!|Thank God, the net is full!
+Iko bagian Adiak. Tarimo kasih, yo!|This is your share. Thank you!
+Baru di Buku Nusantara|New in the Nusantara Book
 Ikut main domino|Join the domino game
 Duduk di bangku yang kosong…|Taking the empty stool…
 Bangkit dari bangku…|Getting up…
