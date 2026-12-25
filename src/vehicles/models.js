@@ -58,7 +58,7 @@ const D = {
   payung3: { ped: 1, v: 1.12, payung: 1, anak: 1, asal: 'orang4', opsi: [[['sd', ['badan', 'rambut', 'tas', 'topi'], { baju: '#f4f4f4', celana: '#a82020', kepala: '#b02020', aksen: '#2a50a0' }, { am: 0.95, ay: [0, 0.5], lompat: 0.02, kaki: 0.12, pinggul: 1.2, L: 0.04, tg: [{ p: [-0.185, 1.13, 0.235], ke: [-0.1, 2.06, 0.09], el: [-0.5, -1, -0.25], sr: 0.1, r: 0.0135 }, null] }, null, KL]]], benda: 'payung3' },
 };
 const pindah = (r, t) => { if (!t) return r; const c = Math.cos(t.ry), s = Math.sin(t.ry); for (let i = 0; i < r.P.length; i += 3) { const x = r.P[i], z = r.P[i + 2], u = r.N[i], w = r.N[i + 2]; r.P[i] = c * x + s * z + t.x; r.P[i + 1] += t.y; r.P[i + 2] = -s * x + c * z + t.z; r.N[i] = c * u + s * w; r.N[i + 2] = -s * u + c * w; } return r; };
-if (PAKET) { for (const n of Object.keys(D)) if (PAKET.BUANG.test(n)) delete D[n]; for (const [n, r] of Object.entries(PAKET.RUPA)) Object.assign(D[n], r); } // rupa dan kendaraan setempat
+if (PAKET) { for (const n of Object.keys(D)) if (PAKET.BUANG.test(n)) delete D[n]; for (const [n, r] of Object.entries(PAKET.RUPA)) Object.assign(D[n], r); for (const [n, r] of Object.entries(PAKET.KENDARA)) Object.assign(D[n], r); } // rupa dan kendaraan setempat
 // ---- animasi titik (VAT): posisi & normal tiap titik utk 16 langkah siklus disimpan di tekstur ----
 export const FR = 16; const VAT = { P: [], N: [], n: 0 }, LEBAR = 4096;
 // henti: 1 = tambah 8 bingkai pose berhenti (satu kaki menapak, kaki lain tetap di pedalnya); 2 = hanya dua pose, melaju & berhenti (motor)
@@ -69,7 +69,7 @@ function simpanVAT(cadang = 0) { const h = Math.ceil((VAT.n + cadang) / LEBAR), 
 export async function muatModel(maju = async () => {}) {
   await Promise.all([muatKendaraan(), muatWarga(), muatHewan()]); let k = 0; const N = Object.keys(D).length;
   for (const [n, d] of Object.entries(D)) { const v = V[n] = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }; v.opsi = (d.opsi || [[]]).map((org) => ({ org, geo: [0, 1, 2].map((l) => rakit(v, org, l)) })); if (v.eng) { const o = kendaraanDari(v, 0); o.zm = v.L / 2; v.lamp = letakLampu(o); } if (++k % 5 === 0) await maju(k / N); }
-  buatHewan(V, VAT, geoDari); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44);
+  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] || 0));
 }
 // pose pengendara sesuai jenis kendaraan
 export const DUA = /^(matic2|ojol|sport|sayur|galon|kerupuk|trail)$/, turunKaki = (v) => (v.kayuh && v.n !== 'becak') || DUA.test(v.n);
@@ -157,7 +157,7 @@ const badan = (v, o) => (v.maju ? geser(o, v.maju, v.dorong) : v.turun ? sadelPe
 export function* rakitHalus(ambil) { for (const v of Object.values(V)) { const m = v.m && ambil(v.m); if (!m) continue; const o = badan(v, m); yield v.opsi.map((q) => [v, geoDari(o, ...(q.org.sisa || []))]); } }
 function rakit(v, org, l) {
   if (v.ped) return rakitWarga(v, org[0], l);
-  const bag = v.m ? [badan(v, kendaraanDari(v, l))] : []; for (const o of org) { const [n, g, w, , tf, tint] = o, s = susun(n, g, l ? 1 : 0, w, tint), b = boneka(n); if (v.dorong) { const p = o[3]; v.sik = 1 / panjangLangkah(b, { ...p, am: 0.75 }); bag.push(...panggangKlip(l < 2 ? [s, benda(v.benda)] : [s], b, klipDagang(p), tf, v.sik)); } else if (v.kayuh && !tf) bag.push(panggang(s, b, (b, t, h) => poseOrang(v, o, b, t, h), tf, 1.26 / 6.2832, turunKaki(v) ? 1 : 0)); else if (!tf && o === org[0] && DUA.test(v.n)) bag.push(panggang(s, b, (b, t, h) => poseOrang(v, o, b, 0, h), tf, 0, 2)); else { poseOrang(v, o, b); bag.push({ ...s, ...pindah(kuliti(s, b), tf) }); } } if (v.kuda) bag.push(kudaTarik(VAT, l, v.kuda)); if (l === 0 && v.m) org.sisa = bag.slice(1); return geoDari(...bag);
+  const bag = v.m ? [badan(v, kendaraanDari(v, l))] : []; for (const o of org) { const [n, g, w, , tf, tint] = o, s = susun(n, g, l ? 1 : 0, w, tint), b = boneka(n); if (v.dorong) { const p = o[3]; v.sik = 1 / panjangLangkah(b, { ...p, am: 0.75 }); bag.push(...panggangKlip(l < 2 ? [s, benda(v.benda)] : [s], b, klipDagang(p), tf, v.sik)); } else if (v.kayuh && !tf) bag.push(panggang(s, b, (b, t, h) => poseOrang(v, o, b, t, h), tf, 1.26 / 6.2832, turunKaki(v) ? 1 : 0)); else if (!tf && o === org[0] && DUA.test(v.n)) bag.push(panggang(s, b, (b, t, h) => poseOrang(v, o, b, 0, h), tf, 0, 2)); else { poseOrang(v, o, b); bag.push({ ...s, ...pindah(kuliti(s, b), tf) }); } } if (v.kuda) bag.push(kudaTarik(VAT, l, v.kuda, v.hias)); if (l === 0 && v.m) org.sisa = bag.slice(1); return geoDari(...bag);
 }
 // sepeda dewasa yang dipakai anak: sadel dan ujung tiangnya diturunkan supaya kakinya sampai ke pedal
 const sadelPendek = (o, s, t) => { const P = o.P.slice(); for (let i = 0; i < P.length; i += 3) if (P[i + 1] > s[1] - 0.19 && Math.abs(P[i]) < 0.14 && P[i + 2] > s[2] - 0.17 && P[i + 2] < s[2] + 0.17) { P[i + 1] -= t; P[i + 2] += t * 0.34; } return { ...o, P }; };

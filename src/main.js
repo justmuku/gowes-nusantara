@@ -30,6 +30,7 @@ import { cekUpdate, popUpdate } from './ui/update.js';
 import { Toko } from './game/toko.js';
 import { Tetap } from './orang/tetap.js';
 import { Kegiatan } from './orang/kegiatan.js';
+import { PAKET } from './orang/ranah.js';
 import { D2 } from './orang/tambahan.js';
 import { Satwa, PESAN_HEWAN } from './satwa/satwa.js';
 import { Ragdoll } from './bike/ragdoll.js';
@@ -110,7 +111,7 @@ class Game {
     this.last = performance.now(); $('muat').classList.add('off'); if (!window.__uji) this.r.setAnimationLoop((t) => { try { this.loop(t); } catch (e) { this.galat(e); } }); window.G = this; window.ready = 1; if (MUTU.hd && !window.__uji) setTimeout(() => this.traffic.haluskan(), 1200); if (!window.__uji) setTimeout(() => this.wargaDatang(), 1800); if (menonton.on) { $('judul').classList.add('tonton'); $('jdM').textContent = 'Putar adegan'; if (app) this.mulai(); } else if (S.tiba || SESI) { this.mulai(); if (S.tiba || SESI.j) this.pjl.tiba(); if (SESI?.u || SESI?.k) this.bareng.nanti = SESI; else if (SESI?.t) setTimeout(() => this.pembuka.on || this.toast(SESI.t, 'ok', 5200), 900); }
   }
   // orang tambahan dan penduduk: diunduh dan disiapkan di sela-sela permainan
-  async wargaDatang(lama) { const hm = this.mq === 'hemat'; await this.traffic.tambahOrang(lama || (() => (this.jalan && !this.paused ? (hm ? 2 : 3.5) : 9)), hm ? Object.keys(D2).filter((n) => !/^(orang12|orang15|g_senam|g_kakek|g_mancing|g_siram)$/.test(n)) : undefined); this.giat.siap = 1; this.traffic.pj.warga = this.giat; }
+  async wargaDatang(lama) { const hm = this.mq === 'hemat'; await this.traffic.tambahOrang(lama || (() => (this.jalan && !this.paused ? (hm ? 2 : 3.5) : 9)), PAKET ? PAKET.daftar(hm) : hm ? Object.keys(D2).filter((n) => !/^(orang12|orang15|g_senam|g_kakek|g_mancing|g_siram)$/.test(n)) : undefined); this.giat.siap = 1; this.traffic.pj.warga = this.giat; }
   size() { const w = innerWidth, h = innerHeight; { const m = { ultra: 2.3e6, tinggi: this.mob ? 1.3e6 : 2.1e6 }[this.mq]; this.sk0 = m && !window.__uji ? Math.min(1, Math.sqrt(m / (w * h * this.pr * this.pr))) : 1; this.skala = Math.min(this.skala ?? 1, this.sk0); this.skMaks = this.sk0; this.r.setPixelRatio(this.pr); this.tajam(); } this.r.setSize(w, h, false); this.cam.aspect = w / h; this.pot = h > w; this.hud.resize(); this.off(); }
   off() { const w = innerWidth, h = innerHeight; if (!this.jalan && !this.studioOn) { if (this.pot) this.cam.setViewOffset(w, h, 0, h * 0.2, w, h); else this.cam.setViewOffset(w, h, -w * 0.22, 0, w, h); } else if (this.studioOn && this.ui.isOpen) { if (this.pot) this.cam.setViewOffset(w, h, 0, h * 0.285, w, h); else this.cam.setViewOffset(w, h, w * 0.22, 0, w, h); } else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix(); }
   newSes() { return { m: 0, t: 0, naik: 0, kcal: 0, vmax: 0, rec: [], dtR: 1, tr: 0 }; }

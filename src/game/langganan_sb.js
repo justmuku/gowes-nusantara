@@ -1,4 +1,5 @@
 // Pelanggan langganan di Sumatera Barat: empat orang, masing-masing empat antaran yang ceritanya bersambung.
+import { busana } from '../orang/ranah.js';
 const P = (S, k) => S.plh?.[k];
 export const TOKOH_LSB = {
   upiak: { nama: 'Mak Upiak', org: ['ibu', ['badan', 'hijab'], { baju: '#7a2438', kepala: '#e8c878', kulit: 'sawo' }], nada: 1.1, mata: 1.32, diam: { L: 0.12, lentur: 0.26 } },
@@ -6,6 +7,7 @@ export const TOKOH_LSB = {
   rani: { nama: 'Uni Rani', org: ['mbak', ['badan', 'hijab'], { baju: '#c8602a', kepala: '#f4e6d0', celana: '#3a3a40' }], nada: 1.42 },
   tan: { nama: 'Uda Tan', org: ['pria', ['badan', 'rambut'], { baju: '#4a5a4a', celana: '#23272e', kulit: 'kuning' }], nada: 1.04 },
 };
+busana(TOKOH_LSB);
 export const LANGGANAN_SB = {
   zul: { daerah: 'sumbar', mulai: 1, di: [-2230, 250], E: [
     { id: 'paket', dr: 'warung2', isi: 'Cat kapal biru dua kaleng', pesan: 'Dunsanak kurir, tolong cat kapal dua kaleng. Yang biru. Jangan yang hampir biru.', kata: () => [['zul', 'Ini untuk perahu baru. Kayunya sudah tiga tahun aku kumpulkan.'], ['zul', 'Istriku bertanya namanya apa. Aku jawab: rahasia. Padahal belum ada.'], { pilih: 'zul', o: [['Pakai nama istri Ajo saja', 'istri', [['zul', 'Kalau perahunya bocor, nanti aku bilang apa? Istriku bocor?'], ['zul', 'Tapi… bagus juga.']]], ['Pakai nama yang lucu', 'lucu', [['zul', 'Lucu. Hm. Laut itu tidak suka melucu. Tapi aku suka.']]]] }] },

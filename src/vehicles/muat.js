@@ -1,10 +1,12 @@
 // Baca model kendaraan hasil tools/kendaraan (terkuantisasi) -> BufferGeometry material uber.
 import { bin } from '../core/unduh.js';
 import * as THREE from 'three';
-export const K = {}; const half = (h) => THREE.DataUtils.fromHalfFloat(h);
-export async function muatKendaraan() { const [j, b] = await Promise.all([fetch('./model/kendaraan.json').then((r) => r.json()), bin('./model/kendaraan.bin')]); for (const [n, v] of Object.entries(j)) K[n] = { ...v, l: v.l.map((m) => baca(b, m, v.sw)) }; }
+import { SUMBAR } from '../world/daerah.js';
+export const K = {}; const KHAS = SUMBAR ? 'kendara_sb' : null, ambil = (f) => Promise.all([fetch(f + '.json').then((r) => r.json()), bin(f + '.bin')]); // kendaraan khas wilayah (tools/kendaraan/ranah.py)
+ const half = (h) => THREE.DataUtils.fromHalfFloat(h);
+export async function muatKendaraan() { const [j, b] = await Promise.all([fetch('./model/kendaraan.json').then((r) => r.json()), bin('./model/kendaraan.bin')]); const isi = (j, b) => { for (const [n, v] of Object.entries(j)) K[n] = { ...v, l: v.l.map((m) => baca(b, m, v.sw)) }; }; isi(j, b); if (KHAS) isi(...await ambil('./model/' + KHAS)); }
 // model paling halus (mutu Ultra, hanya di PC): diunduh di belakang layar setelah permainan jalan. Hasilnya fungsi: nama model -> larik, atau null
-export async function muatHalus() { const [j, b] = await Promise.all([fetch('./hd/kendaraan.json').then((r) => r.json()), bin('./hd/kendaraan.bin')]); return (n) => (j[n] ? baca(b, j[n].l[0], j[n].sw) : null); }
+export async function muatHalus() { const [j, b] = await Promise.all([fetch('./hd/kendaraan.json').then((r) => r.json()), bin('./hd/kendaraan.bin')]); const [j2, b2] = KHAS ? await ambil('./hd/' + KHAS).catch(() => [{}]) : [{}]; return (n) => (j[n] ? baca(b, j[n].l[0], j[n].sw) : j2[n] ? baca(b2, j2[n].l[0], j2[n].sw) : null); }
 export function baca(b, m, sw) { // -> larik biasa supaya bisa digabung dgn orang
   const n = m.n, q = new Uint16Array(b, m.p, n * 3), no = m.n2 === undefined ? new Int8Array(b, m.no, n * 4) : new Int16Array(b, m.n2, n * 3), ns = m.n2 === undefined ? 4 : 3, nk = ns === 4 ? 127 : 32767, uv = new Uint16Array(b, m.uv, n * 2), c = new Uint8Array(b, m.c, n * 4), mt = new Uint8Array(b, m.m, n * 4), w = new Uint8Array(b, m.w, n), o = { n, P: new Float32Array(n * 3), N: new Float32Array(n * 3), T: new Float32Array(n * 2), C: new Float32Array(n * 3), M: new Float32Array(n * 4), S: new Float32Array(n * 4), I: n < 65536 ? new Uint16Array(b, m.ix, m.ni) : new Uint32Array(b, m.ix, m.ni) };
   for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) { o.P[i * 3 + k] = m.lo[k] + q[i * 3 + k] / 65535 * m.sc[k]; o.N[i * 3 + k] = no[i * ns + k] / nk; const v = c[i * 4 + k] / 255; o.C[i * 3 + k] = v * v; } o.T[i * 2] = half(uv[i * 2]); o.T[i * 2 + 1] = half(uv[i * 2 + 1]); o.M[i * 4] = mt[i * 4]; o.M[i * 4 + 1] = mt[i * 4 + 1] / 255; o.M[i * 4 + 2] = mt[i * 4 + 2] / 255; o.M[i * 4 + 3] = mt[i * 4 + 3] / 80; for (let k = 0; k < 4; k++) o.S[i * 4 + k] = sw[w[i]][k]; }

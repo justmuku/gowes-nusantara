@@ -76,7 +76,27 @@ def bangku(s,c,col,R): # bangku plastik kecil, tumpuk
         for z in (-1,1): s.pipa([Q((x*.098,-.005,z*.098)),Q((x*.120,-.215,z*.120))],[.017,.013],6,2)
     for q in (0,1):
         for d in (-1,1): a=(d*.109,-.10,-.109),(d*.109,-.10,.109); a=[(p[2],p[1],p[0]) if q else p for p in a]; s.pipa([Q(a[0]),Q(a[1])],.007,5,2)
-def gerobak(mie=False): # gerobak bakso / mie ayam: rangka alumunium, lemari kaca bertulisan, panci di belakang, tabung gas, meja lipat
+def tusuk(s,c,u,g,mt=(0x7a3a1c,0x8a4420,0x6c3018),n=4): # satu tusuk sate: lidi dan empat potong daging. c pangkal lidi, u arah
+    c=A(*c); u=A(*u); s.c('white',0xd8b878,.7).cyl(c,c+u*.205,.0016,.0012,4); w=np.cross(u,A(0,1,0)); a=np.arctan2(u[0],u[2])
+    s.c('white',mt[g.integers(len(mt))],.38); pr=[(.086/.205,.0001)]
+    for i in range(n): z=.090+i*.029; k=g.uniform(.9,1.12); pr+=[(z/.205,.0075*k),((z+.013)/.205,.0118*k),((z+.026)/.205,.0070*k)]
+    s.lathe(c,c+u*.205,pr+[(.99,.0001)],6,sudut=70)
+def isi_sate(s,g): # tusukan sate bertumpuk di nampan, lontong daun di rak atas, ketupat bergantung di depan
+    s.c('white',0xc6cacd,.25,.82).kotak((0,1.016,.30),(.62,.010,.46),.004); s.c('sayur',0x6f9a48,.7).kotak((0,1.0225,.30),(.58,.003,.42),.001,k=2.)
+    for l in range(4):
+        for i in range(13-2*l):
+            for q in (1,-1): z=.115+.015*l+i*.030+g.uniform(-.004,.004); tusuk(s,(q*(.035-.008*l),1.032+l*.0155,z),(q*np.cos(.06*(i%3-1)),0,np.sin(.06*(i%3-1))),g)
+    for i in range(7): c=A(-.27+i*.088,1.318,.20+.012*(i%2)); s.c('white',[0x5c7a34,0x6a8a3c,0x4f6c2c][i%3],.62).lathe(c+A(0,0,-.085),c+A(0,0,.085),[(0,.012),(.04,.026),(.12,.030),(.88,.030),(.96,.026),(1,.012)],12)
+    for i in range(6): c=A(-.225+i*.088,1.368,.205); s.c('white',[0x6a8a3c,0x4f6c2c,0x5c7a34][i%3],.62).lathe(c+A(0,0,-.085),c+A(0,0,.085),[(0,.012),(.04,.026),(.12,.030),(.88,.030),(.96,.026),(1,.012)],12)
+    mangkuk(s,(.17,1.296,.46),.070,7); mangkuk(s,(-.16,1.296,.46),.070,5)
+    for i in range(6): # ketupat anyaman janur
+        x=-.30+i*.12; y=1.640-.03*(i%2); s.c('white',0xc8c070,.7).cyl((x,1.765,.700),(x,y+.055,.700),.0022,.0022,4); R=rz(np.pi/4)@ry(.3*(i%2)); s.c('gedek',[0xc4d478,0xb4c864][i%2],.75).kotak((x,y,.700),(.074,.074,.046),.014,R=R,seg=2,k=7.); s.c('white',0xb8c868,.8); [s.pipa([(x+q*.006,y-.05,.700),(x+q*.016,y-.085,.703),(x+q*.030,y-.115,.700)],[.004,.0035,.001],4,5) for q in (1,-1)]
+def panggangan(s,g): # tungku arang panjang di sisi trotoar, tusukan sate melintang di atas bara
+    s.c('white',0x4a4d52,.5,.6).kotak((.475,1.010,.26),(.150,.012,.56),.003); [s.kotak((.475+q*.074,1.036,.26),(.007,.060,.56),.002) for q in (1,-1)]; [s.kotak((.475,1.036,.26+q*.280),(.150,.060,.007),.002) for q in (1,-1)]; [s.cyl((.475+a*.055,.964,.26+b*.22),(.475+a*.055,1.006,.26+b*.22),.008,.008,8) for a in (1,-1) for b in (1,-1)]
+    for i in range(46): c=(.475+g.uniform(-.060,.060),1.026+g.uniform(0,.012),.26+g.uniform(-.262,.262)); b=i%3==0; s.c('white',0xff5a18 if b else [0x2a2624,0x3a3432][i%2],.8,2.2 if b else 0.).kotak(c,(.026,.018,.024),.005,R=ry(g.uniform(0,3)))
+    for i in range(11): tusuk(s,(.612,1.072,.03+i*.042+g.uniform(-.004,.004)),(-1,0,g.uniform(-.05,.05)),g,(0x5c2a14,0x7a3a18,0x4a2010))
+    s.c('gedek',0xd8b070,.85).kotak((.480,1.110,.545),(.13,.006,.12),.002,R=rx(.5)@ry(.4),k=5.); s.c('wood',0xa87c48,.7).cyl((.455,1.085,.585),(.40,1.03,.66),.006,.007,7) # kipas anyaman
+def gerobak(mie=False,sate=False): # gerobak bakso / mie ayam: rangka alumunium, lemari kaca bertulisan, panci di belakang, tabung gas, meja lipat
     s=Rupa(); r=.325; g=np.random.default_rng(5 if mie else 2); W=.36; AL=lambda ro=.34:s.c('white',0xc6cacd,ro,.82); CT=lambda ro=.42:s.c('white',0xffffff,ro,0.,1); PT=lambda:s.c('white',0xf4f1e8,.45); MR=0xc81e18; HJ=0x146a38
     ZR=.08
     for q in (1,-1):
@@ -90,8 +110,8 @@ def gerobak(mie=False): # gerobak bakso / mie ayam: rangka alumunium, lemari kac
     AL(); [s.kotak((q*.356,.725,z),(.022,.53,.022),.003) for q in (1,-1) for z in (.604,-.080,-.604)]; [s.kotak((q*.358,y,0),(.016,.030,1.22),.003) for q in (1,-1) for y in (.488,.962)]; [s.kotak((0,y,z),(.72,.030,.016),.003) for y in (.488,.962) for z in (.608,-.608)]
     for q in (1,-1): # panel bertulis
         PT().kotak((q*.3565,.728,.262),(.004,.33,.56),.001); s.c('white',MR,.4); [s.kotak((q*.3592,.728+a*.155,.262),(.002,.006,.55),.0005) for a in (1,-1)]; [s.kotak((q*.3592,.728,.262+a*.272),(.002,.316,.006),.0005) for a in (1,-1)]
-        u=(0,0,-q); s.c('white',HJ if mie else MR,.4).huruf('MIE AYAM' if mie else 'BAKSO',(q*.3592,.782,.262),u,(0,1,0),.118,lebar=.50,dua=False); s.c('white',0x1c2a5a if not mie else MR,.4).huruf('PAKDE GIMAN' if mie else 'URAT · TELUR · HALUS',(q*.3592,.652,.262),u,(0,1,0),.050,lebar=.48,dua=False)
-    PT().kotak((0,.728,.6105),(.56,.33,.004),.001); s.c('white',HJ if mie else MR,.4).huruf('MIE AYAM' if mie else 'BAKSO',(0,.782,.6137),(1,0,0),(0,1,0),.118,lebar=.50,dua=False); s.c('white',0x1c2a5a if not mie else MR,.4).huruf('PANGSIT · CEKER' if mie else 'PAK KUMIS',(0,.652,.6137),(1,0,0),(0,1,0),.050,lebar=.48,dua=False)
+        u=(0,0,-q); s.c('white',HJ if mie else MR,.4).huruf('SATE' if sate else 'MIE AYAM' if mie else 'BAKSO',(q*.3592,.782,.262),u,(0,1,0),.118,lebar=.50,dua=False); s.c('white',0x1c2a5a if not mie else MR,.4).huruf('LIDAH · DAGING' if sate else 'PAKDE GIMAN' if mie else 'URAT · TELUR · HALUS',(q*.3592,.652,.262),u,(0,1,0),.050,lebar=.48,dua=False)
+    PT().kotak((0,.728,.6105),(.56,.33,.004),.001); s.c('white',HJ if mie else MR,.4).huruf('SATE' if sate else 'MIE AYAM' if mie else 'BAKSO',(0,.782,.6137),(1,0,0),(0,1,0),.118,lebar=.50,dua=False); s.c('white',0x1c2a5a if not mie else MR,.4).huruf('PADANG' if sate else 'PANGSIT · CEKER' if mie else 'PAK KUMIS',(0,.652,.6137),(1,0,0),(0,1,0),.050,lebar=.48,dua=False)
     # tabung gas 3 kg + ember di rongga belakang
     s.c('white',0x4aa83a,.36,.08).lathe((.10,.48,-.36),(.10,.735,-.36),[(0,.098),(.03,.118),(.12,.134),(.5,.139),(.88,.130),(.97,.102),(1,.055)],24); [s.pipa([(.10+.085*np.cos(a-.75),.725,-.36+.085*np.sin(a-.75)),(.10+.092*np.cos(a-.75),.815,-.36+.092*np.sin(a-.75)),(.10+.092*np.cos(a),.830,-.36+.092*np.sin(a)),(.10+.092*np.cos(a+.75),.815,-.36+.092*np.sin(a+.75)),(.10+.085*np.cos(a+.75),.725,-.36+.085*np.sin(a+.75))],.0075,6,16) for a in (0,np.pi)]; s.c('white',0xb89a4a,.35,.8).cyl((.10,.735,-.36),(.10,.785,-.36),.017,.013,10,.003); s.c('white',0x1a1a1c,.5).cyl((.10,.785,-.36),(.10,.822,-.36),.030,.026,12,.004); s.c('white',0xe08a20,.5).pipa([(.10,.80,-.36),(.02,.83,-.30),(-.04,.90,-.28),(-.02,.97,-.30)],.008,6,18)
     s.c('white',0x2a66b8,.4).lathe((-.20,.48,-.36),(-.20,.71,-.36),[(0,.085),(.9,.118),(.92,.126),(1,.126),(1,.114),(.9,.110),(.55,.099),(.55,.0001)],20); s.c('white',0x8ab0c0,.1).lathe((-.20,.605,-.36),(-.20,.607,-.36),[(0,.098),(1,.098),(1,.0001)],16)
@@ -101,9 +121,10 @@ def gerobak(mie=False): # gerobak bakso / mie ayam: rangka alumunium, lemari kac
     AL(); [s.kotak((q*.352,1.412,z),(.020,.826,.020),.003) for q in (1,-1) for z in (.604,-.604)]; [s.kotak((q*.352,1.292,.02),(.018,.58,.018),.003) for q in (1,-1)]; [s.kotak((q*.352,y,.312),(.018,.018,.57),.003) for q in (1,-1) for y in (1.012,1.292,1.574)]; [s.kotak((0,y,z),(.69,.018,.018),.003) for y in (1.012,1.574) for z in (.604,.02)]; s.kotak((0,1.292,.604),(.69,.018,.018),.003)
     s.c('wood',0xc89c68,.65).kotak((0,1.285,.312),(.68,.012,.56),.002,k=2.); s.c('white',0xf4f6f6,.4).kotak((0,1.006,.312),(.68,.006,.56),.001); AL(.4).kotak((0,1.580,.312),(.71,.008,.60),.002)
     for q in (1,-1): # tulisan cat di kaca samping, garis kilau kaca
-        u=(0,0,-q); s.c('white',MR,.3).huruf('MIE AYAM' if mie else 'BAKSO',(q*.360,1.440,.312),u,(0,1,0),.120,lebar=.50); s.c('white',HJ,.3).huruf('PANGSIT' if mie else 'MIE · BIHUN',(q*.360,1.155,.312),u,(0,1,0),.066,lebar=.46)
-    s.c('white',MR,.3).huruf('MIE AYAM' if mie else 'BAKSO',(0,1.440,.612),(1,0,0),(0,1,0),.120,lebar=.58)
-    if mie: # gulungan mi mentah, sawi, pangsit
+        u=(0,0,-q); s.c('white',MR,.3).huruf('SATE' if sate else 'MIE AYAM' if mie else 'BAKSO',(q*.360,1.440,.312),u,(0,1,0),.120,lebar=.50); s.c('white',HJ,.3).huruf('LONTONG' if sate else 'PANGSIT' if mie else 'MIE · BIHUN',(q*.360,1.155,.312),u,(0,1,0),.066,lebar=.46)
+    s.c('white',MR,.3).huruf('SATE' if sate else 'MIE AYAM' if mie else 'BAKSO',(0,1.440,.612),(1,0,0),(0,1,0),.120,lebar=.58)
+    if sate: isi_sate(s,g)
+    elif mie: # gulungan mi mentah, sawi, pangsit
         for i in range(5):
             for j in range(3):
                 c=A(-.25+i*.125,1.325+.0,.14+j*.155)+A(*g.uniform(-.008,.008,3))*[1,0,1]; s.c('white',[0xf0cc5a,0xecc450,0xf4d468][g.integers(3)],.55).bola(c,(.052,.032,.058),10,7)
@@ -126,17 +147,17 @@ def gerobak(mie=False): # gerobak bakso / mie ayam: rangka alumunium, lemari kac
         for i in range(2): c=A(-.18+i*.15,1.33,.42); s.c('white',0xf4f2ec,.5).bola(c,(.060,.034,.070),10,7)
         s.c('sayur',0x8fd05a,.7); [s.bola((.10+.05*(i%3),1.315+.02*(i//3),.44),(.036,.026,.06),8,6) for i in range(5)]; mangkuk(s,(.19,1.296,.20),.070,8)
     # panci di belakang, sebagian tenggelam di meja; tutup separuh terbuka
-    zp=-.33; s.c('white',0xc8ccd0,.17,.95).lathe((-.06,.90,zp),(-.06,1.205,zp),[(0,.20),(.28,.215),(.94,.215),(.96,.224),(1,.224),(1,.206),(.6,.204),(.6,.0001)],34); s.c('white',0xc8a878,.12).lathe((-.06,1.150,zp),(-.06,1.151,zp),[(0,.205),(1,.205),(1,.0001)],26); s.c('white',0xa8968a,.4); [s.bola((-.06+.14*np.sqrt(g.random())*np.cos(a),1.152,zp-.10+.07*np.sin(a)),.021,8,5) for a in g.uniform(0,6.28,9)]
+    zp=-.33; s.c('white',0xc8ccd0,.17,.95).lathe((-.06,.90,zp),(-.06,1.205,zp),[(0,.20),(.28,.215),(.94,.215),(.96,.224),(1,.224),(1,.206),(.6,.204),(.6,.0001)],34); s.c('white',0xb86a18 if sate else 0xc8a878,.12).lathe((-.06,1.150,zp),(-.06,1.151,zp),[(0,.205),(1,.205),(1,.0001)],26); s.c('white',0xa8968a,.4); [] if sate else [s.bola((-.06+.14*np.sqrt(g.random())*np.cos(a),1.152,zp-.10+.07*np.sin(a)),.021,8,5) for a in g.uniform(0,6.28,9)]
     th=np.linspace(0,np.pi,17); P=[(-.06+.222*np.cos(a),1.212,zp+.222*np.sin(a)) for a in th]; k=len(P); Q=[(x,1.218+.0,z) for x,_,z in P]; s.c('white',0xccd0d4,.16,.95).add(np.array(P+Q+[(-.06,1.255,zp+.07)]),[[i,i+1,k+i+1] for i in range(k-1)]+[[i,k+i+1,k+i] for i in range(k-1)]+[[k+i,k+i+1,2*k] for i in range(k-1)]+[[k-1,0,k],[k-1,k,2*k-1],[2*k-1,k,2*k]],40,keluar=A(-.06,1.19,zp+.1)); s.c('white',0x1c1c1e,.5).pipa([(-.10,1.250,zp+.07),(-.09,1.280,zp+.07),(-.03,1.280,zp+.07),(-.02,1.250,zp+.07)],.007,6,12); [s.pipa([(-.06+q*.206,1.14,zp-.05),(-.06+q*.262,1.145,zp-.03),(-.06+q*.262,1.145,zp+.03),(-.06+q*.206,1.14,zp+.05)],.007,6,12) for q in (1,-1)]
     s.c('white',0xc8ccd0,.2,.9).lathe((.232,1.001,-.52),(.232,1.13,-.52),[(0,.045),(1,.050),(1,.046),(.1,.041)],14); [s.pipa([(.232+g.uniform(-.02,.02),1.004,-.52+g.uniform(-.02,.02)),(.232+g.uniform(-.045,.045),1.20,-.52+g.uniform(-.045,.045))],[.003,.005],5,2) for _ in range(9)]
     # meja lipat di sisi trotoar: saus, kecap, sambal, tisu
-    s.c('wood',0xb88a58,.7).kotak((.470,.955,.26),(.185,.016,.60),.004,k=2.); AL(); [s.pipa([(.366,.80,z),(.54,.945,z)],.006,6,2) for z in (.02,.50)]; z0=.05
-    for z,cl,lb in ((.03,0xd02818,0xf0d020),(.095,0xd02818,0xf0d020),(.165,0x2a120a,0xc83028),(.23,0xe06a18,0xf4f4f0)): botol(s,(.475,.963,z),.165,.029,cl,label=lb)
-    s.c('white',0xe8ecec,.15).lathe((.475,.963,.315),(.475,1.03,.315),[(0,.036),(1,.040),(1,.036)],14); s.c('white',0xc8200c,.35).lathe((.475,.965,.315),(.475,1.018,.315),[(0,.036),(1,.038)],14); s.c('white',0xe0408a,.45).kotak((.475,.996,.42),(.10,.066,.13),.010); s.c('white',0xfafafa,.7).add(A([.455,1.028,.39],[.495,1.028,.45],[.500,1.075,.44],[.452,1.070,.395],[.478,1.060,.42]),[[0,1,4],[1,2,4],[2,3,4],[3,0,4],[1,0,4],[2,1,4],[3,2,4],[0,3,4]],20,keluar=False)
+    s.c('wood',0xb88a58,.7).kotak((.470,.955,.26),(.185,.016,.60),.004,k=2.); AL(); [s.pipa([(.366,.80,z),(.54,.945,z)],.006,6,2) for z in (.02,.50)]; z0=.05; panggangan(s,g) if sate else 0
+    for z,cl,lb in () if sate else ((.03,0xd02818,0xf0d020),(.095,0xd02818,0xf0d020),(.165,0x2a120a,0xc83028),(.23,0xe06a18,0xf4f4f0)): botol(s,(.475,.963,z),.165,.029,cl,label=lb)
+    if not sate: s.c('white',0xe8ecec,.15).lathe((.475,.963,.315),(.475,1.03,.315),[(0,.036),(1,.040),(1,.036)],14); s.c('white',0xc8200c,.35).lathe((.475,.965,.315),(.475,1.018,.315),[(0,.036),(1,.038)],14); s.c('white',0xe0408a,.45).kotak((.475,.996,.42),(.10,.066,.13),.010); s.c('white',0xfafafa,.7).add(A([.455,1.028,.39],[.495,1.028,.45],[.500,1.075,.44],[.452,1.070,.395],[.478,1.060,.42]),[[0,1,4],[1,2,4],[2,3,4],[3,0,4],[1,0,4],[2,1,4],[3,2,4],[0,3,4]],20,keluar=False)
     # atap: seng tipis melengkung dgn lisplang bergigi & lampu
     s.selongsong([(1.822,-.74,.455,.040,.008,5),(1.826,-.70,.462,.044,.010,5),(1.832,0,.462,.050,.010,5),(1.826,.70,.462,.044,.010,5),(1.822,.74,.455,.040,.008,5)],26,16,miring=0.); s.L[-1][1]=('seng',0xe6eaee,.42,.35,0); CT(.5); [s.kotak((q*.458,1.800,0),(.012,.075,1.48),.003) for q in (1,-1)]; [s.kotak((0,1.800,z),(.92,.075,.012),.003) for z in (.738,-.738)]
     for q in (1,-1):
-        u=(0,0,-q); s.c('white',0xf6e04a,.4).huruf('MIE AYAM PAKDE GIMAN' if mie else 'BAKSO PAK KUMIS',(q*.4652,1.802,0),u,(0,1,0),.046,dua=False)
+        u=(0,0,-q); s.c('white',0xf6e04a,.4).huruf('SATE PADANG AJO RANAH' if sate else 'MIE AYAM PAKDE GIMAN' if mie else 'BAKSO PAK KUMIS',(q*.4652,1.802,0),u,(0,1,0),.046,dua=False)
         for i in range(15): z=-.70+i*.10; s.c('kain',[0xf4c828,0xf2f0e8][i%2],.8).add(A([q*.459,1.764,z-.048],[q*.459,1.764,z+.048],[q*.462,1.716,z+.034],[q*.463,1.700,z],[q*.462,1.716,z-.034]),[[0,1,2],[0,2,3],[0,3,4]],180,keluar=False); dbl(s)
     for z in (.739,): 
         for i in range(9): x=-.40+i*.10; s.c('kain',[0xf4c828,0xf2f0e8][i%2],.8).add(A([x-.048,1.764,z],[x+.048,1.764,z],[x+.034,1.716,z+.003],[x,1.700,z+.004],[x-.034,1.716,z+.003]),[[0,1,2],[0,2,3],[0,3,4]],180,keluar=False); dbl(s)

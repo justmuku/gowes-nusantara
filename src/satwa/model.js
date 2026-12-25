@@ -2,6 +2,7 @@
 import { bin } from '../core/unduh.js';
 import * as THREE from 'three';
 import { L as LAPIS } from '../gfx/material.js';
+import { Geo } from '../gfx/geo.js';
 import { clamp, lerp, smooth } from '../core/util.js';
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = () => new THREE.Quaternion(), E = new THREE.Euler(), PI2 = Math.PI * 2, sin = Math.sin, cos = Math.cos, X1 = V3(1, 0, 0);
 let DATA = null, BUF = null;
@@ -52,17 +53,24 @@ tunduk(k, g, w) { const b = this.burung, H = this.o.H; if (b) return { rp: [0.34
 }
 const baca = (m) => { const n = m.n, q = new Uint16Array(BUF, m.p, n * 3), no = new Int8Array(BUF, m.no, n * 4), uv = new Uint16Array(BUF, m.uv, n * 2), c = new Uint8Array(BUF, m.c, n * 4), o = { n, P: new Float32Array(n * 3), N: new Float32Array(n * 3), T: new Float32Array(n * 2), C: new Float32Array(n * 3), M: new Float32Array(n * 4), bi: new Uint8Array(BUF, m.bi, n * 4), bw: new Uint8Array(BUF, m.bw, n * 4), I: new Uint16Array(BUF, m.ix, m.ni) }; for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) { o.P[i * 3 + k] = m.lo[k] + q[i * 3 + k] / 65535 * m.sc[k]; o.N[i * 3 + k] = no[i * 4 + k] / 127; const v = c[i * 4 + k] / 255; o.C[i * 3 + k] = v * v; } o.T[i * 2] = THREE.DataUtils.fromHalfFloat(uv[i * 2]); o.T[i * 2 + 1] = THREE.DataUtils.fromHalfFloat(uv[i * 2 + 1]); const r = c[i * 4 + 3] / 255; o.M[i * 4 + 1] = r > 0.3 ? 1 : 0; o.M[i * 4 + 2] = r; } return o; };
 // VAT: { P, N, n } milik models.js; urutan bingkai sama dengan warga: jalan 16, diam 8, laku 8, lari 16
-export function buatHewan(V, VAT, geoDari) {
-  for (const [nama, o] of Object.entries(JENIS)) { const D = DATA[nama]; if (!D) continue; const R = new Rig(D, o), pose = []; for (let f = 0; f < 16; f++) pose.push(() => R.pose(R.langkah(f / 16, false))); for (let f = 0; f < 8; f++) pose.push(() => R.pose(R.diam(f / 8))); for (let f = 0; f < 8; f++) pose.push(() => R.pose(R.laku(f / 8))); for (let f = 0; f < 16; f++) pose.push(() => R.pose(R.langkah(f / 16, true)));
+export function buatHewan(V, VAT, geoDari, buang = null) { // buang: hewan yang tidak ada di wilayah ini
+  for (const [nama, o] of Object.entries(JENIS)) { const D = DATA[nama]; if (!D || buang?.test(nama)) continue; const R = new Rig(D, o), pose = []; for (let f = 0; f < 16; f++) pose.push(() => R.pose(R.langkah(f / 16, false))); for (let f = 0; f < 8; f++) pose.push(() => R.pose(R.diam(f / 8))); for (let f = 0; f < 8; f++) pose.push(() => R.pose(R.laku(f / 8))); for (let f = 0; f < 16; f++) pose.push(() => R.pose(R.langkah(f / 16, true)));
     const Ls = D.l.map(baca), B = Ls.map((l) => ({ P: new Float32Array(l.n * 3 * 48), N: new Float32Array(l.n * 3 * 48) })); pose.forEach((f, k) => { f(); Ls.forEach((l, i) => R.kulit(l, B[i].P, B[i].N, k * l.n)); });
     const geo = Ls.map((l, i) => { const base = VAT.n; VAT.n += l.n * 48; VAT.P.push(B[i].P); VAT.N.push(B[i].N); const S = new Float32Array(l.n * 4), lp = LAPIS[D.tex]; for (let j = 0; j < l.n; j++) { S.set([base + j, 1, l.n, 11], j * 4); l.M[j * 4] = l.M[j * 4 + 1] ? lp : LAPIS.white; } return geoDari({ n: l.n, P: B[i].P.slice(0, l.n * 3), N: B[i].N.slice(0, l.n * 3), T: l.T, C: l.C, M: l.M, S, I: l.I }); });
     V[nama] = { n: nama, sp: 1, w: 0, L: o.L, W: o.W, H: o.H, motor: false, eng: null, ped: 1, animal: 1, v: o.v, r: o.r, lk: [o.A / (o.melata ? 0.64 : R.burung ? 0.60 : 0.64), o.A2 / 0.40], opsi: [{ org: [], geo }] };
   }
   DATA = BUF = null;
 }
-// kuda penarik delman: derap, lalu berdiri diam bila delman berhenti. z = letak badan kuda
-const TARIK = {}; export function kudaTarik(VAT, l, z) {
-  const D = DATA.kuda, o = { ...JENIS.kuda, A2: 0.98, h2: 0.19 }, R = TARIK.R ||= new Rig(D, o), m = baca(D.l[l = Math.min(l, D.l.length - 1)]), P = new Float32Array(m.n * 96), N = new Float32Array(m.n * 96), S = new Float32Array(m.n * 4), base = VAT.n, lp = LAPIS[D.tex];
-  for (let f = 0; f < 32; f++) { R.pose(f < 16 ? R.langkah(f / 16, true) : R.diam((f % 8) / 8)); R.kulit(m, P, N, f * m.n); } for (let i = 2; i < P.length; i += 3) P[i] += z; VAT.n += m.n * 32; VAT.P.push(P); VAT.N.push(N);
-  for (let j = 0; j < m.n; j++) { S.set([base + j, 0.4 / o.A2, m.n, 11], j * 4); m.M[j * 4] = m.M[j * 4 + 1] ? lp : LAPIS.white; } const C = m.C; for (let j = 0; j < m.n; j++) m.M[j * 4 + 1] = 0; return { n: m.n, P: P.slice(0, m.n * 3), N: N.slice(0, m.n * 3), T: m.T, C, M: m.M, S, I: m.I };
+// hewan penarik (kuda bendi/delman, kerbau pembajak): melangkah, lalu berdiri diam bila berhenti. z = letak badannya
+// barang yang dipakai hewannya (hiasan kepala, tali) ikut tulangnya: b = nama tulang, g = Geo
+function tempel(m, R, D, L) { for (const [b, g] of L) { const q = g.build(), a = q.attributes, n = a.position.count, i = R.ix[b], gab = (x, y, T = Float32Array) => { const r = new T(x.length + y.length); r.set(x); r.set(y, x.length); return r; }, bi = new Uint8Array(n * 4).fill(i), bw = new Uint8Array(n * 4); for (let k = 0; k < n; k++) bw[k * 4] = 255; const I = Uint16Array.from(q.index.array, (v) => v + m.n); Object.assign(m, { P: gab(m.P, a.position.array), N: gab(m.N, a.normal.array), T: gab(m.T, a.uv.array), C: gab(m.C, a.aCol.array), M: gab(m.M, a.aMat.array), bi: gab(m.bi, bi, Uint8Array), bw: gab(m.bw, bw, Uint8Array), I: gab(m.I, I, Uint16Array), n: m.n + n }); } return m; }
+// kuda bendi: jambul bulu, pompon merah-emas-hitam, dan genta kuningan di dada
+const JAMBUL = () => { const k = new Geo(), MR = 0xc01c20, KN = 0xe8b828, HT = 0x1a1a1e; k.s('white', KN, 0.35, 0.6).cyl([0, 1.735, 0.925], [0, 1.79, 0.92], 0.022, 0.03, 8); for (const [x, y, z, r, c] of [[0, 1.815, 0.92, 0.05, MR], [0.058, 1.775, 0.92, 0.036, KN], [-0.058, 1.775, 0.92, 0.036, KN], [0.1, 1.735, 0.925, 0.028, HT], [-0.1, 1.735, 0.925, 0.028, HT]]) k.s('kain', c, 0.95).ball(x, y, z, r, r, r, 8, 6); for (let i = 0; i < 7; i++) { const a = (i / 6 - 0.5) * 1.5; k.s('kain', [MR, KN, MR, HT][i % 4], 0.9).path([[0, 1.83, 0.92], [Math.sin(a) * 0.06, 1.93, 0.905], [Math.sin(a) * 0.12, 1.99 - Math.abs(a) * 0.05, 0.87]], [0.014, 0.018, 0.004], 5); }
+  const d = new Geo(); for (let i = 0; i < 11; i++) { const a = Math.PI + (i / 10) * Math.PI; d.s('kain', [MR, KN, HT][i % 3], 0.95).ball(Math.cos(a) * 0.305, 1.0 + Math.sin(a) * 0.325, 0.475, 0.036, 0.036, 0.036, 7, 5); if (i % 2) d.s('white', 0xd8a030, 0.3, 0.8).cyl([Math.cos(a) * 0.3, 0.97 + Math.sin(a) * 0.33, 0.49], [Math.cos(a) * 0.3, 0.925 + Math.sin(a) * 0.33, 0.495], 0.012, 0.024, 8); } return [['kepala', k], ['dada', d]]; };
+const TARIK = {}; export function hewanTarik(VAT, l, { n = 'kuda', z = 0, lari = 1, siklus = 0.4, A2 = 0.98, h2 = 0.19, hias = null }) {
+  const D = DATA[n], o = { ...JENIS[n], A2, h2 }, R = TARIK[n] ||= new Rig(D, o), m = baca(D.l[l = Math.min(l, D.l.length - 1)]), lp = LAPIS[D.tex]; for (let j = 0; j < m.n; j++) { m.M[j * 4] = m.M[j * 4 + 1] ? lp : LAPIS.white; m.M[j * 4 + 1] = 0; } if (hias && l < 2) tempel(m, R, D, hias);
+  const P = new Float32Array(m.n * 96), N = new Float32Array(m.n * 96), S = new Float32Array(m.n * 4), base = VAT.n;
+  for (let f = 0; f < 32; f++) { R.pose(f < 16 ? R.langkah(f / 16, !!lari) : R.diam((f % 8) / 8)); R.kulit(m, P, N, f * m.n); } for (let i = 2; i < P.length; i += 3) P[i] += z; VAT.n += m.n * 32; VAT.P.push(P); VAT.N.push(N);
+  for (let j = 0; j < m.n; j++) S.set([base + j, siklus / (lari ? o.A2 : o.A), m.n, 11], j * 4); return { n: m.n, P: P.slice(0, m.n * 3), N: N.slice(0, m.n * 3), T: m.T, C: m.C, M: m.M, S, I: m.I };
 }
+export const kudaTarik = (VAT, l, z, hias) => hewanTarik(VAT, l, { z, hias: hias ? JAMBUL() : null });

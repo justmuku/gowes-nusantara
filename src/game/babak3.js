@@ -1,5 +1,6 @@
 // Babak tiga "Jalan Rantau" di Sumatera Barat: tujuh rangka buatan Angku Malin, bengkel yang tertutup, dan orang-orang yang lupa jalan pulang.
 // Bab pertamanya di wilayah lama (Bapak memberi tiket); sisanya hanya bisa dikerjakan di Sumatera Barat.
+import { busana } from '../orang/ranah.js';
 import { SUMBAR } from '../world/daerah.js';
 const P = (S, k) => S.plh?.[k];
 const stat = (k, n, per = 1) => ({ cek: (G, m0) => [Math.max(0, (G.S.stat[k] || 0) - m0) / per, n], awal: (G) => G.S.stat[k] || 0 }), foto = (n) => ({ ke: n, foto: n, cek: (G) => [G.S.crt.ft === n ? 1 : 0, 1] });
@@ -16,6 +17,7 @@ export const TOKOH3 = {
   suratM: { nama: 'Buku catatan Angku Malin', org: ['bapak', ['badan', 'rambut'], {}], nada: 0.72 },
   suratW: { nama: 'Surat Uda Marwan', org: ['pria', ['badan', 'rambut'], {}], nada: 0.84 },
 };
+busana(TOKOH3);
 export const BAB3 = [
   { judul: 'Rangka nomor tujuh', rk: 'Di bawah sepeda butut ada nomor rangka: tujuh, buatan Angku Malin di Sumatera Barat. Bapak menitipkan janji lama dan sebuah tiket.', hadiah: { uang: 300000, xp: 300 }, L: [
     { j: 'temui', di: 'bapakR', teks: 'Temui Bapak dan Om Salim di Kampung Rawa.', buka: 'sumbar', kabar: ['Bapak', 'Nak, tadi Bapak membersihkan sepeda bututmu. Di bawah bosnya ada angka. Ke sini sebentar, Salim juga ada.'], kata: [['bapak', 'Lihat ini. Di bawah kotoran dua puluh lima tahun, ada angka tujuh.'], ['salim', 'Dan tulisan kecil: A.M. Angku Malin! Aku kira sudah hilang.'], ['kamu', 'Angku Malin itu siapa?'], ['bapak', 'Tukang rangka di Bukik Ambun, Sumatera Barat. Seumur hidupnya dia cuma membuat tujuh rangka. Ini yang terakhir.'], ['bapak', 'Dulu Bapak janji: kalau rutenya selesai, sepeda ini Bapak bawa pulang, biar dia lihat sendiri.'], ['salim', 'Rutenya sudah selesai. Tinggal janjinya.'], ['bapak', 'Lutut Bapak tidak kuat naik kelok-kelok di sana. Jadi, ini. Dari hadiah Gran Fondo-mu yang kamu tinggal di meja.'], ['kamu', 'Tiket?'], ['bapak', 'Pulang-pergi. Mau naik pesawat atau kapal, terserah. Kabari Bapak kalau sudah lihat lautnya. Lautnya di sebelah barat, jadi mataharinya jatuh ke air.']] },

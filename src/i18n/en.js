@@ -1,5 +1,12 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Bendi|Bendi (horse cart)
+Kota di Sumatera Barat|Towns in West Sumatra
+Angkot Ranah|Ranah angkot
+Jalanan Sumatera Barat|Roads of West Sumatra
+Tukang sate Padang|Padang satay seller
+Pinggir jalan di Sumatera Barat|Roadsides in West Sumatra
+Sate Padang Ajo Ranah|Ajo Ranah Padang Satay
 Pagi, Diak! Rancak bana sapedanyo.|Morning! That's a fine-looking bike.
 Pagi-pagi alah bagowes. Sehat taruih yo.|Riding already this early. Stay healthy!
 Udaronyo sajuak, kan?|The air's nice and cool, isn't it?

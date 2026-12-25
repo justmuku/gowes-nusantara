@@ -11,7 +11,7 @@ const KOTA = PAKET?.KOTA || ['orang0', 'orang0', 'orang1', 'orang2', 'orang3', '
 // warna baju: dari daftar, digeser sedikit supaya tidak ada dua orang yang persis sama
 const acakBaju = () => BAJU[Math.floor(R() * BAJU.length)].map((v) => clamp(v * (0.88 + R() * 0.24)));
 // siapa yang bisa memakai payung saat hujan, dan jadi orang yang mana. Hanya sebagian (undian py), yang lain bergegas kehujanan
-const PAYUNG = { orang0: 'payung0', orang1: 'payung1', orang3: 'payung2', orang4: 'payung3', orang8: 'payung0', orang10: 'payung0', orang11: 'payung1', orang12: 'payung1', orang14: 'payung2', orang15: 'payung0', orang17: 'payung3', orang19: 'payung1' }, PELUANG = 0.45;
+const PAYUNG = { orang0: 'payung0', orang1: 'payung1', orang3: PAKET ? 'payung1' : 'payung2', orang4: 'payung3', orang8: 'payung0', orang10: 'payung0', orang11: 'payung1', orang12: 'payung1', orang14: PAKET ? 'payung1' : 'payung2', orang15: 'payung0', orang17: 'payung3', orang19: 'payung1' }, PELUANG = 0.45;
 export function gantiPayung(p, hj, tr, jauh = 45) { const m = V[p.t]; if (p.korban || p.acak || p.atap || p.gt) return; if (m.payung) { if (hj < 0.06 && tr.luarPandang(p, jauh)) p.t = p.t0 || m.asal; return; } if (hj < 0.25 || !PAYUNG[p.t]) return; p.py ??= Math.random() < PELUANG; if (p.py && tr.luarPandang(p, jauh)) { p.t0 = p.t; p.t = PAYUNG[p.t]; } }
 const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0'].map(rgb), R = Math.random, tP = {};
 

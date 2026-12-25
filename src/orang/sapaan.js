@@ -33,7 +33,7 @@ if (PAKET) Object.assign(S, PAKET.SAPA); // logat setempat
 let lalu = '';
 export const SEMUA_SAPAAN = Object.values(S).flat();
 export function sapaan(G, p, k) {
-  const m = V[p.t], j = G.S.jam, w = G.traffic.hujan || 0, a = G.acara.j, L = []; const tb = (n, b = 1) => { if (S[n]) L.push([S[n], b]); };
+  if (k === 'tanam') k = 'sawah'; const m = V[p.t], j = G.S.jam, w = G.traffic.hujan || 0, a = G.acara.j, L = []; const tb = (n, b = 1) => { if (S[n]) L.push([S[n], b]); };
   if (G.p.crash > 0) tb('jatuh', 9); else if (w > 0.25) tb('hujan', 5); else {
     if (k === 'kopipos') tb('ronda', 5); else if (k && k !== 'jalan' && k !== 'ngobrol') tb(k, k === 'jaga' ? 3 : 5); if (a && S[a]) tb(a, 1.6); if (m.anak) tb('anak', 3); else { if (m.tua) tb(p.t === 'orang7' || p.t === 'orang14' ? 'nenek' : 'tua', 3); tb(j < 4.5 || j >= 19 ? 'malam' : j < 10 ? 'pagi' : j < 15 ? 'siang' : 'sore', 2); }
   }
