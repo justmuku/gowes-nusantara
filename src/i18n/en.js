@@ -1,5 +1,12 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Indak baa? Palan-palan tagaknyo.|Are you all right? Get up slowly.
+Ondeh! Ado nan luko?|Oh no! Are you hurt?
+Lubangnyo memang dalam. Bisa tagak?|That hole really is deep. Can you stand?
+Siko, awak bantu.|Here, let me help.
+Elok-elok di jalan yo.|Take care on the road.
+Palan-palan sajo, banyak lubang.|Take it slow, there are many holes.
+Alhamdulillah indak parah.|Thank goodness it's nothing serious.
 Bendi|Bendi (horse cart)
 Kota di Sumatera Barat|Towns in West Sumatra
 Angkot Ranah|Ranah angkot

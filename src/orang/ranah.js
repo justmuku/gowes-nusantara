@@ -69,6 +69,7 @@ export const PAKET = !SUMBAR ? null : {
   BUANG: /^(becak|bentor|bajaj|mieayam|payung2)$/,
   KOTA: ['orang0', 'orang0', 'orang1', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9', 'orang11', 'orang11', 'orang13', 'orang14', 'orang17', 'orang19'],
   DESA: ['orang0', 'orang1', 'orang1', 'orang2', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang6', 'orang7', 'orang7', 'orang13', 'orang14', 'orang17', 'orang18', 'orang19'],
+  TANYA: ['Indak baa? Palan-palan tagaknyo.', 'Ondeh! Ado nan luko?', 'Lubangnyo memang dalam. Bisa tagak?', 'Siko, awak bantu.'], PESAN: ['Elok-elok di jalan yo.', 'Palan-palan sajo, banyak lubang.', 'Alhamdulillah indak parah.'],
   // ucapan warga dengan logat Minang (terjemahannya di i18n/en.js)
   SAPA: {
     pagi: ['Pagi, Diak! Rancak bana sapedanyo.', 'Pagi-pagi alah bagowes. Sehat taruih yo.', 'Udaronyo sajuak, kan?'],
