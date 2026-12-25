@@ -23,11 +23,11 @@ export class Kedalaman {
 export function bahanAir(warna, buih, pantul) {
   const m = new THREE.MeshStandardMaterial({ color: warna, roughness: 0.07, metalness: 0, transparent: true }); m.userData.air = 1;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uTime: U.uTime, uWN: { value: waterN }, uAngin: U.uAngin, uNoise: U.uNoise, uHujan: U.uHujan, uNight: U.uNight, uBuih: { value: buih } }, UK); if (pantul) pakaiPantul(s); if (pantul && MUTU.kubus) { Object.assign(s.uniforms, KB); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + KB_FN); }
+    Object.assign(s.uniforms, { uTime: U.uTime, uAl: U.uAl, uWN: { value: waterN }, uAngin: U.uAngin, uNoise: U.uNoise, uHujan: U.uHujan, uNight: U.uNight, uBuih: { value: buih } }, UK); if (pantul) pakaiPantul(s); if (pantul && MUTU.kubus) { Object.assign(s.uniforms, KB); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + KB_FN); }
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp=(modelMatrix*vec4(position,1.0)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uTime,uAngin,uHujan,uBuih,uNight; uniform sampler2D uWN,uNoise; uniform highp sampler2D uKd; uniform vec4 uKp; varying vec3 vWp; float bh,fo; vec2 gel(vec2 p,vec2 d,float k,float w,float a){ return d*(a*k*cos(dot(p,d)*k-uTime*w)); }')
-      .replace('#include <map_fragment>', `vec2 wp=vWp.xz; float D=length(vWp-cameraPosition), ps=texture2D(uNoise,wp*0.0016+uTime*0.0006).r; vec3 Vw=normalize(cameraPosition-vWp); bh=pow(1.0-clamp(Vw.y,0.0,1.0),3.0);
-       vec2 kd=(wp-uKp.xy)*uKp.z; float tp=min(min(kd.x,kd.y),min(1.0-kd.x,1.0-kd.y)), dp=8.0; if(uKp.w>0.5&&tp>0.0) dp=mix(8.0,max(texture2D(uKd,kd).r,0.0),smoothstep(0.0,0.08,tp));
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uTime,uAngin,uHujan,uBuih,uNight; uniform vec2 uAl; uniform sampler2D uWN,uNoise; uniform highp sampler2D uKd; uniform vec4 uKp; varying vec3 vWp; float bh,fo; vec2 gel(vec2 p,vec2 d,float k,float w,float a){ return d*(a*k*cos(dot(p,d)*k-uTime*w)); }')
+      .replace('#include <map_fragment>', `vec2 wp=vWp.xz+uAl; float D=length(vWp-cameraPosition), ps=texture2D(uNoise,wp*0.0016+uTime*0.0006).r; vec3 Vw=normalize(cameraPosition-vWp); bh=pow(1.0-clamp(Vw.y,0.0,1.0),3.0);
+       vec2 kd=(vWp.xz-uKp.xy)*uKp.z; float tp=min(min(kd.x,kd.y),min(1.0-kd.x,1.0-kd.y)), dp=8.0; if(uKp.w>0.5&&tp>0.0) dp=mix(8.0,max(texture2D(uKd,kd).r,0.0),smoothstep(0.0,0.08,tp));
        // makin dalam makin pekat; di tempat dangkal dasar air terlihat dan warnanya kehijauan
        float tb=1.0-exp(-dp*0.62); vec3 dg=diffuseColor.rgb*vec3(1.9,2.6,2.1)+vec3(0.02,0.06,0.05); diffuseColor.rgb=mix(dg*0.5,diffuseColor.rgb*0.42*mix(vec3(0.62,0.80,0.92),vec3(1.0,1.08,1.04),ps),tb);
        // buih: garis ombak yang datang ke tepi + sisa buih berlubang-lubang
