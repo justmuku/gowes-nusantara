@@ -1,9 +1,10 @@
 Yang baru di versi ini:
 
-- Main online pindah ke server baru yang lebih kuat: sampai 25 orang dalam satu server, dan server baru terbuka sendiri kalau semua penuh.
-- Menu utama menampilkan berapa orang yang sedang online.
-- Kalau sambungan putus, kamu masuk lagi ke tempat yang sama. Kalau server utama sedang penuh, kamu otomatis pindah ke server cadangan.
-- Di versi web, pemberitahuan versi baru sekarang menuliskan apa saja yang baru, dengan tombol Mulai ulang.
+- Kamera orang pertama: menengok ke belakang sekarang jelas, tas dan barang bawaan tidak lagi menutupi layar.
+- Main online pindah ke server baru yang lebih kuat. Satu server muat 25 orang, dan server baru terbuka sendiri kalau semua penuh.
+- Berapa orang yang sedang online sekarang terlihat di menu utama.
+- Sambungan putus sebentar? Kamu masuk lagi ke tempat yang sama. Kalau server utama penuh, kamu otomatis pindah ke server cadangan.
+- Pemberitahuan versi baru di web sekarang menuliskan apa saja yang baru, dengan tombol Mulai ulang.
 - Semua kegiatan warga dirapikan: mengaduk semen, menyapu, menanam padi, menjemur, menyiram, ngopi, main layangan, memancing, dan ronda. Tangan mereka sekarang benar-benar memegang alatnya.
 - Helm dan topi pas di semua karakter, termasuk di atas kerudung. Pengendara motor perempuan kini memakai helm.
 - Rambut pemain lebih nyata: helaiannya terlihat dan kilapnya mengikuti arah rambut. Kulit leher juga lebih halus.
@@ -22,10 +23,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
-- Play online moved to a new, stronger server: up to 25 people per server, and a new one opens by itself when all are full.
-- The main menu shows how many people are online.
-- If your connection drops, you return to the same place. If the main server is full, you move to a backup server automatically.
-- On the web, the new version message now lists what is new, with a Restart button.
+- First-person camera: looking back is clear now, your bag and cargo no longer cover the screen.
+- Play online moved to a new, stronger server. One server fits 25 people, and a new one opens by itself when all are full.
+- You can now see in the main menu how many people are online.
+- Connection dropped for a moment? You return to the same place. If the main server is full, you move to a backup server automatically.
+- The new version message on the web now lists what is new, with a Restart button.
 - Every villager activity was reworked: mixing cement, sweeping, planting rice, hanging laundry, watering, sipping coffee, flying kites, fishing and the night watch. Their hands now really hold their tools.
 - Helmets and caps fit every character, also over a headscarf. Women on scooters now wear helmets.
 - More lifelike player hair: you can see the strands, and the shine follows them. The skin on the neck is smoother too.

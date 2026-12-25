@@ -37,11 +37,8 @@ export function awalWeb() {
   if (!WEB) return; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ajakan = e; }); addEventListener('appinstalled', () => { ajakan = null; });
   let t = 0; try { t = +localStorage.getItem(KUNCI) || 0; } catch {} if (!terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
 }
-// Yang baru di versi yang menunggu: catatannya diambil langsung dari situs, lalu dikurangi yang sudah ada di versi yang sedang berjalan
-async function yangBaru() {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
-  try { const [r, lama] = await Promise.all([fetch('./catatan.md', { cache: 'no-store', signal: c.signal }), import('./catatan.js').then((m) => m.default)]); if (!r.ok) return []; const ada = new Set(butir(lama)); return butir(await r.text()).filter((q) => !ada.has(q)).slice(0, 7); } catch { return []; } finally { clearTimeout(t); }
-}
+// Yang baru di versi yang menunggu, diambil langsung dari situs. Isinya sama dengan yang tampil di aplikasi
+async function yangBaru() { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch('./catatan.md', { cache: 'no-store', signal: c.signal }); return r.ok ? butir(await r.text()).slice(0, 7) : []; } catch { return []; } finally { clearTimeout(t); } }
 let tawar = null; // dipasang siapWeb; dipanggil lagi saat kembali ke menu utama
 export const tawarkanVersi = () => tawar?.();
 // setelah dunia siap: simpan berkas supaya bisa dibuka tanpa internet, dan tawarkan versi baru bila ada
