@@ -189,9 +189,15 @@ export class World {
     const i0 = Math.floor((cx - R) / s), i1 = Math.ceil((cx + R) / s), j0 = Math.floor((cz - R) / s), j1 = Math.ceil((cz + R) / s);
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const qx = (i + 0.5) * s - cx, qz = (j + 0.5) * s - cz, q = qx * qx + qz * qz; if (q > R * R) continue; const k = ((i + 16384) * 32768 + j + 16384) * 4 + lp; let L = C.get(k); if (L === undefined) C.set(k, (L = this.rumpun(i, j, s, lp))); if (!L) continue; const f = Math.sqrt(q) / R; for (const o of L) if (o.u > (f - 0.62) * 2.4) (o.b ? D : G).add(o.x, o.y, o.z, o.w, o.s, o.t, 0, 0, 0, o.h); }
   }
+  // membersihkan rumput di satu lingkaran (misalnya tempat mengaduk semen)
+  babat(x, z, r) {
+    if (!this.q.grass) return; const K = this.kosong ||= []; if (K.some((o) => Math.hypot(o.x - x, o.z - z) < 0.3)) return; K.push({ x, z, r }); if (K.length > 24) K.shift(); const tg = this.q.grass > 5000, C = this.gc; if (!C) return;
+    for (const [lp, s] of [[1, tg ? 0.44 : 0.62], [2, tg ? 0.75 : 0.95], [3, 2.3], [0, 1.15]]) for (let i = Math.floor((x - r) / s) - 1; i <= (x + r) / s + 1; i++) for (let j = Math.floor((z - r) / s) - 1; j <= (z + r) / s + 1; j++) C.delete(((i + 16384) * 32768 + j + 16384) * 4 + lp); this.gpos.x = 1e6;
+  }
   // isi satu petak: b = 0 rumput/pakis, 1 padi/semak; u = undian untuk menipis di tepi
   rumpun(i, j, s, lp) {
     const h = hash2(i + lp * 911, j), h2 = hash2(j + 77, i - 31 + lp * 53), x = (i + h) * s, z = (j + h2) * s, Z = this.zn ||= new Map(), a = Math.floor(x / 12), b = Math.floor(z / 12), k = a * 5003 + b; let c = Z.get(k); if (!c) { const mx = (a + 0.5) * 12, mz = (b + 0.5) * 12, g = region(mx, mz); Z.set(k, (c = { sb: g.sabana, ht: g.hutan, gn: g.gunung, k: g.kota > 0.4 || g.pantai > 0.6 || g.abu > 0.45 ? 0 : g.teh > 0.45 ? 3 : isSawah(mx, mz, g) ? 2 : g.kampung > 0.4 ? 4 : g.hutan > 0.5 || g.sawit > 0.5 ? 5 : 1, sw: g.sawit > 0.5 })); } if (!c.k) return null;
+    if (this.kosong) for (const o of this.kosong) if ((x - o.x) ** 2 + (z - o.z) ** 2 < o.r * o.r) return null;
     const rd = nearestRoad(x, z).edge; if (rd < 0.25 || diLantai(x, z, 0.1)) return null; const y = this.terr.h(x, z); if (y < 0.5 && z > SEA_Z - 100) return null; for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r && y < d.y + 0.06) return null; const sw = c.k === 2 && rd > 5.5, u = hash2(i * 3 + 5, j * 7 + lp), nz = this.noiseAt(x * 0.0055, z * 0.0055, 0), n2 = this.noiseAt(x * 0.043, z * 0.043, 1), nr = this.noiseAt(x * 0.043, z * 0.043, 0), ng = this.noiseAt(x * 0.0055, z * 0.0055, 1);
     // warna mengikuti campuran warna tanah berumput di titik yang sama, supaya rumpun menyatu dengan alasnya
     const v = (0.80 + 0.42 * n2) * (0.88 + 0.24 * h), T1 = c.sb > 0.35 ? [1.62 * v, 1.12 * v, 0.62 * v] : [(0.60 + 0.40 * nz) * v, (0.76 + 0.15 * nz) * v, (0.62 + 0.20 * nz) * v], gundul = (c.k === 4 ? 0.28 : 0.12) + (rd < 4 ? 0.34 * (1 - rd / 4) : 0) + (nr - 0.5) * 0.9 + (ng - 0.5) * 0.5; // makin besar makin gundul

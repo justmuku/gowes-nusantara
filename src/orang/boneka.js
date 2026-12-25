@@ -80,6 +80,10 @@ export class Boneka {
   letakHP(i, M) { const m = this.tgn[i], ql = HPQ.clone(), cl = HPC.clone(); if (i) { ql.set(ql.x, -ql.y, -ql.z, ql.w); cl.x *= -1; } return M.compose(cl.applyQuaternion(m.quaternion).add(m.position), ql.premultiply(m.quaternion), ONE); }
   // telapak terbuka menghadap ke depan (melambai): jari lurus sedikit renggang
   get buka() { return (this.bk1 ||= { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => Q().slerpQuaternions(q, ID, n < 3 ? 0.4 : 0.85)) }); }
+  // menjepit benda tipis dengan jempol dan ujung jari
+  get cubit() { const G = this.gg[0]; return (this.cb1 ||= { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => Q().slerpQuaternions(q, G.q[n], n < 3 ? 0.55 : n < 6 ? 0.5 : 0.62)) }); }
+  // titik jepit: di antara ujung jempol dan ujung telunjuk (sesudah kulitkan)
+  titikJepit(i) { const e = i ? '.L' : '.R', u = (f) => { const [a, c] = [2, 3].map((k) => { const n = `finger${f}-${k}${e}`; return this.C.R[n].clone().applyMatrix4(this.m4[this.C.ix[n]]); }); return c.addScaledVector(V().subVectors(c, a).normalize(), 0.02); }; return u(1).add(u(2)).multiplyScalar(0.5); }
   // telapak rapat: jari lurus sejajar jari tengah (hormat, terima kasih)
   get rapat() { if (this.rp1) return this.rp1; const R = this.C.R, a = (f) => V().copy(R[`finger${f}-3.L`]).sub(R[`finger${f}-1.L`]).normalize(), m = a(3); return (this.rp1 = { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => (n % 3 ? Q() : Q().slerpQuaternions(ID, Q().setFromUnitVectors(a(n / 3 + 1), m), n ? 0.88 : 0.62))) }); }
   // kepalan tinju: genggaman setang yang ditutup lebih rapat

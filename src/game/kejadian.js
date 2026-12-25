@@ -147,12 +147,12 @@ class Lepas extends Kejadian {
   }
 }
 // ---- dahan patah melintang sesudah hujan dan angin: turun, pegang pangkalnya, seret mundur ke tepi ----
-const PG = 0.36, PJ = 3.1; // jarak pangkal ke genggaman, panjang batang
+const PG = 0.36, PJ = 3.1, AK = 0.74; // jarak pangkal ke genggaman, panjang batang, tinggi angkatan
 class Dahan extends Kejadian {
   static bisa(G) { return (G.sky.cuaca.basah || 0) > 0.25 || (G.sky.cuaca.angin || 0) > 0.55; }
   // batang: pangkal di x = 0, ujungnya di x = PJ, setinggi jari-jarinya di atas tanah
   static rupa() {
-    const g = new Geo(), L = [], n = 11, B = (u) => [u * PJ, 0.052 - 0.012 * u + 0.05 * Math.sin(u * 5) * u, 0.13 * Math.sin(u * 4.2) * u], jr = (u) => 0.05 * (1 - u) + 0.009; for (let i = 0; i <= n; i++) L.push(B(i / n)); g.s('woodold', 0xa08c74, 0.95).path(L, L.map((_, i) => jr(i / n)), 8); g.s('white', 0xd8c49a, 0.9).ball(0, 0.052, 0, 0.012, 0.047, 0.047, 6, 8);
+    const g = new Geo(), L = [], n = 11, B = (u) => [u * PJ, 0.045 - 0.008 * u + 0.05 * Math.sin(u * 5) * u, 0.13 * Math.sin(u * 4.2) * u], jr = (u) => 0.036 * (1 - u) + 0.009; for (let i = 0; i <= n; i++) L.push(B(i / n)); g.s('woodold', 0xa08c74, 0.95).path(L, L.map((_, i) => jr(i / n)), 8); g.s('white', 0xd8c49a, 0.9).ball(0, 0.045, 0, 0.012, 0.036, 0.036, 6, 8);
     const daun = (x, y, z, a, b, l) => { const w = l * 0.3, C = Math.cos(a), S = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), T = (u, v, h = 0) => [x + (C * cb * u - S * v) * 1, Math.max(0.006, y + sb * u + h), z + S * cb * u + C * v], A = T(0, 0), M1 = T(l * 0.42, w), M2 = T(l * 0.42, -w), K = T(l * 0.45, 0, -l * 0.07), U = T(l, 0, -l * 0.05); g.s('white', [0x4a7a2c, 0x3c6826, 0x5d8a34, 0x6c9240, 0x7d8c3a][Math.floor(R() * 5)], 0.75); for (const [p, q, r] of [[A, M1, K], [M1, U, K], [A, K, M2], [K, U, M2]]) g.tri3(p, q, r).tri3(p, r, q); };
     for (let i = 0; i < 15; i++) { const u = 0.3 + 0.7 * i / 14, [x, y, z] = B(u), sg = i % 2 ? 1 : -1, a = sg * (0.55 + R() * 0.45) * (1.25 - u * 0.5), l = lerp(0.95, 0.4, u) * (0.8 + R() * 0.4), nk = 0.04 + R() * 0.32, Q = [0, 0.35, 0.7, 1].map((v) => [x + Math.cos(a - sg * 0.25 * v) * l * v, Math.max(0.02, y + nk * l * v - 0.12 * v * v * l), z + Math.sin(a - sg * 0.25 * v) * l * v]); g.s('woodold', 0x8c7a64, 0.95).path(Q, [0.014, 0.011, 0.008, 0.004], 5);
       for (let k = 0; k < 15; k++) { const v = 0.22 + 0.78 * k / 14, f = v * 3, m = Math.min(2, Math.floor(f)), t = f - m, P0 = Q[m], P1 = Q[m + 1]; daun(lerp(P0[0], P1[0], t), lerp(P0[1], P1[1], t), lerp(P0[2], P1[2], t), a + (k % 2 ? 1 : -1) * (0.55 + R() * 0.5) + (R() - 0.5) * 0.4, (R() - 0.4) * 0.7, 0.13 + R() * 0.06); } }
@@ -166,13 +166,13 @@ class Dahan extends Kejadian {
   atur() { const a = this.pk, b = this.uj, ya = this.ty(a.x, a.z) + this.ak * PJ / (PJ - PG), yb = this.ty(b.x, b.z), X = new THREE.Vector3(b.x - a.x, yb - ya, b.z - a.z).normalize(), Z = new THREE.Vector3(0, 1, 0).cross(X).negate().normalize(), Y = new THREE.Vector3().crossVectors(Z, X); this.m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); this.m.position.set(a.x, ya + 0.02, a.z); this.m.updateMatrixWorld(true); }
   step(dt) {
     const G = this.G; if (this.f === 'tunggu' || this.f === 'dekati') { this.tanda(this.f === 'tunggu' ? this.q : null, 1.2); if (this.f === 'tunggu') this.basi(this.q, 230, 240); return; }
-    if (this.f !== 'geser') return; const u = (this.u += dt), J = this.J; this.ak = 0.5 * smooth(0.7, 1.4, u) * (1 - smooth(J.T + 1.5, J.T + 2.1, u));
+    if (this.f !== 'geser') return; const u = (this.u += dt), J = this.J; this.ak = AK * smooth(0.7, 1.4, u) * (1 - smooth(J.T + 1.5, J.T + 2.1, u));
     // menyeret mundur menyusuri lintasan; ujungnya mengekor
     const v = 1.15 * smooth(1.35, 1.9, u) * (1 - smooth(J.T + 0.9, J.T + 1.45, u)); this.lj = v; if (v > 0) { J.d = Math.min(J.L, J.d + v * dt); let i = 1; while (i < J.P.length - 1 && J.P[i].l < J.d) i++; const a = J.P[i - 1], b = J.P[i], k = clamp((J.d - a.l) / Math.max(0.001, b.l - a.l)); this.pk.x = lerp(a.x, b.x, k); this.pk.z = lerp(a.z, b.z, k); const dx = this.uj.x - this.pk.x, dz = this.uj.z - this.pk.z, l = Math.hypot(dx, dz); this.uj.x = this.pk.x + dx / l * PJ; this.uj.z = this.pk.z + dz / l * PJ; this.jj = (this.jj || 0) + v * dt / 0.74; if ((this.sr = (this.sr || 0) - dt) < 0) { this.sr = 0.24 + R() * 0.12; G.audio.main('langkah', { v: 0.32, r: 0.55 + R() * 0.2 }); } }
     this.atur(); if (u > J.T + 2.3) { G.kk.kerja = null; G.kk.lebur0(0.5); this.f = 'beres'; this.m.parent.remove(this.m); G.sc.add(this.m); this.A.sisa.push({ m: this.m, x: this.pk.x, z: this.pk.z }); this.beres(0, 95, 'Jalannya aman lagi. Pengendara lain berterima kasih.'); }
   }
   // berdiri di belakang pangkal, menghadap batang
-  berdiri() { const a = this.pk, b = this.uj, y = Math.atan2(b.x - a.x, b.z - a.z); return { x: a.x - Math.sin(y) * 0.37, z: a.z - Math.cos(y) * 0.37, y }; }
+  berdiri() { const a = this.pk, b = this.uj, y = Math.atan2(b.x - a.x, b.z - a.z); return { x: a.x - Math.sin(y) * 0.2, z: a.z - Math.cos(y) * 0.2, y }; }
   aksi(L) {
     const G = this.G, kk = G.kk, d = Math.min(this.jr(this.q), this.jr(this.pk)); if (this.f !== 'tunggu') return; if (!kk.on) { if (d < 8 && G.p.v < 1.6) L.push({ t: 'Turun untuk menggeser dahan', f: () => G.turunSepeda() }); return; }
     if (d < 3 && kk.fase === 'jalan' && !kk.kerja && !kk.tt && !kk.tj) L.push({ t: 'Geser dahannya', f: () => {
@@ -184,10 +184,10 @@ class Dahan extends Kejadian {
     const n = P[P.length - 1].l; this.J = { P, L: n, d: 0, T: n / 1.15 + 0.5 }; this.f = 'geser'; this.u = 0; this.lepasHit(); this.tanda(null); kk.lebur0(0.6); kk.kerja = () => this.pose();
   }
   pose() {
-    const G = this.G, kk = G.kk, p = G.p, u = this.u, J = this.J, q = this.berdiri(); p.x = q.x; p.z = q.z; kk.yaw = q.y; const c = Math.cos(q.y), s = Math.sin(q.y), gy = this.ty(q.x, q.z), pg = smooth(0.15, 0.7, u) * (1 - smooth(J.T + 2.05, J.T + 2.3, u)), ang = this.ak / 0.5, w = clamp((this.lj || 0) / 0.6), tg = [], tn = [], X = new THREE.Vector3(1, 0, 0).transformDirection(this.m.matrixWorld);
-    for (const i of [0, 1]) { const g = new THREE.Vector3(i ? PG + 0.03 : PG - 0.19, 0.052, 0).applyMatrix4(this.m.matrixWorld), dx = g.x - p.x, dz = g.z - p.z, sb = i ? 1 : -1, el = [sb * 0.85, -0.3, -0.45]; tn[i] = pg > 0.5 ? { id: 'dahan', tk: { g, x: X.clone().multiplyScalar(sb), r: 0.04 }, lama: 0.35, el } : null; tg[i] = { d: 1, p: [dx * c - dz * s, g.y - gy, dx * s + dz * c], el }; }
+    const G = this.G, kk = G.kk, p = G.p, u = this.u, J = this.J, q = this.berdiri(); p.x = q.x; p.z = q.z; kk.yaw = q.y; const c = Math.cos(q.y), s = Math.sin(q.y), gy = this.ty(q.x, q.z), pg = smooth(0.15, 0.7, u) * (1 - smooth(J.T + 2.05, J.T + 2.3, u)), ang = this.ak / AK, w = clamp((this.lj || 0) / 0.6), tg = [], tn = [], X = new THREE.Vector3(1, 0, 0).transformDirection(this.m.matrixWorld);
+    for (const i of [0, 1]) { const g = new THREE.Vector3(PG - (i ? lerp(0.2, 0.1, ang) : lerp(0.33, 0.24, ang)), 0.045, 0).applyMatrix4(this.m.matrixWorld), dx = g.x - p.x, dz = g.z - p.z, sb = i ? 1 : -1, el = [sb * 0.8, -0.35, -0.5]; tn[i] = pg > 0.5 ? { id: 'dahan', serong: 0.45, tk: { g, x: X.clone(), r: 0.036 }, lama: 0.35, el } : null; tg[i] = { d: 1, p: [dx * c - dz * s, g.y - gy, dx * s + dz * c], el }; }
     const kaki = (i) => { const sb = i ? 1 : -1, f = ((this.jj || 0) + i * 0.5) % 1, A = 0.222, st = f < 0.6, z = st ? lerp(-A, A, f / 0.6) : lerp(A, -A, smooth(0, 1, (f - 0.6) / 0.4)), y = st ? 0 : 0.075 * Math.sin((f - 0.6) / 0.4 * Math.PI); return [sb * 0.14, y * w, lerp(i ? 0.1 : -0.12, z - 0.06, w), (st ? 0 : 0.22 * Math.sin((f - 0.6) / 0.4 * Math.PI)) * w, sb * 0.16, [sb * 0.2, 0.1, 1]]; }, rd = 1 - ang;
-    const D = { jongkok: lerp(0.2, 0.46, rd * pg), L: lerp(0.3, 0.52, rd * pg), lentur: lerp(0.38, 0.62, rd * pg), gz: -0.1 - 0.06 * ang * w, gy: -0.012 * w * Math.cos((this.jj || 0) * 12.566), py: 0.05 * w * Math.sin((this.jj || 0) * 6.283), tapak: [kaki(0), kaki(1)], kpl: [lerp(0.25, 0.5, rd), 0.25 * w * Math.sin(u * 1.3), 0], tg, tn }; this.o = {}; Urus.prototype.jangkau.call(this, D, 1 / 60); this.tnA = tn; return D;
+    const D = { jongkok: lerp(0.16, 0.66, rd * pg), L: lerp(0.3, 1.3, rd * pg), lentur: lerp(0.32, 0.9, rd * pg), gz: lerp(-0.05, -0.04, rd * pg) - 0.05 * ang * w, gy: -0.012 * w * Math.cos((this.jj || 0) * 12.566), py: 0.05 * w * Math.sin((this.jj || 0) * 6.283), tapak: [kaki(0), kaki(1)], kpl: [lerp(0.25, 0.5, rd), 0.25 * w * Math.sin(u * 1.3), 0], tg, tn }; this.o = {}; Urus.prototype.jangkau.call(this, D, 1 / 60); this.tnA = tn; return D;
   }
   lepasHit() { this.G.traffic.rintang = null; if (this.hit) { this.G.world.lepasHit(this.hit); this.hit = null; } }
   tutup() { this.lepasHit(); const kk = this.G.kk; if (this.f === 'geser') kk.kerja = null; if (this.f === 'dekati') kk.tj = null; }

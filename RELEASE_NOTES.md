@@ -1,5 +1,9 @@
 Yang baru di versi ini:
 
+- Semua kegiatan warga dirapikan: mengaduk semen, menyapu, menanam padi, menjemur, menyiram, ngopi, main layangan, memancing, dan ronda. Tangan mereka sekarang benar-benar memegang alatnya.
+- Helm dan topi pas di semua karakter, termasuk di atas kerudung. Pengendara motor perempuan kini memakai helm.
+- Rambut pemain lebih nyata: helaiannya terlihat dan kilapnya mengikuti arah rambut. Kulit leher juga lebih halus.
+- Menyeret dahan tumbang lebih alami: jongkok, angkat pangkalnya, lalu tarik mundur ke tepi jalan.
 - Petani mencangkul dengan gerakan yang alami: genggaman tangan benar, ayunan dari atas, tanah tercongkel dan terciprat. Mereka sekarang bekerja di petak sawah berlumpur, bukan di tengah padi yang sudah menguning.
 - Main online: satu tombol di menu utama, langsung bertemu pemain lain di jalan. Satu server sampai 10 orang, tanpa akun dan tanpa kode. Main dengan teman lewat kode tetap ada.
 - Warga baru dengan umur, badan, dan pakaian yang lebih beragam. Mereka punya jadwal sendiri: menyapu, menjemur, menanam padi, ngopi, main layangan, sampai ronda malam.
@@ -14,6 +18,10 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Every villager activity was reworked: mixing cement, sweeping, planting rice, hanging laundry, watering, sipping coffee, flying kites, fishing and the night watch. Their hands now really hold their tools.
+- Helmets and caps fit every character, also over a headscarf. Women on scooters now wear helmets.
+- More lifelike player hair: you can see the strands, and the shine follows them. The skin on the neck is smoother too.
+- Dragging a fallen branch looks natural: squat, lift the end, then walk it backwards to the roadside.
 - Farmers hoe with natural movements: a proper grip, a full swing, and soil that lifts and splashes. They now work in the muddy paddies instead of among ripe rice.
 - Play online: one button in the main menu and you meet other riders right away. Up to 10 people per server, no account and no code. Playing with friends by code is still there.
 - New villagers of many ages, builds and outfits. They follow their own day: sweeping, hanging laundry, planting rice, sipping coffee, flying kites, even the night watch.

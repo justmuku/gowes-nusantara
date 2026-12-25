@@ -164,7 +164,7 @@ export class Kegiatan {
       case 'sapu': { const g = pindah(11, 2.2); if (g) return g; hd = a.kx === undefined ? q.yaw : p.yaw; if ((a.T % 17) > 14.5) kl = 0; break; }
       case 'siram': { const g = pindah(14, 2.6); if (g) return g; hd = p.yaw; break; }
       case 'sawah': { const g = pindah(w.u < 0.5 ? 24 : 16, 3.4); if (g) return g; hd = a.kx === undefined ? q.yaw : p.yaw; if ((a.T % 23) > 19) kl = 0; break; }
-      case 'aduk': if ((a.T % 21) > 17) kl = 0; break;
+      case 'aduk': if (!q.bb) { q.bb = 1; const f = Math.sin(q.yaw), g = Math.cos(q.yaw); this.G.world.babat?.(q.x + f * 0.98, q.z + g * 0.98, 0.95); } if ((a.T % 21) > 17) kl = 0; break;
       case 'jemur': { if ((a.gt = (a.gt ?? 9) - dt) <= 0) { a.gt = 8 + Math.random() * 6; a.gs = (Math.random() - 0.5) * 2; } if (a.gs !== undefined) { const j = w.b.jm, s = Math.sin(j.yaw), c = Math.cos(j.yaw), x = j.x - s * 0.47 + c * a.gs, z = j.z - c * 0.47 - s * a.gs, d = Math.hypot(x - p.x, z - p.z); if (d > 0.12) return [Math.min(0.7, 0.15 + d * 1.5), null, 0, x, z]; } break; }
       case 'warung': kl = Math.floor(a.T / 7 + w.u * 3) % 3 ? 1 : 0; break;
       case 'ngobrol': { const T = this.L.filter((o) => o !== a && o.q?.kumpul === q.kumpul && o.tiba && o.k === k); if (!T.length) { hd = Math.atan2(pl.x - p.x, pl.z - p.z); if (jr > 14) hd = q.yaw + Math.PI; kl = 0; } else { const n = Math.floor(this.T / 5) % (T.length + 1); kl = T.filter((o) => o.w.id < w.id).length === n ? 1 : 0; let sx = 0, sz = 0; for (const o of T) { sx += o.p.x; sz += o.p.z; } hd = Math.atan2(sx / T.length - p.x, sz / T.length - p.z); } break; }
