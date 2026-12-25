@@ -9,6 +9,9 @@ import { Tokoh } from '../orang/tokoh.js';
 import { BENDA2 } from '../orang/tambahan.js';
 import { V as KEND } from '../vehicles/models.js';
 import { tirai } from '../ui/tirai.js';
+import { Wakil } from './wakil.js';
+import { terdekat } from './tempat.js';
+import { Gelas } from './gelas.js';
 import { SUMBAR } from '../world/daerah.js';
 import { clamp, damp, lerp, smooth, wrapPi } from '../core/util.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), S = Math.sin, C = Math.cos, R = Math.random, PI = Math.PI, satu = (l) => l[Math.floor(R() * l.length)];
@@ -23,7 +26,7 @@ export class Layang extends Aktif {
   constructor(G) { super(G); this.kode = 4; this.hT = 0; this.geserL = [0.13, 0]; this.geserP = [0, 0.04]; this.sisa = null; }
   get D() { return (this.G.S.layang ||= { main: 0, menang: 0 }); }
   dekat(r) { const G = this.G, p = G.p; let b = null, bd = r; for (const q of G.traffic.pj.list) { if (q.t !== 'g_layang' || q.mati || (q.korban && q.korban !== 1) || (q.cl !== 1 && !(q.wg?.k === 'layang' && q.wg.tiba)) || (q.cw || 0) < 0.5) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; b = q; } } return b; }
-  aksi(A) { const G = this.G, kk = G.kk; if (G.akt || G.balap || this.sb || !kk.on || kk.fase !== 'jalan' || kk.tt || kk.kerja || kk.tj || kk.v > 0.5 || (G.traffic.hujan || 0) > 0.1) return; const q = this.dekat(3); if (q) A.push({ t: 'Adu layangan', k: A.length ? 'dua' : '', f: () => this.ajak(q) }); }
+  aksi(A) { const G = this.G, kk = G.kk; if (G.akt || G.balap || this.sb || !kk.on || kk.fase !== 'jalan' || kk.tt || kk.kerja || kk.tj || kk.v > 0.5 || (G.traffic.hujan || 0) > 0.1) return; const q = this.dekat(3); if (q) A.push({ t: 'Adu layangan', k: A.length ? 'dua' : '', f: () => this.ajak(q) }); if (G.bareng.on && G.S.jam >= 6 && G.S.jam < 18) { const l = terdekat('layang', G.p), w = q?.wg?.q; if (l && l.d < 22) G.adu.tawar(A, 'layang', l); else if (w) G.adu.tawar(A, 'layang', { x: w.cx ?? q.x, z: w.cz ?? q.z }); } }
   jaga(dt) {
     const G = this.G, p = G.p, s = this.sisa; if (s && G.akt !== this) { s.tk.step(dt); if (Math.hypot(s.tk.x - p.x, s.tk.z - p.z) > 42 || (s.t -= dt) < 0 && G.traffic.luarPandang(s.tk, 9)) this.bersih(); }
     if ((this.hT -= dt) > 0) return; this.hT = 1; if (G.S.tutLy || G.balap || G.misi || G.pembuka?.on || G.cerita.bc) return; if (this.dekat(22)) { G.S.tutLy = 1; G.toast('Ada anak main layangan. Turun dan dekati dia kalau mau adu benang.', 'ok', 5200); }
@@ -31,17 +34,25 @@ export class Layang extends Aktif {
   // tempat berdiri pemain di samping anaknya, menghadap searah angin
   tempat(q) { const G = this.G, kx = C(ANGIN), kz = -S(ANGIN); for (const s of [-1, 1]) for (const d of [LBR, LBR - 0.9]) { const x = q.x + kx * s * d, z = q.z + kz * s * d; if (G.giat.bebas(x, z, 0.45) && Math.abs(G.kk.tanah(x, z) - q.y) < 1) return { x, z, s, d }; } return { x: G.p.x, z: G.p.z, s: (G.p.x - q.x) * kx + (G.p.z - q.z) * kz > 0 ? 1 : -1, d: 2.6 }; }
   ajak(q) { if (this.sb) return; this.sb = 1; tirai('Menyiapkan layangan…', () => { this.sb = 0; this.mulai(q); }, 380); }
-  mulai(q) {
-    const G = this.G; this.bersih(); if (q.mati || G.p.crash > 0 || !G.kk.on) return; q.korban = 1; this.q = q; const t = this.tempat(q), op = KEND[q.t].opsi[(q.op || 0) % KEND[q.t].opsi.length]; this.sd = t.s; this.lw = SUMBAR ? 'Buyuang' : 'Dika';
+  // mp = adu dengan pemain lain: q dan t berisi letak lawan dan letak sendiri, aturannya ada di gelas.js
+  mulai(q, mp = null, t = null) {
+    const G = this.G; this.bersih(); if (q.mati || G.p.crash > 0 || !G.kk.on) return; this.mp = mp; q.korban = 1; this.q = q; t ||= this.tempat(q); const op = mp ? null : KEND[q.t].opsi[(q.op || 0) % KEND[q.t].opsi.length]; this.sd = t.s; this.lw = mp ? mp.A.nama(mp.lawan) : SUMBAR ? 'Buyuang' : 'Dika';
     { const kx = C(ANGIN), kz = -S(ANGIN), m = (a, b, r) => G.world.babat?.(t.x + kx * a + S(ANGIN) * b, t.z + kz * a + C(ANGIN) * b, r); m(-t.s * t.d * 0.5, 0.8, 4.4); m(0, -2.8, 2); } /* semak di antara mereka dibersihkan supaya layangannya terlihat */ this.g = new THREE.Group(); G.sc.add(this.g); const M = kulit(), kg = BENDA2.kaleng().build(), org = (x, z, i) => { const m = new THREE.Mesh(bentuk(i), M[i]), k = new THREE.Mesh(kg, G.mat), b = new Pipa(26, 0.011, 4, (this.mb ||= [0xffe27a, 0xffffff].map((c) => new THREE.MeshBasicMaterial({ color: c }))) [i]); m.scale.setScalar(BESAR); m.frustumCulled = k.frustumCulled = false; k.castShadow = true; k.matrixAutoUpdate = false; b.m.castShadow = false; this.g.add(m, k, b.m); return { i, x, z, y: G.kk.tanah(x, z), m, k, b, a: 0, va: 0, at: 0, e: 0.3, l: 5, md: 0, ph: R(), sp: 0, w: R() * 9, K: V(), H: V(), J: V(), yaw: ANGIN, kt: 1 }; };
-    this.bt = new THREE.Sprite(new THREE.SpriteMaterial({ map: bintang(), transparent: true, depthWrite: false, depthTest: false })); this.bt.visible = false; this.g.add(this.bt); this.P = org(t.x, t.z, 0); this.L = org(q.x, q.z, 1); this.L.tk = new Tokoh(G, { org: op.org[0], tint: q.tint, x: q.x, z: q.z, yaw: ANGIN, lihat: 0 }); this.L.tk.kerja = (dt) => this.pose(this.L, dt);
-    this.ui ||= new PanelLayang(document.getElementById('ui'), this); this.bl ||= new Balon(document.getElementById('ui')); this.pasang({ x: t.x, z: t.z, yaw: ANGIN }); G.kk.lebur0(0.01); this.K = null; this.ui.buka(); this.ronde(1);
+    this.bt = new THREE.Sprite(new THREE.SpriteMaterial({ map: bintang(), transparent: true, depthWrite: false, depthTest: false })); this.bt.visible = false; this.g.add(this.bt); this.P = org(t.x, t.z, 0); this.L = org(q.x, q.z, 1); this.L.tk = mp ? new Wakil(G.bareng.T.get(mp.lawan), q.x, q.z, ANGIN) : new Tokoh(G, { org: op.org[0], tint: q.tint, x: q.x, z: q.z, yaw: ANGIN, lihat: 0 }); this.L.tk.kerja = (dt) => this.pose(this.L, dt);
+    this.ui ||= new PanelLayang(document.getElementById('ui'), this); this.bl ||= new Balon(document.getElementById('ui')); this.pasang({ x: t.x, z: t.z, yaw: ANGIN }); G.kk.lebur0(0.01); this.K = null; this.ui.buka(); this.ronde(mp ? 2 : 1);
   }
-  ronde(awal) { for (const o of [this.P, this.L]) { Object.assign(o, { a: 0, va: 0, at: 0, e: 0.32, l: 5, kt: 1, pt: 0, md: 0 }); o.m.visible = o.b.m.visible = true; } this.ge = 0; this.tm = 0; this.lt = 1; this.at = 2; this.ac = 0; this.kj = false; this.sg = this.ub = 0; this.sk = 0; this.ke('naik'); this.bl.ucap(this.L.tk, awal ? KATA.ajak : satu(['Lagi, Kak!', 'Sekali lagi!']), 2.4, 1.5); this.G.audio.derau({ f: 700, f2: 1600, q: 0.5, d: 1.2, v: 0.07, a: 0.3 }); }
+  ronde(awal) { if (this.mp && awal !== 2) return this.mp.A.lagi(); for (const o of [this.P, this.L]) { Object.assign(o, { a: 0, va: 0, at: 0, e: 0.32, l: 5, kt: 1, pt: 0, md: 0 }); o.m.visible = o.b.m.visible = true; } this.ge = 0; this.tm = 0; this.lt = 1; this.at = 2; this.ac = 0; this.kj = false; this.sg = this.ub = 0; this.sk = 0; this.ke('naik'); if (!this.mp) this.bl.ucap(this.L.tk, awal ? KATA.ajak : satu(['Lagi, Kak!', 'Sekali lagi!']), 2.4, 1.5); this.G.audio.derau({ f: 700, f2: 1600, q: 0.5, d: 1.2, v: 0.07, a: 0.3 }); }
   bersih() { const s = this.sisa; if (!s) return; this.sisa = null; s.tk.hapus(); if (s.q.korban === 1) s.q.korban = null; if (s.q.wg) s.q.wg.nk = 0; s.g.removeFromParent(); s.g.traverse((m) => m.geometry?.dispose()); }
   ke(f) { this.f = f; this.u = 0; this.kt = 0; this.ui.atur(f); }
-  tutup() { this.ui.tutup(); this.bl.bersih(); this.G.audio.atur('freewheel', 0); this.L.tk.kerja = null; this.g.visible = false; this.sisa = { q: this.q, tk: this.L.tk, g: this.g, t: 3 }; this.G.save(); }
-  tekan(v) { if (this.f === 'usai') { if (v && this.u > 0.5) this.ronde(); return; } super.tekan(v); }
+  tutup() { this.ui.tutup(); this.bl.bersih(); this.G.audio.atur('freewheel', 0); this.L.tk.kerja = null; this.g.visible = false; const mp = this.mp; this.mp = null; if (mp) { this.L.tk.hapus(); this.g.removeFromParent(); this.g.traverse((m) => m.geometry?.dispose()); this.G.save(); return mp.tutup(); } this.sisa = { q: this.q, tk: this.L.tk, g: this.g, t: 3 }; this.G.save(); }
+  // ---- dengan pemain lain ----
+  mulaiAdu(s) { (this.gelas ||= new Gelas(this)).mulai(s); }
+  ulangAdu(s) { this.gelas.ulang(s); }
+  pesanAdu(d, id) { this.mp?.pesan(d, id); }
+  kabarLawan(d, id) { this.mp?.kabar(d, id); }
+  lawanPergi() { this.mp?.pergi(); }
+  siapLagi() { this.mp?.siap(); }
+  tekan(v) { if (this.f === 'usai') { if (v && this.u > 0.5) this.ronde(); return; } super.tekan(v); this.mp?.ganti(); }
   // geser layar = mengarahkan layangan
   seret(dx) { if (this.f === 'naik' || this.f === 'adu') this.P.at = clamp(this.P.at - dx * 0.0032 * (this.G.pot ? 1.4 : 1), -AZ, AZ); }
   // letak layangan di dunia
@@ -50,11 +61,11 @@ export class Layang extends Aktif {
   sisi(p) { return (p.x - this.L.x) * C(ANGIN) - (p.z - this.L.z) * S(ANGIN); }
   step(dt) {
     const G = this.G, P = this.P, L = this.L, k = G.hud.keys || {}; this.t += dt; this.u += dt; if (G.p.crash > 0 || !G.kk.on || G.balap) return this.lepas(); if ((G.traffic.hujan || 0) > 0.25 && this.f !== 'usai') { G.toast('Hujan turun. Layangannya digulung dulu.'); return this.lepas(); } G.kk.v = 0;
-    const st = (k.KeyA || k.ArrowLeft ? 1 : 0) - (k.KeyD || k.ArrowRight ? 1 : 0) - (this.sx || 0); if (st) P.at = clamp(P.at + st * dt * 0.85, -AZ, AZ); P.md = this.f === 'adu' && this.tk ? 1 : 0;
-    if (this.f === 'naik') { const w = smooth(0, 2.6, this.u); for (const o of [P, L]) { o.e = lerp(0.3, o.i ? 0.68 : 0.63, w); o.l = lerp(5, 18, w); o.md = this.u < 2.2 ? 0 : 1; } if (this.u > 2.8) this.ke('adu'); }
-    else if (this.f === 'adu') { this.otak(dt); this.gesek(dt); }
+    const st = (k.KeyA || k.ArrowLeft ? 1 : 0) - (k.KeyD || k.ArrowRight ? 1 : 0) - (this.sx || 0); if (st) P.at = clamp(P.at + st * dt * 0.85, -AZ, AZ); P.md = this.f === 'adu' && this.tk ? 1 : 0; if (this.mp && this.mp.step(dt)) return;
+    if (this.f === 'naik') { const w = smooth(0, 2.6, this.u); for (const o of [P, L]) { o.e = lerp(0.3, o.i ? 0.68 : 0.63, w); o.l = lerp(5, 18, w); o.md = this.u < 2.2 ? 0 : 1; } if (this.u > 2.8) { this.ke('adu'); if (this.mp) { P.tu = L.tu = 0; if (this.tk) P.md = 1; } } }
+    else if (this.f === 'adu') { if (this.mp) this.mp.adu(dt); else { this.otak(dt); this.gesek(dt); } }
     for (const o of [P, L]) this.gerak(o, dt); P.yaw = damp(P.yaw, ANGIN + P.a * 0.55, 4, dt); L.yaw = damp(L.yaw, ANGIN + L.a * 0.55, 4, dt); G.kk.yaw = G.p.yaw = P.yaw; L.tk.yaw = L.yaw; L.tk.step(dt); this.benang(dt);
-    if (this.f === 'putus' && this.u > 3.4) this.hasil(); this.bl.langkah(dt, G.cam); this.ui.langkah(this);
+    if (this.f === 'putus' && this.u > 3.4) this.mp ? this.mp.hasil() : this.hasil(); this.bl.langkah(dt, G.cam); this.ui.langkah(this);
   }
   gerak(o, dt) {
     o.w += dt; if (o.pt) { o.pt += dt; const y = ANGIN; o.K.x += S(y) * dt * (3.4 + S(o.w * 2.1)) + C(y) * dt * 1.4 * S(o.w * 1.7); o.K.z += C(y) * dt * (3.4 + S(o.w * 2.1)) - S(y) * dt * 1.4 * S(o.w * 1.7); o.K.y -= dt * (1.1 + 0.8 * S(o.w * 3.1)); const q = o.m; q.position.copy(o.K); q.rotation.set(0.7 * S(o.w * 2.6), ANGIN + PI + 0.8 * S(o.w * 1.3), o.pt * 2.2 * (o.i ? 1 : -1), 'YXZ'); if (o.pt > 9) q.visible = false; return; }
@@ -65,13 +76,17 @@ export class Layang extends Aktif {
     const L = this.L, P = this.P, lv = Math.min(6, this.D.menang); if ((this.lt -= dt) < 0) { this.sg = L.md ? 0 : 1; this.lt = (this.ge ? 1.15 + R() * 1.25 : 1 + R() * 1.6) * (1 - 0.055 * lv); this.ub = 0.32; } if (this.ub > 0 && (this.ub -= dt) <= 0) L.md = this.sg; // aba-aba singkat sebelum berganti
     if ((this.at -= dt) < 0) { this.at = 1.4 + R() * 1.8; this.kj = R() < 0.62 + 0.05 * lv; this.ac = (R() - 0.5) * 0.9; } const lebar = L.l * C(L.e), xp = this.sisi(P.K); if (this.ge) L.at = clamp(Math.asin(clamp((xp + this.sd * 1.7) / lebar, -0.9, 0.9)), -AZ, AZ) + 0.05 * S(this.t * 2.2); else L.at = this.kj ? clamp(Math.asin(clamp((xp + this.sd * 1.5) / lebar, -0.9, 0.9)), -AZ, AZ) : clamp(this.ac, -AZ, AZ);
   }
+  // apakah kedua benang sedang bersilang; hasilnya dipakai adu dengan warga maupun dengan pemain lain
+  silang(dt) {
+    const P = this.P, L = this.L, G = this.G, d = -this.sd * (this.sisi(P.K) - this.sisi(L.K)); this.tm = Math.max(0, this.tm - dt); if (!this.ge && d > 0.35 && !this.tm) { this.ge = 1; this.gt = 0; if (!this.mp && !(this.cT > this.t)) { this.cT = this.t + 9; this.bl.ucap(L.tk, satu(KATA.silang), 1.6, 1.5); } G.getar(60); G.audio.blip(1500, 0.05, 0.09, 'triangle', 900); this.ui.silang(1); } else if (this.ge && d < -0.45) { this.ge = 0; this.tm = 0.5; this.ui.silang(0); }
+    return this.ge;
+  }
   gesek(dt) {
-    const P = this.P, L = this.L, G = this.G, d = -this.sd * (this.sisi(P.K) - this.sisi(L.K)); this.tm = Math.max(0, this.tm - dt); if (!this.ge && d > 0.35 && !this.tm) { this.ge = 1; this.gt = 0; if (!(this.cT > this.t)) { this.cT = this.t + 9; this.bl.ucap(L.tk, satu(KATA.silang), 1.6, 1.5); } G.getar(60); G.audio.blip(1500, 0.05, 0.09, 'triangle', 900); this.ui.silang(1); } else if (this.ge && d < -0.45) { this.ge = 0; this.tm = 0.5; this.ui.silang(0); }
-    if (!this.ge) { G.audio.atur('freewheel', 0); P.kt = Math.min(1, P.kt + dt * 0.012); return; }
+    const P = this.P, L = this.L, G = this.G; if (!this.silang(dt)) { G.audio.atur('freewheel', 0); P.kt = Math.min(1, P.kt + dt * 0.012); return; }
     this.gt += dt; const lv = Math.min(6, this.D.menang), beda = P.md !== L.md; this.bd = beda; if (this.gt > 0.35) { if (beda) L.kt -= dt * 0.155; else P.kt -= dt * (0.12 + 0.022 * lv); } G.audio.atur('freewheel', beda ? 0.32 : 0.16, beda ? 2.1 : 1.2); if (R() < dt * (beda ? 16 : 9)) { const m = this.M; G.dbu.tambah(m.x, m.y, m.z, (R() - 0.5) * 2, 0.6 + R(), (R() - 0.5) * 2, 0.35, 0.05, 0.02, -99, 0.7, beda ? [1, 0.86, 0.35] : [1, 0.35, 0.25]); } if (R() < dt * 9) G.getar(beda ? 8 : 20);
     if (L.kt <= 0) this.putus(L); else if (P.kt <= 0) this.putus(P);
   }
-  putus(o) { const G = this.G; o.kt = 0; o.pt = 0.01; o.J.copy(this.M); o.jv = 0; this.ge = 0; this.kal = o; this.ui.silang(0); G.audio.atur('freewheel', 0); G.audio.derau({ f: 3400, f2: 700, q: 0.8, d: 0.14, v: 0.42, a: 0.002 }); G.getar(170); this.ke('putus'); const mn = o === this.L; this.bl.ucap(this.L.tk, satu(mn ? KATA.kalah : KATA.menang), 3, 1.5); if (mn) G.audio.menang(); }
+  putus(o) { const G = this.G; o.kt = 0; o.pt = 0.01; o.J.copy(this.M); o.jv = 0; this.ge = 0; this.kal = o; this.ui.silang(0); G.audio.atur('freewheel', 0); G.audio.derau({ f: 3400, f2: 700, q: 0.8, d: 0.14, v: 0.42, a: 0.002 }); G.getar(170); this.ke('putus'); const mn = o === this.L; if (!this.mp) this.bl.ucap(this.L.tk, satu(mn ? KATA.kalah : KATA.menang), 3, 1.5); if (mn) G.audio.menang(); }
   hasil() { const G = this.G, D = this.D, mn = this.kal === this.L; D.main++; if (mn) D.menang++; const x = mn ? 30 + 3 * Math.min(10, D.menang) : 8; G.xp(x); G.save(); this.ke('usai'); this.ui.hasil(mn, x); }
   // ---- benang dari kaleng, lewat tangan kanan, ke layangan. Saat bersilang keduanya bertemu di satu titik ----
   benang(dt) {

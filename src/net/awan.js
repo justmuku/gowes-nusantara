@@ -2,7 +2,7 @@
 // Bentuknya sama dengan Ruang di ruang.js, jadi bagian permainan tidak perlu tahu server mana yang dipakai.
 // Pesan ditumpuk sebentar lalu dikirim dalam satu bungkus, karena jatah server dihitung per bungkus yang masuk.
 export const ALAMAT = new URLSearchParams(location.search).get('awan') || 'wss://online.gowes-nusantara.workers.dev';
-const TUNGGU = { npc: 260, skor: 2200, dunia: 2200, dny: 2200 };
+const TUNGGU = { adl: 15, npc: 260, skor: 2200, dunia: 2200, dny: 2200 };
 export const MAKS_UMUM = 25;
 // kabar: sama dengan Ruang, ditambah pindah() = server menyarankan pindah karena sendirian, gagal() = server tidak bisa dihubungi lagi
 export class Awan {

@@ -70,7 +70,7 @@ export class Adu {
   // ---- mulai bersama ----
   mulai() { const s = this.s; if (!this.tuan || s.P.length < 2) return; const sd = Math.floor(Math.random() * 2 ** 31), t0 = Math.round(this.r.waktu() + { mancing: 6500, domino: 2600, layang: 4500 }[s.k]); this.semua('mulai', { P: s.P, sd, t0 }); this.mainkan([...s.P], sd, t0); }
   mainkan(P, sd, t0) {
-    const G = this.G, s = this.s, ulang = s.f === 'main'; Object.assign(s, { P, sd, mulai: t0, f: 'main', mT: undefined }); s.mau.clear(); this.panel.tutupLobi(); G.ponsel.tw && G.ponsel.tutupTawaran(); if (G.lbr?.on) G.lbr.tutup(); if (G.ui.isOpen) G.ui.close(); const M = { mancing: G.mnc, domino: G.dmn, layang: G.lyg }[s.k]; if (ulang && G.akt === M) M.ulangAdu(s); else { G.akt?.lepas(); M.mulaiAdu(s); }
+    const G = this.G, s = this.s, ulang = s.f === 'main'; Object.assign(s, { P, sd, mulai: t0, f: 'main', mT: undefined }); s.mau.clear(); this.panel.tutupLobi(); this.panel.obrol(s.k); G.ponsel.tw && G.ponsel.tutupTawaran(); if (G.lbr?.on) G.lbr.tutup(); if (G.ui.isOpen) G.ui.close(); const M = { mancing: G.mnc, domino: G.dmn, layang: G.lyg }[s.k]; if (ulang && G.akt === M) M.ulangAdu(s); else { G.akt?.lepas(); M.mulaiAdu(s); }
   }
   // meminta ronde berikutnya; mulai begitu semua mau, atau setelah sebentar dengan yang mau saja
   lagi() { const s = this.s; if (!s || s.mau.has(this.id)) return; s.mau.add(this.id); s.mT ??= performance.now(); this.semua('lagi'); this.G.akt?.siapLagi?.(); }
