@@ -35,7 +35,11 @@ function tutup() { ttg?.tutupTentang(); const e = el; el = null; if (!e) return;
 // dipanggil paling awal, jadi pilihannya sudah tampil selagi dunia dimuat
 export function awalWeb() {
   if (!WEB) return; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ajakan = e; }); addEventListener('appinstalled', () => { ajakan = null; });
-  let t = 0; try { t = +localStorage.getItem(KUNCI) || 0; } catch {} if (!terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
+  // dimuat ulang di tengah permainan (pindah peta, ganti mutu): langsung lanjut tanpa halaman pembuka, dan layar penuh kembali di sentuhan pertama
+  let t = 0, lagi = null; try { t = +localStorage.getItem(KUNCI) || 0; lagi = sessionStorage.getItem('gowes-lanjut'); sessionStorage.removeItem('gowes-lanjut'); } catch {}
+  addEventListener('pagehide', () => { try { if (window.G?.jalan || window.G?.bareng?.plg) sessionStorage.setItem('gowes-lanjut', document.fullscreenElement ? '2' : '1'); } catch {} });
+  if (lagi === '2') { const f = () => { removeEventListener('pointerup', f, true); layarPenuh(); }; addEventListener('pointerup', f, true); }
+  if (!lagi && !terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
 }
 // Yang baru di versi yang menunggu, diambil langsung dari situs. Isinya sama dengan yang tampil di aplikasi
 async function yangBaru() { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch('./catatan.md', { cache: 'no-store', signal: c.signal }); return r.ok ? butir(await r.text()).slice(0, 7) : []; } catch { return []; } finally { clearTimeout(t); } }
