@@ -54,6 +54,7 @@ export class Adu {
   pesan(d, id) {
     const G = this.G, t = this.B.T.get(id), s = this.s, n = this.nt; if (!t || typeof d.a !== 'string') return; if (d.a === 'ajak') return this.diajak(t, d, id);
     if (n && n.s === d.s && n.id === id) { if (d.a === 'penuh') { this.nt = null; return G.toast('Tempatnya sudah penuh atau permainannya sudah mulai.'); } if (d.a === 'peserta') { const P = rapiP(d.P, ISI[n.k]); if (P[0] !== id || !P.includes(this.id)) return; this.nt = null; const q = (this.s = { k: n.k, id: n.s, sp: n.sp, P, f: 'lobi', t0: n.t0, nama: n.nama, asal: this.letak(), mau: new Set() }); this.datangi(q, P.indexOf(this.id)); this.panel.lobi(q); G.aT = 0; return; } }
+    if (s && s.id === d.s && s.f === 'main' && !s.P.includes(id)) { if (d.a !== 'keluar' && d.a !== 'usir') this.kirim('usir', {}, id); return; } /* orang yang tadi lama terdiam dan sudah digantikan */
     if (!s || s.id !== d.s) { if (d.a === 'ikut') this.r.kirim('adu', { a: 'penuh', s: d.s }, id); return; }
     switch (d.a) {
       case 'ikut': if (!this.tuan) return; if (s.f !== 'lobi' || (s.P.length >= ISI[s.k] && !s.P.includes(id))) return this.kirim('penuh', {}, id); if (!s.P.includes(id)) { s.P.push(id); G.toast(`${t.nama} ikut!`, 'ok', 2600); } this.semua('peserta', { P: s.P }); this.panel.segar(); G.aT = 0; if (s.P.length === ISI[s.k]) this.mulai(); return;
@@ -61,6 +62,7 @@ export class Adu {
       case 'mulai': if (id !== s.P[0]) return; { const P = rapiP(d.P, ISI[s.k]), t0 = angka(d.t0, 9e15), sd = angka(d.sd, 4e9); if (P[0] !== id || t0 === null || sd === null) return; if (!P.includes(this.id)) { G.toast('Ronde berikutnya dimulai tanpa kamu.'); return this.tinggal(); } this.mainkan(P, sd, t0); } return;
       case 'batal': if (id === s.P[0] && s.f === 'lobi') { G.toast(`${t.nama} membatalkan ajakannya.`); this.usai(1); } return;
       case 'keluar': return this.pergi(id);
+      case 'usir': if (s.f === 'main') { s.P = [this.id]; G.toast('Kamu sempat terputus, jadi permainannya dilanjutkan tanpa kamu.', '', 4600); this.tinggal(); } return;
       case 'lagi': if (s.P.includes(id)) { s.mau.add(id); s.mT ??= performance.now(); G.akt?.mp && G.akt.siapLagi?.(); } return;
       default: if (s.f === 'main' && s.P.includes(id) && G.akt?.mp) G.akt.pesanAdu(d, id);
     }
@@ -88,6 +90,8 @@ export class Adu {
   step(dt) {
     const G = this.G, s = this.s, n = this.nt; if (n && (n.u += dt) > 6) { this.nt = null; G.toast('Ajakannya sudah tidak berlaku.'); } if (this.an && !G.ponsel.tw && (this.anT = (this.anT || 0) - dt) < 0) { this.anT = 0.5; const q = this.an; this.an = null; if (this.B.T.get(q[2]) === q[0]) this.diajak(...q); } if (!s) return; if (!this.B.on) return this.putus();
     if (s.f === 'lobi') { if (G.misi || G.balap || G.p.crash > 0 || G.pjl?.on) { this.usai(); return; } const sisa = (s.t0 - this.r.waktu()) / 1000; this.panel.jam(clamp(sisa / TUNGGU), Math.max(0, Math.ceil(sisa))); if (this.tuan) { if (sisa <= 0) { if (s.P.length > 1) this.mulai(); else { this.usai(); G.toast('Belum ada yang bisa ikut. Coba lagi nanti, atau main dengan warga dulu.', '', 4600); } } } else if (sisa < -6) this.usai(); return; }
+    // pemain yang lama tidak terdengar (HP-nya tertidur) dianggap pergi. Kalau HP ini sendiri yang baru bangun, tunggu dulu kabar yang lain
+    { const k = performance.now(), d = Date.now(); if (k - (this.lk ?? k) > 2500) this.bk = k; this.lk = k; if (k - (this.bk || 0) > 16000 && k - (this.pk || 0) > 1000) { this.pk = k; for (const i of [...s.P]) if (i !== this.id && d - (this.r.orang.get(i)?.t ?? d) > 16000) this.pergi(i); if (this.s !== s) return; } }
     if (this.tuan && s.mT !== undefined && s.P.length > 1) { const L = s.P.filter((i) => s.mau.has(i)); if (L.length === s.P.length || (performance.now() - s.mT > 14000 && L.length > 1 && s.mau.has(this.id))) { const B = s.P.filter((i) => !s.mau.has(i)); if (B.length) for (const i of B) this.kirim('mulai', { P: L, sd: 1, t0: 1 }, i); s.P = L; this.mulai(); } }
   }
 }
