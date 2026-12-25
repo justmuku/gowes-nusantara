@@ -67,8 +67,39 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         setContentView(web);
         joy = new Joystick(this, web);
+        pantauKetik();
         hideBars();
         web.loadUrl("https://" + HOST + "/assets/www/index.html");
+    }
+
+    // tinggi papan ketik layar dikirim ke halaman (satuan px CSS), supaya kotak obrolan selalu terlihat di atasnya
+    private int ketik = -1;
+    private void kabariKetik(int px) {
+        int css = Math.round(px / getResources().getDisplayMetrics().density);
+        if (css == ketik) return;
+        ketik = css;
+        web.evaluateJavascript("window.__onKetik&&window.__onKetik(" + css + ")", null);
+    }
+    private int bawahWeb() {
+        int[] p = new int[2];
+        web.getLocationInWindow(p);
+        return p[1] + web.getHeight();
+    }
+    private void pantauKetik() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            web.setOnApplyWindowInsetsListener((v, ins) -> {
+                int k = ins.getInsets(WindowInsets.Type.ime()).bottom;
+                kabariKetik(k == 0 ? 0 : Math.max(0, k - (v.getRootView().getHeight() - bawahWeb())));
+                return v.onApplyWindowInsets(ins);
+            });
+        } else {
+            web.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+                android.graphics.Rect r = new android.graphics.Rect();
+                web.getWindowVisibleDisplayFrame(r);
+                int k = bawahWeb() - r.bottom;
+                kabariKetik(k > web.getHeight() / 6 ? k : 0);
+            });
+        }
     }
 
     private void hideBars() {

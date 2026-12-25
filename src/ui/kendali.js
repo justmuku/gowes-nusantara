@@ -11,7 +11,7 @@ export const kbd = (kb, pd = '') => `<kbd data-kb="${kb}" data-pd="${pd}">${meja
 // tombol di sisi kanan HUD: huruf papan ketik -> joystick
 const SISI = { P: 'Start', M: 'Select', C: 'R3', H: '←', V: '→' };
 // lapisan yang bisa dinavigasi, dari yang paling atas. waktu = permainan tetap berjalan di belakangnya
-const LAPIS = [['#pilihw'], ['#dlg.on'], ['#tentang'], ['#menu.on'], ['#tata.on'], ['#bengkel.on', 1], ['#jajan.on', 1], ['#ponsel.on', 1], ['#gerak.on', 1], ['#bicara.tny', 1], ['#judul']];
+const LAPIS = [['#pilihw'], ['#dlg.on'], ['#tentang'], ['#menu.on'], ['#tata.on'], ['#bengkel.on', 1], ['#jajan.on', 1], ['#ponsel.on', 1], ['#gerak.on', 1], ['#obrol.on', 1], ['#bicara.tny', 1], ['#judul']];
 const BISA = 'button,a[href],input,select,[data-a],[data-h]', mati = (v) => (Math.abs(v) < 0.14 ? 0 : (v - Math.sign(v) * 0.14) / 0.86);
 export const PETA_PAD = [['Stik kiri', 'Belok, atau jalan kaki'], ['Stik kanan', 'Melihat sekitar'], ['RT', 'Gowes, makin dalam makin kuat'], ['LT', 'Rem, tahan untuk mundur'], ['A', 'Sprint, atau lari'], ['X', 'Aksi'], ['Y', 'Naik/turun sepeda'], ['B', 'Bel'], ['RB', 'Lompat'], ['LB', 'Wheelie'], ['L3', 'Auto gowes'], ['R3', 'Ganti kamera'], ['D-pad ↑↓', 'Pindah gigi'], ['D-pad ←', 'HP'], ['D-pad →', 'Aksi kedua, atau gerakan'], ['Start', 'Jeda'], ['Select', 'Peta']];
 
@@ -71,7 +71,7 @@ export class Kendali {
   akar() { for (const [s, w] of LAPIS) { const e = document.querySelector(s); if (e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden') { this.wkt = !!w; return e; } } return null; }
   daftar(R) { return [...R.querySelectorAll(BISA)].filter((e) => !e.disabled && e.offsetWidth > 2 && e.type !== 'file' && e.type !== 'hidden' && getComputedStyle(e).visibility !== 'hidden'); }
   cap(e) { return e ? ['a', 'h', 'g', 'p', 't', 'pil', 'vol', 'f'].map((k) => e.dataset?.[k] || '').join('|') + (e.id || '') : ''; }
-  awal(R) { const L = this.daftar(R); return R.id === 'menu' ? (this.G.ui.tab === 'jeda' && L.find((e) => e.dataset.a === 'tutup')) || L.find((e) => e.closest('.isi2') && !e.classList.contains('keluarm')) || L[0] : L.find((e) => e.matches('.tbl:not(.dua):not(.merah)')) || L.find((e) => e.classList.contains('on')) || L[0]; }
+  awal(R) { const L = this.daftar(R); if (R.id === 'obrol') return L.find((e) => e.dataset.o === 'c') || L[0]; return R.id === 'menu' ? (this.G.ui.tab === 'jeda' && L.find((e) => e.dataset.a === 'tutup')) || L.find((e) => e.closest('.isi2') && !e.classList.contains('keluarm')) || L[0] : L.find((e) => e.matches('.tbl:not(.dua):not(.merah)')) || L.find((e) => e.classList.contains('on')) || L[0]; }
   // sorotan tetap di tempatnya walau isi menu digambar ulang
   jaga() {
     if (!this.nv && !this.s) return; const R = this.akar(); if (R !== this.R) { this.R = R; this.taruh(null); if (R && this.nv && (!this.wkt || meja.pad)) this.taruh(this.awal(R), 1); return; }

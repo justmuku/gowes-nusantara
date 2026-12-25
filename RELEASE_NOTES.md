@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Obrolan online sekarang diketik sendiri, tidak lagi memilih kalimat siap pakai. Pesanmu muncul sebagai gelembung di atas kepala, lengkap dengan tanda saat orang lain sedang mengetik. Kalimat cepat masih ada di tombol kilat.
+- Biar tetap nyaman untuk semua umur: kata kasar, nomor HP, dan tautan disamarkan. Ketuk nama orangnya untuk membisukan atau melaporkan. Obrolan juga bisa dimatikan di Setelan, bagian Dunia.
 - Warga Sumatera Barat sekarang punya rupa sendiri: ibu-ibu berbaju kuruang dan bertikuluak, uda berpeci, kakek bersarung di bahu, dan petani bertudung. Sapaannya pun berlogat Minang.
 - Kegiatannya juga berbeda: menenun songket di depan rumah gadang, main domino di lapau, membajak sawah dengan kerbau, menjemur kopi, menumbuk padi di lesung, silek sore hari, dan maelo pukek di pantai.
 - Bendi dengan kuda berhias, angkot Ranah yang penuh warna, dan gerobak sate Padang yang bisa kamu datangi untuk jajan. Becak, bentor, bajaj, dan gerobak mie ayam tetap khas Pulau Samudra.
@@ -49,6 +51,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Online chat is now typed by you instead of picked from ready-made phrases. Your message shows up as a bubble above your head, and you can see when someone is typing. Quick phrases are still there behind the lightning button.
+- To keep it comfortable for all ages, swear words, phone numbers and links are hidden. Tap a name to mute or report that person. You can also turn chat off in Settings, under World.
 - People in West Sumatra now have a look of their own: women in baju kurung and headcloths, men in peci caps, grandfathers with a sarong over the shoulder, and farmers in wide hats. They greet you the Minang way too.
 - They also do different things: weaving songket in front of the big houses, playing dominoes at the coffee stall, ploughing with a buffalo, drying coffee, pounding rice, practising silek in the late afternoon, and hauling a fishing net on the beach.
 - Bendi carts with decorated horses, colourful Ranah angkots, and Padang satay carts where you can stop to eat. Becak, bentor, bajaj and chicken noodle carts stay special to Samudra Island.

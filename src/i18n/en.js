@@ -1,5 +1,18 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Pemain lain terlihat di jalan dan di peta. Ngobrol tinggal mengetik. Kata kasar, nomor HP, dan tautan disamarkan.|Other players show up on the road and on the map. Just type to chat. Swear words, phone numbers and links are hidden.
+Semua pemain di server ini bisa membaca. Jangan tulis nomor HP, alamat, atau kata sandi.|Every player on this server can read this. Do not write phone numbers, addresses or passwords.
+Kata kasar, nomor, dan tautan disamarkan.|Swear words, numbers and links are hidden.
+Pelan-pelan, ya. Tunggu sebentar sebelum mengirim lagi.|Easy there. Wait a moment before sending again.
+Kalimat cepat|Quick phrases
+Orangnya sudah pergi.|They have already left.
+Kamu tidak akan melihat pesannya lagi. Dengarkan lagi lewat menu Main bareng.|You will not see their messages any more. Undo this in the Play together menu.
+Pesan pemain lain sedang disembunyikan. Nyalakan lagi di Setelan, bagian Dunia.|Messages from other players are hidden. Turn them back on in Settings, under World.
+Beberapa orang sedang mengetik…|Several people are typing…
+* sedang mengetik…|$1 is typing…
+baru kamu di sini|just you so far
+Obrolan pemain lain|Chat from other players
+Pesan dari orang yang ditemui saat main online|Messages from people you meet while playing online
 Indak baa? Palan-palan tagaknyo.|Are you all right? Get up slowly.
 Ondeh! Ado nan luko?|Oh no! Are you hurt?
 Lubangnyo memang dalam. Bisa tagak?|That hole really is deep. Can you stand?
@@ -3247,7 +3260,6 @@ Sambungan terputus. Kamu kembali main sendiri.|Connection lost. You are back to 
 * dan * pemain lain sedang gowes|{1} and {2} other players are riding
 * sedang gowes|{1} is riding
 Langsung ke tempatnya, atau lanjut gowes di sini dulu.|Go straight to them, or keep riding here for now.
-Pemain lain terlihat di jalan dan di peta. Ngobrol memakai kalimat siap pakai, supaya aman untuk semua umur.|Other players show up on the road and on the map. Chat uses ready-made phrases, so it is safe for all ages.
 Belum ada pemain lain. Lanjut gowes saja, nanti muncul sendiri begitu ada yang masuk.|No other players yet. Just keep riding, they will appear as soon as they join.
 Berhenti online|Go offline
 Laporkan|Report

@@ -71,7 +71,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Main bareng
 - Main online: satu tombol di menu utama, pilih petanya, langsung gowes bersama pemain lain. Tiap peta menampilkan berapa orang yang sedang online. Satu server berisi sampai 25 orang, dan yang berikutnya otomatis masuk ke server baru.
 - Main dengan teman: buat ruang atau gabung dengan kode 6 huruf, sampai 10 orang, dan temanmu ikut ke peta yang sama. Tidak perlu akun, cukup tulis nama.
-- Saat main online, obrolan memakai kalimat siap pakai. Pemain lain bisa dibisukan atau dilaporkan.
+- Obrolan diketik sendiri. Pesannya muncul di layar dan sebagai gelembung di atas kepala pengirimnya. Saat main online, kata kasar, nomor HP, dan tautan disamarkan, dan pemain lain bisa dibisukan atau dilaporkan.
 - Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.
 - Gerakan untuk menyapa: lambai, tepuk tangan, hormat, sampai joget.
 - Foto bareng dengan hitung mundur, dan papan peringkat ruang untuk jarak, order, elevasi, sampai kecepatan tertinggi.
