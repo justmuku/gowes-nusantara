@@ -210,6 +210,10 @@ Layangannya naik dulu.|The kites are going up.
 Benang Dika putus!|Dika's line snapped!
 Benang Buyuang putus!|Buyuang's line snapped!
 Benangmu putus!|Your line snapped!
+Arahkan dengan tombol A dan D. Silangkan benangmu dengan benangnya.|Steer with A and D. Cross your line over theirs.
+Arahkan dengan stik kiri. Silangkan benangmu dengan benangnya.|Steer with the left stick. Cross your line over theirs.
+Arahkan dengan A dan D, lalu tahan Spasi untuk mengayun.|Aim with A and D, then hold Space to swing back.
+Arahkan dengan stik kiri, lalu tahan tombol untuk mengayun.|Aim with the left stick, then hold the button to swing back.
 Geser layar untuk mengarahkan. Silangkan benangmu dengan benangnya.|Drag the screen to steer. Cross your line over theirs.
 Dika menarik. Lepas tombolnya!|Dika is pulling. Let go!
 Dika mengulur. Tarik!|Dika is letting out. Pull!

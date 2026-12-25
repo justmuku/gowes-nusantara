@@ -2,8 +2,10 @@
 import { kbd } from './kendali.js';
 import { I } from './icons.js';
 import { IKAN, UMPAN, teksBerat, hargaIkan } from '../game/ikan.js';
+import { cara } from '../core/alat.js';
 import { clamp, rupiah } from '../core/util.js';
-const ISI = { siap: ['Arahkan dengan menggeser layar, lalu tahan tombol untuk mengayun.', 'Lempar'], ayun: ['Lepas saat jaraknya pas.', 'Lepas'], lempar: ['', ''], tunggu: ['Perhatikan pelampungnya. Sentak saat tenggelam.', 'Gulung'], sambar: ['Pelampungnya tenggelam!', 'Sentak!'], lawan: ['Tahan untuk menggulung, lepas saat terlalu tegang.', 'Gulung'], kosong: ['', ''], angkat: ['', ''], pamer: ['', ''] };
+const BIDIK = () => cara('Arahkan dengan menggeser layar, lalu tahan tombol untuk mengayun.', 'Arahkan dengan A dan D, lalu tahan Spasi untuk mengayun.', 'Arahkan dengan stik kiri, lalu tahan tombol untuk mengayun.');
+const ISI = { siap: ['', 'Lempar'], ayun: ['Lepas saat jaraknya pas.', 'Lepas'], lempar: ['', ''], tunggu: ['Perhatikan pelampungnya. Sentak saat tenggelam.', 'Gulung'], sambar: ['Pelampungnya tenggelam!', 'Sentak!'], lawan: ['Tahan untuk menggulung, lepas saat terlalu tegang.', 'Gulung'], kosong: ['', ''], angkat: ['', ''], pamer: ['', ''] };
 export class PanelPancing {
   constructor(root, M) {
     this.M = M; root.insertAdjacentHTML('beforeend', `<div id="pcg"><div class="svk pck"><div class="sva"><b>Mancing</b><button class="pcu" data-p="umpan"></button><button data-p="henti" aria-label="Berhenti mancing">✕${kbd('Esc', 'B')}</button></div><p class="svp"></p><div class="pcr"><u></u><i></i></div><div class="svb" role="button" tabindex="0"><span></span><i class="svq">${kbd('Spasi', 'A')}</i></div></div><div class="pch"></div></div>`);
@@ -16,7 +18,7 @@ export class PanelPancing {
   tutup() { this.el.classList.remove('on', 'tkn'); }
   ket(t) { this.q.p.textContent = t; this.tahan = performance.now() + 2600; }
   saran(t) { if (performance.now() < (this.tahan || 0) || this.sr === t) return; this.sr = t; this.q.p.textContent = t; }
-  atur(f) { const [t, b] = ISI[f], e = this.el; this.sr = null; e.dataset.f = f; if (t && (performance.now() > (this.tahan || 0) || f === 'sambar')) this.q.p.textContent = t; if (f === 'sambar') this.tahan = 0; if (b) this.q.t.textContent = b; this.q.u.disabled = f !== 'siap'; if (f === 'siap' && performance.now() < (this.tahan || 0)) { clearTimeout(this.kT); this.kT = setTimeout(() => { if (this.el.dataset.f === 'siap') this.q.p.textContent = ISI.siap[0]; }, 2700); } this.isi(0); }
+  atur(f) { const [t0, b] = ISI[f], t = f === 'siap' ? BIDIK() : t0, e = this.el; this.sr = null; e.dataset.f = f; if (t && (performance.now() > (this.tahan || 0) || f === 'sambar')) this.q.p.textContent = t; if (f === 'sambar') this.tahan = 0; if (b) this.q.t.textContent = b; this.q.u.disabled = f !== 'siap'; if (f === 'siap' && performance.now() < (this.tahan || 0)) { clearTimeout(this.kT); this.kT = setTimeout(() => { if (this.el.dataset.f === 'siap') this.q.p.textContent = BIDIK(); }, 2700); } this.isi(0); }
   isi(v) { const i = this.q.i, f = clamp(v / (this.el.dataset.f === 'lawan' ? 1.05 : 1)); i.style.transform = this.el.dataset.f === 'lawan' ? `translateX(${f * 100}%)` : `scaleX(${f})`; const w = v > 0.84 ? 'm' : v < 0.2 ? 'k' : ''; if (this.wr !== w) { this.wr = w; this.el.dataset.w = w; } }
   umpan() { const D = this.M.D, n = D.umpan[D.pk]; this.q.u.innerHTML = `${UMPAN[D.pk][0]}${D.pk === 'cacing' ? '' : ` (${n})`}`; this.q.u.setAttribute('aria-label', 'Ganti umpan'); }
   // berputar di antara umpan yang dimiliki; kalau belum punya selain cacing, tawarkan membeli
