@@ -1,5 +1,11 @@
 Yang baru di versi ini:
 
+- Mancing! Pinjam joran lama Bapak dan berdiri di tepi laut, danau, atau sungai mana saja. Tahan untuk mengayun, lepas untuk melempar, lalu sentak saat pelampung tenggelam. Tiap ikan punya jam, cuaca, dan umpan kesukaannya. Hasilnya dijual di warung dan tercatat di Buku Nusantara.
+- Ikut main domino di lapau Sumatera Barat. Duduk bareng tiga warga dan main satu putaran penuh dengan aturan aslinya. Yang kalah telinganya dijepit jemuran, dan tidak ada taruhan uang.
+- Ikut maelo pukek di pantai Sumatera Barat: pegang talinya, tarik seirama dengan warga, tahan saat ombak besar, lalu bawa pulang bagian ikanmu.
+- Adu layangan sore hari dengan anak kampung, di kedua peta. Silangkan benang, tarik saat lawan mengulur, dan ulur saat dia menarik.
+- Sepeda rongsok: sesekali ada warga menjual sepeda tua di tepi jalan. Tawar harganya, betulkan sendiri, amplas karatnya, cat dua lapis dengan warna pilihanmu, lalu simpan atau jual lagi di bengkel.
+- Saat main online, teman-temanmu terlihat sedang memegang joran, duduk main domino, menarik pukat, atau main layangan.
 - Obrolan online sekarang diketik sendiri, tidak lagi memilih kalimat siap pakai. Pesanmu muncul sebagai gelembung di atas kepala, lengkap dengan tanda saat orang lain sedang mengetik. Kalimat cepat masih ada di tombol kilat.
 - Biar tetap nyaman untuk semua umur: kata kasar, nomor HP, dan tautan disamarkan. Ketuk nama orangnya untuk membisukan atau melaporkan. Obrolan juga bisa dimatikan di Setelan, bagian Dunia.
 - Warga Sumatera Barat sekarang punya rupa sendiri: ibu-ibu berbaju kuruang dan bertikuluak, uda berpeci, kakek bersarung di bahu, dan petani bertudung. Sapaannya pun berlogat Minang.
@@ -51,6 +57,12 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Fishing! Take Dad's old rod and stand at the edge of the sea, a lake or any river. Hold to swing back, let go to cast, then strike when the float goes under. Every fish has its own favourite hours, weather and bait. Sell your catch at a food stall and collect them in the Nusantara Album.
+- Join a game of dominoes at a coffee stall in West Sumatra. Sit down with three villagers and play a full round by the real rules. The loser wears a clothespin on the ear, and no money is involved.
+- Join the net haulers on the beach in West Sumatra: hold the rope, pull in time with the others, stand firm when a big wave comes, then take home your share of the fish.
+- Kite fights with the village kids in the late afternoon, on both maps. Cross the lines, pull when your rival lets out, and let out when they pull.
+- Scrap bikes: now and then someone sells an old bike by the roadside. Haggle over the price, repair it yourself, sand off the rust, paint two coats in any colour you like, then keep it or sell it at a workshop.
+- When you play online, your friends can be seen holding a rod, sitting at the domino table, hauling the net or flying a kite.
 - Online chat is now typed by you instead of picked from ready-made phrases. Your message shows up as a bubble above your head, and you can see when someone is typing. Quick phrases are still there behind the lightning button.
 - To keep it comfortable for all ages, swear words, phone numbers and links are hidden. Tap a name to mute or report that person. You can also turn chat off in Settings, under World.
 - People in West Sumatra now have a look of their own: women in baju kurung and headcloths, men in peci caps, grandfathers with a sarong over the shoulder, and farmers in wide hats. They greet you the Minang way too.

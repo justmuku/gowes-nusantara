@@ -57,6 +57,9 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Yang bisa dilakukan
 - Terima order dari HP di dalam game: antar makanan, koran, sayur, paket, galon, dan dokumen kilat.
 - 22 balapan, dari Lomba Agustusan Sepeda Butut sampai Gran Fondo Nusantara.
+- Mancing di laut, danau, dan sungai. Tiap ikan punya jam, cuaca, dan umpan kesukaannya.
+- Ikut kegiatan warga: main domino di lapau, maelo pukek di pantai, dan adu layangan sore hari.
+- Beli sepeda rongsok di tepi jalan, amplas karatnya, cat sendiri, lalu simpan atau jual lagi.
 - Jaga tenaga dan perut dengan mampir ke warung, belanja lebih murah di koperasi desa, atau membawa bekal.
 - Foto dan selfie dengan kamera HP.
 - Rumah untuk tidur, ganti baju, menyimpan sepeda, memajang foto, dan memamerkan piala. Sepuluh rumah lain bisa dibeli, dari kos sampai rumah besar di kota pelabuhan.
