@@ -1,6 +1,6 @@
 // Langkah kaki pemain & warga di ruang dunia: gaya jalan/lari dari warga.js dibaca lewat boneka bayangan, jadi satu vektor keadaan yang bisa dilebur.
 import { V, Boneka } from './boneka.js';
-import { poseJalan, poseDiam, panjangLangkah, amAlami } from './warga.js';
+import { poseJalan, poseDiam, poseDuduk, panjangLangkah, amAlami } from './warga.js';
 import { clamp, lerp, wrapPi } from '../core/util.js';
 export const NS = 35, SIKU = [-0.5, -0.7, -0.55, 0.5, -0.7, -0.55];
 const GAYA = { pria: { am: 1, ay: [1, 0.94], kaki: 0.12, lentur: 0, pinggul: 0.9 }, wanita: { am: 1, ay: [0.95, 0.9], kaki: 0.07, lebar: -0.018, pinggul: 1.6, lentur: 0.03 }, bapak: { am: 0.97, ay: [0.75, 0.7], kaki: 0.2, lebar: 0.012, L: -0.02, pinggul: 1.05, lentur: 0.07 }, mbak: { am: 0.98, ay: [0.9, 0.9], kaki: 0.06, lebar: -0.02, pinggul: 1.7, lentur: 0.03 }, ibu: { am: 0.9, ay: [0.75, 0.7], kaki: 0.12, pinggul: 1.4, lentur: 0.08, rok: 1 }, petani: { am: 0.97, ay: [0.8, 0.8], kaki: 0.2, lebar: 0.015, pinggul: 0.95, lentur: 0.12, L: 0.03 } }, BY = new WeakMap();
@@ -21,7 +21,7 @@ export class Langkah {
   }
   // isi keadaan dunia: jalan (w = 1) dilebur dengan berdiri (w = 0). ar = arah gerak kaki, yaw = arah badan
   isi(S, x, z, yaw, ar, w, tanah, diam = {}) {
-    const L = this.b; let A = S1; if (w > 0.002) { poseJalan(L, this.u, this.opsi(this.am, this.la)); this.baca(S1); } if (w < 0.998) { poseDiam(L, this.t % 1, { ...this.g, ...diam }, diam.bicara || 0); this.baca(S2); if (w <= 0.002) A = S2; else for (let i = 0; i < NS; i++) S1[i] = lerp(S2[i], S1[i], w); }
+    const L = this.b; let A = S1; if (w > 0.002) { poseJalan(L, this.u, this.opsi(this.am, this.la)); this.baca(S1); } if (w < 0.998) { if (diam.dd) { poseDuduk(L, diam.dd); L.uj = diam.dd.tangan.map((q) => V(...q)); } else poseDiam(L, this.t % 1, { ...this.g, ...diam }, diam.bicara || 0); this.baca(S2); if (w <= 0.002) A = S2; else for (let i = 0; i < NS; i++) S1[i] = lerp(S2[i], S1[i], w); }
     const c = Math.cos(yaw), s = Math.sin(yaw), ca = Math.cos(ar), sa = Math.sin(ar), gy = tanah(x, z); S.set(A); S[0] = x + A[0] * c + A[2] * s; S[2] = z - A[0] * s + A[2] * c; S[1] = gy + A[1]; S[3] = yaw + A[3]; S[25] = S[26] = w * this.la > 0.5 ? 1 : 0; if (diam.kepal) S[25] = 1; if (diam.kepal > 1) S[26] = 1; let turun = 0;
     // menyamping: kaki dibuka selebar langkahnya supaya tidak bersilang
     const k = (Math.sign(A[14] - A[9]) || 1) * this.lb * w, rp = [-k, k];

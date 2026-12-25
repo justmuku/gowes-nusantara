@@ -6,6 +6,7 @@ const HPC = V(0.026, 0.007, 0.0026), HPQ = Q().set(0.6412, 0.4513, -0.3259, 0.52
 const _q = Q(), _q2 = Q(), _v = V(), _v2 = V(), _m = M4(), _m2 = M4();
 // data tubuh dari berkas json: sendi, urutan tulang, pose jari
 export const siapkan = (j, tulang) => ({ tulang, genggam: j.genggam, rem: j.rem || j.genggam, lemas: j.lemas, R: Object.fromEntries(Object.entries(j.sendi).map(([k, v]) => [k, V(...v)])), ix: Object.fromEntries(tulang.map((t, i) => [t, i])) });
+const CAPIT = [[0.381, -0.127, 0.481, 0.341, 0.35, 0.953, 0.215, 0.35, 0.709, 0.675, 0.4, 0.85, 0.7, 0.45, 0.95, 0.8, 0.5], [0.373, -0.103, 0.507, 0.387, 0.35, 0.776, 0.114, 0.35, 0.538, 0.501, 0.4, 0.85, 0.7, 0.45, 0.95, 0.8, 0.5], [0.409, -0.112, 0.564, 0.723, 0.35, 0.707, 0.039, 0.261, 0.5, 0.224, 0.311, 0.85, 0.7, 0.45, 0.95, 0.8, 0.5]]; // sudut jari (rad) untuk benda setebal 0,85 / 2,8 / 5,6 cm
 export class Boneka {
   constructor(C) {
     this.C = C; this.g = new THREE.Group(); this.t1 = V(); this.t2 = V(); const R = C.R, L = (n, s) => R[n + (s > 0 ? '.L' : '.R')], O3 = () => { const o = new THREE.Object3D(); this.kr.add(o); return o; }; this.kr = new THREE.Group(); this.g.add(this.kr); this.kul = new THREE.Group(); this.g.add(this.kul); this.m4 = Array.from({ length: C.tulang.length }, M4);
@@ -85,6 +86,17 @@ export class Boneka {
   get cubit() { const G = this.gg[0]; return (this.cb1 ||= { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => Q().slerpQuaternions(q, G.q[n], n < 3 ? 0.55 : n < 6 ? 0.5 : 0.62)) }); }
   // titik jepit: di antara ujung jempol dan ujung telunjuk (sesudah kulitkan)
   titikJepit(i) { const e = i ? '.L' : '.R', u = (f) => { const [a, c] = [2, 3].map((k) => { const n = `finger${f}-${k}${e}`; return this.C.R[n].clone().applyMatrix4(this.m4[this.C.ix[n]]); }); return c.addScaledVector(V().subVectors(c, a).normalize(), 0.02); }; return u(1).add(u(2)).multiplyScalar(0.5); }
+  // menjepit benda pipih (batu domino): jempol di satu sisi, ujung telunjuk dan jari tengah berdampingan di sisi seberang, telapak di atasnya. t = tebal benda (m), 0,008 sampai 0,07.
+  // gm.c = tengah jepitan, gm.g = arah jempol ke telunjuk (ruang tangan kiri), dihitung dari sendi orangnya sendiri
+  capit(t = 0.028) {
+    const n = Math.round(Math.max(0.004, Math.min(0.07, t)) * 660), L = (this.cp ||= []); if (L[n]) return L[n]; const a = n / 660, A = CAPIT[a < 0.028 ? 0 : 1], B = CAPIT[a < 0.028 ? 1 : 2], u = a < 0.028 ? (a - 0.0085) / 0.0195 : (a - 0.028) / 0.028, J = A.map((v, k) => v + (B[k] - v) * u), b = V(J[0], J[1], J[2]), l = b.length(), R = this.C.R, q = this.lm.q.map((v, f) => (f ? Q().setFromAxisAngle(V(v.x, v.y, v.z).normalize(), J[f + 2]) : Q().setFromAxisAngle(b.divideScalar(l), l))), gm = { m: this.lm.m, w: this.lm.w, q };
+    const uj = (f) => { const M = M4(), a = V(), c = V(); for (let j = 0; j < 3; j++) { const p = R[`finger${f}-${j + 1}.L`]; M.multiply(M4().makeTranslation(p.x, p.y, p.z)).multiply(M4().makeRotationFromQuaternion(q[(f - 1) * 3 + j])).multiply(M4().makeTranslation(-p.x, -p.y, -p.z)); if (j === 1) a.copy(p).applyMatrix4(M); if (j === 2) c.copy(p).applyMatrix4(M); } return c.addScaledVector(V().subVectors(c, a).normalize(), 0.02).applyMatrix4(gm.m); }, T = uj(1), U = uj(2).add(uj(3)).multiplyScalar(0.5); gm.c = T.clone().add(U).multiplyScalar(0.5); gm.g = U.sub(T).normalize(); return (L[n] = gm);
+  }
+  // letakkan tengah jepitan di c, arah jempol ke telunjuk = g, punggung tangan menghadap y (ruang badan yang sama dengan c)
+  capitkan(i, c, g, y, t, pole) {
+    const gm = this.capit(t), s = i ? 1 : -1, m = this.tgn[i], bs = (a, b, o) => { const X = a.clone().normalize(), Y = b.clone().addScaledVector(X, -b.dot(X)).normalize(); return o.makeBasis(X, Y, V().crossVectors(X, Y)); }; (this.gp ||= [])[i] = gm; m.quaternion.setFromRotationMatrix(bs(g, y, _m)).multiply(_q.setFromRotationMatrix(bs(V(gm.g.x * s, gm.g.y, gm.g.z), V(0, 1, 0), _m2)).invert());
+    const p0 = V(gm.c.x * s, gm.c.y, gm.c.z).applyQuaternion(m.quaternion).negate().add(c), w = V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion).add(p0); this.ik(this.bahu(i, w), w, this.UA, this.FA, pole, ...this.arms[i]); m.position.copy(p0).add(this.end).sub(w);
+  }
   // telapak rapat: jari lurus sejajar jari tengah (hormat, terima kasih)
   get rapat() { if (this.rp1) return this.rp1; const R = this.C.R, a = (f) => V().copy(R[`finger${f}-3.L`]).sub(R[`finger${f}-1.L`]).normalize(), m = a(3); return (this.rp1 = { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => (n % 3 ? Q() : Q().slerpQuaternions(ID, Q().setFromUnitVectors(a(n / 3 + 1), m), n ? 0.88 : 0.62))) }); }
   // kepalan tinju: genggaman setang yang ditutup lebih rapat

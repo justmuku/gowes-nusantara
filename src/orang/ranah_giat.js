@@ -26,7 +26,8 @@ GIAT.tenun = {
   },
 };
 // ---- domino di lapau: kartu di tangan kiri; tangan kanan mengambil satu, mengangkatnya, lalu membantingnya ke meja ----
-const MEJA_Y = 0.68, DOM = [[0, -0.17, 0.725, 0.4, 0.12, 0], [0.3, -0.17, 0.725, 0.4, 0.14, 0.25], [0.44, 0.045, 0.875, 0.335, 0.12, 0.3], [0.5, 0.03, 0.89, 0.33, 0.12, 0.3], [0.6, -0.17, 1.2, 0.27, -0.02, 0.1], [0.65, -0.1, 0.98, 0.42, 0.1, 0.14], [0.69, -0.04, MEJA_Y + 0.02, 0.6, 0.24, 0.24], [0.77, -0.04, MEJA_Y + 0.02, 0.6, 0.22, 0.24], [0.9, -0.17, 0.725, 0.4, 0.12, 0.1]];
+export const MEJA_Y = 0.68;
+const DOM = [[0, -0.17, 0.725, 0.4, 0.12, 0], [0.3, -0.17, 0.725, 0.4, 0.14, 0.25], [0.44, 0.045, 0.875, 0.335, 0.12, 0.3], [0.5, 0.03, 0.89, 0.33, 0.12, 0.3], [0.6, -0.17, 1.2, 0.27, -0.02, 0.1], [0.65, -0.1, 0.98, 0.42, 0.1, 0.14], [0.69, -0.04, MEJA_Y + 0.02, 0.6, 0.24, 0.24], [0.77, -0.04, MEJA_Y + 0.02, 0.6, 0.22, 0.24], [0.9, -0.17, 0.725, 0.4, 0.12, 0.1]];
 NK.domino = 16;
 GIAT.domino = {
   jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'dingklik', 'batu3', 'batu1'); },
@@ -136,13 +137,14 @@ function geoPanta() {
   return g.build();
 }
 // meja domino: papan tebal yang sudah mengilap, deretan batu yang sudah dimainkan, dan kopi pemainnya
-function geoMeja() {
+// main = 1: meja yang sedang dipakai pemain. Batunya dimainkan sungguhan (domino.js), jadi tengahnya kosong dan isinya di sudut
+export function geoMeja(main = 0) {
   const g = new Geo().s('wood', 0x7a5236, 0.5), H = MEJA_Y; g.box(0, H - 0.03, 0, 0.84, 0.03, 0.84, 1.6); g.s('wood', 0x5e3c26, 0.7); for (const s of [-1, 1]) { g.box(s * 0.36, H - 0.1, 0, 0.035, 0.07, 0.72, 1).box(0, H - 0.1, s * 0.36, 0.72, 0.07, 0.035, 1); for (const t of [-1, 1]) g.box(s * 0.365, 0, t * 0.365, 0.055, H - 0.03, 0.055, 1); }
-  const B = [[-0.2, -0.05, 0], [-0.145, -0.05, 0], [-0.09, -0.05, 1.571], [-0.035, -0.05, 0], [0.02, -0.05, 0], [0.075, -0.05, 0], [0.1, 0.0, 1.571], [0.1, 0.055, 1.571], [-0.215, 0.0, 1.571], [-0.215, 0.055, 1.571]]; for (const [x, z, r] of B) { g.push(x, H, z, r).s('white', 0xf4eedc, 0.35).box(0, 0, 0, 0.05, 0.008, 0.025, 0, 'fblrt').s('white', 0x16161a, 0.5).box(0, 0.0081, 0, 0.0012, 0.0004, 0.02, 0, 't'); for (const s of [-1, 1]) for (const [a, b] of [[-1, 1], [1, -1], [0, 0]]) g.box(s * 0.0125 + a * 0.006, 0.0081, b * 0.006, 0.0036, 0.0004, 0.0036, 0, 't'); g.pop(); }
-  for (const [x, z] of [[0.31, 0.27], [-0.31, 0.3], [0.29, -0.3], [-0.3, -0.28]]) { g.push(x, H, z).s('white', 0xf2f0e8, 0.25).cyl([0, 0, 0], [0, 0.006, 0], 0.03, 0.058, 14).cyl([0, 0.006, 0], [0, 0.062, 0], 0.025, 0.034, 12, false).s('white', 0x24140a, 0.25).cyl([0, 0.05, 0], [0, 0.052, 0], 0.031, 0.032, 12).pop(); }
-  g.s('white', 0x2f80c0, 0.4).cyl([0.0, H, -0.27], [0.0, H + 0.02, -0.27], 0.06, 0.065, 14); g.s('white', 0xc88a3c, 0.75); for (let i = 0; i < 5; i++) g.ball(Math.cos(i * 1.26) * 0.028, H + 0.032, -0.27 + Math.sin(i * 1.26) * 0.028, 0.026, 0.017, 0.019, 7, 5);
+  if (!main) { const B = [[-0.2, -0.05, 0], [-0.145, -0.05, 0], [-0.09, -0.05, 1.571], [-0.035, -0.05, 0], [0.02, -0.05, 0], [0.075, -0.05, 0], [0.1, 0.0, 1.571], [0.1, 0.055, 1.571], [-0.215, 0.0, 1.571], [-0.215, 0.055, 1.571]]; for (const [x, z, r] of B) { g.push(x, H, z, r).s('white', 0xf4eedc, 0.35).box(0, 0, 0, 0.05, 0.008, 0.025, 0, 'fblrt').s('white', 0x16161a, 0.5).box(0, 0.0081, 0, 0.0012, 0.0004, 0.02, 0, 't'); for (const s of [-1, 1]) for (const [a, b] of [[-1, 1], [1, -1], [0, 0]]) g.box(s * 0.0125 + a * 0.006, 0.0081, b * 0.006, 0.0036, 0.0004, 0.0036, 0, 't'); g.pop(); } }
+  for (const [x, z] of main ? [[-0.3, 0.345], [0.345, 0.3], [0.3, -0.345], [-0.345, -0.3]] : [[0.31, 0.27], [-0.31, 0.3], [0.29, -0.3], [-0.3, -0.28]]) { g.push(x, H, z).s('white', 0xf2f0e8, 0.25).cyl([0, 0, 0], [0, 0.006, 0], 0.03, main ? 0.045 : 0.058, 14).cyl([0, 0.006, 0], [0, 0.062, 0], 0.025, 0.034, 12, false).s('white', 0x24140a, 0.25).cyl([0, 0.05, 0], [0, 0.052, 0], 0.031, 0.032, 12).pop(); }
+  g.push(main ? 0.345 : 0, 0, main ? 0.055 : 0); g.s('white', 0x2f80c0, 0.4).cyl([0.0, H, -0.27], [0.0, H + 0.02, -0.27], 0.06, 0.065, 14); g.s('white', 0xc88a3c, 0.75); for (let i = 0; i < 5; i++) g.ball(Math.cos(i * 1.26) * 0.028, H + 0.032, -0.27 + Math.sin(i * 1.26) * 0.028, 0.026, 0.017, 0.019, 7, 5); g.pop();
   // lampu petromaks kuningan untuk main malam
-  g.push(0.25, H, 0.05).s('white', 0xc89a3c, 0.25, 0.85).cyl([0, 0, 0], [0, 0.012, 0], 0.052, 0.055, 14).cyl([0, 0.012, 0], [0, 0.075, 0], 0.055, 0.042, 14).cyl([0, 0.075, 0], [0, 0.1, 0], 0.03, 0.044, 14).cyl([0, 0.205, 0], [0, 0.225, 0], 0.056, 0.05, 14).cyl([0, 0.225, 0], [0, 0.255, 0], 0.045, 0.02, 12).s('white', 0xfff0c4, 0.2, 2).cyl([0, 0.1, 0], [0, 0.205, 0], 0.041, 0.041, 14).s('white', 0x9a9ca0, 0.3, 0.8); g.path([[-0.055, 0.21, 0], [-0.06, 0.3, 0], [0, 0.335, 0], [0.06, 0.3, 0], [0.055, 0.21, 0]], 0.0028, 4); g.pop(); return g.build();
+  g.push(main ? -0.25 : 0.25, H, main ? -0.36 : 0.05).s('white', 0xc89a3c, 0.25, 0.85).cyl([0, 0, 0], [0, 0.012, 0], 0.052, 0.055, 14).cyl([0, 0.012, 0], [0, 0.075, 0], 0.055, 0.042, 14).cyl([0, 0.075, 0], [0, 0.1, 0], 0.03, 0.044, 14).cyl([0, 0.205, 0], [0, 0.225, 0], 0.056, 0.05, 14).cyl([0, 0.225, 0], [0, 0.255, 0], 0.045, 0.02, 12).s('white', 0xfff0c4, 0.2, 2).cyl([0, 0.1, 0], [0, 0.205, 0], 0.041, 0.041, 14).s('white', 0x9a9ca0, 0.3, 0.8); g.path([[-0.055, 0.21, 0], [-0.06, 0.3, 0], [0, 0.335, 0], [0.06, 0.3, 0], [0.055, 0.21, 0]], 0.0028, 4); g.pop(); return g.build();
 }
 // tikar pandan berisi biji kopi yang diratakan; sebagian lebih merah karena baru dipetik
 const TKW = 3.3, TKD = 2.0;
@@ -217,7 +219,7 @@ export function kerja(K, a, dt, kl) {
 
 // ==================== menggambar ====================
 export function gambar(K, B, isi, dt) {
-  const G = K.G, p = G.p, nd = K.tr.nd; for (const o of K.dr || []) { if (o.k === 'kopi' && !isi) continue; const g = o.k === 'panta' ? -0.5 : 0; B[o.k].add(o.x + Math.sin(o.yaw) * g, o.y, o.z + Math.cos(o.yaw) * g, o.yaw); }
+  const G = K.G, p = G.p, nd = K.tr.nd; for (const o of K.dr || []) { if (o.main || (o.k === 'kopi' && !isi)) continue; const g = o.k === 'panta' ? -0.5 : 0; B[o.k].add(o.x + Math.sin(o.yaw) * g, o.y, o.z + Math.cos(o.yaw) * g, o.yaw); }
   // kerbau pembajak: berjalan di jalur yang sama, sedikit membelok lebih dulu daripada pembajaknya
   const L = (K.tr.tarik ||= []); L.length = 0; for (const q of K.tr.pj.list) {
     if (q.t !== 'g_bajak' || q.korban || Math.abs(q.x - p.x) > 170 || Math.abs(q.z - p.z) > 170) continue; const k = (q.kb ||= { yw: q.yaw, w: 0, ph: q.tw || 0, cw: 1, x: q.x, z: q.z, v: 0 }), lj = dt > 0 ? Math.min(3, Math.hypot(q.x - k.x, q.z - k.z) / dt) : k.v, v = (k.v += (lj - k.v) * Math.min(1, dt * 4)), d = Math.atan2(Math.sin(q.yaw - k.yw), Math.cos(q.yaw - k.yw)); k.yw = q.yaw; k.x = q.x; k.z = q.z; if (v > 0.25 && dt > 0) k.w += (clamp(Math.asin(clamp(d / dt * JRK / 2 / v, -0.7, 0.7)), -0.6, 0.6) - k.w) * Math.min(1, dt * 0.8);

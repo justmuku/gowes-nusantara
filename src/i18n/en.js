@@ -1,5 +1,63 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Ikut main domino|Join the domino game
+Duduk di bangku yang kosong…|Taking the empty stool…
+Bangkit dari bangku…|Getting up…
+Warga sedang main domino di lapau. Turun dan dekati mejanya kalau mau ikut.|Locals are playing dominoes at the coffee stall. Hop off and walk up to the table to join in.
+Batunya dikocok dulu.|Shuffling the tiles.
+Uda Rusdi sedang jalan.|Uda Rusdi is playing.
+Pak Sutan sedang jalan.|Pak Sutan is playing.
+Uda Jon sedang jalan.|Uda Jon is playing.
+Uda Rusdi lewat.|Uda Rusdi passes.
+Pak Sutan lewat.|Pak Sutan passes.
+Uda Jon lewat.|Uda Jon passes.
+* batu|$1 tiles
+Batumu tidak ada yang cocok. Ketuk meja untuk lewat.|None of your tiles fit. Knock on the table to pass.
+Kamu jalan pertama. Keluarkan batu yang menyala.|You go first. Play the lit tile.
+Giliranmu. Kedua ujungnya kosong.|Your turn. Both ends are blank.
+Giliranmu. Kedua ujungnya *.|Your turn. Both ends are $1.
+Giliranmu. Ujungnya kosong dan *.|Your turn. The ends are blank and $1.
+Giliranmu. Ujungnya * dan kosong.|Your turn. The ends are $1 and blank.
+Giliranmu. Ujungnya * dan *.|Your turn. The ends are $1 and $2.
+Tidak cocok. Cari angka kosong.|No match. Look for a blank.
+Tidak cocok. Cari angka *.|No match. Look for a $1.
+Tidak cocok. Cari angka kosong atau *.|No match. Look for a blank or a $1.
+Tidak cocok. Cari angka * atau kosong.|No match. Look for a $1 or a blank.
+Tidak cocok. Cari angka * atau *.|No match. Look for a $1 or a $2.
+Balak yang menyala harus keluar dulu.|The lit double has to go first.
+Cocok di dua ujung. Pilih salah satu.|It fits both ends. Pick one.
+Ke angka kosong|On the blank
+Ke angka *|On the $1
+Semua buntu. Bijinya dihitung.|Everyone is stuck. Counting pips.
+Batunya habis. Sisanya dihitung.|Out of tiles. Counting the rest.
+Uda Rusdi menang|Uda Rusdi wins
+Pak Sutan menang|Pak Sutan wins
+Uda Jon menang|Uda Jon wins
+Biji Uda Rusdi paling banyak, jadi telinganya dijepit.|Uda Rusdi has the most pips, so his ear gets the clothespin.
+Biji Pak Sutan paling banyak, jadi telinganya dijepit.|Pak Sutan has the most pips, so his ear gets the clothespin.
+Biji Uda Jon paling banyak, jadi telinganya dijepit.|Uda Jon has the most pips, so his ear gets the clothespin.
+Bijimu paling banyak, jadi telingamu dijepit.|You have the most pips, so your ear gets the clothespin.
++* XP. Menang * dari * ronde.|+$1 XP. Won $2 of $3 rounds.
+Main lagi|Play again
+Pamit|Leave
+Nah, iko!|Here you go!
+Tarimo ko!|Take that!
+Masuak!|It fits!
+Lewat. Ndak ado den.|Pass. I have nothing.
+Aden lewat dulu.|I'll pass.
+Ondeh, lewat pulo.|Oh dear, passing again.
+Tingga ciek lai!|Only one left!
+Ciek lai, mananglah den.|One more and I win.
+Domino! Manang den.|Domino! I win.
+Habih batu den!|I'm out of tiles!
+Ondeh, kalah juo.|Oh no, I lost.
+Banyak bana biji den.|So many pips left.
+Santiang juo Adiak ko main.|You play well, kid.
+Batua, Adiak manang.|Right, you win.
+Pasang jepitannyo, Diak!|Put the clothespin on!
+Bisuak main liak, yo.|Let's play again tomorrow.
+Elok-elok di jalan, Diak.|Take care on the road.
+Gaple! Etong bijinyo.|Blocked! Count the pips.
 Pemain lain terlihat di jalan dan di peta. Ngobrol tinggal mengetik. Kata kasar, nomor HP, dan tautan disamarkan.|Other players show up on the road and on the map. Just type to chat. Swear words, phone numbers and links are hidden.
 Semua pemain di server ini bisa membaca. Jangan tulis nomor HP, alamat, atau kata sandi.|Every player on this server can read this. Do not write phone numbers, addresses or passwords.
 Kata kasar, nomor, dan tautan disamarkan.|Swear words, numbers and links are hidden.
