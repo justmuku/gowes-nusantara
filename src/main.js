@@ -63,7 +63,7 @@ import { Togar } from './game/togar.js';
 import { Acara } from './game/acara.js';
 import { Peringkat } from './game/peringkat.js';
 import { duluan, laju, terunduh } from './core/unduh.js';
-import { awalWeb, siapWeb, tutupHalaman } from './ui/web.js';
+import { awalWeb, siapWeb, tawarkanVersi, tutupHalaman } from './ui/web.js';
 import { mulaiBahasa } from './i18n/bahasa.js';
 import { V as KEND, muatModel } from './vehicles/models.js';
 import { load, save, xpNeed, newBike, menonton } from './core/save.js';
@@ -171,7 +171,7 @@ class Game {
   // ---- alur main ----
   tempat(n) { const e = $('kP'); if (e._n === n) return; e._n = e.textContent = n; e.classList.add('muncul'); clearTimeout(this.tpT); this.tpT = setTimeout(() => e.classList.remove('muncul'), 4500); }
   foto() { try { this.gambar(); const a = this.r.domElement, c = document.createElement('canvas'), W = 208, H = 140, k = Math.max(W / a.width, H / a.height); c.width = W; c.height = H; c.getContext('2d').drawImage(a, (W - a.width * k) / 2, (H - a.height * k) / 2, a.width * k, a.height * k); return c.toDataURL('image/jpeg', 0.7); } catch { return ''; } }
-  keJudul() { if (this.balap) this.tutupBalap(); if (this.misi) this.batalMisi(); this.save(); this.jalan = false; this.ui.isOpen = false; this.ui.menu.classList.remove('on'); $('judul').style.display = ''; $('jdM').textContent = 'Lanjut gowes'; this.ui.segarBahasa(); this.paused = true; $('hud').classList.add('off'); this.size(); }
+  keJudul() { if (this.balap) this.tutupBalap(); if (this.misi) this.batalMisi(); this.save(); this.jalan = false; this.ui.isOpen = false; this.ui.menu.classList.remove('on'); $('judul').style.display = ''; $('jdM').textContent = 'Lanjut gowes'; this.ui.segarBahasa(); this.paused = true; $('hud').classList.add('off'); this.size(); setTimeout(() => { if (this.jalan || this.ui.isOpen || this.ui.dlg.classList.contains('on')) return; if (this.update) { popUpdate(this.ui, this.update); this.update = null; } else tawarkanVersi(); }, 700); }
   mulai() { this.jalan = true; this.paused = false; $('judul').style.display = 'none'; $('hud').classList.remove('off'); this.audio.init(); this.size(); if (!this.S.tut) { if (!this.S.crt && !this.bareng?.r && !this.bareng?.on && (!window.__uji || window.__pembuka || menonton.on)) try { return this.pembuka.mulai(); } catch (e) { console.warn(e); this.pembuka.batal(); } this.S.tut = 1; this.ajariGowes(); } else { this.buku.mulai(); const n = poinSisa(this.S); if (n && !this.pgA) { this.pgA = 1; setTimeout(() => this.toast(`Ada ${n} poin keahlian yang belum dipakai. Buka Menu, lalu Perjalanan.`, '', 5200), 2600); } } }
   ajariGowes() { this.tutN = 0; ['Tahan pad Gowes di kanan. Makin ke atas makin bertenaga.', 'Geser setang di kiri untuk belok.', 'Buka HP di kanan atas untuk ambil order pertamamu.'].forEach((t, i) => setTimeout(() => this.toast(t, 'ok', 5200), 600 + i * 5600)); }
   pause(on) { if (on && this.pembuka?.on) this.pembuka.lewati(); if (on && this.lbr?.on) this.lbr.tutup(); if (on && this.jajan?.on) this.jajan.tutup(); if (on && this.bengkel?.on) this.bengkel.tutup(); if (on && this.ponsel?.on) this.ponsel.tutup(); if (on && this.kamera?.on) this.kamera.tutup(); this.paused = on; $('hud').classList.toggle('off', on || !this.jalan); this.off(); if (on) this.save(); else { this.rumah?.kembali(); this.last = performance.now(); this.hud.eff = this.hud.lock ? this.hud.eff : 0; } }

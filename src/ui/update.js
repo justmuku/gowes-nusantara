@@ -1,20 +1,22 @@
 // Pembaruan di dalam aplikasi: cek rilis terbaru di situsnya, unduh APK-nya lewat jembatan Android, periksa, lalu buka pemasang. Tanpa browser.
-// Hanya aktif di APK; versi web selalu terbaru sendiri.
+// Hanya aktif di APK. Versi web mengunduh pembaruannya sendiri di latar; pop-upnya ada di web.js dan memakai butir() dari sini.
 import { bahasa } from '../i18n/bahasa.js';
 const SITUS = 'https://gowes-nusantara.vercel.app', app = window.AndroidBridge;
 export const versiApp = () => { try { return app?.versi?.() || ''; } catch { return ''; } };
 // catatan rilis dwibahasa: bagian Inggris ditulis setelah baris "English"
 const catatan = (t) => { const [a, b] = t.split(/^#*\s*English:?\s*$/m); return bahasa === 'en' && b ? b : a; };
+// isi daftarnya saja, dalam bahasa yang sedang dipakai
+export const butir = (t) => catatan(String(t || '')).split('\n').map((l) => l.match(/^\s*[-*•]\s+(.+)/)?.[1].trim()).filter(Boolean);
 const angka = (v) => String(v).replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
 export const lebihBaru = (a, b) => { const x = angka(a), y = angka(b); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
-const aman = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const aman = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // -> null (tidak ada / offline / bukan APK), { sama } atau { v, kini, url, besar, sidik, mb, catatan }
 export async function cekUpdate() {
   const kini = versiApp(); if (!kini) return null; const c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
   try {
     const r = await fetch(SITUS + '/api/rilis', { signal: c.signal }); if (!r.ok) return null; const j = await r.json(); if (!lebihBaru(j.v, kini)) return { sama: true, v: kini };
     const besar = +j.besar || 0; if (!besar) return null;
-    return { v: String(j.v), kini, url: SITUS + '/api/unduh', besar, sidik: String(j.sidik || ''), mb: Math.max(1, Math.round(besar / 1048576)), catatan: catatan(String(j.catatan || '')).split('\n').map((l) => l.match(/^\s*[-*•]\s+(.+)/)?.[1]).filter(Boolean).slice(0, 7) };
+    return { v: String(j.v), kini, url: SITUS + '/api/unduh', besar, sidik: String(j.sidik || ''), mb: Math.max(1, Math.round(besar / 1048576)), catatan: butir(j.catatan).slice(0, 7) };
   } catch { return null; } finally { clearTimeout(t); }
 }
 export function popUpdate(ui, u) {

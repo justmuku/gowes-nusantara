@@ -64,7 +64,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Simpanan bisa diekspor jadi satu berkas, lalu diimpor di HP atau browser lain. Permainan baru dan adegan pembuka bisa diputar kapan saja dari menu Simpanan.
 
 ## Main bareng
-- Main online: satu tombol di menu utama, langsung gowes bersama pemain lain. Satu server berisi sampai 10 orang, dan yang berikutnya otomatis masuk ke server lain.
+- Main online: satu tombol di menu utama, langsung gowes bersama pemain lain. Satu server berisi sampai 25 orang, dan yang berikutnya otomatis masuk ke server baru. Menu utama menampilkan berapa orang yang sedang online.
 - Main dengan teman: buat ruang atau gabung dengan kode 6 huruf, juga sampai 10 orang. Tidak perlu akun, cukup tulis nama.
 - Saat main online, obrolan memakai kalimat siap pakai. Pemain lain bisa dibisukan atau dilaporkan.
 - Obrolan di dalam game, order dikerjakan berdua dengan upah dibagi dua, dan balapan bersama.

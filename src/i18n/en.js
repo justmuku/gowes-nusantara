@@ -1011,7 +1011,9 @@ Unduhan dimulai. Setelah selesai, buka berkasnya dan izinkan pemasangan dari bro
 Unduhan dimulai. Pindahkan berkasnya ke HP Android, lalu buka untuk memasang.|Download started. Move the file to your Android phone and open it to install.
 Sedang dipasang. Buka Gowes Nusantara dari ikon barunya, atau lanjut main di sini.|Installing. Open Gowes Nusantara from its new icon, or keep playing here.
 Versi baru sudah siap|A new version is ready
-Muat ulang sebentar untuk memakainya. Progresmu tetap aman.|Reload to use it. Your progress stays safe.
+Sudah terunduh, tinggal mulai ulang sebentar. Uang, sepeda, dan progres tetap aman.|Already downloaded, it only takes a quick restart. Your money, bikes and progress stay safe.
+Mulai ulang|Restart
+Versi baru sudah siap. Buka menu utama untuk memakainya.|A new version is ready. Open the main menu to use it.
 U|N
 Main Gowes Nusantara bareng yuk! Kode ruang: *|Come ride with me in Gowes Nusantara! Room code: $1
 *: *|{1}: {2}
@@ -2556,6 +2558,9 @@ Kamu diam cukup lama, jadi kembali main sendiri.|You were idle for a while, so y
 Laporan terkirim. Kamu dipindahkan ke pemain lain.|Report sent. You are being moved to other players.
 Kamu tidak lagi online.|You are no longer online.
 * ikut online|{1} came online
+Tampilkan * pemain|Show {1} players
+Server utama sedang penuh. Kamu dipindahkan ke server cadangan.|The main server is full right now. You were moved to a backup server.
+Sambungan terputus. Kamu kembali main sendiri.|Connection lost. You are back to playing solo.
 * dan * pemain lain sedang gowes|{1} and {2} other players are riding
 * sedang gowes|{1} is riding
 Langsung ke tempatnya, atau lanjut gowes di sini dulu.|Go straight to them, or keep riding here for now.

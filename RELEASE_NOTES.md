@@ -1,11 +1,15 @@
 Yang baru di versi ini:
 
+- Main online pindah ke server baru yang lebih kuat: sampai 25 orang dalam satu server, dan server baru terbuka sendiri kalau semua penuh.
+- Menu utama menampilkan berapa orang yang sedang online.
+- Kalau sambungan putus, kamu masuk lagi ke tempat yang sama. Kalau server utama sedang penuh, kamu otomatis pindah ke server cadangan.
+- Di versi web, pemberitahuan versi baru sekarang menuliskan apa saja yang baru, dengan tombol Mulai ulang.
 - Semua kegiatan warga dirapikan: mengaduk semen, menyapu, menanam padi, menjemur, menyiram, ngopi, main layangan, memancing, dan ronda. Tangan mereka sekarang benar-benar memegang alatnya.
 - Helm dan topi pas di semua karakter, termasuk di atas kerudung. Pengendara motor perempuan kini memakai helm.
 - Rambut pemain lebih nyata: helaiannya terlihat dan kilapnya mengikuti arah rambut. Kulit leher juga lebih halus.
 - Menyeret dahan tumbang lebih alami: jongkok, angkat pangkalnya, lalu tarik mundur ke tepi jalan.
 - Petani mencangkul dengan gerakan yang alami: genggaman tangan benar, ayunan dari atas, tanah tercongkel dan terciprat. Mereka sekarang bekerja di petak sawah berlumpur, bukan di tengah padi yang sudah menguning.
-- Main online: satu tombol di menu utama, langsung bertemu pemain lain di jalan. Satu server sampai 10 orang, tanpa akun dan tanpa kode. Main dengan teman lewat kode tetap ada.
+- Main online: satu tombol di menu utama, langsung bertemu pemain lain di jalan. Tanpa akun dan tanpa kode. Main dengan teman lewat kode tetap ada.
 - Warga baru dengan umur, badan, dan pakaian yang lebih beragam. Mereka punya jadwal sendiri: menyapu, menjemur, menanam padi, ngopi, main layangan, sampai ronda malam.
 - Sebelas kejadian baru di jalan: layangan putus, bola menggelinding, motor kehabisan bensin, jeruk tumpah, kambing menyeberang dan kambing lepas, orang tersesat, bekal ketinggalan, rantang ke sawah, rombongan gowes, dan dahan tumbang.
 - Perbaikan sepeda baru: luruskan setang, setel ruji pelek, dan setel pindah gigi. Jatuh atau menghantam lubang sekarang ada akibatnya.
@@ -18,12 +22,16 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Play online moved to a new, stronger server: up to 25 people per server, and a new one opens by itself when all are full.
+- The main menu shows how many people are online.
+- If your connection drops, you return to the same place. If the main server is full, you move to a backup server automatically.
+- On the web, the new version message now lists what is new, with a Restart button.
 - Every villager activity was reworked: mixing cement, sweeping, planting rice, hanging laundry, watering, sipping coffee, flying kites, fishing and the night watch. Their hands now really hold their tools.
 - Helmets and caps fit every character, also over a headscarf. Women on scooters now wear helmets.
 - More lifelike player hair: you can see the strands, and the shine follows them. The skin on the neck is smoother too.
 - Dragging a fallen branch looks natural: squat, lift the end, then walk it backwards to the roadside.
 - Farmers hoe with natural movements: a proper grip, a full swing, and soil that lifts and splashes. They now work in the muddy paddies instead of among ripe rice.
-- Play online: one button in the main menu and you meet other riders right away. Up to 10 people per server, no account and no code. Playing with friends by code is still there.
+- Play online: one button in the main menu and you meet other riders right away. No account and no code. Playing with friends by code is still there.
 - New villagers of many ages, builds and outfits. They follow their own day: sweeping, hanging laundry, planting rice, sipping coffee, flying kites, even the night watch.
 - Eleven new things can happen on the road: a runaway kite, a rolling ball, a motorbike out of petrol, spilled oranges, goats crossing, a loose goat, a lost traveller, a forgotten lunch box, a lunch delivery to the rice field, a group ride and a fallen branch.
 - New bike repairs: straighten the handlebar, true a wobbly wheel and tune the gears. Crashes and potholes now have consequences.

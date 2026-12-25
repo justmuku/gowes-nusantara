@@ -1,6 +1,7 @@
 // Pilihan saat game dibuka lewat web: pasang APK, pasang sebagai aplikasi (PWA), atau main langsung di browser. Juga mengurus berkas luring.
 import { WEB, android, ios, terpasang, meja } from '../core/alat.js';
 import { T } from '../i18n/bahasa.js';
+import { butir, aman } from './update.js';
 const APK = '/api/unduh', KUNCI = 'gowes-web', HARI = 864e5;
 const S = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IK = { apk: S('<path d="M12 3.500v11M7.500 10.500 12 15l4.500-4.500M4.500 19.500h15"/>'), pwa: S('<rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 8v7M8.500 11.500h7"/>'), main: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>') };
@@ -36,10 +37,23 @@ export function awalWeb() {
   if (!WEB) return; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ajakan = e; }); addEventListener('appinstalled', () => { ajakan = null; });
   let t = 0; try { t = +localStorage.getItem(KUNCI) || 0; } catch {} if (!terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
 }
+// Yang baru di versi yang menunggu: catatannya diambil langsung dari situs, lalu dikurangi yang sudah ada di versi yang sedang berjalan
+async function yangBaru() {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
+  try { const [r, lama] = await Promise.all([fetch('./catatan.md', { cache: 'no-store', signal: c.signal }), import('./catatan.js').then((m) => m.default)]); if (!r.ok) return []; const ada = new Set(butir(lama)); return butir(await r.text()).filter((q) => !ada.has(q)).slice(0, 7); } catch { return []; } finally { clearTimeout(t); }
+}
+let tawar = null; // dipasang siapWeb; dipanggil lagi saat kembali ke menu utama
+export const tawarkanVersi = () => tawar?.();
 // setelah dunia siap: simpan berkas supaya bisa dibuka tanpa internet, dan tawarkan versi baru bila ada
 export async function siapWeb(ui) {
-  if (!WEB || document.documentElement.dataset.gz === undefined || !('serviceWorker' in navigator)) return; let muat = false;
-  const tanya = (w) => { if (!w || !navigator.serviceWorker.controller || ui.G.jalan || ui.isOpen || el || document.documentElement.classList.contains('baca')) return; ui.dialog('<h2>Versi baru sudah siap</h2><p>Muat ulang sebentar untuk memakainya. Progresmu tetap aman.</p>', [['ya', 'Muat ulang'], ['nanti', 'Nanti saja', 'dua']], (a) => { if (a === 'ya') { muat = true; w.postMessage('ganti'); } }); };
+  if (!WEB || document.documentElement.dataset.gz === undefined || !('serviceWorker' in navigator)) return; let muat = false, w = null, tampil = false;
+  const sibuk = () => ui.G.jalan || ui.isOpen || el || ui.dlg.classList.contains('on') || document.documentElement.classList.contains('baca');
+  tawar = async () => {
+    if (!w || tampil || w.state !== 'installed' || !navigator.serviceWorker.controller || sibuk()) return; tampil = true; const baru = w, L = await yangBaru(); if (sibuk() || baru !== w) { tampil = false; return; }
+    ui.dialog(`<h2>Versi baru sudah siap</h2>${L.length ? `<ul class="baru">${L.map((q) => `<li>${aman(q)}</li>`).join('')}</ul>` : ''}<p class="ukuran">Sudah terunduh, tinggal mulai ulang sebentar. Uang, sepeda, dan progres tetap aman.</p>`, [['ya', 'Mulai ulang'], ['nanti', 'Nanti saja', 'dua']], (a) => { if (a !== 'ya') { w = null; tampil = false; return; } muat = true; ui.G.save?.(); baru.postMessage('ganti'); setTimeout(() => { if (muat) location.reload(); }, 6000); });
+  };
+  // sedang gowes: cukup diberi tahu, pop-upnya menunggu sampai kembali ke menu utama
+  const tanya = (q) => { if (!q || !navigator.serviceWorker.controller) return; w = q; tampil = false; if (ui.G.jalan) ui.G.toast('Versi baru sudah siap. Buka menu utama untuk memakainya.', 'ok', 6000); else tawar(); };
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (muat) { muat = false; location.reload(); } });
-  try { const r = await navigator.serviceWorker.register('./sw.js'); const pantau = (w) => w?.addEventListener('statechange', () => { if (w.state === 'installed') tanya(w); }); tanya(r.waiting); pantau(r.installing); r.addEventListener('updatefound', () => pantau(r.installing)); let tc = 0; const cek = () => { if (document.hidden || Date.now() - tc < 9e5) return; tc = Date.now(); r.update().catch(() => {}); }; cek(); document.addEventListener('visibilitychange', cek); } catch (e) { console.warn('luring', e?.message); }
+  try { const r = await navigator.serviceWorker.register('./sw.js'); const pantau = (q) => q?.addEventListener('statechange', () => { if (q.state === 'installed') tanya(q); }); tanya(r.waiting); pantau(r.installing); r.addEventListener('updatefound', () => pantau(r.installing)); let tc = 0; const cek = () => { if (document.hidden || Date.now() - tc < 9e5) return; tc = Date.now(); r.update().catch(() => {}); }; cek(); document.addEventListener('visibilitychange', cek); setInterval(cek, 6e4); } catch (e) { console.warn('luring', e?.message); }
 }
