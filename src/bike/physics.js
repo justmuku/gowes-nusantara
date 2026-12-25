@@ -23,7 +23,7 @@ export class Physics {
   setBike(s) { this.s = s; this.gi = Math.min(this.gi, s.gir.length - 1); }
   emit(t, d) { this.ev.push([t, d]); }
   bangun(o) { const a = o || this.safe; this.crash = 0; this.x = a.x; this.z = a.z; this.yaw = a.yaw; this.v = this.lean = this.om = this.slide = this.vy = this.steer = this.bump = this.bv = this.skid = this.wob = this.bk = this.wh = this.whv = this.whT = this.whM = 0; this.mundur = false; this.air = false; this.kebal = 3; this.sp = null; this.y = this.gy = ground(this.terr, a.x, a.z, this.o).y; this.surf = this.o.surf; this.padat = this.o.padat; this.emit('bangun'); }
-  fall(kind, hv = null) { if (this.crash > 0) return; this.crash = 1; this.hitV = hv; this.crashK = kind; this.crashV = this.v; this.crashS = this.lean > 0 ? 1 : this.lean < 0 ? -1 : Math.random() < 0.5 ? 1 : -1; this.emit('jatuh', { kind, v: this.v }); }
+  fall(kind, hv = null) { if (this.crash > 0 || this.aman) return; /* aman: sedang di dalam pesawat atau di geladak kapal */ this.crash = 1; this.hitV = hv; this.crashK = kind; this.crashV = this.v; this.crashS = this.lean > 0 ? 1 : this.lean < 0 ? -1 : Math.random() < 0.5 ? 1 : -1; this.emit('jatuh', { kind, v: this.v }); }
   step(dt, inp, auto, assist) {
     const s = this.s, f = this.fit, M = this.massa + s.kg + this.muatan * (f.ringan ?? 1), FT = f.ftp * (1 + (f.nanjak || 0) * smooth(0.02, 0.06, this.grade) + (f.curam || 0) * smooth(0.06, 0.1, this.grade));
     if (this.crash > 0) { this.P = 0; this.v = 0; this.cad = 0; this.hr = damp(this.hr, 125, 0.06, dt); return; } // selama jatuh, Ragdoll yang mengatur

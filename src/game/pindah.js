@@ -34,18 +34,18 @@ export class Perjalanan {
   }
   gratis(d = LAIN) { return !!(this.G.S.bebas?.[d] || this.G.bareng?.on); }
   halangan() {
-    const G = this.G; if (G.misi) return `Order ke ${G.misi.ke?.nama || 'pelanggan'} belum selesai. Antar dulu, atau batalkan lewat HP. Order hanya berlaku di wilayah ini.`; if (G.balap) return 'Balapannya belum selesai.'; if (G.cerita.bawaan) return 'Masih ada titipan yang harus diantar di wilayah ini.'; if (G.usaha?.kirim) return 'Kiriman usahamu belum sampai.'; if (G.kawan?.n) return 'Antar dulu orang yang kamu bonceng.'; return '';
+    const G = this.G; if (G.misi) return `Order untuk ${G.misi.untuk || 'pelanggan'} belum selesai. Antar dulu, atau batalkan lewat HP. Order hanya berlaku di wilayah ini.`; if (G.balap) return 'Balapannya belum selesai.'; if (G.cerita.bawaan) return 'Masih ada titipan yang harus diantar di wilayah ini.'; if (G.usaha?.kirim) return 'Kiriman usahamu belum sampai.'; return '';
   }
   loket(q) {
     const G = this.G, S = G.S, U0 = G.ui, h = this.halangan(), T = WILAYAH[LAIN], udara = q.j === 'bandara', gr = this.gratis(), hg = HARGA[q.j]; G.audio.klik(); this.T.get(q.j)?.sapa(1.6);
     const sore = !udara && S.jam < 16.4, brk = udara ? 'Sekarang' : S.jam > 17.4 ? 'Malam ini, naik sekarang' : 'Pukul 16.30', baris = [['Tujuan', T.nama], ['Turun di', udara ? T.bandara : T.pelabuhan], ['Berangkat', brk], ['Lama perjalanan', udara ? '1 jam 45 menit' : 'Semalam, tiba pagi'], ['Harga tiket', gr ? 'Gratis' : `${rupiah(hg)} pulang-pergi`]];
     const ket = gr ? 'Kamu bebas bolak-balik ke sana. Sepedamu ikut.' : `Tiketnya sudah termasuk pulang. Sepedamu ikut. ${LAIN === 'sumbar' ? 'Cerita di sana baru terbuka setelah Gran Fondo Nusantara.' : ''}`;
-    U0.dialog(`<h2>${q.nama}</h2>${h ? `<p>${h}</p>` : `<div class="rinci2">${baris.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><p>${ket}</p>`}`, h ? [['batal', 'Mengerti', '']] : [['ya', gr ? (udara ? 'Naik pesawat' : 'Naik kapal') : `Beli tiket`, ''], ['batal', 'Nanti saja', 'dua']], (a) => { if (a !== 'ya' || this.halangan()) return; if (!gr && !G.bayar(hg)) return; if (sore) S.jam = 16.4; this.berangkat(q, LAIN); });
+    U0.dialog(`<h2>${q.nama}</h2>${h ? `<p>${h}</p>` : `<div class="rinci2">${baris.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><p>${ket}</p>`}`, h ? [['batal', 'Mengerti', '']] : [['ya', gr ? (udara ? 'Naik pesawat' : 'Naik kapal') : `Beli tiket`, ''], ['batal', 'Nanti saja', 'dua']], (a) => { if (a !== 'ya' || this.halangan()) return; if (!gr && !G.bayar(hg)) return; G.kawan?.hapus(); if (sore) S.jam = 16.4; this.berangkat(q, LAIN); });
   }
   // ---- adegan ----
   layar(t) { if (this.tl !== t) { this.tl = t; if (t) this.tx.textContent = t; this.tx.classList.toggle('on', !!t); } }
   film(mode, A) {
-    const G = this.G; this.pb ||= G.pembuka; G.pembuka = this; this.on = true; this.akh = 0; this.mode = mode; this.A = A; this.t = 0; this.b = -1; this.el.className = 'on gelap'; this.layar(''); document.body.classList.add('sinema'); this.dens = G.traffic.dens; G.pl.visible = false; if (G.kk.on) { G.kk.langsung(); G.pl.visible = false; } G.p.v = 0; G.audio.set({}); setTimeout(() => this.on && this.el.classList.remove('gelap'), window.__uji ? 0 : 420);
+    const G = this.G; this.pb ||= G.pembuka; G.pembuka = this; this.on = true; G.p.aman = 1; this.akh = 0; this.mode = mode; this.A = A; this.t = 0; this.b = -1; this.el.className = 'on gelap'; this.layar(''); document.body.classList.add('sinema'); this.dens = G.traffic.dens; G.pl.visible = false; if (G.kk.on) { G.kk.langsung(); G.pl.visible = false; } G.p.v = 0; G.audio.set({}); setTimeout(() => this.on && this.el.classList.remove('gelap'), window.__uji ? 0 : 420);
   }
   badan(jenis) {
     if (this.ms?.jenis === jenis) return this.ms.m; const naik = jenis === 'pesawat-terbang'; this.ms?.m.removeFromParent(); this.ms?.m.geometry.dispose(); const g = new Geo(), m = new THREE.Mesh((jenis !== 'kapal' ? pesawat(g, { rinci: 1, roda: naik ? 0 : 1 }) : kapal(g, { rinci: 1 })).build(), this.G.mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.rotation.order = 'YXZ'; this.G.sc.add(m); this.ms = { jenis, m }; return m;
@@ -89,7 +89,7 @@ export class Perjalanan {
     }, window.__uji ? 0 : 430);
   }
   bubar() { // kembali ke permainan biasa
-    const G = this.G; if (this.pb) G.pembuka = this.pb; this.pb = null; this.on = false; this.akh = 0; this.ms?.m.removeFromParent(); this.ms?.m.geometry.dispose(); this.ms = null; if (this.kp0) this.ikat(true); G.traffic.dens = this.dens ?? 1; document.body.classList.remove('sinema'); this.el.className = ''; this.layar(''); G.cam.up.set(0, 1, 0); G.pl.visible = true; const m = titikMulai(G); G.p.reset(m.x, m.z, m.yaw); G.ck.snap = 1; G.terr.update(m.x, m.z, 9); G.dkX = undefined; U.uAl.value.set(0, 0); G.S.tiba = null; G.save();
+    const G = this.G; if (this.pb) G.pembuka = this.pb; this.pb = null; this.on = false; this.akh = 0; this.ms?.m.removeFromParent(); this.ms?.m.geometry.dispose(); this.ms = null; if (this.kp0) this.ikat(true); G.traffic.dens = this.dens ?? 1; document.body.classList.remove('sinema'); this.el.className = ''; this.layar(''); G.cam.up.set(0, 1, 0); G.pl.visible = true; G.p.aman = 0; const m = titikMulai(G); G.p.reset(m.x, m.z, m.yaw); G.ck.snap = 1; G.terr.update(m.x, m.z, 9); G.dkX = undefined; U.uAl.value.set(0, 0); G.S.tiba = null; G.save();
     if (this.sapaT) { G.toast(this.sapaT, 'ok', 5600); this.sapaT = ''; } G.hud.resize();
   }
   // ---- geladak: berjalan-jalan sementara kapal berlayar ----
