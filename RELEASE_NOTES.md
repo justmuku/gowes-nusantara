@@ -1,5 +1,11 @@
 Yang baru di versi ini:
 
+- Warga Sumatera Barat sekarang punya rupa sendiri: ibu-ibu berbaju kuruang dan bertikuluak, uda berpeci, kakek bersarung di bahu, dan petani bertudung. Sapaannya pun berlogat Minang.
+- Kegiatannya juga berbeda: menenun songket di depan rumah gadang, main domino di lapau, membajak sawah dengan kerbau, menjemur kopi, menumbuk padi di lesung, silek sore hari, dan maelo pukek di pantai.
+- Bendi dengan kuda berhias, angkot Ranah yang penuh warna, dan gerobak sate Padang yang bisa kamu datangi untuk jajan. Becak, bentor, bajaj, dan gerobak mie ayam tetap khas Pulau Samudra.
+- Bendi, angkot Ranah, dan sate Padang masuk Buku Nusantara.
+- Rumah, ruko, dan pelabuhan di Sumatera Barat kini punya jendela berkaca dan daun pintu, tidak lagi hanya bingkainya.
+- Mutu Ultra: model kendaraan yang paling halus termuat lagi.
 - Peta baru: Sumatera Barat! Ngarai, danau kaldera dengan Kelok 22, air terjun di tepi jalan, jalan layang berkelok, istano, menara jam, dan kampung rumah gadang. Ada 30 tempat baru, 8 balapan, 4 rumah, dan jajanan khasnya.
 - Bandara dan pelabuhan. Naik pesawat dan lihat pemandangan dari jendela, atau naik kapal dan berjalan di geladak sampai matahari terbenam. Tiketnya pulang-pergi, sepedamu ikut.
 - Cerita babak tiga, Jalan Rantau: sembilan bab dan tujuh tokoh baru, mencari orang yang dulu membuat sepeda Bapak. Terbuka setelah Gran Fondo Nusantara.
@@ -43,6 +49,12 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- People in West Sumatra now have a look of their own: women in baju kurung and headcloths, men in peci caps, grandfathers with a sarong over the shoulder, and farmers in wide hats. They greet you the Minang way too.
+- They also do different things: weaving songket in front of the big houses, playing dominoes at the coffee stall, ploughing with a buffalo, drying coffee, pounding rice, practising silek in the late afternoon, and hauling a fishing net on the beach.
+- Bendi carts with decorated horses, colourful Ranah angkots, and Padang satay carts where you can stop to eat. Becak, bentor, bajaj and chicken noodle carts stay special to Samudra Island.
+- The bendi, the Ranah angkot and Padang satay are in the Nusantara Album.
+- Houses, shops and the harbour in West Sumatra now have real window panes and doors, not just the frames.
+- Ultra graphics: the most detailed vehicle models load again.
 - New map: West Sumatra! A canyon, a crater lake below Hairpin 22, a waterfall by the road, a winding viaduct, a palace, a clock tower, and villages of traditional horned-roof houses. 30 new places, 8 races, 4 houses and local food.
 - An airport and a harbour. Fly and enjoy the view from the window, or take the ship and walk the deck until the sun sets. Tickets cover the trip back, and your bike comes along.
 - Story act three, The Road Home: nine chapters and seven new characters, looking for the person who once built Dad's bike. Opens after the Gran Fondo Nusantara.

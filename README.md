@@ -31,6 +31,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 - Pengendara lain melihat lubang jalan lalu mengelak atau mengerem. Yang telat bisa terjungkal, dan warga datang menolong. Lawan lomba kena aturan yang sama.
 - Warga punya jadwal sendiri: menyapu halaman, menjemur baju, menanam padi, ngopi di teras, main layangan, sampai ronda malam. Saat hujan mereka berteduh, dan yang kamu lewati kadang menyapa.
 - Puluhan rupa warga dengan umur, badan, dan pekerjaan berbeda, dari anak SD sampai kakek bersarung.
+- Warga tiap peta berbeda. Di Sumatera Barat mereka berbaju kuruang dan berpeci, menyapa dengan logat Minang, menenun songket, main domino di lapau, membajak dengan kerbau, menumbuk padi, berlatih silek, dan menarik pukat. Bendi, angkot Ranah, dan sate Padang hanya ada di sana.
 - Tabrakan memakai fisika tubuh: kamu dan warga bisa sama-sama jatuh, lalu bangun lagi.
 - Enam belas kejadian acak di jalan: menolong korban kecelakaan, mengembalikan layangan putus, membelikan bensin, menggiring kambing lepas, mengantar rantang ke sawah, menunjukkan arah, menggeser dahan tumbang, ikut rombongan gowes, dan lainnya.
 
