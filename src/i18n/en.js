@@ -1,5 +1,140 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Adu mancing|Fishing contest
+Domino bareng|Dominoes together
+Adu mancing online|Fishing contest online
+Domino online|Dominoes online
+Adu layangan online|Kite duel online
+Nyalakan Main online dulu, lewat menu Bareng.|Turn on Play online first, in the Together menu.
+Domino hanya ada di Sumatera Barat.|Dominoes are only in West Sumatra.
+Selesaikan yang sekarang dulu.|Finish what you are doing first.
+Pemain lain di sini masih memakai versi lama atau sedang di peta lain.|The other players here are on an older version or on another map.
+Belum ada pemain lain di peta ini.|There are no other players on this map yet.
+Terlalu gelap untuk main layangan. Tunggu pagi, ya.|It is too dark to fly kites. Wait for the morning.
+Tunggu hujannya reda dulu.|Wait for the rain to stop first.
+Tunggu sebentar sebelum mengajak lagi.|Wait a moment before inviting again.
+* mengajak kamu ke *. *|$1 invites you to {2}. {3}
+* mengajak kamu ke *|$1 invites you to {2}
+Gratis. Kamu langsung dibawa ke sana, dan kembali ke sini setelah selesai.|Free. You are taken straight there, and back here when it is over.
+Tempatnya sudah penuh atau permainannya sudah mulai.|It is already full, or the game has started.
+* ikut!|$1 is in!
+Ronde berikutnya dimulai tanpa kamu.|The next round started without you.
+* membatalkan ajakannya.|$1 cancelled the invitation.
+Kamu sempat terputus, jadi permainannya dilanjutkan tanpa kamu.|You were disconnected for a while, so the game went on without you.
+Ajakannya sudah tidak berlaku.|That invitation is no longer open.
+Ajakannya dibatalkan.|The invitation was cancelled.
+* keluar dari permainan.|$1 left the game.
+Kembali ke tempatmu tadi…|Taking you back to where you were…
+Kamu tidak lagi online, jadi permainannya dihentikan.|You are no longer online, so the game has stopped.
+Mulai sekarang|Start now
+Batalkan ajakan|Cancel invitation
+Tidak jadi ikut|Leave
+Belum ada yang bisa ikut. Coba lagi nanti, atau main dengan warga dulu.|Nobody could join yet. Try again later, or play with the villagers for now.
+Duduk di bangku…|Taking a seat…
+Mejanya sedang tidak bisa dipakai.|This table cannot be used right now.
+* menggantikan *.|{1} takes the place of $2.
+* sedang jalan.|$1 is playing.
+* lewat.|$1 passes.
+* menang ronde ini|$1 wins this round
+Biji * paling banyak, jadi telinganya dijepit.|$1 has the most pips, so their ear gets the clothespin.
+Menuju tepi air…|Heading to the water…
+Tempatnya tidak bisa dipakai mancing.|You cannot fish at this spot.
+Semua memakai joran dan umpan yang sama. Yang totalnya paling berat menang.|Everyone uses the same rod and bait. The heaviest total wins.
+Tinggal kamu sendiri, jadi lombanya selesai di sini.|You are the only one left, so the contest ends here.
+Mulai! Lempar kailmu.|Go! Cast your line.
+Waktunya habis. Menunggu timbangan terakhir.|Time is up. Waiting for the last weigh-in.
+Tidak ada yang dapat ikan|Nobody caught a fish
+Lombanya selesai|The contest is over
+Kamu urutan ke-*|You came in at number $1
+* ikan, total *. +* XP. Menang * dari * lomba.|$1 fish, $2 in total. +$3 XP. Won $4 of $5 contests.
+Pantai Muaro Ameh Selatan|South Muaro Ameh Beach
+Pantai Nagari Pasie|Nagari Pasie Beach
+Pantai Taluak Ameh|Taluak Ameh Beach
+Pantai Muaro Talago|Muaro Talago Beach
+Lapangan Danau Talago|Lake Talago Field
+Lapangan Muaro Ameh Barat|West Muaro Ameh Field
+Lapangan Pantai Lawas|Old Beach Field
+Lapangan Punggung Bukit|Hill Ridge Field
+Lapangan Lintas Barat|West Road Field
+Lapangan Lereng Candra|Candra Slope Field
+Lapangan Kampung Nelayan|Fishing Village Field
+Lapangan Kampung Nelayan Timur|East Fishing Village Field
+Lapangan Candi Arga Sunyi|Arga Sunyi Temple Field
+Lapangan Kaki Gunung|Foothill Field
+Lapangan *|$1 Field
+Lapau Pantai Muaro Ameh|Muaro Ameh Beach coffee stall
+Lapau Danau Talago|Lake Talago coffee stall
+Lapau *|$1 coffee stall
+Menunggu pemain lain menerima ajakanmu.|Waiting for other players to accept.
+Menunggu dimulai.|Waiting for the start.
+Bisa dimulai sekarang, atau tunggu yang lain.|You can start now, or wait for more players.
+Sudah lengkap.|Everyone is here.
+Lawanmu sudah pergi.|Your opponent has left.
+Menunggu yang lain.|Waiting for the others.
+Siap!|Ready!
+Lawanmu mau main lagi.|Your opponent wants to play again.
+* pemain mau main lagi.|$1 players want to play again.
+Adu kegiatan|Challenges
+Mancing, layangan, dan domino|Fishing, kites and dominoes
+Ajak pemain lain dari menu Kegiatan. Yang ikut langsung dibawa ke tempatnya.|Invite other players from the Activities menu. Those who join are taken straight there.
+Buka Kegiatan|Open Activities
+Tinggal kamu dan warga.|Only you and the villagers are left.
+Main domino|Dominoes
+Sepeda rongsok|Scrap bikes
+Lempar kail, tunggu pelampungnya tenggelam, lalu gulung ikannya. Tiap ikan punya jam dan umpan kesukaannya.|Cast your line, wait for the float to go under, then reel in the fish. Every fish has its own hours and favourite bait.
+Silangkan benang dengan layangan anak kampung, lalu tarik dan ulur sampai benangnya putus.|Cross lines with a village kid's kite, then pull and let out until their line snaps.
+Duduk di lapau dan main satu putaran bersama tiga warga. Yang kalah telinganya dijepit.|Sit down at a coffee stall and play a round with three villagers. The loser wears a clothespin on the ear.
+Pegang talinya dan tarik jaring dari laut seirama dengan warga. Hasilnya dibagi.|Hold the rope and haul the net from the sea in time with the villagers. The catch is shared.
+Beli sepeda tua dari warga, betulkan, amplas, cat, lalu simpan atau jual lagi.|Buy an old bike from a villager, repair, sand and paint it, then keep it or sell it on.
+Di tepi laut, danau, atau sungai mana saja. Yang bagus ditandai gambar ikan di peta.|By the sea, any lake or river. Good spots have a fish on the map.
+Di lapangan bergambar layang-layang di peta.|On fields marked with a kite on the map.
+Di lapau bergambar domino di peta.|At coffee stalls marked with a domino on the map.
+Di pantai bergambar jaring di peta.|On beaches marked with a net on the map.
+Di pinggir jalan, berpindah-pindah. Kalau ada penjualnya, tandanya muncul di peta.|By the roadside, never the same place twice. When there is a seller, a marker shows up on the map.
+Tempatnya.|Where.
+Waktunya.|When.
+Kapan saja.|Any time.
+Kapan saja, mulai level 2.|Any time, from level 2.
+Lomba tiga menit, sampai 8 orang. Kapan saja.|A three-minute contest for up to 8 players. Any time.
+Satu lawan satu, dua kali menang. Pukul 06:00 sampai 18:00.|One on one, first to two wins. From 06:00 to 18:00.
+Satu meja sampai 4 orang, kursi kosong diisi warga. Kapan saja.|Up to 4 players at one table, villagers fill the empty seats. Any time.
+Di Sumatera Barat|In West Sumatra
+Mulai level 2|From level 2
+Ada penjualnya|Seller waiting
+Belum ada penjual|No seller yet
+Tunggu hujan reda|Wait out the rain
+Bisa sekarang|Open now
+Mulai pukul *|Starts at $1
+Penjualnya|The seller
+Hanya ada di Sumatera Barat. Naik pesawat dari bandara, atau kapal dari pelabuhan.|Only in West Sumatra. Take a plane from the airport, or a ship from the harbour.
+Terdekat: *, *.|Nearest: {1}, $2.
+Warga main pukul *, bubar kalau hujan.|Villagers are there $1 and leave when it rains.
+Warga main pukul *|Villagers are there $1
+Dengan pemain lain.|With other players.
+Kamu menang * dari * kali.|You won $1 out of $2.
+Ajak * pemain|Invite $1 players
+Ajak pemain|Invite players
+Main online dulu|Play online first
+Kegiatan|Activities
+Di luar gowes, ini yang bisa kamu lakukan. Turun dari sepeda dulu, lalu tekan tombol yang muncul di tempatnya. Kalau mengajak pemain lain, kamu dan mereka langsung dibawa ke tempat terdekat, dan kembali lagi setelah selesai.|This is what you can do besides riding. Get off your bike first, then press the button that appears at the spot. When you invite other players, all of you are taken to the nearest place, and back again when it is over.
+Benang yang bergerak lebih cepat memotong. Ganti tarik dan ulur sebelum gerakmu melambat.|The faster line cuts the slower one. Switch between pulling and letting out before you slow down.
+Lepas: ulur|Release: let out
+Tahan: tarik|Hold: pull
+Gerakmu melambat. Lepas!|You are slowing down. Release!
+Gerakmu melambat. Tarik!|You are slowing down. Pull!
+Benangnya lebih cepat!|Their line is faster!
+Benangmu lebih cepat. Tahan!|Your line is faster. Keep going!
+Sama kuat.|Evenly matched.
+Benang * putus!|$1's line snapped!
+Lawanmu pergi di tengah permainan.|Your opponent left in the middle of the game.
+Lawanmu pergi di tengah permainan. +* XP. Menang * dari * kali.|Your opponent left in the middle of the game. +$1 XP. Won $2 of $3.
+Skor akhir * banding *. +* XP. Menang * dari * kali.|Final score $1 to $2. +$3 XP. Won $4 of $5.
+Ditimbang, lalu dilepas lagi.|Weighed, then released.
+Ajakan dari pemain lain|Invitations from other players
+Undangan adu mancing, domino, dan layangan saat main online|Fishing contests, dominoes and kite duels while you play online
+Layangan|Kites
+Domino|Dominoes
+Pukek|Net hauling
 Rangkanya masih berkarat|The frame is still rusty
 Rangkanya belum dicat|The frame isn't painted yet
 Turun dari sepeda, lalu amplas dan cat sendiri lewat tombol di dekatnya.|Get off the bike, then sand and paint it yourself with the buttons beside it.
