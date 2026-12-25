@@ -1,5 +1,589 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Yang pergi akhirnya pulang, dan bengkelnya buka tiap hari kecuali Jumat siang. Kamu sudah mengayuh sejauh * km.|The one who left finally came home, and the workshop is open every day except Friday noon. You have ridden {1} km.
+Bengkelnya buka lagi, dan tujuh rangka itu sudah menemukan jalan pulang. Tokoh-tokohnya masih bisa disapa di tempat mereka.|The workshop is open again, and the seven frames have found their way home. You can still drop by and talk to everyone.
+Rute Bapak sudah lengkap. Tokoh-tokohnya masih bisa disapa di tempat mereka.|Dad's route is complete. You can still drop by and talk to everyone.
+Halaman buku catatan *|Notebook page {1}
+Siap.|Ready.
+di Pulau Samudra|on Samudra Island
+Rumah Bukik Ambun|Bukik Ambun House
+Jembatan Muaro|Muaro Bridge
+Jembatan Batang Talago|Talago River Bridge
+Jembatan Aia Tajun|Waterfall Bridge
+Jembatan Danau|Lake Bridge
+Jembatan Kayu Ngarai|Canyon Wooden Bridge
+Jalan Dasar Ngarai|Canyon Floor Road
+Jalan Bukik Karambia|Bukik Karambia Road
+Jalur Marawa|Marawa Trail
+Jalur Sawah Ngalau|Ngalau Rice Field Trail
+Batang Ameh|Ameh River
+Batang Talago|Talago River
+Batang Ngalau|Ngalau River
+Bukik Karambia|Karambia Hill
+Acaranya diadakan di Pulau Samudra. Di Sumatera Barat jalanan ikut dihias.|The event is held on Samudra Island. In West Sumatra the streets are decorated too.
+Ada di *.|Currently in {1}.
+Sumatera Barat|West Sumatra
+Pulau Samudra|Samudra Island
+Buku catatan Angku Malin|Angku Malin's notebook
+Surat Uda Marwan|Uda Marwan's letter
+Rangka nomor tujuh|Frame number seven
+Di bawah sepeda butut ada nomor rangka: tujuh, buatan Angku Malin di Sumatera Barat. Bapak menitipkan janji lama dan sebuah tiket.|There is a frame number under the old bike: seven, built by Angku Malin in West Sumatra. Dad hands you an old promise and a ticket.
+Temui Bapak dan Om Salim di Kampung Rawa.|Meet Dad and Om Salim in Kampung Rawa.
+Nak, tadi Bapak membersihkan sepeda bututmu. Di bawah bosnya ada angka. Ke sini sebentar, Salim juga ada.|Kid, I was cleaning your old bike and found a number under the bottom bracket. Come over for a minute, Salim is here too.
+Lihat ini. Di bawah kotoran dua puluh lima tahun, ada angka tujuh.|Look at this. Under twenty-five years of dirt, there is a seven.
+Dan tulisan kecil: A.M. Angku Malin! Aku kira sudah hilang.|And in tiny letters: A.M. Angku Malin! I thought this bike was long gone.
+Angku Malin itu siapa?|Who is Angku Malin?
+Tukang rangka di Bukik Ambun, Sumatera Barat. Seumur hidupnya dia cuma membuat tujuh rangka. Ini yang terakhir.|A frame builder in Bukik Ambun, West Sumatra. He built only seven frames in his whole life. This is the last one.
+Dulu Bapak janji: kalau rutenya selesai, sepeda ini Bapak bawa pulang, biar dia lihat sendiri.|I made him a promise: once the route was finished, I would bring this bike back so he could see it himself.
+Rutenya sudah selesai. Tinggal janjinya.|The route is finished. Only the promise is left.
+Lutut Bapak tidak kuat naik kelok-kelok di sana. Jadi, ini. Dari hadiah Gran Fondo-mu yang kamu tinggal di meja.|My knees cannot take the hairpins over there. So, here. From the Gran Fondo prize money you left on the table.
+Tiket?|A ticket?
+Pulang-pergi. Mau naik pesawat atau kapal, terserah. Kabari Bapak kalau sudah lihat lautnya. Lautnya di sebelah barat, jadi mataharinya jatuh ke air.|A return ticket. Plane or ship, up to you. Tell me when you have seen the sea. It lies to the west there, so the sun drops into the water.
+Bandara Samudra|Samudra Airport
+Terminal Penumpang Samudra|Samudra Passenger Terminal
+Berangkat ke Sumatera Barat lewat Bandara Samudra atau Terminal Penumpang Samudra.|Travel to West Sumatra from Samudra Airport or Samudra Passenger Terminal.
+Kalau naik kapal, cari tempat di geladak sebelum magrib. Kalau naik pesawat, minta kursi dekat jendela. Sampai sana, cari Uni Desi di Kota Muaro Ameh. Bilang dari Salim.|If you take the ship, find a spot on deck before sunset. If you fly, ask for a window seat. Once there, look for Uni Desi in Muaro Ameh City. Say Salim sent you.
+Tanah seberang|Across the water
+Uni Desi mengenalkan Mak Itam di lembah air terjun. Kata Mak Itam, bengkel Angku Malin sudah lama tertutup.|Uni Desi introduced you to Mak Itam in the waterfall valley. Mak Itam says Angku Malin's workshop has been shut for years.
+Temui Uni Desi di Kota Muaro Ameh.|Meet Uni Desi in Muaro Ameh City.
+Salim sudah telepon. Uni di depan kos, jalan ke arah pasar. Sudah makan, kan? Kalau belum, bilang sudah saja, nanti Uni paksa.|Salim called. I am in front of the boarding house, on the road to the market. You have eaten, right? If not, just say yes. I will make you eat anyway.
+Ini anaknya Darma? Kurus! Di sini kurus itu salah tuan rumahnya.|So you are Darma's kid? So thin! Around here, a thin guest is the host's fault.
+Saya mencari Angku Malin, Uni. Tukang rangka di Bukik Ambun.|I am looking for Angku Malin, Uni. The frame builder in Bukik Ambun.
+Aduh. Itu urusan panjang. Yang tahu ceritanya Mak Itam, tukang tambal di lembah, dekat air terjun.|Oh dear. That is a long story. The one who knows it is Mak Itam, who patches tyres in the valley near the waterfall.
+Dia belum sarapan. Tolong antar ketupat ini, sekalian kamu kenalan. Orang lapar itu susah diajak bicara.|He has not had breakfast. Take him this ketupat and introduce yourself. Hungry people are hard to talk to.
+Antar ketupat gulai paku ke Mak Itam di lembah air terjun.|Take the ketupat with fern curry to Mak Itam in the waterfall valley.
+Kuahnya dingin dan mengental. Minta yang baru ke Uni Desi.|The curry went cold and thick. Ask Uni Desi for a new one.
+Kuah gulai itu seperti janji. Harus panas-panas. Ini, yang baru.|Curry is like a promise. Best kept while it is hot. Here, a new one.
+Ketupat Desi! Sini, sini. Kamu tidak minta, kan? Bagus.|Desi's ketupat! Over here, over here. You did not want any, did you? Good.
+Mak Itam kenal Angku Malin?|Do you know Angku Malin?
+Kenal? Aku yang memegang lampu waktu dia mengelas rangka pertama. Kakiku masih ada bekasnya.|Know him? I held the lamp when he welded his first frame. My leg still has the mark.
+Tapi bengkelnya tutup. Sudah sebelas tahun. Dia tidak mau bicara soal sepeda lagi.|But the workshop is shut. Eleven years now. He will not talk about bikes any more.
+Kamu orang baru, belum lihat apa-apa. Itu, air terjunnya. Kabari dulu ayahmu, baru nanti kita bicara.|You are new here and have seen nothing yet. There is the waterfall. Send word to your father first, then we will talk.
+Air Terjun Aia Putiah|Aia Putiah Waterfall
+Foto Air Terjun Aia Putiah untuk Bapak.|Photograph Aia Putiah Waterfall for Dad.
+Sudah di lembah? Dulu Bapak kehujanan di situ, padahal tidak hujan. Itu air terjunnya. Fotokan, Nak.|Are you in the valley? I once got soaked there on a day without rain. That was the waterfall. Take a photo of it, kid.
+Kembali ke Mak Itam.|Go back to Mak Itam.
+Sekarang dengar. Angku Malin punya anak, namanya Marwan. Tangannya lebih halus dari bapaknya.|Now listen. Angku Malin has a son named Marwan. A finer hand than his father's.
+Rangka nomor enam itu buatan Marwan. Suatu malam mereka bertengkar. Paginya Marwan pergi merantau, bawa nomor enam.|Marwan built frame number six. One night they quarrelled. By morning Marwan had left home, and number six went with him.
+Tidak pernah pulang?|He never came home?
+Tidak pernah. Angku mengunci bengkelnya hari itu juga. Rangka ayahmu yang nomor tujuh, itu sisa pipa yang ada.|Never. Angku locked the workshop that same day. Your father's frame, number seven, was made from the tubes left over.
+Naiklah ke Bukik Ambun. Cari cucunya, Puti, di dekat menara jam. Anak itu keras kepala. Kalian pasti cocok.|Ride up to Bukik Ambun. Find his granddaughter, Puti, near the clock tower. She is stubborn. You two will get along.
+Ini kit tambal. Tanjakannya tidak menggigit, tapi batunya iya.|Here is a patch kit. The climb does not bite, but the stones do.
+Bengkel yang tertutup|The locked workshop
+Puti ingin ikut Tour de Ranah dengan rangka buatan kakeknya. Angku Malin mengenali nomor tujuh, tapi pintunya tetap terkunci.|Puti wants to ride the Tour de Ranah on a frame built by her grandfather. Angku Malin recognised number seven, but his door stays locked.
+Menara Jam Gonjong|Gonjong Clock Tower
+Naik ke Kota Bukik Ambun, ke Menara Jam Gonjong.|Ride up to Bukik Ambun City, to the Gonjong Clock Tower.
+Naiknya pelan saja. Yang ngebut di bawah, biasanya mendorong di atas. Aku lihat dari sini, lho.|Take the climb slowly. Those who race at the bottom usually push at the top. I can see it all from here, you know.
+Temui Puti di dekat Menara Jam Gonjong.|Meet Puti near the Gonjong Clock Tower.
+Kamu yang dicari Mak Itam? Sepedanya… sebentar. Boleh aku balik?|Are you the one Mak Itam sent? That bike… wait. May I turn it over?
+Hati-hati, remnya…|Careful, the brakes…
+Nomor tujuh. Ini nomor tujuh! Kakek bilang nomor tujuh sudah jadi besi tua.|Number seven. This is number seven! Grandpa said it had been scrapped.
+Hampir. Aku mau memperlihatkannya ke Angku Malin.|Almost. I want to show it to Angku Malin.
+Kakek tidak mau lihat sepeda. Aku mau ikut Tour de Ranah saja harus sembunyi-sembunyi latihan.|Grandpa does not want to see any bikes. I am riding the Tour de Ranah and even I have to train in secret.
+Tapi ada satu cara. Kakek tidak pernah menolak nasi kapau. Bungkusnya sudah aku siapkan sejak pagi, tinggal nyali yang mengantar.|There is one way, though. Grandpa never turns down nasi kapau. I have had a parcel ready since this morning. All it needs is someone brave enough to deliver it.
+Antar nasi kapau ke Angku Malin di Nagari Gonjong.|Take the nasi kapau to Angku Malin in Nagari Gonjong.
+Nasinya sudah dingin. Kakek pasti tahu. Kembali ke Puti.|The rice has gone cold. Grandpa will notice. Go back to Puti.
+Dingin? Kakek bisa tahu nasi dingin dari bunyi langkahmu. Ini, bungkus kedua.|Cold? Grandpa can tell from the sound of your footsteps. Here, second parcel.
+Taruh di situ.|Put it there.
+Dari Puti, Angku. Dan ini…|From Puti, Angku. And this…
+Aku tidak menerima servis. Sudah tertulis di pintu.|I do not take repairs. It says so on the door.
+Bukan servis. Ini nomor tujuh.|It is not a repair. This is number seven.
+Las di pipa bawahnya agak naik. Malam itu tanganku gemetar.|The weld on the down tube sits a little high. My hands were shaking that night.
+Ayahmu bagaimana?|How is your father?
+Rutenya selesai, Angku. Dua puluh lima tahun, tapi selesai.|He finished the route, Angku. It took twenty-five years, but he finished.
+Hm. Berarti rangkanya yang sabar, bukan aku. Terima kasih nasinya. Pintunya tolong ditutup.|Hm. Then the frame was the patient one, not me. Thank you for the rice. Close the door, please.
+Ceritakan ke Puti.|Tell Puti about it.
+Dia bicara? Lebih dari tiga kalimat?|He talked? More than three sentences?
+Dia tanya kabar Bapak.|He asked about my dad.
+Sebelas tahun dia tidak bertanya apa-apa ke siapa pun. Itu artinya dia ingat rasanya.|For eleven years he has not asked anyone anything. That means he remembers how it felt.
+Kakek punya buku catatan: ukuran tujuh rangka, sudut, tebal pipa. Kalau buku itu ada, aku bisa membuatnya sendiri.|Grandpa has a notebook with all seven frames: sizes, angles, tube thickness. With that book I could build one myself.
+Bukunya di mana?|Where is the book?
+Itu masalahnya. Kemarin aku membacanya di pinggir ngarai, lalu ada angin.|That is the problem. Yesterday I was reading it at the edge of the canyon, and then came the wind.
+Halaman di dasar ngarai|Pages on the canyon floor
+Tiga halaman buku catatan ditemukan di Ngarai Lembayung. Ada satu nama yang dicoret berkali-kali: Marwan.|Three notebook pages were found in Lembayung Canyon. One name had been crossed out again and again: Marwan.
+Halaman buku catatan|Notebook page
+Cari 3 halaman buku catatan di jalan dasar Ngarai Lembayung.|Find 3 notebook pages on the road along the floor of Lembayung Canyon.
+Jalan ke dasar ngarai ada dua: turun dari utara kota, atau masuk dari jalan lembah di selatan. Halamannya kuning, tulisannya miring. Seperti Kakek.|There are two ways to the canyon floor: down from the north of town, or in from the valley road in the south. The pages are yellow and the writing leans. Like Grandpa.
+Bawa halaman-halaman itu ke Puti.|Take the pages to Puti.
+Ketemu! Agak basah, tapi masih terbaca.|You found them! A bit wet, but still readable.
+Rangka enam. Sudut kepala tujuh puluh dua derajat. Dikerjakan Marwan. Lebih rapi dari punyaku.|Frame six. Head angle seventy-two degrees. Made by Marwan. Neater than mine.
+Jangan bilang ke anaknya.|Do not tell the boy.
+Jangan bilang ke…|Do not tell…
+Dia tidak pernah bilang?|He never told him?
+Setahuku, malam itu Kakek bilang rangkanya bengkok. Ayah pergi karena itu.|All I know is that Grandpa said the frame was bent that night. That is why my father left.
+Kakekmu harus tahu kita sudah baca ini|Your grandpa should know we read this
+Nanti. Kalau aku bilang sekarang, dia mengunci pintunya dua kali.|Later. If I tell him now, he will lock that door twice.
+Yang harus tahu itu ayahmu|Your father is the one who should know
+Ayah? Kirim uang tiap bulan, kirim kabar tidak pernah. Aku bahkan tidak tahu dia di mana.|Dad? He sends money every month and never a word. I do not even know where he is.
+Di halaman terakhir ada daftar pembeli. Nomor lima: Rajo, Kelok 22. Dia juara tiga tahun di sana. Mungkin dia tahu sesuatu.|The last page lists the buyers. Number five: Rajo, Hairpin 22. He won there three years in a row. Maybe he knows something.
+Danau Talago|Lake Talago
+Turun lewat Kelok 22 ke tepi Danau Talago.|Ride down Hairpin 22 to the shore of Lake Talago.
+Dua puluh dua tikungan. Rem depan jangan ditahan terus, nanti panas. Oh ya, danaunya cantik. Tapi lihatnya jangan sambil belok.|Twenty-two bends. Do not drag the front brake, it will overheat. Oh, and the lake is beautiful. Just do not look at it while turning.
+Temui Uda Rajo di kaki Kelok 22.|Meet Uda Rajo at the foot of Hairpin 22.
+Turun saja semua orang bisa. Batu juga bisa.|Anyone can go down. So can a rock.
+Uda punya rangka nomor lima?|Do you own frame number five?
+Punya. Dan tidak dijual, tidak dipinjamkan, tidak difoto.|I do. Not for sale, not for loan, no photos.
+Aku cuma mau tanya soal Marwan.|I only want to ask about Marwan.
+Marwan… Jarang ada yang menyebut nama itu di sini. Begini. Aku cuma bicara dengan orang yang bisa naik.|Marwan… People rarely say that name here. Here is the deal. I only talk to people who can climb.
+Biasakan dulu kakimu dengan tanjakan sini. Tiga ratus meter ke atas. Baru cari aku lagi.|Get your legs used to the climbs here first. Three hundred metres up. Then come and find me.
+Raja Kelok 22|King of Hairpin 22
+Uda Rajo kalah adu sprint dan menepati kata-katanya: Marwan bekerja di kapal yang bersandar di Taluak Ameh.|Uda Rajo lost the sprint and kept his word: Marwan works on the ship that docks at Taluak Ameh.
+Biasakan kaki dengan tanjakan: kumpulkan elevasi 300 m.|Get used to the climbs: gain 300 m of elevation.
+Adu sprint dengan Uda Rajo|Sprint against Uda Rajo
+Adu sprint dengan Uda Rajo.|Sprint against Uda Rajo.
+Napasmu sudah beda. Bagus. Adu sampai tikungan itu?|Your breathing has changed. Good. Race you to that bend?
+Kalau aku menang, Uda cerita soal Marwan.|If I win, you tell me about Marwan.
+Kalau aku menang, kamu dorong sepedaku sampai kelok dua puluh dua.|If I win, you push my bike up to hairpin twenty-two.
+Punggungku masih pegal menertawakan yang tadi. Sekali lagi?|My back still aches from laughing at that last one. Once more?
+Baiklah. Kamu menang. Ke sini sebentar, aku tepati janji.|All right. You win. Come here, I keep my word.
+Dengarkan cerita Uda Rajo.|Listen to Uda Rajo's story.
+Marwan itu yang mengajariku menyetel sepeda. Nomor lima ini sering dia bongkar malam-malam, lalu dipasang lagi. Selalu lebih enak dari sebelumnya.|Marwan taught me how to tune a bike. He used to take number five apart at night and put it back together. It always rode better than before.
+Tiga bulan lalu aku lihat dia. Di pelabuhan, Taluak Ameh. Bajunya penuh oli. Juru mesin kapal.|I saw him three months ago. At the harbour, Taluak Ameh. Clothes covered in oil. A ship's engineer.
+Dia sudah pulang?|He came home?
+Kapalnya yang pulang. Tiap pagi bersandar, sore berangkat lagi. Dia berdiri di dermaga, melihat ke arah bukit, lalu naik lagi.|The ship came home. It docks every morning and leaves again in the afternoon. He stands on the pier, looks up at the hills, then goes back on board.
+Aku tidak berani menyapa. Raja kelok, tapi takut menyapa.|I did not dare to say hello. King of the hairpins, scared of a hello.
+Tanya Uni Desi. Tidak ada orang di pelabuhan yang tidak pernah berutang ketupat padanya.|Ask Uni Desi. There is nobody at that harbour who has never owed her for a ketupat.
+Nomor enam|Number six
+Marwan menitipkan surat untuk Angku Malin. Di dalamnya cuma tiga kalimat, dan bengkelnya terbuka lagi.|Marwan sent a letter to Angku Malin. It held only a few short sentences, and the workshop opened again.
+Tanya Uni Desi tentang Marwan.|Ask Uni Desi about Marwan.
+Marwan? Tentu Uni tahu. Tiap pagi dia sarapan di sini, duduk paling pojok, bayarnya selalu lebih.|Marwan? Of course I know him. He has breakfast here every morning, in the far corner, and always pays too much.
+Kenapa Uni tidak bilang ke Mak Itam?|Why did you not tell Mak Itam?
+Dia minta jangan. Uni ini tukang masak, bukan tukang bocor.|He asked me not to. I am a cook. The only thing I let leak is flavour.
+Tapi kalau kamu kebetulan ke dermaga Taluak Ameh, itu bukan Uni yang bilang. Kapalnya biru, cerobongnya kuning.|But if you happen to end up at the Taluak Ameh pier, you did not hear it from me. Blue ship, yellow funnel.
+Temui Uda Marwan di Pelabuhan Taluak Ameh.|Meet Uda Marwan at Taluak Ameh Harbour.
+Tidak ada lowongan. Coba kapal sebelah.|No jobs here. Try the next ship.
+Uda Marwan? Aku dari Kampung Rawa. Ini nomor tujuh.|Uda Marwan? I am from Kampung Rawa. This is number seven.
+…Pipa bawahnya naik sedikit.|…The down tube sits a little high.
+Angku bilang malam itu tangannya gemetar.|Angku said his hands were shaking that night.
+Bapak bicara denganmu?|My father talked to you?
+Puti bahkan tidak tahu Uda di mana.|Puti does not even know where you are.
+Puti mau ikut Tour de Ranah. Latihannya sembunyi-sembunyi.|Puti is going to ride the Tour de Ranah. She trains in secret.
+Nomor enam masih ada. Digantung di ruang mesin. Tiap malam aku lap, tidak pernah aku naiki.|I still have number six. It hangs in the engine room. I wipe it down every night and never ride it.
+Ini halaman dari buku catatan Angku.|This is a page from Angku's notebook.
+Dikerjakan Marwan. Lebih rapi dari punyaku.|Made by Marwan. Neater than mine.
+Sebelas tahun. Sebelas tahun aku kira dia bilang bengkok.|Eleven years. For eleven years I thought he called it bent.
+Tunggu. Aku tulis sesuatu. Tolong antarkan, sebelum aku berubah pikiran.|Wait. Let me write something. Please deliver it before I change my mind.
+Antar surat Uda Marwan ke Angku Malin di Nagari Gonjong.|Take Uda Marwan's letter to Angku Malin in Nagari Gonjong.
+Kamu lagi. Nasinya mana?|You again. Where is the rice?
+Bukan nasi, Angku. Surat.|No rice, Angku. A letter.
+Pak, nomor enam masih lurus. Aku yang tidak.|Father, number six is still straight. I am the one who is not.
+Kapalku bersandar tiap pagi. Dari dermaga kelihatan bukit kita.|My ship docks every morning. You can see our hill from the pier.
+Kalau bengkelnya masih ada, aku mau pulang.|If the workshop is still there, I would like to come home.
+Kuncinya di bawah pot. Dari dulu di bawah pot. Tidak ada yang pernah bertanya.|The key is under the pot. It has always been under the pot. Nobody ever asked.
+Bukakan pintunya, Nak. Debunya sudah sebelas tahun.|Open the door for me, kid. That is eleven years of dust.
+Nomor delapan|Number eight
+Bengkel dibuka lagi. Angku Malin membuat rangka nomor delapan untuk Puti, dengan pipa dari Datuak Sati.|The workshop is open again. Angku Malin is building frame number eight for Puti, with tubes from Datuak Sati.
+Bantu Angku Malin di bengkelnya.|Help Angku Malin in his workshop.
+Kakek membuka pintu bengkel! Semua tetangga keluar rumah, dikiranya ada gempa.|Grandpa opened the workshop door! All the neighbours came out, they thought it was an earthquake.
+Tour de Ranah tinggal sebentar. Anak itu latihan pakai sepeda pinjaman. Dikiranya aku tidak tahu.|The Tour de Ranah is coming up. That girl trains on a borrowed bike. She thinks I do not know.
+Rangka nomor delapan. Pipanya harus dari Datuak Sati, penjaga istano. Dia menyimpannya untukku, sebelas tahun.|Frame number eight. The tubes must come from Datuak Sati, keeper of the palace. He has kept them for me for eleven years.
+Kenapa di istano?|Why at the palace?
+Karena kalau disimpan di sini, sudah aku buang.|Because if they were here, I would have thrown them out.
+Ambil pipa di Istano Ranah Ambun.|Pick up the tubes at Ranah Ambun Palace.
+Selamat datang. Sepedanya parkir di kiri, rasa hormatnya dibawa masuk.|Welcome. Park your bike on the left, and bring your respect inside.
+Saya disuruh Angku Malin mengambil pipa.|Angku Malin sent me to fetch some tubes.
+Malin menyuruh? Malin sendiri? Alhamdulillah.|Malin sent you? Malin himself? Alhamdulillah.
+Tiap tahun aku tanya: masih mau disimpan? Dia jawab: buang saja. Tiap tahun aku simpan lagi.|Every year I ask: shall I keep them? He says: throw them out. Every year I keep them.
+Orang yang benar-benar mau membuang tidak akan menjawab pelan-pelan begitu.|A man who really wants a thing gone does not say it that softly.
+Ini, delapan batang. Bawa pelan, jangan dipakai memancing.|Here, eight tubes. Carry them gently, and no fishing with them.
+Antar pipa ke bengkel Angku Malin.|Take the tubes to Angku Malin's workshop.
+Terlalu lama, pipanya kena embun. Minta Datuak mengelapnya lagi.|Too slow, the tubes caught the dew. Ask Datuak to wipe them down again.
+Sudah aku lap. Baja itu seperti tamu, jangan dibiarkan di luar.|I have wiped them. Steel is like a guest, never leave it outside.
+Coba ketuk. Dengar? Bunyinya masih bersih.|Give it a tap. Hear that? Still rings clean.
+Sekarang warna. Puti pasti minta tiga warna sekaligus. Tugasmu memilih satu.|Now the colour. Puti will ask for three at once. Your job is to pick one.
+Hitam, seperti batu Marawa|Black, like the stones of Marawa
+Hitam. Tidak ribut. Bagus.|Black. No fuss. Good.
+Merah, biar kelihatan dari jauh|Red, so it shows from far away
+Merah. Supaya aku bisa melihatnya dari jendela.|Red. So I can see it from my window.
+Kuning, seperti padi di sini|Yellow, like the rice here
+Kuning. Ibunya dulu suka kuning.|Yellow. Her mother used to love yellow.
+Sambil menunggu catnya kering, selesaikan 2 order.|While the paint dries, complete 2 orders.
+Lihat rangka nomor delapan di bengkel.|See frame number eight at the workshop.
+Kamu yang memilih warnanya?|You picked the colour?
+Hitam. Angku setuju.|Black. Angku agreed.
+Merah. Angku setuju.|Red. Angku agreed.
+Kuning. Angku setuju.|Yellow. Angku agreed.
+Angku setuju.|Angku agreed.
+Aku mau merah muda.|I wanted pink.
+Aku mau merah muda. Tapi merah… hampir.|I wanted pink. But red… is close.
+Aku mau merah muda. Tapi kata Kakek, ini warna Ibu.|I wanted pink. But Grandpa says this was Mum's colour.
+Bagus sekali.|It is lovely.
+Sudut kepalanya tujuh puluh dua. Aku pakai ukuran anakku.|The head angle is seventy-two. I used my son's numbers.
+Kakek… baru saja bilang "anakku".|Grandpa… you just said "my son".
+Kerja, kerja. Bautnya belum kencang.|Back to work. That bolt is still loose.
+Malam di lapau|A night at the lapau
+Semua berkumpul sebelum lomba. Satu kursi masih kosong.|Everyone gathers before the race. One chair is still empty.
+Uji jalurnya bersama Puti: kumpulkan elevasi 250 m.|Test the course with Puti: gain 250 m of elevation.
+Kakek minta rangkanya diuji. Aku lewat Kelok Tujuah, kamu bebas. Yang penting naik. Nanti malam kita makan di lapau Mak Itam.|Grandpa wants the frame tested. I am taking Kelok Tujuah, you choose. As long as it goes up. Tonight we eat at Mak Itam's lapau.
+Ajak Uda Marwan datang.|Invite Uda Marwan.
+Suratnya sampai?|Did the letter get there?
+Bengkelnya sudah dibuka. Ada nomor delapan.|The workshop is open. There is a number eight.
+Nomor delapan… Lombanya kapan?|Number eight… When is the race?
+Besok pagi. Puti ikut.|Tomorrow morning. Puti is riding.
+Ikut aku sekarang, Uda|Come with me now, Uda
+Sekarang? Bajuku bau solar.|Now? My clothes smell of diesel.
+Angku bau cat.|Angku smells of paint.
+Hah. Baik. Aku lapor nakhoda dulu. Bilang ke mereka: sisakan satu kursi.|Hah. Fine. Let me tell the captain. Tell them to save me a chair.
+Datanglah kalau Uda sudah siap|Come when you are ready, Uda
+Terima kasih tidak memaksa. Semua orang selalu memaksa atau diam.|Thank you for not pushing. People always either push or say nothing.
+Sisakan satu kursi. Kalau kosong sampai akhir, jangan ditertawakan.|Save me a chair. If it stays empty to the end, do not laugh at it.
+Makan malam di tempat Mak Itam di lembah.|Have dinner at Mak Itam's place in the valley.
+Rajo bawa rendang ibunya, Desi bawa ketupat, aku bawa diriku sendiri.|Rajo brought his mother's rendang, Desi brought ketupat, and I brought myself.
+Angku Malin?|And Angku Malin?
+Duduk di dalam. Dari tadi menggeser satu kursi kosong ke dekat pintu, lalu pura-pura tidak menggeser.|Sitting inside. He keeps moving an empty chair closer to the door, then pretending he did not.
+Tidurlah. Tour de Ranah mulai pagi dari Muaro. Enam kilometer, dari laut sampai atas awan.|Get some sleep. The Tour de Ranah starts in Muaro in the morning. Six kilometres, from the sea to above the clouds.
+Dari laut sampai Puncak Ambun Pagi. Tujuh rangka, satu yang baru, dan sebuah kursi yang akhirnya terisi.|From the sea to Ambun Pagi Summit. Seven frames, one new one, and a chair that was finally taken.
+Jalan rantau|The road home
+Yang pergi akhirnya pulang, dan bengkelnya buka tiap hari kecuali Jumat siang.|The one who left finally came home, and the workshop is open every day except Friday noon.
+Temui Puti di garis start, Kota Muaro Ameh.|Meet Puti at the start line in Muaro Ameh City.
+Aku di garis start sejak subuh. Kata Uni Desi aku kelihatan seperti kerupuk basah. Cepat ke sini.|I have been at the start line since dawn. Uni Desi says I look like a soggy cracker. Get over here.
+Itu Uda Rajo, itu juara tahun lalu, itu tim dengan tiga mobil. Dan itu… kita.|That is Uda Rajo, that is last year's winner, that is the team with three cars. And that is… us.
+Kakekmu di mana?|Where is your grandpa?
+Di garis finis. Katanya tukang rangka tidak perlu lihat start. Yang penting rangkanya sampai.|At the finish. He says a frame builder does not need to see the start. What matters is that the frame arrives.
+Kalau aku tertinggal, jangan menungguku. Kalau kamu tertinggal, aku juga tidak menunggu.|If I fall behind, do not wait for me. If you fall behind, I will not wait either.
+Mulai Tour de Ranah|Start the Tour de Ranah
+Laut di belakang, awan di depan. Siap?|The sea behind us, the clouds ahead. Ready?
+Panitia mengulang startnya. Katanya ada kerbau di lintasan. Aku tidak bohong, tanya kerbaunya.|They are restarting the race. Something about a buffalo on the course. I am not lying, ask the buffalo.
+Aku finis! Aku FINIS! Ke Puncak Ambun Pagi, cepat. Ada yang harus kamu lihat.|I finished! I FINISHED! Get to Ambun Pagi Summit, quick. There is something you have to see.
+Temui Angku Malin di Puncak Ambun Pagi.|Meet Angku Malin at Ambun Pagi Summit.
+Nomor tujuh sampai duluan. Pipa sisa itu.|Number seven got here first. Those leftover tubes.
+Nomor tujuh naik podium. Pipa sisa itu.|Number seven on the podium. Those leftover tubes.
+Nomor delapan juga sampai, Kek! Utuh! Aku juga utuh, sebagian besar.|Number eight made it too, Grandpa! In one piece! So am I, mostly.
+Sudut kepalanya terlalu tegak untuk turunan.|The head angle is too steep for descents.
+Tujuh puluh dua derajat. Ukuranmu.|Seventy-two degrees. Your number.
+Iya. Dari dulu terlalu tegak. Aku yang salah hitung, Pak.|Yes. It was always too steep. I got the sums wrong, Father.
+Tidak. Itu yang membuatnya enak menanjak.|No. That is what makes it climb so well.
+Ayah bawa nomor enam?|You brought number six, Dad?
+Kunaiki dari pelabuhan. Pertama kali dalam sebelas tahun. Pantatku tidak terima.|Rode it up from the harbour. First time in eleven years. My backside objects.
+Kunaiki dari pelabuhan. Kursinya masih kosong, kan?|Rode it up from the harbour. Is that chair still empty?
+Kursinya di dekat pintu. Nasinya sudah dingin, tapi tidak apa-apa. Kali ini tidak apa-apa.|The chair is by the door. The rice has gone cold, but that is all right. This time it is all right.
+Sebentar. Angku, Uda, Puti, jangan bergerak. Bapak harus lihat ini.|Hold on. Angku, Uda, Puti, nobody move. Dad has to see this.
+Sudah makan? Belum? Duduk. Sudah? Duduk juga.|Eaten yet? No? Sit down. Yes? Sit down anyway.
+Ombak di sini datangnya dari Samudera Hindia. Jauh-jauh cuma mau membasahi sandal.|The waves here come all the way across the Indian Ocean. Just to get your sandals wet.
+Marwan sekarang sarapannya tidak di pojok lagi. Bayarnya masih lebih.|Marwan no longer eats breakfast in the corner. He still pays too much.
+Ban bocor itu cara jalan memintamu berhenti sebentar.|A flat tyre is the road asking you to stop for a while.
+Air terjun itu tidak pernah capek. Aku capek melihatnya.|That waterfall never gets tired. I get tired watching it.
+Kalau mau ke danau, lewat Kelok 22. Kalau mau ke dokter, lewat Kelok 22 juga, tapi ngebut.|To get to the lake, take Hairpin 22. To get to the doctor, take Hairpin 22 too, but fast.
+Jam di menara itu angkanya sudah benar, lho. Orang selalu mengecek dulu.|The numbers on that clock are correct, you know. People always check.
+Latihan terbaik itu telat bangun, lalu harus ngebut ke kota.|The best training is waking up late and having to rush into town.
+Nomor delapan kuning itu paling gampang dicari di parkiran.|A yellow number eight is the easiest bike to find in a car park.
+Kata orang nomor delapan paling cepat karena merah. Aku yang mengayuh, lho.|People say number eight is fast because it is red. I do the pedalling, you know.
+Nomor delapan hitam. Kakek bilang supaya tidak kelihatan kotor. Hemat sabun.|Number eight is black. Grandpa says it hides the dirt. Saves soap.
+Rangka yang baik itu tidak terasa. Seperti tetangga yang baik.|You never notice a good frame. Like a good neighbour.
+Jangan percaya las yang terlalu cantik.|Never trust a weld that is too pretty.
+Marwan salah menaruh kikir lagi. Sebelas tahun tidak sembuh-sembuh. Alhamdulillah.|Marwan put the file in the wrong place again. Eleven years and still not cured. Alhamdulillah.
+Di kelok, lihat jalan keluarnya. Di hidup juga, kata ibuku.|In a bend, look at the exit. In life too, my mother says.
+Kelok sembilan belas itu paling licik. Jangan bilang aku yang kasih tahu.|Hairpin nineteen is the sneakiest. You did not hear it from me.
+Tahun depan aku menang. Puti juga bilang begitu. Salah satu dari kami bohong.|I will win next year. Puti says the same. One of us is lying.
+Mesin kapal dan sepeda itu sama. Dua-duanya butuh didengarkan.|Ship engines and bikes are the same. Both need someone to listen.
+Laut mengajari sabar. Bengkel mengajari minta maaf.|The sea teaches patience. The workshop teaches you to say sorry.
+Bapak masih bilang lasku miring. Sekarang aku tahu itu artinya sayang.|My father still says my welds are crooked. Now I know that means he loves me.
+Gonjong itu seperti tanduk kerbau, kata orang. Kata cucuku, seperti tanda centang.|They say the roof looks like buffalo horns. My grandchild says it looks like a tick mark.
+Sepeda boleh masuk halaman. Masuk rumah, nanti dulu.|Bikes may enter the yard. The house is another matter.
+Kain songket itu ditenun sebulan, dipakai sehari. Seperti lomba.|A songket takes a month to weave and is worn for a day. Like a race.
+Nomor delapan ini diam sekali. Yang berisik napasku.|Number eight is so quiet. The noise is my breathing.
+Kakek bilang jangan ngebut. Kakek juga tidak ada di sini.|Grandpa said no speeding. Grandpa is also not here.
+Kalau lihat kerbau, kasih jalan. Dia lebih senior.|If you see a buffalo, give way. It has seniority.
+Kelok itu dibaca, bukan dilawan.|You read a hairpin, you do not fight it.
+Napas dari perut. Dada itu untuk dibusungkan nanti di finis.|Breathe from the belly. Save the chest for puffing out at the finish.
+Kamu dengar? Rantaimu minta minyak.|Hear that? Your chain wants oil.
+Keripik balado untuk bekal sekali sehari|Balado chips for your bag, once a day
+Oli rantai gratis sekali sehari|Free chain oil, once a day
+Pinukuik untuk bekal sekali sehari|Pinukuik pancakes for your bag, once a day
+Bawa keripik ini. Pedasnya bukan main-main, mainnya juga pedas.|Take these chips. The spice is no joke, and even the jokes are spicy.
+Kampas rem. Di sini turunan lebih banyak dari janji.|Brake pads. There are more descents here than promises.
+Oli. Setetes saja per mata rantai. Setetes, bukan sesendok.|Oil. One drop per link. A drop, not a spoonful.
+Kopi dermaga. Hitamnya seperti ruang mesin.|Pier coffee. As black as the engine room.
+Pinukuik, masih hangat. Tamu tidak boleh pulang dengan tangan kosong.|Pinukuik, still warm. No guest leaves empty-handed.
+Kiriman usahamu belum sampai.|Your business delivery has not arrived yet.
+Tunggu sampai perjalanannya selesai.|Wait until the trip is over.
+Kembali ke *…|Back to {1}…
+Menuju *…|Heading to {1}…
+Kembali di *, di tempat terakhirmu.|Back on {1}, right where you left off.
+Kembali di Pulau Samudra, di tempat terakhirmu.|Back on Samudra Island, right where you left off.
+Kembali di Sumatera Barat, di tempat terakhirmu.|Back in West Sumatra, right where you left off.
+Penjelajah Ranah|Explorer of the Ranah
+Dijual di Sumatera Barat|Sold in West Sumatra
+Bengkel Angku Malin|Angku Malin's Workshop
+Istano Ranah Ambun|Ranah Ambun Palace
+Puncak Ambun Pagi|Ambun Pagi Summit
+Kamu sudah mengayuh sejauh * km.|You have ridden {1} km.
+halaman terdekat|nearest page
+Babak tiga dimulai: Jalan Rantau. Ada pesan dari Bapak.|Act three begins: The Road Home. There is a message from Dad.
+Tokoh-tokohnya masih bisa disapa di tempat mereka.|You can still drop by and talk to everyone.
+Bengkelnya buka lagi, dan tujuh rangka itu sudah menemukan jalan pulang.|The workshop is open again, and the seven frames have found their way home.
+Rute Bapak sudah lengkap.|Dad's route is complete.
+Cerita beristirahat selama kamu online di peta lain, dan berlanjut lagi setelah kamu selesai online.|The story takes a break while you are online on another map. It continues once you stop playing online.
+Cerita ini menunggumu di *. Berangkat lewat * atau *.|This story is waiting for you in {1}. Travel from {2} or {3}.
+Ke bandara|To the airport
+Ke pelabuhan|To the harbour
+Babak tiga: Jalan Rantau|Act three: The Road Home
+Sepedamu diikat di geladak selama kapal berlayar.|Your bike is tied down on deck while the ship is sailing.
+Empat langganan setia! Satu ranah sudah hafal bunyi belmu. Ini ada titipan dari mereka.|Four loyal regulars! The whole Ranah knows the sound of your bell. They left something for you.
+Cat kapal biru dua kaleng|Two cans of blue boat paint
+Dunsanak kurir, tolong cat kapal dua kaleng. Yang biru. Jangan yang hampir biru.|Courier, my friend, two cans of boat paint, please. Blue. Not almost blue.
+Ini untuk perahu baru. Kayunya sudah tiga tahun aku kumpulkan.|It is for a new boat. I have been collecting the wood for three years.
+Istriku bertanya namanya apa. Aku jawab: rahasia. Padahal belum ada.|My wife asked what I will call it. I said it is a secret. Truth is, there is no name yet.
+Pakai nama istri Ajo saja|Name it after your wife
+Kalau perahunya bocor, nanti aku bilang apa? Istriku bocor?|And if the boat leaks, what do I say? My wife is leaking?
+Tapi… bagus juga.|Then again… I like it.
+Pakai nama yang lucu|Give it a funny name
+Lucu. Hm. Laut itu tidak suka melucu. Tapi aku suka.|Funny. Hm. The sea does not like jokes. But I do.
+Tali dan dempul kayu|Rope and wood filler
+Perahunya sudah biru! Aku juga biru. Sekarang butuh tali dan dempul.|The boat is blue! So am I. Now I need rope and filler.
+Lihat tangan ini. Tiga hari dicuci, masih biru.|Look at these hands. Three days of washing, still blue.
+Tadi tetangga datang satu per satu, semua memberi nasihat. Tidak ada yang memegang kuas.|The neighbours came one by one, all with advice. Nobody picked up a brush.
+Nasi bungkus untuk yang mendorong perahu|Wrapped rice for the boat pushers
+Besok pagi perahunya turun ke laut. Yang mendorong dua belas orang, yang lapar dua puluh.|The boat goes into the water tomorrow morning. Twelve people to push it, twenty people hungry.
+Mendorong perahu itu seperti musyawarah. Semua bicara, lalu tiba-tiba jalan.|Pushing a boat is like a village meeting. Everybody talks, then suddenly it moves.
+Perahunya mengapung?|Does it float?
+Mengapung! Aku yang hampir tidak. Aku terlalu senang, lupa naik.|It floats! I almost did not. I was so happy I forgot to climb in.
+Es tebak untuk nelayan|Es tebak for the fishermen
+Tangkapan pertama! Tolong es tebak, aku traktir satu pantai.|First catch! Bring es tebak, I am treating the whole beach.
+Namanya "Nurma". Istriku menangis, lalu bertanya kenapa hurufnya miring.|Her name is "Nurma". My wife cried, then asked why the letters are crooked.
+Namanya "Lupa Pulang". Istriku bilang, coba saja kalau berani.|Her name is "Forgot To Go Home". My wife says: just you try.
+Radio ini dulu menemaniku di perahu lama. Sekarang perahunya baru, telinganya harus baru juga. Ini untukmu.|This radio kept me company on the old boat. New boat, new ears. It is yours now.
+Benang emas dua gulung|Two spools of gold thread
+Nak, ini Mak Upiak, penenun songket. Benang emas Mak tinggal sejengkal. Bisa ambilkan?|Child, this is Mak Upiak, the songket weaver. I am down to a hand's width of gold thread. Could you fetch some?
+Satu kain ini tiga bulan. Mak sudah sampai bulan keempat.|One cloth takes three months. I am in the fourth.
+Ini pesanan pengantin. Cucu Mak sendiri. Dia belum tahu Mak yang menenun.|It is for a bride. My own granddaughter. She does not know I am the one weaving it.
+Obat tetes mata|Eye drops
+Mata Mak mulai menukar merah dengan jingga. Tolong obat tetes, Nak.|My eyes have started swapping red and orange. Eye drops, please, child.
+Motif ini namanya pucuak rabuang. Bambu muda. Waktu kecil dimakan, waktu tua dipakai jadi tiang.|This pattern is called pucuak rabuang. Young bamboo. You eat it when it is small and build with it when it is old.
+Jadi artinya apa, Mak?|So what does it mean, Mak?
+Artinya jangan cepat-cepat tua sebelum berguna.|It means do not rush to grow old before you are useful.
+Tambahkan motif gunung, Mak|Add a mountain pattern, Mak
+Gunung Marawa? Cucu Mak dilamar di kakinya. Pintar kamu.|Mount Marawa? She was proposed to at the foot of it. Clever you.
+Tambahkan motif ombak, Mak|Add a wave pattern, Mak
+Ombak. Calon suaminya anak pasisia. Dari mana kamu tahu?|Waves. Her husband-to-be is from the coast. How did you know?
+Teh talua dan pisang goreng|Teh talua and fried bananas
+Mak begadang malam ini. Tolong teh talua, biar benangnya tidak tidur.|I am staying up tonight. Bring teh talua, so the thread does not fall asleep.
+Lihat, gunungnya tiga puncak. Yang satu kebetulan salah hitung.|Look, the mountain has three peaks. One of them is a miscount.
+Lihat, ombaknya sebelas. Harusnya sepuluh. Yang satu sedang pasang.|Look, eleven waves. It should be ten. One came in with the tide.
+Tangan Mak gemetar, tapi benangnya sudah hafal jalan pulang.|My hands shake, but the thread knows its way home.
+Kotak kayu untuk songket|A wooden box for the songket
+Selesai, Nak. Selesai! Tolong ambilkan kotaknya. Yang ada ukirannya.|Finished, child. Finished! Please fetch the box. The one with the carving.
+Tadi cucu Mak datang. Dia pegang kainnya, lalu bertanya: "Siapa yang menenun ini, Mak?"|My granddaughter came by. She held the cloth and asked: "Who wove this, Mak?"
+Mak bilang: "Orang yang tahu kamu suka duduk di bawah alat tenun waktu kecil."|I said: "Someone who knows you used to sit under the loom when you were little."
+Lalu dia bagaimana?|And what did she do?
+Kotaknya basah. Untung kamu bawa yang kayu.|The box got wet. Good thing you brought a wooden one.
+Ini tikar buatan Mak sewaktu muda. Bawa. Rumah tanpa tikar itu cuma dinding.|This is a mat I made when I was young. Take it. A house without a mat is only walls.
+Kelapa 12 butir dan cabai 3 kg|12 coconuts and 3 kg of chillies
+Halo Kak! Aku Rani. Aku mau masak rendang sepuluh kilo. Iya, sepuluh. Tolong kelapanya, ya.|Hello! I am Rani. I am cooking ten kilos of rendang. Yes, ten. Please bring the coconuts.
+Ini percobaan pertama. Rendang untuk anak-anak rantau, dikirim ke mana saja.|This is the first attempt. Rendang for everyone living far from home, sent anywhere.
+Kata Ibu, rendang tidak bisa dikirim. Yang bisa dikirim itu rindunya. Aku catat, jadi tulisan di bungkus.|Mum says you cannot send rendang. Only the longing can be sent. I wrote that down, it goes on the packaging.
+Kantong kemasan 100 lembar|100 packing pouches
+Kak, kantong kemasannya sudah jadi di toko keripik. Bisa sekarang? Rendangnya sudah menatapku.|The pouches are ready at the chip shop. Can you come now? The rendang is staring at me.
+Delapan jam mengaduk. Lenganku sekarang besar sebelah.|Eight hours of stirring. One of my arms is bigger now.
+Jual sedikit saja, tapi enak|Sell a little, but keep it good
+Lima kilo seminggu. Ibu pasti setuju. Beliau memang cuma punya satu kuali.|Five kilos a week. Mum will agree. She only has one pan anyway.
+Ajak tetangga masak bersama|Get the neighbours cooking together
+Sekampung mengaduk rendang? Berisik. Aku suka.|The whole village stirring rendang? Noisy. I love it.
+Label alamat dan lakban|Address labels and packing tape
+Pesanan pertama dari luar negeri! Tolong label dan lakban. Yang kuat. Jauh, soalnya.|The first order from abroad! Labels and tape, please. Strong ones. It is a long way.
+Tujuh ibu-ibu, tujuh kuali, tujuh pendapat soal daun kunyit. Tapi rasanya jadi satu.|Seven mothers, seven pans, seven opinions on turmeric leaves. But only one taste.
+Lima kilo habis dalam enam menit. Ibu bilang: "Tuh, kan." Beliau tidak menjelaskan maksudnya.|Five kilos gone in six minutes. Mum said: "See?" She did not explain what she meant.
+Pemesannya bilang, waktu dibuka, dapurnya di sana jadi seperti dapur neneknya.|The customer said that when they opened it, their kitchen turned into their grandma's.
+Kopi kawa untuk syukuran dapur|Kawa coffee for the kitchen party
+Kak, hari ini dapurku punya papan nama! Tolong bawakan kopi kawa. Kita syukuran kecil.|My kitchen has a sign from today! Please bring kawa coffee. We are having a small celebration.
+Namanya "Rendang Sampai". Karena sampai. Semuanya sampai.|It is called "Rendang Sampai": rendang that arrives. Because it did. All of it did.
+Ibu masih bilang rendang tidak bisa dikirim. Sambil menempel perangko.|Mum still says you cannot send rendang. While sticking on the stamps.
+Lampu ini dari dapur lama. Sudah menemani banyak kuali. Untuk rumah Kakak, ya.|This lamp is from the old kitchen. It has seen many pans. It is for your house.
+Kopi dan roti bakar|Coffee and toast
+Saya Tan, fotografer. Mau memotret matahari terbit di danau. Kopinya tolong sebelum saya tertidur.|I am Tan, a photographer. I want to shoot the sunrise over the lake. Coffee, please, before I fall asleep.
+Saya sudah di sini sebelas hari. Mataharinya sudah terbit sebelas kali. Saya bangun nol kali.|I have been here eleven days. The sun has risen eleven times. I have been up zero times.
+Pakai alarm, Da?|Tried an alarm?
+Alarmnya bunyi. Saya memotret alarmnya, lalu tidur lagi.|The alarm rang. I took a photo of the alarm and went back to sleep.
+Jam weker besar|A big alarm clock
+Tolong belikan weker. Yang bunyinya menyinggung perasaan.|Please buy me an alarm clock. One with an insulting ring.
+Bagus. Bunyinya seperti dimarahi ibu.|Good. It sounds like being told off by my mother.
+Foto malamnya saja, banyak bintang|Shoot the night instead, all those stars
+Malam! Saya memang selalu bangun malam. Kenapa tidak terpikir?|The night! I am always awake at night. Why did I not think of that?
+Nanti pagi saya bangunkan|I will wake you in the morning
+Serius? Kurir yang mengantar pagi. Itu layanan yang belum ada.|Really? A courier who delivers mornings. Now that is a new service.
+Minyak angin dan masker mata|Balm and a sleep mask
+Saya masuk angin. Danau ini cantik tapi dingin. Tolong minyak angin.|I caught a chill. This lake is lovely but cold. Some balm, please.
+Bintangnya jatuh ke danau semua. Saya memotret sambil lupa bernapas.|All the stars fell into the lake. I forgot to breathe while shooting.
+Kamu membangunkan saya, dan saya melihatnya. Kabutnya naik seperti nasi baru matang.|You woke me, and I saw it. The mist rose like steam from fresh rice.
+Lalu saya masuk angin. Seni memang ada biayanya.|Then I caught a chill. Art has its price.
+Bingkai foto besar|A large picture frame
+Fotonya dipajang di kantor wali nagari! Tolong bingkainya. Jangan sampai retak, saya cuma mampu satu.|The photo is going up in the village head's office! The frame, please. Do not crack it, I can only afford one.
+Ini fotonya. Coba lihat, siapa itu yang kecil di pinggir danau?|Here is the photo. Look, who is that tiny one by the lake?
+Itu… saya?|Is that… me?
+Lampu sepedamu. Satu-satunya bintang yang bergerak.|Your bike light. The only star that moved.
+Kamu, pagi itu, menunggu saya bangun. Judulnya "Pengantar Pagi".|You, that morning, waiting for me to wake up. I called it "Morning Courier".
+Gitar ini untukmu. Saya membelinya untuk mengisi waktu menunggu matahari. Ternyata saya mengisinya dengan tidur.|This guitar is for you. I bought it to pass the time waiting for the sun. It turns out I passed it asleep.
+Lomba minggu ini ada di Pulau Samudra.|This week's race is on Samudra Island.
+Tidur di kabin|Sleep in the cabin
+Istirahat di kabin sampai pagi|Rest in the cabin until morning
+Loket tiket pesawat|Plane ticket counter
+Loket tiket kapal|Ship ticket counter
+Order untuk * belum selesai. Antar dulu, atau batalkan lewat HP. Order hanya berlaku di wilayah ini.|The order for {1} is not finished. Deliver it first, or cancel it on your phone. Orders are only valid in this region.
+Balapannya belum selesai.|The race is not over yet.
+Masih ada titipan yang harus diantar di wilayah ini.|You are still carrying something that must be delivered in this region.
+Sekarang|Now
+Malam ini, naik sekarang|Tonight, board now
+Pukul 16.30|16:30
+Tujuan|Destination
+Turun di|Arrives at
+Berangkat|Departs
+Lama perjalanan|Travel time
+1 jam 45 menit|1 hour 45 minutes
+Semalam, tiba pagi|Overnight, arrives in the morning
+Harga tiket|Ticket price
+Gratis|Free
+* pulang-pergi|{1} return
+Selama online, perjalanan gratis dan kamu tetap online di sana. Selesai online, kamu kembali ke *.|Travel is free while you are online, and you stay online over there. When you stop playing online, you return to {1}.
+Selama online, perjalanan gratis dan kamu tetap online di sana.|Travel is free while you are online, and you stay online over there.
+Kamu bebas bolak-balik ke sana. Sepedamu ikut.|You can go back and forth as you like. Your bike comes along.
+Tiketnya sudah termasuk pulang. Sepedamu ikut.|The ticket includes the trip back. Your bike comes along.
+Tiketnya sudah termasuk pulang. Sepedamu ikut. Cerita di sana baru terbuka setelah Gran Fondo Nusantara.|The ticket includes the trip back. Your bike comes along. The story there opens after the Gran Fondo Nusantara.
+Cerita di sana baru terbuka setelah Gran Fondo Nusantara.|The story there opens after the Gran Fondo Nusantara.
+Naik pesawat|Board the plane
+Naik kapal|Board the ship
+Beli tiket|Buy ticket
+Lepas landas dari *|Taking off from {1}
+Tujuan berikutnya: *|Next stop: {1}
+Di bawah sana Danau Talago dan jalan berkelok menuju tepinya.|Down there is Lake Talago, and the winding road to its shore.
+Kota Samudra sudah terlihat dari jendela.|Samudra City is already in view from the window.
+Mendarat di *|Landing at {1}
+Kapal meninggalkan *|The ship leaves {1}
+Pagi di *|Morning at {1}
+Kapal sudah di laut lepas. Berjalanlah di geladak, sebentar lagi matahari terbenam.|The ship is out at sea. Take a walk on deck, the sun is about to set.
+Matahari sudah turun. Kabin di belakang anjungan selalu terbuka kalau mengantuk.|The sun is down. The cabin behind the bridge is always open if you feel sleepy.
+Kapal berlayar semalaman…|The ship sails through the night…
+Selamat datang kembali di Sumatera Barat.|Welcome back to West Sumatra.
+Selamat datang di Sumatera Barat! Buka Peta untuk melihat tempat-tempatnya.|Welcome to West Sumatra! Open the Map to see what is around.
+Kembali di Pulau Samudra.|Back on Samudra Island.
+Kota Muaro Ameh|Muaro Ameh City
+Pantai Muaro Ameh|Muaro Ameh Beach
+Pelabuhan Taluak Ameh|Taluak Ameh Harbour
+Nagari Teluk|Nagari Teluk
+Bandara Ranah Ameh|Ranah Ameh Airport
+Lintas Pantai Utara|North Coast Road
+Lembah Anau|Anau Valley
+Panorama Lembah|Valley Lookout
+Kota Bukik Ambun|Bukik Ambun City
+Ngarai Lembayung|Lembayung Canyon
+Kelok 22|Hairpin 22
+Rimbo Barisan|Barisan Jungle
+Gunung Marawa|Mount Marawa
+Sawah Laweh|Laweh Rice Fields
+Kebun Teh Singgasano|Singgasano Tea Plantation
+Lembah Ngalau|Ngalau Valley
+Embung Ngalau|Ngalau Pond
+Lapau Uni Ros|Uni Ros Food Stall
+Lapau Kopi Ajo|Ajo Coffee Stall
+RM Tambuah Ciek|Tambuah Ciek Eatery
+Sate Mak Uniang|Mak Uniang Satay
+Keripik Balado Uni|Uni Balado Chips
+Songket Amai|Amai Songket
+Kopi Kawa Daun|Kawa Leaf Coffee
+Lamang Tapai|Lamang Tapai
+Martabak Mesir Ajo|Ajo Egyptian Martabak
+Nasi Kapau Etek|Etek Nasi Kapau
+Katupek gulai paku 3|3 ketupat with fern curry
+Pinukuik 20 biji|20 pinukuik pancakes
+Teh talua 4 gelas|4 glasses of teh talua
+Nasi rendang 3|3 rendang with rice
+Dendeng batokok 2|2 crushed spicy beef
+Sate lidah 4 porsi|4 portions of tongue satay
+Sate dagiang 3 porsi|3 portions of beef satay
+Kopi kawa daun 4 gelas|4 cups of kawa leaf coffee
+Kawa daun + gorengan|Kawa leaf coffee + fritters
+Lamang tapai 5 porsi|5 portions of lamang tapai
+Bubua kampiun 3|3 bowls of bubua kampiun
+Martabak mesir 2|2 Egyptian martabak
+Roti cane 4|4 roti canai
+Nasi kapau tambusu 2|2 nasi kapau with stuffed tripe
+Gulai tunjang 3|3 beef tendon curry
+Pak Wali Nagari|The Village Head
+Nasi kapau 2 porsi|2 portions of nasi kapau
+Sate lidah komplit|Full tongue satay set
+Martabak mesir|Egyptian martabak
+Soto padang|Padang soto
+Titipan sayur Etek Yus|Etek Yus's vegetables
+Kubis, cabai, tomat 16 kg|Cabbage, chillies, tomatoes, 16 kg
+Es tebak keburu cair|Es tebak before it melts
+Es tebak 5 gelas|5 glasses of es tebak
+Aia aka 4 gelas|4 glasses of aia aka
+Kain songket 3 lembar|3 songket cloths
+Keripik balado 4 dus|4 boxes of balado chips
+Oleh-oleh rendang|Rendang souvenirs
+Benang songket|Songket thread
+Dokumen kantor wali nagari|Village office documents
+Sate padang|Padang satay
+Nasi kapau tunjang|Nasi kapau with beef tendon
+Dendeng batokok|Crushed spicy beef
+Kopi kawa daun|Kawa leaf coffee
+Teh talua|Teh talua (egg tea)
+Keripik balado|Balado chips
+Es tebak|Es tebak
+Pinukuik 3 biji|3 pinukuik pancakes
+Katupek gulai paku|Ketupat with fern curry
+Kriterium Tapi Lauik|Seaside Criterium
+Dua putaran dari tepi laut masuk kota lama. Angin samping di sisi pantai.|Two laps from the seafront into the old town. Crosswinds on the beach side.
+Kriterium Jam Gonjong|Clock Tower Criterium
+Tiga putaran mengelilingi menara jam saat lampu kota menyala.|Three laps around the clock tower when the city lights come on.
+Lingkar Danau Talago|Around Lake Talago
+Satu putaran penuh mengitari danau. Datar, cepat, dan pemandangannya bikin lupa mengayuh.|One full lap of the lake. Flat, fast, and with views that make you forget to pedal.
+Naik Kelok Tujuah|Up Kelok Tujuah
+Dari lembah ke atas jalan layang. Tujuh tikungan, tidak ada tempat bersembunyi dari angin.|From the valley up onto the viaduct. Seven bends and nowhere to hide from the wind.
+Trek Rimbo Barisan|Barisan Jungle Trail
+Menembus rimba dari tepi danau sampai lembah. Akar, tanah merah, dan suara siamang.|Through the jungle from the lakeshore to the valley. Roots, red dirt, and the call of siamangs.
+Dua puluh dua tikungan dari tepi danau ke Puncak Ambun Pagi. Hitung kelokmu, jangan hitung napasmu.|Twenty-two bends from the lakeshore to Ambun Pagi Summit. Count your hairpins, not your breaths.
+Kerikil Kawah Marawa|Marawa Crater Gravel
+Jalur kerikil berliku menuju bibir kawah. Ban lebar dan kepala dingin.|A winding gravel track to the crater rim. Bring wide tyres and a cool head.
+Dari laut ke atas awan: Kota Muaro Ameh, lembah air terjun, Bukik Ambun, sampai Puncak Ambun Pagi.|From the sea to above the clouds: Muaro Ameh City, the waterfall valley, Bukik Ambun, and Ambun Pagi Summit.
+Tidak ada sinyal di laut lepas.|No signal out at sea.
+di peta lain|on another map
+di *|in {1}
+Gratis. Selesai online, kamu kembali ke *.|Free. When you stop playing online, you return to {1}.
+Pindah ke peta mana?|Switch to which map?
+Main online di mana?|Where do you want to play online?
+Kamu di sini|You are here
+Petamu sekarang|Your current map
+Online di *|Online in {1}
+Online di Pulau Samudra|Online on Samudra Island
+Berhenti online?|Stop playing online?
+Kamu kembali ke tempat terakhirmu di *. Order yang sedang dibawa dibatalkan.|You return to where you left off in {1}. The order you are carrying will be cancelled.
+Kamu kembali ke tempat terakhirmu di *.|You return to where you left off in {1}.
+Ganti peta|Switch map
+Selesaikan ordermu dulu, baru berangkat.|Finish your order first, then set off.
+Bandara|Airport
+Lintas Pantai|Coast Road
+Air Terjun|Waterfall
+Istano|Palace
+Kota, pantai, sawah, dan gunung Telaga Sunyi|City, beaches, rice fields, and the mountain of Silent Lake
+Ngarai, Kelok 22, danau, dan rumah gadang|Canyon, Hairpin 22, a lake, and traditional houses
+Tambal Ban Da Pen|Da Pen's Tyre Repair
+Bengkel Ajo Buyuang|Ajo Buyuang's Workshop
+Tambal Ban Uda Rizal|Uda Rizal's Tyre Repair
+Bengkel Pak Datuak|Pak Datuak's Workshop
+Tambal Ban Mak Itam|Mak Itam's Tyre Repair
+Bengkel Da Eri|Da Eri's Workshop
+Tambal Ban Pak Sutan|Pak Sutan's Tyre Repair
+Bengkel Ajo Manih|Ajo Manih's Workshop
+Tambal Ban Da Yon|Da Yon's Tyre Repair
+Masjid Raya Ambun|Ambun Great Mosque
+Masjid Raya Muaro|Muaro Great Mosque
+Pantai Karang Manih|Karang Manih Beach
+Kawah Marawa|Marawa Crater
+Mercusuar Taluak Ameh|Taluak Ameh Lighthouse
+Toko Sepeda Ranah Gowes|Ranah Gowes Bike Shop
+Toko Sepeda Muaro Jaya|Muaro Jaya Bike Shop
+Gapura Bukik Ambun|Bukik Ambun Gate
+Gapura Nagari Gonjong|Nagari Gonjong Gate
+Kos Uni Desi|Uni Desi's Boarding House
+Kamar kos di Kota Muaro Ameh, sepuluh menit gowes dari pantai.|A room in Muaro Ameh City, ten minutes from the beach by bike.
+Udara sejuk, menara jam terdengar dari kamar.|Cool air, and you can hear the clock tower from your room.
+Rumah Tapian Danau|Lakeside House
+Bangun pagi langsung melihat danau berkabut.|Wake up to mist over the lake.
+Rumah besar di antara rumah gadang dan sawah.|A big house among traditional houses and rice fields.
+Kopdes Koto Bandara|Koto Bandara Village Co-op
+Kopdes Sawah Laweh|Sawah Laweh Village Co-op
+Kopdes Koto Marawa|Koto Marawa Village Co-op
+Kopdes Lembah Ngalau|Lembah Ngalau Village Co-op
 Sepeda butut|Beat-up bike
 Si Butut|Old Rusty
 Warisan bapak. Rantainya ngik-ngik, remnya butuh doa.|Dad's hand-me-down. The chain squeaks and the brakes run on prayer.
@@ -2828,4 +3412,5 @@ Sudah beli takjil belum, Kak?|Got your iftar snacks yet?
 Mohon maaf lahir dan batin, Kak!|Eid blessings to you!
 Mampir, Kak, ada ketupat.|Stop by, we have ketupat.
 * +Rp *|{1} +Rp $2
+* ke *. * km|{1} to {2}. $3 km
 `;
