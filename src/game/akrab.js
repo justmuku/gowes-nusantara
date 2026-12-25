@@ -1,5 +1,7 @@
 // Kedekatan dengan tokoh: menyapa, memberi bekal, membantu, dan pilihan saat bicara menambah hati (0 sampai 5). Tiap tokoh punya balasannya sendiri.
 import { TOKOH } from './cerita.js';
+import { BALASAN3, HARIAN3, SUKA3 } from './babak3.js';
+import { SUMBAR } from '../world/daerah.js';
 import { MAKAN, BEKAL_MAKS, jumlahBekal } from './kedai.js';
 import { clamp } from '../core/util.js';
 // [hati yang dibutuhkan, keterangan]
@@ -16,9 +18,10 @@ export const BALASAN = {
   umbu: [[1, 'Madu sabana untuk bekal sekali sehari']],
   melati: [[2, 'Naik pickup dari peta jadi gratis']],
   salim: [[2, 'Order yang selesai malam hari dibayar 20% lebih']],
+  ...BALASAN3,
 };
-const SUKA = { karyo: 'roti', tini: 'cokelat', sari: 'cokelat', togar: 'isotonik', bapak: 'pisang', ningsih: 'cokelat', dirman: 'roti', jaya: 'isotonik', sri: 'vitamin', umbu: 'pisang', melati: 'isotonik', salim: 'vitamin' };
-const HARIAN = { karyo: [3, { oli: 1 }, 'Ini oli, masih baru. Jangan dipakai menggoreng.'], tini: [1, { nasibungkus: 1 }, 'Bawa nasi bungkus ini. Jangan ditolak, nanti Ibu tersinggung.'], ningsih: [1, 'kopi', 'Duduk sebentar, kopinya baru diseduh.'], jaya: [3, { kampas: 1 }, 'Kampas rem cadangan. Turunan itu tidak bisa ditawar.'], sri: [1, { ikanasap: 1 }, 'Ikan asap, pagi tadi masih berenang.'], umbu: [1, { madu: 1 }, 'Madu sabana. Lebahnya galak, madunya manis.'] };
+const SUKA = { karyo: 'roti', tini: 'cokelat', sari: 'cokelat', togar: 'isotonik', bapak: 'pisang', ningsih: 'cokelat', dirman: 'roti', jaya: 'isotonik', sri: 'vitamin', umbu: 'pisang', melati: 'isotonik', salim: 'vitamin', ...SUKA3 };
+const HARIAN = { karyo: [3, { oli: 1 }, 'Ini oli, masih baru. Jangan dipakai menggoreng.'], tini: [1, { nasibungkus: 1 }, 'Bawa nasi bungkus ini. Jangan ditolak, nanti Ibu tersinggung.'], ningsih: [1, 'kopi', 'Duduk sebentar, kopinya baru diseduh.'], jaya: [3, { kampas: 1 }, 'Kampas rem cadangan. Turunan itu tidak bisa ditawar.'], sri: [1, { ikanasap: 1 }, 'Ikan asap, pagi tadi masih berenang.'], umbu: [1, { madu: 1 }, 'Madu sabana. Lebahnya galak, madunya manis.'], ...HARIAN3 };
 export class Akrab {
   constructor(G) { this.G = G; }
   get s() { return this.G.S.akrab || this.awal(); }
@@ -47,7 +50,7 @@ export class Akrab {
   // ---- aplikasi Kenalan ----
   layar() {
     const C = this.G.cerita, L = Object.keys(BALASAN).filter((n) => this.kenal(n)); if (!L.length) return '<p class="ksg">Belum ada kenalan. Ikuti ceritanya, lalu sapa orang-orang yang kamu temui.</p>';
-    return `<p class="ksg kiri">Sapa tiap hari, beri bekal, dan bantu mereka supaya makin akrab.</p>` + L.map((n) => { const h = this.hati(n), v = this.nilai(n); return `<div class="hpk"><h4>${TOKOH[n].nama}<em class="hti" aria-label="${h} dari 5 hati">${[0, 1, 2, 3, 4].map((i) => `<i style="--k:${Math.round(clamp((v - i * 20) / 20) * 100)}%"></i>`).join('')}</em></h4><ul class="bls">${BALASAN[n].map(([k, t]) => `<li class="${h >= k ? 'ok' : ''}">${h >= k ? '' : `<b>${k} hati</b> `}<span>${t}</span></li>`).join('')}</ul>${C.letak(n) ? `<button class="tbl dua kecil2" data-h="kenal:${n}">Tunjukkan jalan</button>` : ''}</div>`; }).join('');
+    return `<p class="ksg kiri">Sapa tiap hari, beri bekal, dan bantu mereka supaya makin akrab.</p>` + L.map((n) => { const h = this.hati(n), v = this.nilai(n); return `<div class="hpk"><h4>${TOKOH[n].nama}<em class="hti" aria-label="${h} dari 5 hati">${[0, 1, 2, 3, 4].map((i) => `<i style="--k:${Math.round(clamp((v - i * 20) / 20) * 100)}%"></i>`).join('')}</em></h4><ul class="bls">${BALASAN[n].map(([k, t]) => `<li class="${h >= k ? 'ok' : ''}">${h >= k ? '' : `<b>${k} hati</b> `}<span>${t}</span></li>`).join('')}</ul>${C.letak(n) ? `<button class="tbl dua kecil2" data-h="kenal:${n}">Tunjukkan jalan</button>` : !!BALASAN3[n] !== SUMBAR ? `<small>Ada di ${BALASAN3[n] ? 'Sumatera Barat' : 'Pulau Samudra'}.</small>` : ''}</div>`; }).join('');
   }
   tunjuk(n) { const G = this.G, q = G.cerita.letak(n); if (!q || G.balap) return; if (G.misi) return G.toast('Selesaikan ordermu dulu.'); G.navigasi({ nama: TOKOH[n].nama, x: q.jx, z: q.jz, ik: 'orang' }); }
 }

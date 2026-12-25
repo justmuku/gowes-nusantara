@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Geo, rgb } from '../gfx/geo.js';
 import { P } from './props.js';
 import { edges, pointAt, terrainH, nearestRoad, region, laut } from './map.js';
-import { rng, clamp, lerp, hash2 } from '../core/util.js';
+import { rng, clamp, lerp, hash2, smooth } from '../core/util.js';
 import { SUNGAI, KELOK, TALAGO, qT, airSB } from './sumbar.js';
 import { ikutRuas } from './roads.js';
 import { bahanAir } from './air.js';
@@ -80,5 +80,5 @@ export function airRanah(scene) {
   // kabut air di kaki air terjun
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'), gr = c.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.5, 'rgba(255,255,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); const tx = new THREE.CanvasTexture(cv), K = [];
   for (const [x, z, h, y] of TERJUN) for (let i = 0; i < 7; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, opacity: 0.4 })); sp.userData = { x: x + (hash2(i, h | 0) - 0.5) * 12, z: z + (hash2(i + 9, h | 0) - 0.5) * 12, y, f: i / 7, s: 5 + h * 0.09 }; sp.renderOrder = 7; scene.add(sp); K.push(sp); }
-  return { langkah(p, t, cahaya) { for (const s of K) { const u = s.userData, d = Math.hypot(u.x - p.x, u.z - p.z); s.visible = d < 420; if (!s.visible) continue; const f = (u.f + t * 0.09) % 1; s.position.set(u.x + Math.sin(u.f * 30 + t * 0.3) * 3, u.y + 1 + f * u.s * 1.6, u.z + Math.cos(u.f * 20 + t * 0.2) * 3); s.scale.setScalar(u.s * (0.7 + f * 1.5)); s.material.opacity = 0.5 * Math.sin(f * Math.PI) * cahaya; } } };
+  return { suara(p) { let v = 0; for (const [x, z, h] of TERJUN) { const d = Math.hypot(x - p.x, z - p.z); if (d < 280) v = Math.max(v, (1 - smooth(6, 280, d)) ** 1.8 * clamp(0.45 + h / 60)); } return v; }, langkah(p, t, cahaya) { for (const s of K) { const u = s.userData, d = Math.hypot(u.x - p.x, u.z - p.z); s.visible = d < 420; if (!s.visible) continue; const f = (u.f + t * 0.09) % 1; s.position.set(u.x + Math.sin(u.f * 30 + t * 0.3) * 3, u.y + 1 + f * u.s * 1.6, u.z + Math.cos(u.f * 20 + t * 0.2) * 3); s.scale.setScalar(u.s * (0.7 + f * 1.5)); s.material.opacity = 0.5 * Math.sin(f * Math.PI) * cahaya; } } };
 }

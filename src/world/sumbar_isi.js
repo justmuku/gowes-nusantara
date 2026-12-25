@@ -5,8 +5,9 @@ export const LM_SB = [
   ['papanwisata', 'Ngarai Lembayung', 330, -330, PI / 2], ['papanwisata', 'Kelok 22', 520, -1262, 0], ['papanwisata', 'Danau Talago', -610, -1272, PI], ['papanwisata', 'Air Terjun Aia Putiah', -110, 850, 0], ['papanwisata', 'Kelok Tujuah', 2040, -120, 0], ['papanwisata', 'Lembah Ngalau', 2480, -560, 0], ['papanwisata', 'Nagari Gonjong', 1540, 300, 0],
   ['mggardu', 'Puncak Ambun Pagi', 470, -1290, 0], ['papanwisata', 'Pantai Muaro Ameh', -2340, 1130, PI / 2], ['papanwisata', 'Pantai Karang Manih', -2140, 2790, 0], ['papanwisata', 'Bukik Karambia', -2262, 2040, 0], ['papanwisata', 'Kebun Teh Singgasano', 1380, 1520, 0], ['papanwisata', 'Kawah Marawa', 1650, -2200, 0], ['papanwisata', 'Sawah Laweh', 1200, 970, 0],
   ['mercusuar', 'Mercusuar Taluak Ameh', -2360, 2010, 0], ['tokosepeda', 'Toko Sepeda Ranah Gowes', 740, -560, 0], ['tokosepeda', 'Toko Sepeda Muaro Jaya', -1800, 1100, 0], ['mggapura', 'Gapura Bukik Ambun', 0, 0, 0, ['ambunS', 'b22', 0.5]], ['mggapura', 'Gapura Nagari Gonjong', 0, 0, 0, ['b21', 'gonjongB', 0.86]],
+  ['mgbengkel', 'Bengkel Angku Malin', 1690, 262, 0],
 ];
-export const HAL_SB = { 'Masjid Raya Ambun': 9, 'Masjid Raya Muaro': 9, 'Toko Sepeda Ranah Gowes': 3.2, 'Toko Sepeda Muaro Jaya': 3.2 };
+export const HAL_SB = { 'Masjid Raya Ambun': 9, 'Masjid Raya Muaro': 9, 'Toko Sepeda Ranah Gowes': 3.2, 'Toko Sepeda Muaro Jaya': 3.2, 'Bengkel Angku Malin': 3 };
 export const RUMAH_SB = [
   { id: 'sb-muaro', nama: 'Kos Uni Desi', dekat: [-1560, 1230], harga: 2200000, tint: '#cfe0d0', ket: 'Kamar kos di Kota Muaro Ameh, sepuluh menit gowes dari pantai.' },
   { id: 'sb-ambun', nama: 'Rumah Bukik Ambun', dekat: [820, -480], harga: 9500000, tint: '#efe2c4', ket: 'Udara sejuk, menara jam terdengar dari kamar.' },

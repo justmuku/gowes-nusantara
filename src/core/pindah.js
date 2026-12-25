@@ -2,7 +2,7 @@
 import { BIKES } from '../bike/catalog.js';
 import { KUNCI, lengkapi } from './save.js';
 import { semuaFoto, simpanFoto } from '../game/kamera.js';
-const TANDA = 'gowes-nusantara', app = window.AndroidBridge, TAMBAHAN = ['crt', 'acr', 'perabot', 'gudang', 'segar', 'latih', 'akrab', 'lgn', 'tgr', 'ush', 'bekal', 'fotoLM', 'karma', 'tutK', 'tutB', 'tutT', 'tut', 'acrK', 'tuts', 'plh', 'hr', 'baik', 'pbk'];
+const TANDA = 'gowes-nusantara', app = window.AndroidBridge, TAMBAHAN = ['crt', 'acr', 'perabot', 'gudang', 'segar', 'latih', 'akrab', 'lgn', 'tgr', 'ush', 'bekal', 'fotoLM', 'sb0', 'kenalSB', 'karma', 'tutK', 'tutB', 'tutT', 'tut', 'acrK', 'tuts', 'plh', 'hr', 'baik', 'pbk'];
 const sidik = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 // hanya angka, teks pendek tanpa tanda kurung siku/kutip, dan susunan yang wajar yang boleh lewat
 function saring(v, d = 0) {

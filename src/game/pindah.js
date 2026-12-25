@@ -117,7 +117,7 @@ export class Perjalanan {
   }
   // baru tiba di wilayah ini: adegan mendarat atau merapat
   tiba() {
-    const G = this.G, S = G.S, T = S.tiba; if (!T) return false; this.q = G.world.angkutan[T.j]; this.sapaT = SUMBAR ? (S.kenalSB ? 'Selamat datang kembali di Sumatera Barat.' : 'Selamat datang di Sumatera Barat! Buka Peta untuk melihat tempat-tempatnya.') : 'Kembali di Pulau Samudra.'; if (SUMBAR) S.kenalSB = 1; const udara = T.j === 'bandara'; this.badan(udara ? 'pesawat' : 'kapal'); if (!udara) this.ikat(false); this.film(udara ? 'tibaU' : 'tibaL', this.q); this.step(0); return true;
+    const G = this.G, S = G.S, T = S.tiba; if (!T) return false; this.q = G.world.angkutan[T.j]; this.sapaT = SUMBAR ? (S.kenalSB ? 'Selamat datang kembali di Sumatera Barat.' : 'Selamat datang di Sumatera Barat! Buka Peta untuk melihat tempat-tempatnya.') : 'Kembali di Pulau Samudra.'; if (SUMBAR) { S.kenalSB = 1; S.sb0 ??= S.stat.order; } const udara = T.j === 'bandara'; this.badan(udara ? 'pesawat' : 'kapal'); if (!udara) this.ikat(false); this.film(udara ? 'tibaU' : 'tibaL', this.q); this.step(0); return true;
   }
 }
 const _v = new THREE.Vector3(), wrapJam = (j) => (j >= 24 ? j - 24 : j);

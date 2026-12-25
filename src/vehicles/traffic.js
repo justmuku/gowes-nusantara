@@ -224,6 +224,6 @@ export class Traffic {
     for (const p of this.pj.list) if (!p.korban) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, V[p.t]?.animal ? 1 : lebar(p.tw || 0), p.tint, p.ph, 0, p.oleng || 0, (p.cl || 0) + Math.min(0.97, p.cw || 0), -1, 0, V[p.t]?.animal ? 1 : tinggi(p.tw || 0)); if (this.satwa) for (const p of this.satwa) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, p.s, p.tint, p.ph, p.pt || 0, 0, p.cl + Math.min(0.97, p.cw)); if (this.tetap) for (const p of this.tetap) this.taruh(p.t, 0, p.x, p.y, p.z, p.yaw, lebar(p.tw), p.tint, p.ph, 0, 0, p.cl + 0.97, -1, 0, tinggi(p.tw)); for (const r of extra) if (r.penuh) continue; else if (r.k?.m === 1) this.taruh('orang0', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, 0, 0, r.v > 0.2 ? 0 : 0.97); else if (!r.korban) this.taruh('goweser', 0, r.x, r.y, r.z, r.yaw, 1, r.tint, r.ph, -Math.atan(r.gr || 0), (r.lean || 0) - this.kakiTurun(r) * MIRING, r.kt); for (const k in this.B) for (const o of this.B[k]) for (const b of o) b.end(); this.nd.selesai();
   }
 }
-JRS.togar = rgb('#b02a22'); JRS.jaya = rgb('#2a7a6a');
+JRS.togar = rgb('#b02a22'); JRS.jaya = rgb('#2a7a6a'); JRS.rajo = rgb('#26262c'); JRS.puti = rgb('#2f6a8a');
 export { JRS };
 Object.assign(Traffic.prototype, Lubang, Gilir);

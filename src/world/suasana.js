@@ -1,10 +1,12 @@
 // Kehidupan kecil di sekitar: kawanan burung, burung gereja yang terbang saat didekati, kupu-kupu, layang-layang, kunang-kunang, daun beterbangan.
+import { SUMBAR } from './daerah.js';
+import { PH_SB } from '../game/sumbar_data.js';
 import * as THREE from 'three';
 import { clamp, smooth, wrapPi } from '../core/util.js';
 import { U } from '../gfx/material.js';
 import { region, isSawah, nearestRoad, pointAt } from './map.js';
 
-const R = Math.random, PH = [[1260, 230], [780, 660], [1980, -100], [640, 1560], [-1640, 1440], [40, -900], [-300, 1000], [300, 520], [1200, -3480], [2160, 3440], [2860, 1480], [-2560, 60], [-3300, 1400], [3860, -1120], [4400, 1040]];
+const R = Math.random, PH = SUMBAR ? PH_SB : [[1260, 230], [780, 660], [1980, -100], [640, 1560], [-1640, 1440], [40, -900], [-300, 1000], [300, 520], [1200, -3480], [2160, 3440], [2860, 1480], [-2560, 60], [-3300, 1400], [3860, -1120], [4400, 1040]];
 function geoBurung() { // badan lonjong + dua sayap dua ruas; aS = jarak dari badan (untuk kepakan)
   const P = [], S = [], I = [], v = (x, y, z, s) => { P.push(x, y, z); S.push(s); return P.length / 3 - 1; }, t = (...q) => I.push(...q);
   const n = v(0, 0.02, 0.5, 0), a = v(0.07, 0, 0.12, 0), b = v(-0.07, 0, 0.12, 0), at = v(0, 0.075, 0.1, 0), bw = v(0, -0.07, 0.08, 0), e = v(0, 0.01, -0.32, 0), e1 = v(0.09, 0.01, -0.52, 0), e2 = v(-0.09, 0.01, -0.52, 0);

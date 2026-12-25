@@ -1,5 +1,6 @@
 // Kamera HP: belakang (pemandangan) dan depan (selfie). Foto disimpan di galeri game dan di Galeri HP.
 import { kbd } from '../ui/kendali.js';
+import { kunciLM } from '../world/daerah.js';
 import * as THREE from 'three';
 import { I } from '../ui/icons.js';
 import { Geo } from '../gfx/geo.js';
@@ -48,7 +49,7 @@ export class Kamera {
   async jepret() {
     if (this.sbk) return; this.sbk = 1; const G = this.G, r = G.r, el = r.domElement, pr = r.getPixelRatio(), fl = this.el.querySelector('.kflash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); G.audio.blip(2400, 0.03, 0.12, 'square', 900); G.audio.blip(1500, 0.05, 0.1, 'square', 500, 0.07); app?.vibrate?.(25);
     try { if (G.pasca) G.pasca.sk = 1; r.setPixelRatio(Math.min(3, 1920 / Math.max(innerWidth, innerHeight))); G.world.update(G.cam, 1, true); G.gambar(); const a = document.createElement('canvas'); a.width = el.width; a.height = el.height; a.getContext('2d').drawImage(el, 0, 0); r.setPixelRatio(pr); if (G.pasca) G.pasca.sk = G.skala; const d = a.toDataURL('image/jpeg', 0.9), k = document.createElement('canvas'), s = 220 / Math.max(a.width, a.height); k.width = a.width * s; k.height = a.height * s; k.getContext('2d').drawImage(a, 0, 0, k.width, k.height); const o = this.objek(), t = o !== null ? G.world.LM[o][1] : namaTempat(G.p.x, G.p.z), id = Date.now(); await jalan('readwrite', (x) => x.put({ id, d, k: k.toDataURL('image/jpeg', 0.75), t })).catch(() => {}); const L = await semuaFoto(); for (const f of L.slice(MAKS)) await hapusFoto(f.id); let ok = ''; try { ok = app?.simpanFoto?.(d.slice(d.indexOf(',') + 1), `Gowes ${t} ${id}`.replace(/[^\w\- ]/g, '')); } catch {} this.kabar(ok === 'ok' ? 'Tersimpan di Galeri HP' : 'Tersimpan di Galeri');
-      G.S.stat.foto = (G.S.stat.foto || 0) + 1; { const b = G.buku.bidik(this.selfie); if (G.buku.hewan) G.S.stat.fsatwa = (G.S.stat.fsatwa || 0) + 1; if (b && !punya(G.S, ...b)) { const n = G.buku.catat(...b, true); if (n) setTimeout(() => this.kabar(`${n} masuk Buku Nusantara!`), 500); } } if (G.S.crt && o !== null) G.S.crt.ft = t; if (o !== null && !G.S.fotoLM?.['l' + o]) { G.S.fotoLM = { ...G.S.fotoLM, ['l' + o]: 1 }; const n = 10000 + 1000 * G.S.lv; G.uang(n); G.xp(35); this.kabar(`Foto pertama di ${t}! +${rupiah(n)}`); } G.save();
+      G.S.stat.foto = (G.S.stat.foto || 0) + 1; { const b = G.buku.bidik(this.selfie); if (G.buku.hewan) G.S.stat.fsatwa = (G.S.stat.fsatwa || 0) + 1; if (b && !punya(G.S, ...b)) { const n = G.buku.catat(...b, true); if (n) setTimeout(() => this.kabar(`${n} masuk Buku Nusantara!`), 500); } } if (G.S.crt && o !== null) G.S.crt.ft = t; if (o !== null && !G.S.fotoLM?.[kunciLM(o)]) { G.S.fotoLM = { ...G.S.fotoLM, [kunciLM(o)]: 1 }; const n = 10000 + 1000 * G.S.lv; G.uang(n); G.xp(35); this.kabar(`Foto pertama di ${t}! +${rupiah(n)}`); } G.save();
     } catch (e) { r.setPixelRatio(pr); if (G.pasca) G.pasca.sk = G.skala; this.kabar('Foto gagal disimpan.'); console.warn(e); } this.sbk = 0;
   }
   kabar(t) { const e = this.el.querySelector('.kk'); e.textContent = t; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
