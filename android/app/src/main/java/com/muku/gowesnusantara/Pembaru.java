@@ -18,7 +18,8 @@ import java.util.Locale;
 
 /** Pembaruan di dalam aplikasi: unduh APK rilis (bisa dilanjutkan), cocokkan sidik SHA-256 & nama paket, lalu buka pemasang Android. */
 final class Pembaru {
-    private static final String SUMBER = "https://github.com/justmuku/gowes-nusantara/releases/download/";
+    /** alamat unduhan yang diterima; harus sama dengan UNDUH di src/ui/update.js (diperiksa scripts/postbuild.mjs saat build) */
+    static final String UNDUH = "https://gowes-nusantara.vercel.app/api/unduh";
     private final Context c;
     private volatile String s = "diam", e = "";
     private volatile long n, t;
@@ -32,7 +33,7 @@ final class Pembaru {
     void batal() { giliran++; s = "diam"; }
 
     synchronized void mulai(final String url, final long besar, final String sidik, final String versi) {
-        if (url == null || !url.startsWith(SUMBER)) { e = "alamat"; s = "gagal"; return; }
+        if (url == null || !(url.equals(UNDUH) || url.startsWith(UNDUH + "?"))) { e = "alamat"; s = "gagal"; return; }
         final int g = ++giliran;
         final String nama = "gowes-" + String.valueOf(versi).replaceAll("[^0-9.]", "") + ".apk";
         n = 0; t = besar; e = ""; s = "jalan";
@@ -49,7 +50,7 @@ final class Pembaru {
             if (besar > 0 && dir.getUsableSpace() < besar - sebagian.length() + 8L * 1048576) { gagal(g, "ruang"); return; }
             for (int coba = 0; ; coba++) {
                 try { ambil(g, url, besar, sebagian); break; }
-                catch (java.io.IOException x) { if (g != giliran) return; if (coba >= 3) { gagal(g, "jaringan"); return; } Thread.sleep(1200L * (coba + 1)); }
+                catch (java.io.IOException x) { if (g != giliran) return; if (coba >= 3) { gagal(g, String.valueOf(x.getMessage()).startsWith("kode ") ? "server" : "jaringan"); return; } Thread.sleep(1200L * (coba + 1)); }
             }
             if (g != giliran) return;
             if (!sah(sebagian, besar, sidik)) { sebagian.delete(); gagal(g, "rusak"); return; }
@@ -111,6 +112,9 @@ final class Pembaru {
 
     private void selesai(int g, File f) { if (g != giliran) return; apk = f; n = t = f.length(); s = "siap"; }
     private void gagal(int g, String sebab) { if (g != giliran) return; e = sebab; s = "gagal"; }
+
+    /** jalan cadangan: unduh lewat browser HP */
+    void browser(Activity a) { try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(UNDUH)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { } }
 
     boolean boleh() { return c.getPackageManager().canRequestPackageInstalls(); }
 

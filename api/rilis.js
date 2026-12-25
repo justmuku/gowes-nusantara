@@ -8,8 +8,8 @@ async function lewatApi() {
 // kalau jatah API habis: nomornya dari pengalihan halaman rilis, ukurannya dari berkasnya
 async function lewatHalaman() {
   const r = await fetch(`https://github.com/${REPO}/releases/latest`, { method: 'HEAD', headers: UA, redirect: 'manual', signal: AbortSignal.timeout(5000) }), tag = /\/tag\/(v[\d.]+)$/.exec(r.headers.get('location') || '')?.[1]; if (!tag) return null;
-  const b = await fetch(`https://github.com/${REPO}/releases/download/${tag}/${NAMA}`, { method: 'HEAD', headers: UA, signal: AbortSignal.timeout(5000) }); if (!b.ok) return null; const c = await fetch(`https://raw.githubusercontent.com/${REPO}/${tag}/RELEASE_NOTES.md`, { headers: UA, signal: AbortSignal.timeout(5000) }).then((q) => (q.ok ? q.text() : '')).catch(() => '');
-  return { v: tag.slice(1), besar: +b.headers.get('content-length') || 0, sidik: '', catatan: c };
+  const b = await fetch(`https://github.com/${REPO}/releases/download/${tag}/${NAMA}`, { headers: { ...UA, Range: 'bytes=0-1' }, signal: AbortSignal.timeout(5000) }); b.body?.cancel().catch(() => {}); if (b.status !== 206) return null; const c = await fetch(`https://raw.githubusercontent.com/${REPO}/${tag}/RELEASE_NOTES.md`, { headers: UA, signal: AbortSignal.timeout(5000) }).then((q) => (q.ok ? q.text() : '')).catch(() => '');
+  return { v: tag.slice(1), besar: +(b.headers.get('content-range') || '').split('/')[1] || 0, sidik: '', catatan: c };
 }
 export async function GET(req) {
   const o = await lewatApi().catch(() => null) || await lewatHalaman().catch(() => null); if (!o) return new Response('{"galat":"belum tersedia"}', { status: 503, headers: H(0) });

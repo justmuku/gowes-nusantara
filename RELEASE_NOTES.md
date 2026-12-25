@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Memperbarui game langsung dari aplikasi berfungsi lagi. Kalau tombol Perbarui di versi lama gagal, unduh sekali ini saja lewat browser di gowes-nusantara.vercel.app.
 - Kamera orang pertama: menengok ke belakang sekarang jelas, tas dan barang bawaan tidak lagi menutupi layar.
 - Main online pindah ke server baru yang lebih kuat. Satu server muat 25 orang, dan server baru terbuka sendiri kalau semua penuh.
 - Berapa orang yang sedang online sekarang terlihat di menu utama.
@@ -23,6 +24,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Updating the game from inside the app works again. If the Update button in an older version fails, download it just this once in your browser at gowes-nusantara.vercel.app.
 - First-person camera: looking back is clear now, your bag and cargo no longer cover the screen.
 - Play online moved to a new, stronger server. One server fits 25 people, and a new one opens by itself when all are full.
 - You can now see in the main menu how many people are online.

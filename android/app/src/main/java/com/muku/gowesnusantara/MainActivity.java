@@ -175,6 +175,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void unduhMulai(final String url, final double besar, final String sidik, final String versi) { baru.mulai(url, (long) besar, sidik, versi); }
         @JavascriptInterface public String unduhStatus() { return baru.status(); }
         @JavascriptInterface public void unduhBatal() { baru.batal(); }
+        @JavascriptInterface public void unduhBrowser() { runOnUiThread(() -> baru.browser(MainActivity.this)); }
         @JavascriptInterface public boolean bolehPasang() { return baru.boleh(); }
         @JavascriptInterface public void mintaIzinPasang() { runOnUiThread(() -> baru.mintaIzin(MainActivity.this)); }
         /** "ok" = pemasang Android dibuka, "izin" = izin memasang belum diberikan, "gagal" = berkas tidak sah */

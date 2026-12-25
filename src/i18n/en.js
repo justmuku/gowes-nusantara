@@ -976,15 +976,17 @@ Versi * sudah ada|Version %1 is out
 Unduhan * MB. Versi terpasang *. Uang, sepeda, dan progres tetap aman.|{1} MB download. Installed version %2. Your money, bikes and progress stay safe.
 Perbarui|Update
 Nanti saja|Later
-Mengunduh versi *|Downloading version $1
+Mengunduh versi *|Downloading version %1
 Menyambung…|Connecting…
 * dari * MB|{1} of {2} MB
 Ruang penyimpanan HP tidak cukup. Kosongkan sedikit lalu coba lagi.|Not enough storage. Free up some space and try again.
 Berkas yang diterima tidak utuh, jadi tidak dipasang. Coba unduh sekali lagi.|The file arrived incomplete, so it was not installed. Try downloading it again.
-Pemasangan dari dalam game tidak didukung di versi ini.|Installing from inside the game is not supported in this version.
 Unduhan belum berhasil|The download did not finish
 Sambungan internet terputus. Bagian yang sudah terunduh disimpan, jadi tinggal dilanjutkan.|The connection dropped. What you already downloaded is kept, so you can carry on.
 Unduh ulang|Download again
+Lewat browser|Use the browser
+Server unduhannya sedang tidak bisa dihubungi. Coba lagi sebentar, atau unduh lewat browser.|The download server cannot be reached right now. Try again shortly, or download it in your browser.
+Unduhan dari dalam game sedang bermasalah. Unduh lewat browser, lalu buka berkasnya untuk memasang.|Downloading inside the game is not working right now. Download it in your browser, then open the file to install.
 Lanjutkan|Continue
 Satu izin lagi|One more permission
 Android perlu izin supaya game bisa memasang pembaruannya sendiri. Ketuk Buka izin, nyalakan "Izinkan dari sumber ini", lalu kembali ke game.|Android needs permission for the game to install its own updates. Tap Open permission, turn on "Allow from this source", then come back.

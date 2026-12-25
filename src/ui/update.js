@@ -1,7 +1,7 @@
 // Pembaruan di dalam aplikasi: cek rilis terbaru di situsnya, unduh APK-nya lewat jembatan Android, periksa, lalu buka pemasang. Tanpa browser.
 // Hanya aktif di APK. Versi web mengunduh pembaruannya sendiri di latar; pop-upnya ada di web.js dan memakai butir() dari sini.
 import { bahasa } from '../i18n/bahasa.js';
-const SITUS = 'https://gowes-nusantara.vercel.app', app = window.AndroidBridge;
+const SITUS = 'https://gowes-nusantara.vercel.app', UNDUH = SITUS + '/api/unduh', app = window.AndroidBridge;
 export const versiApp = () => { try { return app?.versi?.() || ''; } catch { return ''; } };
 // catatan rilis dwibahasa: bagian Inggris ditulis setelah baris "English"
 const catatan = (t) => { const [a, b] = t.split(/^#*\s*English:?\s*$/m); return bahasa === 'en' && b ? b : a; };
@@ -16,7 +16,7 @@ export async function cekUpdate() {
   try {
     const r = await fetch(SITUS + '/api/rilis', { signal: c.signal }); if (!r.ok) return null; const j = await r.json(); if (!lebihBaru(j.v, kini)) return { sama: true, v: kini };
     const besar = +j.besar || 0; if (!besar) return null;
-    return { v: String(j.v), kini, url: SITUS + '/api/unduh', besar, sidik: String(j.sidik || ''), mb: Math.max(1, Math.round(besar / 1048576)), catatan: butir(j.catatan).slice(0, 7) };
+    return { v: String(j.v), kini, url: `${UNDUH}?v=${encodeURIComponent(j.v)}`, besar, sidik: String(j.sidik || ''), mb: Math.max(1, Math.round(besar / 1048576)), catatan: butir(j.catatan).slice(0, 7) };
   } catch { return null; } finally { clearTimeout(t); }
 }
 export function popUpdate(ui, u) {
@@ -34,8 +34,8 @@ function unduh(ui, u) {
   }, 200);
 }
 function gagal(ui, u, e) {
-  const T = { ruang: 'Ruang penyimpanan HP tidak cukup. Kosongkan sedikit lalu coba lagi.', rusak: 'Berkas yang diterima tidak utuh, jadi tidak dipasang. Coba unduh sekali lagi.', versi: 'Pemasangan dari dalam game tidak didukung di versi ini.' };
-  ui.dialog(`<h2>Unduhan belum berhasil</h2><p>${T[e] || 'Sambungan internet terputus. Bagian yang sudah terunduh disimpan, jadi tinggal dilanjutkan.'}</p>`, [['lagi', e === 'rusak' ? 'Unduh ulang' : 'Lanjutkan'], ['nanti', 'Nanti saja', 'dua']], (i) => { if (i === 'lagi') unduh(ui, u); });
+  const T = { ruang: 'Ruang penyimpanan HP tidak cukup. Kosongkan sedikit lalu coba lagi.', rusak: 'Berkas yang diterima tidak utuh, jadi tidak dipasang. Coba unduh sekali lagi.', server: 'Server unduhannya sedang tidak bisa dihubungi. Coba lagi sebentar, atau unduh lewat browser.', alamat: 'Unduhan dari dalam game sedang bermasalah. Unduh lewat browser, lalu buka berkasnya untuk memasang.', versi: 'Unduhan dari dalam game sedang bermasalah. Unduh lewat browser, lalu buka berkasnya untuk memasang.' }, lewat = !!app?.unduhBrowser, buntu = lewat && (e === 'alamat' || e === 'versi');
+  ui.dialog(`<h2>Unduhan belum berhasil</h2><p>${T[e] || 'Sambungan internet terputus. Bagian yang sudah terunduh disimpan, jadi tinggal dilanjutkan.'}</p>`, [...(buntu ? [] : [['lagi', e === 'rusak' ? 'Unduh ulang' : 'Lanjutkan']]), ...(lewat ? [['browser', 'Lewat browser', buntu ? '' : 'dua']] : []), ['nanti', 'Nanti saja', 'dua']], (i) => { if (i === 'lagi') unduh(ui, u); else if (i === 'browser') app.unduhBrowser(); });
 }
 // izin "pasang aplikasi" cukup diberikan sekali; begitu kembali ke game, pemasang langsung terbuka
 function pasang(ui, u) {
