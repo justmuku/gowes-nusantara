@@ -1,5 +1,42 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Adu layangan|Kite duel
+Ada anak main layangan. Turun dan dekati dia kalau mau adu benang.|A kid is flying a kite. Hop off and walk over if you want a line-cutting duel.
+Menyiapkan layangan…|Getting the kite ready…
+Hujan turun. Layangannya digulung dulu.|It's raining. Reeling the kite in.
+Benangmu|Your line
+Benang Dika|Dika's line
+Benang Buyuang|Buyuang's line
+Layangannya naik dulu.|The kites are going up.
+Benang Dika putus!|Dika's line snapped!
+Benang Buyuang putus!|Buyuang's line snapped!
+Benangmu putus!|Your line snapped!
+Geser layar untuk mengarahkan. Silangkan benangmu dengan benangnya.|Drag the screen to steer. Cross your line over theirs.
+Dika menarik. Lepas tombolnya!|Dika is pulling. Let go!
+Dika mengulur. Tarik!|Dika is letting out. Pull!
+Buyuang menarik. Lepas tombolnya!|Buyuang is pulling. Let go!
+Buyuang mengulur. Tarik!|Buyuang is letting out. Pull!
+Layanganmu putus|Your kite got away
+Layangan Dika hanyut terbawa angin. +* XP. Menang * dari * kali.|Dika's kite drifted off on the wind. +$1 XP. Won $2 of $3 duels.
+Layangan Buyuang hanyut terbawa angin. +* XP. Menang * dari * kali.|Buyuang's kite drifted off on the wind. +$1 XP. Won $2 of $3 duels.
+Kalau lawan menarik, lepas tombolnya. Kalau dia mengulur, tarik. +* XP. Menang * dari * kali.|When they pull, let go. When they let out, pull. +$1 XP. Won $2 of $3 duels.
+Adu lagi|Duel again
+Ayo Kak, adu sama punyaku!|Come on, duel me!
+Ayo Kak, adu samo punyo awak!|Come on, duel me!
+Kena! Nyangkut!|Got you! Tangled!
+Nah, benangnya bersilang!|There, the lines crossed!
+Kanai! Basilang!|Got you! Crossed!
+Nah, basilang benangnyo!|There, the lines crossed!
+Yah, putus! Kakak jago.|Aw, it snapped! You're good.
+Putus! Ulang lagi dong, Kak.|It snapped! One more time!
+Yah, putuih! Santiang Akak.|Aw, it snapped! You're good.
+Putuih! Awak minta ulang, Kak.|It snapped! I want a rematch.
+Hore! Punya Kakak putus!|Yay! Yours snapped!
+Putuuus!|It snaaapped!
+Hore! Punyo Akak putuih!|Yay! Yours snapped!
+Putuuuih!|It snaaapped!
+Lagi, Kak!|Again!
+Sekali lagi!|One more time!
 Bagus.|Good.
 Ikut maelo pukek|Join the net hauling
 Memegang ujung talinya…|Taking the end of the rope…
