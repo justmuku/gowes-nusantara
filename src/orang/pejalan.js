@@ -2,11 +2,12 @@
 // menghindari sepeda, mempercepat langkah saat hujan, dan berkumpul menolong saat ada yang jatuh.
 import * as THREE from 'three';
 import { V } from '../vehicles/models.js';
+import { PAKET } from './ranah.js';
 import { pointAt, region, nearestRoad } from '../world/map.js';
 import { rgb } from '../gfx/geo.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
 // siapa yang biasa ada di mana
-const KOTA = ['orang0', 'orang0', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9', 'orang10', 'orang10', 'orang11', 'orang11', 'orang12', 'orang12', 'orang15', 'orang17', 'orang19'], DESA = ['orang0', 'orang1', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang5', 'orang6', 'orang7', 'orang13', 'orang14', 'orang15', 'orang17', 'orang18', 'orang19'], pilih = (L, malam) => { let t; do t = L[Math.floor(R() * L.length)]; while (!V[t] || (malam && V[t].anak)); return t; };
+const KOTA = PAKET?.KOTA || ['orang0', 'orang0', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9', 'orang10', 'orang10', 'orang11', 'orang11', 'orang12', 'orang12', 'orang15', 'orang17', 'orang19'], DESA = PAKET?.DESA || ['orang0', 'orang1', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang5', 'orang6', 'orang7', 'orang13', 'orang14', 'orang15', 'orang17', 'orang18', 'orang19'], pilih = (L, malam) => { let t; do t = L[Math.floor(R() * L.length)]; while (!V[t] || (malam && V[t].anak)); return t; };
 // warna baju: dari daftar, digeser sedikit supaya tidak ada dua orang yang persis sama
 const acakBaju = () => BAJU[Math.floor(R() * BAJU.length)].map((v) => clamp(v * (0.88 + R() * 0.24)));
 // siapa yang bisa memakai payung saat hujan, dan jadi orang yang mana. Hanya sebagian (undian py), yang lain bergegas kehujanan

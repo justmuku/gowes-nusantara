@@ -1,5 +1,88 @@
 // Kamus Inggris. Satu baris: teks Indonesia | English. Tanda * menangkap bagian yang berubah: {1} ikut diterjemahkan, $1 apa adanya.
 export default `
+Pagi, Diak! Rancak bana sapedanyo.|Morning! That's a fine-looking bike.
+Pagi-pagi alah bagowes. Sehat taruih yo.|Riding already this early. Stay healthy!
+Udaronyo sajuak, kan?|The air's nice and cool, isn't it?
+Angek bana hari ko. Singgah lu, minum.|It's so hot today. Stop by and have a drink.
+Ka ma, Diak? Elok-elok di jalan yo.|Where are you off to? Take care on the road.
+Singgah lu, makan. Samba ladonyo baru siap.|Stop by and eat. The chili sambal is fresh.
+Ka ma, Diak? Alah patang ko.|Where to? It's getting late in the day.
+Singgah lu, minum kawa.|Stop by for some kawa coffee-leaf tea.
+Patang-patang memang lamak bagowes.|Late afternoon really is the best time to ride.
+Alah malam ko. Elok-elok di jalan yo, Diak.|It's late. Be careful on the road.
+Lampunyo jan lupo dihiduikan.|Don't forget to turn your light on.
+Palan-palan sajo, jalannyo kalam.|Take it slow, the road is dark.
+Bataduah lu, Diak. Hujannyo labek!|Take shelter, it's pouring!
+Awas lincia, Diak!|Careful, it's slippery!
+Ondeh, kahujanan pulo!|Oh no, you got caught in the rain too!
+Ondeh mandeh! Indak baa, Diak?|Oh my goodness! Are you all right?
+Palan-palan tagaknyo, Diak.|Get up slowly.
+Ado nan sakik? Duduak lu.|Does anything hurt? Sit down first.
+Kak, sapedanyo rancak bana!|Your bike is so cool!
+Kak, bunyian loncengnyo!|Ring your bell!
+Balumbo wak, Kak!|Let's race!
+Awak punyo sapeda juo di rumah!|I've got a bike at home too!
+Dulu Angku kuaik bagowes sampai ka kota.|I used to be able to ride all the way to town.
+Elok-elok yo, Nak.|Take care now, child.
+Sehat-sehat taruih yo, Nak.|Stay healthy, child.
+Ka ma, Nak?|Where are you going, child?
+Lah makan, Nak?|Have you eaten, child?
+Singgah lu, Nak, minum kawa.|Come in, child, have some kawa.
+Baru disapu, lah jatuah pulo daunnyo.|Just swept, and the leaves are falling again.
+Awas kanai abunyo, Diak.|Mind the dust.
+Tumpang lalu, Diak, sadang mambarasiahan laman.|Excuse me, just cleaning the yard.
+Mumpuang angek, manjamua kain lu.|Hanging the washing while the sun's out.
+Mudah-mudahan indak hujan hari ko.|Hopefully it won't rain today.
+Bungo di muko ko baru kambang.|These flowers just bloomed.
+Awas kanai aia yo!|Watch out for the water!
+Doakan padinyo manjadi yo, Diak!|Wish us a good harvest!
+Lah salasai batanam, tingga mananti hujan.|Planting's done, now we wait for rain.
+Awas lincia, banyak luluak.|Careful, it's muddy and slippery.
+Singgah lu, Diak, minum kopi!|Stop by for coffee!
+Kopi angek, udaro sajuak. Lamak bana.|Hot coffee, cool air. Perfect.
+Santai lu, Diak. Jan ngebut.|Easy there. No need to speed.
+Saketek lai siap dindiangnyo, Diak.|The wall's almost done.
+Awas kanai semen, Diak!|Mind the cement!
+Rumah ko rancananyo siap bulan muko.|This house should be finished next month.
+Elok-elok, Diak, banyak bahan bangunan.|Careful, there's building material around.
+Sst, lari ikannyo beko.|Shh, you'll scare the fish.
+Dari tadi baru dapek ciek.|Only caught one so far.
+Nan paralu tu saba, Diak.|Patience is what you need.
+Kak, sato main bola!|Come play football!
+Awas bolanyo, Kak!|Watch the ball!
+Kak, caliak layang-layang awak, tinggi bana!|Look at my kite, it's so high!
+Anginnyo sadang rancak!|The wind's just right!
+Sato senam, Diak!|Join the exercise!
+Ciek, duo, tigo, ampek!|One, two, three, four!
+Salamaik jalan, Diak. Elok-elok manyubarang.|Safe travels. Careful crossing.
+Latakan sapedanyo di siko, aman.|Leave your bike here, it's safe.
+Aman, Diak. Kampuang ko kami jago.|All clear. We watch over this village.
+Pulang malam yo? Elok-elok di jalan.|Heading home late? Take care.
+Gorengannyo baru diangkek, Diak!|The fritters are fresh out of the pan!
+Ka mambali a, Diak?|What would you like?
+Teh talua ciek, Da!|One egg tea, please!
+Pai lu yo!|I'm off!
+Ondeh, hampia talambek!|Oh no, almost late!
+Akhianyo pulang juo.|Home at last.
+Litak, tapi sanang.|Tired but happy.
+Songket ko siap sasudah tigo bulan, Diak.|This songket takes three months to finish.
+Manyusun banang ameh ko paralu saba.|Laying the gold thread takes patience.
+Motif ko namonyo pucuak rabuang.|This motif is called bamboo shoot.
+Balak anam! Jalan taruih!|Double six! Keep going!
+Duduak lu, Diak. Main ciek ronde.|Have a seat. Play a round.
+Sia nan kalah, inyo mambuek kopi.|Whoever loses makes the coffee.
+Kabau ko lah tau jalannyo surang.|This buffalo knows the way by itself.
+Sudah mambajak, baru batanam.|First we plough, then we plant.
+Kopi ko dijamua tigo hari, Diak.|This coffee dries for three days.
+Harum, kan? Kopi dari ladang surang.|Smells good, right? From our own field.
+Alam takambang jadi guru.|Nature unfolding is our teacher.
+Langkahnyo palan-palan, mato ka lawan.|Slow steps, eyes on your opponent.
+Sato baraja silek, Diak?|Want to learn silek too?
+Sato maelo pukek, Diak!|Come help pull the net!
+Ciek, duo, elo!|One, two, pull!
+Ikannyo rami hari ko!|Plenty of fish today!
+Manumbuak padi bantuak ko, baru lamak nasinyo.|Pound the rice like this and it tastes better.
+Barek alu ko, Diak. Cubolah.|This pestle is heavy. Give it a try.
 Yang pergi akhirnya pulang, dan bengkelnya buka tiap hari kecuali Jumat siang. Kamu sudah mengayuh sejauh * km.|The one who left finally came home, and the workshop is open every day except Friday noon. You have ridden {1} km.
 Bengkelnya buka lagi, dan tujuh rangka itu sudah menemukan jalan pulang. Tokoh-tokohnya masih bisa disapa di tempat mereka.|The workshop is open again, and the seven frames have found their way home. You can still drop by and talk to everyone.
 Rute Bapak sudah lengkap. Tokoh-tokohnya masih bisa disapa di tempat mereka.|Dad's route is complete. You can still drop by and talk to everyone.

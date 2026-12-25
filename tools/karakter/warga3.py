@@ -18,12 +18,13 @@ if any(a in spek for a in sys.argv): spek={k:v for k,v in spek.items() if k in s
 TB={k:Tubuh(kaki=None,**v) for k,v in spek.items()}
 WJ=dict(bundo=('org2',0),uni=('org2',1),maktuo=('org4',0),angku=('org3',0),uda=('org1',0),pandeka=('org3',1),gadih=('org4',1))
 def lapis_kain(p,y0,t,s=1.7): p.T=np.c_[p.P[:,0]*s+p.P[:,2]*s*.6,(p.P[:,1]-y0)/t]; return p # motif songket: kaki kain (pucuak rabuang) tepat di ujung bawahnya
-def kuruang(b,o,lengan,bawah,lepas,lebar,it=45): # baju kuruang & taluak balango: badan lurus dan lengan lebar; (sebelum dikelim, sesudah dikelim)
-    t=b.ketat(o,5); t.potong(np.where(wl(t,ARM[1:])>.5,lengan-b.tl(t.P),1)); t.potong(t.P[:,1]-(b.hip[1]+bawah-.045*b.k)); q=sm(b.hip[1]+.22*b.k,b.hip[1]+min(bawah,0)+.02,t.P[:,1]); qa=sm(.10,1.7,b.tl(t.P))*np.clip(wl(t,ARM[1:]),0,1); t.P+=t.N*(lepas*q+lebar*qa)[:,None]; t=longgar(b,t,q,it); t.potong(t.P[:,1]-(b.hip[1]+bawah)); p=t.cp(); t.tebal(.002,.014); return p,t
+def kuruang(b,o,lengan,bawah,lepas,lebar,it=45,selip=0): # selip: ujung bawahnya masuk ke balik sambungan (bawahan)
+     # baju kuruang & taluak balango: badan lurus dan lengan lebar; (sebelum dikelim, sesudah dikelim)
+    t=b.ketat(o,5); t.potong(np.where(wl(t,ARM[1:])>.5,lengan-b.tl(t.P),1)); t.potong(t.P[:,1]-(b.hip[1]+bawah-.045*b.k)); q=sm(b.hip[1]+.22*b.k,b.hip[1]+min(bawah,0)+.02,t.P[:,1]); qa=sm(.10,1.7,b.tl(t.P))*np.clip(wl(t,ARM[1:]),0,1); t.P+=t.N*(lepas*q+lebar*qa)[:,None]; t=longgar(b,t,q,it); t.potong(t.P[:,1]-(b.hip[1]+bawah)); t.P-=t.N*[1,0,1]*(selip*(1-sm(b.hip[1]+bawah+.012*b.k,b.hip[1]+bawah+.062*b.k,t.P[:,1])))[:,None]; p=t.cp(); t.tebal(.002,.014); return p,t
 def sandang(b,t,sisi=1,lebar=.056,x0=.098,bawah=.02,tb=.011): # kain yang disampirkan di satu bahu, turun di depan dan di belakang
-    h=t.cp(); h.P=h.P+h.N*tb; x=h.P[:,0]*sisi; k=b.k; h.potong(np.where(wl(h,ARM[2:])>.35,-1,1.)); h.potong(lebar*k-np.abs(h.P[:,0]*sisi-x0*k)); h.potong(h.P[:,1]-(b.hip[1]+bawah)); u=(h.P[:,0]*sisi-(x0-lebar)*k)/(2*lebar*k); h.P+=h.N*(np.sin(u*6.2832*2.5)*.0022)[:,None]; h.N=vnormal_halus(h); h.T=np.c_[u*.36,(h.P[:,1]-(b.hip[1]+bawah))/.62]; h.tebal(.004,.012); return h
-def bawahan(b,ujung,o,mekar,lipit,n,rapat=.016): # sambungan baju di bawah pinggang: rapat ke badan di pinggang, lalu mengembang, supaya sambungannya tidak bertangga
-    r=rokan(b,ujung,o,mekar,lipit,n); q=sm(b.hip[1]+.025*b.k,b.hip[1]+.115*b.k,r.P[:,1]); r.P-=r.N*((o-.013+.004-rapat*0)*q)[:,None]; r.N=vnormal_halus(r); return r
+    h=t.cp(); h.P=h.P+h.N*tb; x=h.P[:,0]*sisi; k=b.k; h.potong(np.where(wl(h,ARM[2:])>.35,-1,1.)); h.potong(lebar*k-np.abs(h.P[:,0]*sisi-x0*k)); h.potong(h.P[:,1]-(b.hip[1]+bawah)); u=(h.P[:,0]*sisi-(x0-lebar)*k)/(2*lebar*k); h.P+=h.N*(np.sin(u*6.2832*2.5)*.0022)[:,None]; h=lemas(h,18,.12); h.N=vnormal_halus(h); h.T=np.c_[u*.36,(h.P[:,1]-(b.hip[1]+bawah))/.62]; h.tebal(.004,.012); return h
+def bawahan(b,ujung,o,mekar,lipit,n): # sambungan baju di bawah pinggang: rapat ke badan di pinggang, lalu mengembang, supaya sambungannya tidak bertangga
+    r=rokan(b,ujung,o,mekar,lipit,n); q=sm(b.hip[1]+.025*b.k,b.hip[1]+.115*b.k,r.P[:,1]); c=(r.P-[0,0,np.median(r.P[:,2])])*[1,0,1]; r.P-=c/np.linalg.norm(c,axis=1,keepdims=True)*((o-.002)*q)[:,None]; r.N=vnormal_halus(r); return r
 def gabung_luar(b,t,h): # baju dengan kerudung di atasnya: titik baju yang tertutup kerudung didorong keluar sampai di luar kainnya, supaya selendang menumpang rapi di bahu
     from scipy.spatial import cKDTree; q=t.cp(); d,i=cKDTree(h.P).query(q.P); w=np.exp(-(d/(.045*b.k))**2); s=((h.P[i]-q.P)*q.N).sum(1); q.P+=q.N*(np.clip(s,0,.05*b.k)*w)[:,None]; q=longgar(b,q,np.full(len(q.P),.6),6); return q
 def telanjang(b,dari): p=b.badan.cp(); p.potong(np.where(wl(p,LEG)>.5,dari-p.P[:,1],-1)); return p # betis sampai telapak kaki tanpa alas
@@ -50,7 +51,7 @@ def deta(b): # ikat kepala pesilat: kain berlipat dengan satu ujung mencuat
 def buat(n):
     T=TB[n]; b=Busana(T); hd=b.kepala(); uvkepala(hd,*WJ[n]); hx=b.head; k=b.k; hp,kn=b.hip[1],b.kn[1]; G={'badan':[(hd,WJ[n][0],'kulit',.6),(mata(b),'org1','mata',.12)]}; B=G['badan']; kain=lambda p:polaXY(p); sp=sepatu(b); R=lambda p:(rata(p),'org1','kulit',.62); rb=lambda h:[(rambutp(b,h),'kain','rambut',.55)]
     if n in ('bundo','uni','maktuo'):
-        uj={'bundo':kn+.09*k,'uni':kn+.17*k,'maktuo':kn+.12*k}[n]; t0,t=kuruang(b,.013,1.88,.02,.012,{'bundo':.020,'uni':.015,'maktuo':.018}[n]); r1=bawahan(b,uj,.030,.020 if n!='uni' else .016,.006,9); r2=rokan(b,None,.013,.010,.004,7); r2.potong(hp+.0-r2.P[:,1])
+        uj={'bundo':kn+.09*k,'uni':kn+.17*k,'maktuo':kn+.12*k}[n]; t0,t=kuruang(b,.013,1.88,.02,.012,{'bundo':.020,'uni':.015,'maktuo':.018}[n],selip=.026); r1=bawahan(b,uj,.030,.020 if n!='uni' else .016,.006,9); r2=rokan(b,None,.013,.010,.004,7); r2.potong(hp+.0-r2.P[:,1])
         B+=[(kain(t),'kain','baju',.86),(kain(r1),'kain','baju',.86)]; B.append((lapis_kain(r2,r2.P[:,1].min(),.60),{'bundo':'songket','maktuo':'songket2'}[n],'celana',.62) if n!='uni' else (kain(r2),'kain','celana',.8)); B+=[R(b.lengan(1.80)),R(b.kaki(.30))]
         h=kerudung(b,t,{'bundo':.25,'uni':.28,'maktuo':.24}[n],.10 if n!='maktuo' else .06); h0=gabung_luar(b,t0,h) if n!='uni' else None; h.potong(.150*k-h.P[:,0]) if n!='uni' else 0; G['hijab']=[(kain(h),'kain','kepala',.86)]
         if n!='uni': s=sandang(b,h0,1,.064,.130,.03,.012); G['sandang']=[(s,'songket' if n=='bundo' else 'songket2','aksen',.62)]
@@ -58,10 +59,10 @@ def buat(n):
         if n!='maktuo': # caping pandan dipakai di atas kerudung saat ke sawah
             c0=np.array([0,hx[1]+.078*k,hx[2]-.010]); G['caping']=[(bubut(c0,[(.215*k,-.012*k,0),(.213*k,-.004*k,0),(.14*k,.040*k,0),(.07*k,.082*k,0),(.02*k,.108*k,0),(.0005,.112*k,0),(.0005,.104*k,0),(.07*k,.070*k,0),(.14*k,.030*k,0),(.213*k,-.013*k,0)],36),'white','putih',.9)]
     elif n=='gadih':
-        t0,t=kuruang(b,.011,1.86,.01,.010,.010); r=rokan(b,None,.014,.022,.010,11); B+=[(kain(t),'kain','baju',.9),(kain(r),'kain','celana',.9),R(b.lengan(1.78)),R(b.kaki(.24))]; h=kerudung(b,t,.27); G['hijab']=[(kain(h),'kain','kepala',.88)]
+        t0,t=kuruang(b,.011,1.86,.02,.010,.010,selip=.022); r=rokan(b,None,.013,.020,.008,11); r.potong(hp+.0-r.P[:,1]); B+=[(kain(t),'kain','baju',.9),(kain(bawahan(b,kn+.16*k,.028,.016,.004,7)),'kain','baju',.9),(kain(r),'kain','celana',.9),R(b.lengan(1.78)),R(b.kaki(.24))]; h=kerudung(b,t,.27); G['hijab']=[(kain(h),'kain','kepala',.88)]
         zb=T.J['spine02'][0]; import trimesh; q=trimesh.creation.box([.25,.31,.13]).subdivide().subdivide().subdivide(); P=q.vertices.copy(); hf=np.array([.125,.155,.065]); rr=.035; Q=np.clip(P,-hf+rr,hf-rr); d=P-Q; dl=np.linalg.norm(d,axis=1,keepdims=True); P=Q+d/np.maximum(dl,1e-9)*np.minimum(dl,rr); bz=T.V[:13380]; zz=bz[(np.abs(bz[:,0])<.05)&(np.abs(bz[:,1]-zb[1])<.05),2].min(); P+=np.array([0,zb[1]-.02,zz-.085]); G['tas']=[(kaku(P,vnormal(P,q.faces),q.faces,'spine02'),'kain','aksen',.8)]
     elif n in ('angku','uda'):
-        t0,t=kuruang(b,.013,1.87,-.09 if n=='angku' else .02,.020 if n=='angku' else .012,.012); B+=[(kain(t),'kain','baju',.88),R(b.lengan(1.78))]
+        t0,t=kuruang(b,.013,1.87,-.09 if n=='angku' else .02,.020 if n=='angku' else .012,.012,selip=0 if n=='angku' else .026); B+=[(kain(t),'kain','baju',.88),R(b.lengan(1.78))]
         if n=='angku': r=rokan(b,None,.015,.014,.006,7); r.T=np.c_[r.P[:,0]*1.9+r.P[:,2]*1.1,r.P[:,1]*1.9]; B+=[(r,'sarung','celana',.9),R(b.kaki(.30))]
         else: _,j=suit06(b); j.potong(hp+.0-j.P[:,1]); B+=[(j,'baju1','celana',.92),(kain(bawahan(b,hp-.13*k,.032,.004,.003,5)),'kain','baju',.88)]
         s=sandang(b,t0,1,.052,.114,.0 if n=='angku' else .06,.012); s.T=np.c_[s.T[:,0]*.7,s.T[:,1]*1.1]; G['sandang']=[(s,'sarung','aksen',.88)]
