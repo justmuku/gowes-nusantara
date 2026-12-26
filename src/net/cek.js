@@ -1,7 +1,7 @@
 // Pemeriksaan sambungan main bareng (buka dengan ?cekserver): 25 pemain bayangan berkumpul di server utama, lalu dua pemain bertukar pesan lewat tiap server cadangan.
 import { Ruang, HURUFSERVER } from './ruang.js';
 import { ALAMAT, MAKS_UMUM } from './awan.js';
-import { titipkan, ambilTitipan, keadaanTitipan } from '../core/titip.js';
+import { titipkan, ambilTitipan, keadaanTitipan, lewatMana } from '../core/titip.js';
 const tunggu = (f, ms) => new Promise((ok, no) => { const t0 = Date.now(), t = setInterval(() => { if (f()) { clearInterval(t); ok(Date.now() - t0); } else if (Date.now() - t0 > ms) { clearInterval(t); no(new Error('waktu habis')); } }, 20); });
 export async function cek() {
   document.body.innerHTML = '<div class="plang" style="margin:auto;margin-top:10vh;background:var(--hijau)"><b>Cek server</b><ol id="cekL" style="padding-left:22px;font-size:20px;display:grid;gap:8px"></ol></div>'; const L = document.getElementById('cekL'), tulis = (n, t) => { const e = document.createElement('li'); e.textContent = `Server ${n}: ${t}`; L.append(e); return e; };
@@ -21,7 +21,7 @@ export async function cek() {
 async function kode(e) {
   try {
     const isi = JSON.stringify({ uji: Array.from(crypto.getRandomValues(new Uint8Array(20000))) }), t0 = Date.now(), q = await titipkan(isi), t1 = Date.now(), k1 = await keadaanTitipan(q), sama = (await ambilTitipan(q.kode)) === isi, t2 = Date.now(), k2 = await keadaanTitipan(q); let dua = 'bisa dipakai lagi'; try { await ambilTitipan(q.kode); } catch (x) { dua = x.message; }
-    e.textContent = `Kode pindah: ${sama && k1 === 'ada' && k2 === 'diambil' && /sudah dipakai/.test(dua) ? 'baik' : 'SALAH'}. Titip ${t1 - t0} ms, ambil ${t2 - t1} ms, isi ${sama ? 'sama' : 'beda'}, keadaan ${k1} lalu ${k2}. Dipakai lagi: ${dua}`;
+    e.textContent = `Kode pindah: ${sama && k1 === 'ada' && k2 === 'diambil' && /sudah dipakai/.test(dua) ? 'baik' : 'SALAH'}, ${lewatMana()}. Titip ${t1 - t0} ms, ambil ${t2 - t1} ms, isi ${sama ? 'sama' : 'beda'}, keadaan ${k1} lalu ${k2}. Dipakai lagi: ${dua}`;
   } catch (x) { e.textContent = 'Kode pindah: gagal (' + x.message + ')'; }
 }
 // server utama: semua pemain bayangan mengirim posisi tiga kali sedetik di tempat yang sama, keadaan paling berat yang bisa terjadi
