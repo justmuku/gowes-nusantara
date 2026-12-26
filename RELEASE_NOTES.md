@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Helm XC dibuat ulang dengan lubang angin sungguhan dan pelindung depan, jadi rambut tidak lagi menembus. Ada juga Helm balap dan Helm kota yang baru
+- Gaya rambutmu tetap terlihat saat memakai helm atau topi, dan kulit kepala ikut warna rambut
 - Mancing bisa sambil masuk ke air. Tombol Mancing sekarang muncul di tepi air dan di air dangkal sampai sepinggang, ke mana pun kamu menghadap. Dari atas sepeda juga ada tombol Turun, lalu mancing.
 - Peta sekarang punya penunjuk mata angin, sama seperti di peta kecil.
 - Petunjuk jalan bisa dihapus langsung dari peta. Tempat yang sedang dituju dan sisa jaraknya terlihat di atas peta, lengkap dengan tombol Hapus. Berlaku juga saat mampir ke warung, bengkel, atau menyusul teman.
@@ -65,6 +67,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The XC helmet is rebuilt with real vents and a visor, so hair no longer pokes through. New Road helmet and City helmet too
+- Your hairstyle stays visible under a helmet or cap, and the scalp now matches your hair colour
 - You can fish while wading. The Fish here button now shows at the water's edge and in the shallows up to your waist, whichever way you face. On the bike there is a Get off and fish button too.
 - The map now has a compass, just like the mini map.
 - You can remove a route right from the map. The place you are heading to and the distance left are shown at the top, with a Clear button. It also works for stops at food stalls and workshops, and when following a friend.

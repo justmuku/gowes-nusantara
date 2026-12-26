@@ -14,11 +14,12 @@ export async function muatTubuh(id) {
   if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), bin(`./char/${n}.bin`)]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata, tudung: j.tudung }); })());
 }
 // tekstur yang dibutuhkan satu gaya
-export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'rambut_' + rambutDari(s), 'rambut_' + CAP[s.karakter || 'pria']]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); return [...new Set(L)]; }
-const CAP = { pria: 'short01', wanita: 'ponytail01', bapak: 'short02' };
-export const capRambut = (id) => 'rambut_' + CAP[id];
+export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'topeng_' + (s.karakter || 'pria'), 'rambut_' + rambutDari(s)]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); return [...new Set(L)]; }
 export const rambutDari = (s) => { const R = TOKOH[s.karakter || 'pria'].rambut; return R[(s.rambut || 0) % R.length]; };
-export const muatGaya = (s) => Promise.all([muatTubuh(s.karakter || 'pria'), ...perlu(s).map(gambar)]);
+// penutup kepala baru: satu berkas untuk semua karakter, dipindahkan ke tiap kepala memakai tabel jari-jari (tools/karakter/topi_baru.py)
+export const TOPI = {}; let jt = null;
+const muatTopi = () => (jt ||= (async () => { try { const [j, b] = await Promise.all([fetch('./char/topi.json').then((r) => r.json()), bin('./char/topi.bin')]); for (const [n, m] of Object.entries(j.bagian)) TOPI[n] = bacaGeo(b, m); TOPI.meta = j; } catch (e) { jt = null; throw e; } })());
+export const muatGaya = (s) => Promise.all([muatTubuh(s.karakter || 'pria'), muatTopi(), ...perlu(s).map(gambar)]);
 export function bacaGeo(buf, m) { // posisi/uv terkuantisasi -> dikembalikan ke meter supaya normal & skinning tetap sederhana
   const g = new THREE.BufferGeometry(), q = new Uint16Array(buf, m.p, m.n * 4), p = new Float32Array(m.n * 3), t = new Uint16Array(buf, m.uv, m.n * 2), uv = new Float32Array(m.n * 2); for (let i = 0; i < m.n; i++) { for (let k = 0; k < 3; k++) p[i * 3 + k] = m.lo[k] + q[i * 4 + k] / 65535 * m.sc[k]; for (let k = 0; k < 2; k++) uv[i * 2 + k] = m.tl[k] + t[i * 2 + k] / 65535 * m.ts[k]; }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, m.no, m.n * 4), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('ao', new THREE.BufferAttribute(new Uint8Array(buf, m.ao, m.n), 1, true));
@@ -35,11 +36,13 @@ const pakaiAO = (s) => { terang(s); s.vertexShader = s.vertexShader.replace('#in
 // kulit: cahaya sedikit "tembus" di batas gelap-terang (merah hangat) + minyak halus
 export function bahanKulit(map, warna, rata, o = {}) {
   const m = new THREE.MeshStandardMaterial({ map: T[map], roughness: o.r ?? 0.56, metalness: 0 }), a = new THREE.Color(`rgb(${rata.map(Math.round).join(',')})`), w = new THREE.Color(warna); m.color.setRGB(w.r / a.r, w.g / a.g, w.b / a.b);
-  m.onBeforeCompile = (s) => { pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb*=mix(vec3(0.62,0.40,0.34),vec3(1.0),smoothstep(0.3,1.0,vAo));')
+  const tp = o.tp && T[o.tp], wr = { value: new THREE.Color(o.rambut || '#1f1a17') }; // tp: topeng kepala, bagian yang dicat rambut ikut warna rambut pemain
+  m.onBeforeCompile = (s) => { pakaiAO(s); if (tp) { s.uniforms.tp = { value: tp }; s.uniforms.wr = wr; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n uniform sampler2D tp; uniform vec3 wr;'); }
+    s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n ' + (tp ? 'vec3 kt=texture2D(tp,vMapUv).rgb; diffuseColor.rgb=mix(diffuseColor.rgb,wr*(0.42+9.0*texture2D(map,vMapUv).g),kt.r);' : '') + ' diffuseColor.rgb*=mix(vec3(0.62,0.40,0.34),vec3(1.0),smoothstep(0.3,1.0,vAo));')
     .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
       #if NUM_DIR_LIGHTS > 0
       { float nl=dot(normal,directionalLights[0].direction); float w=clamp((nl+0.38)/1.38,0.0,1.0); w=w*w-clamp(nl,0.0,1.0)*0.72; reflectedLight.directDiffuse+=max(w,0.0)*directionalLights[0].color*diffuseColor.rgb*vec3(0.95,0.34,0.20)*0.13*vAo; }
-      #endif`); }; m.customProgramCacheKey = () => 'kulit'; return m;
+      #endif`); }; m.customProgramCacheKey = () => 'kulit' + (tp ? 't' : ''); return m;
 }
 // bulu mata: kartu bergambar biasa
 export function bahanBulu(map, o = {}) { const m = new THREE.MeshStandardMaterial({ map: T[map], color: o.warna || '#ffffff', roughness: 0.42, metalness: 0, alphaTest: o.at ?? 0.35, side: THREE.DoubleSide }); m.onBeforeCompile = (s) => { pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb*=vAo;').replace('#include <alphatest_fragment>', TAJAM); }; m.customProgramCacheKey = () => 'bulu'; return m; }

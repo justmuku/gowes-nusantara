@@ -1233,6 +1233,8 @@ Tanpa penutup|Bare head
 Topi|Cap
 Helm XC|XC helmet
 Helm aero|Aero helmet
+Helm balap|Road helmet
+Helm kota|City helmet
 Ada pesepeda berhenti di depan. Bannya bocor.|A cyclist has stopped ahead with a flat tyre.
 Seorang nenek ingin menyeberang di depan.|A grandmother ahead wants to cross the road.
 "Terima kasih, Nak. Ini buat jajan." +*|"Thank you, dear. Buy yourself a treat." +{1}

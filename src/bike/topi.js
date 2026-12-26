@@ -1,9 +1,25 @@
 // Penutup kepala, kacamata, jam: warna per zona + AO, satu bahan utk semuanya.
 import * as THREE from 'three';
 import { terang } from '../gfx/material.js';
-const c = new THREE.Color();
+import { TOPI } from './karakter.js';
+const c = new THREE.Color(), PI = Math.PI, sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// tepi bawah tiap penutup kepala (sudut dari pusat kepala), sama dengan rumus di tools/karakter/topi_baru.py & aksesori.py
+const sisi = (th) => 0.1 * Math.exp(-(((Math.abs(Math.sin(th)) - 1) / 0.25) ** 2)), tepi0 = (th) => 0.2 + 0.1 * Math.cos(th) - 0.3 * sm(0.55, 1, -Math.cos(th)) - sisi(th);
+const TEPI = { topi: (th) => 0.16 + 0.07 * Math.cos(th) - 0.1 * sm(0.4, 1, -Math.cos(th)), kota: (th) => 0.17 + 0.09 * Math.cos(th) - 0.36 * sm(0.35, 1, -Math.cos(th)) - sisi(th) };
+// jarak kulit kepala dari pusatnya ke arah (th, ph)
+const jari = (id, th, ph) => { const M = TOPI.meta, { nt, np, ph: p0 } = M, d = M.kepala[id].r, u = ((th / (2 * PI) + 1) % 1) * nt, v = Math.min(np - 1.001, Math.max(0, (ph - p0) / (PI / 2 - p0) * (np - 1))), a = Math.floor(u) % nt, b = (a + 1) % nt, e = Math.floor(v), fu = u - Math.floor(u), fv = v - e; return ((d[a * np + e] * (1 - fv) + d[a * np + e + 1] * fv) * (1 - fu) + (d[b * np + e] * (1 - fv) + d[b * np + e + 1] * fv) * fu) * 1e-5; };
+const tiap = (P, C, f) => { for (let i = 0; i < P.count; i++) { const x = P.getX(i) - C[0], y = P.getY(i) - C[1], z = P.getZ(i) - C[2], r = Math.hypot(x, y, z) || 1e-6, q = f(Math.atan2(x, z), Math.asin(y / r), r) / r; if (q) P.setXYZ(i, C[0] + x * q, C[1] + y * q, C[2] + z * q); } };
+// pindahkan dari kepala Bagas ke kepala lain: tiap titik tetap sejauh semula dari kulit kepala
+const simpan = new Map();
+export function pasTopi(n, id) {
+  const k = n + id; if (simpan.has(k)) return simpan.get(k); const g = TOPI[n].clone(), P = g.attributes.position, A = TOPI.meta.kepala.pria.c, C = TOPI.meta.kepala[id].c, sk = id === 'wanita' ? 0.965 : 1;
+  if (id !== 'pria') for (let i = 0; i < P.count; i++) { const x = P.getX(i) - A[0], y = P.getY(i) - A[1], z = P.getZ(i) - A[2], r = Math.hypot(x, y, z) || 1e-6, th = Math.atan2(x, z), ph = Math.asin(y / r), q = (jari(id, th, ph) + (r - jari('pria', th, ph)) * sk) / r; P.setXYZ(i, C[0] + x * q, C[1] + y * q, C[2] + z * q); }
+  simpan.set(k, g); return g;
+}
+// rambut di bawah helm atau topi ditekan sampai setebal 3 mm; makin jauh di bawah tepinya makin bebas. Gaya rambutnya sendiri tidak berubah
+export function tekanRambut(g, id, jenis) { const D = (g.userData.tekan ||= {}); if (D[jenis + id]) return D[jenis + id]; const q = g.clone(), f = TEPI[jenis] || tepi0, C = TOPI.meta.kepala[id].c; tiap(q.attributes.position, C, (th, ph, r) => { const d = f(th) - ph, r0 = jari(id, th, ph), bt = 0.003 + Math.max(0, d + 0.05) * 0.055 + Math.max(0, d) ** 2 * 1.6, h = r - r0; return h > bt ? r0 + bt + (h - bt) * sm(0.25, 0.8, d) : 0; }); return (D[jenis + id] = q); }
 // zona: 0 warna helm, 1 aksen, 2 busa dalam, 3 tali, 4 lensa, 5 bingkai, 6 tali jam, 7 badan jam, 8 layar jam -> [warna, kasar, logam]
-const palet = (s) => [[s.helm, s.kepala === 'topi' ? 0.92 : 0.24, 0], [s.aksen || '#fff', 0.35, 0], ['#17181b', 0.95, 0], ['#1b1c20', 0.8, 0], ['#3c4650', 0.07, 1], ['#1a1c20', 0.38, 0], ['#191b1f', 0.7, 0], ['#3a3d42', 0.3, 0.8], ['#0c1418', 0.06, 0.2]];
+const palet = (s) => [[s.helm, s.kepala === 'topi' ? 0.92 : 0.26, 0], [s.aksen || '#fff', 0.35, 0], ['#17181b', 0.95, 0], ['#1b1c20', 0.8, 0], ['#3c4650', 0.07, 1], ['#1a1c20', 0.38, 0], ['#191b1f', 0.7, 0], ['#3a3d42', 0.3, 0.8], ['#0c1418', 0.06, 0.2]];
 export function warnai(g, s) { const q = g.clone(), z = g.attributes.zn.array, a = g.attributes.ao.array, n = z.length, C = new Float32Array(n * 3), M = new Float32Array(n * 2), P = palet(s).map((p) => (c.set(p[0]), [c.r, c.g, c.b, p[1], p[2]])); for (let i = 0; i < n; i++) { const p = P[z[i]], k = 0.3 + 0.7 * a[i] / 255; for (let j = 0; j < 3; j++) C[i * 3 + j] = p[j] * k; M[i * 2] = p[3]; M[i * 2 + 1] = p[4]; } q.setAttribute('color', new THREE.BufferAttribute(C, 3)); q.setAttribute('rm', new THREE.BufferAttribute(M, 2)); return q; }
 export function bahanZona() { const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, envMapIntensity: 1.2 }); m.onBeforeCompile = (s) => { terang(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n attribute vec2 rm; varying vec2 vRm;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vRm=rm;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n varying vec2 vRm;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vRm.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vRm.y;'); }; m.customProgramCacheKey = () => 'zona'; return m; }
 // topi pesta dari kertas: kerucut bergaris dua warna, pompom di puncak, pinggiran perak. Letaknya mengikuti puncak topi biasa supaya pas di kepala siapa pun
@@ -15,4 +31,5 @@ function kerucut(t) {
   { const o = Z.length, e = 6; for (let i = 0; i <= N; i++) for (let j = 0; j <= e; j++) { const u = i / N * 6.28318, v = j / e * 6.28318, r = R + 0.003 + Math.cos(v) * 0.0055; titik(Math.sin(u) * r, 0.002 + Math.sin(v) * 0.0055, Math.cos(u) * r, Math.sin(u) * Math.cos(v), Math.sin(v), Math.cos(u) * Math.cos(v), 1, 220); } for (let i = 0; i < N; i++) for (let j = 0; j < e; j++) { const p = o + i * (e + 1) + j; I.push(p, p + 1, p + e + 1, p + 1, p + e + 2, p + e + 1); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(O, 3)); g.setAttribute('zn', new THREE.BufferAttribute(new Uint8Array(Z), 1)); g.setAttribute('ao', new THREE.BufferAttribute(new Uint8Array(A), 1)); g.setIndex(I); return g;
 }
-export function topi(kep, s, mat, geo) { const add = (n) => { const m = new THREE.Mesh(warnai(geo[n], s), mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; kep.add(m); m.name = n; return m; }; if (s.kepala === 'topi') add('topi'); else if (s.kepala === 'kerucut') { geo.kerucut ||= kerucut(geo.topi); add('kerucut'); } else if (s.kepala === 'helm' || s.kepala === 'aero') { add(s.kepala); add('tali'); } if (s.kacamata) add('kacamata'); }
+export const HELM = { helm: 1, aero: 1, jalan: 1, kota: 1 };
+export function topi(kep, s, mat, geo) { const add = (n, g = geo[n]) => { const m = new THREE.Mesh(warnai(g, s), mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; kep.add(m); m.name = n; return m; }; if (s.kepala === 'topi') add('topi'); else if (s.kepala === 'kerucut') { geo.kerucut ||= kerucut(geo.topi); add('kerucut'); } else if (HELM[s.kepala]) { add(s.kepala, pasTopi(s.kepala, s.karakter || 'pria')); add('tali'); } if (s.kacamata) add('kacamata'); }
