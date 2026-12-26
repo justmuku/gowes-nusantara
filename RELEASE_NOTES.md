@@ -1,5 +1,9 @@
 Yang baru di versi ini:
 
+- Halaman Identitas di Karakter: kartu pemain dengan julukan, warna kartu, level, jarak, order, dan kemenangan. Ketuk nama pemain lain di Main online untuk melihat kartunya
+- 17 julukan yang terbuka dari kebiasaan bermainmu, dan tampil di bawah namamu saat online
+- Tombol Sapa di menu Gerakan memakai gaya dan ucapan pilihanmu. Di atas sepeda bisa melambai atau mengangkat kepalan tangan
+- Simpan sampai enam penampilan lalu pakai lagi sekali ketuk, atau coba Acak penampilan
 - Tas untuk pemain: ransel, tas minum dengan selangnya, tas selempang, dan tas pinggang. Talinya mengikuti bentuk badan dan baju, dan warnanya bisa diganti atau diberi motif
 - Kerudung dibuat ulang supaya jatuhnya rapi di bahu dan dada, dengan empat model: segi empat, pasmina, panjang, dan olahraga, lengkap dengan pilihan motif
 - Penutup kepala baru di Karakter: peci, blangkon, udeng, deta Minang, caping, topi rimba, kupluk, bandana, dan topi terbalik. Bentuknya mengikuti kepala tiap tokoh, dan warna serta motif kainnya bisa diganti
@@ -116,6 +120,10 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Identity page in Character: a player card with your title, card colour, level, distance, orders, and wins. Tap another player's name in Play online to see their card
+- 17 titles that unlock from how you play, shown under your name online
+- The Greet button in the Gestures menu uses the style and words you choose. On the bike you can wave or raise a fist
+- Save up to six looks and wear them again with one tap, or try Random look
 - Bags for your rider: backpack, hydration pack with its hose, sling bag, and waist bag. The straps follow the body and clothes, and you can change the colours or add a pattern
 - The headscarf is rebuilt so it falls neatly over the shoulders and chest, in four styles: square, pashmina, long, and sport, with a choice of patterns
 - New headwear in Character: peci, blangkon, udeng, Minang deta, caping, bush hat, beanie, bandana, and backwards cap. Each one is shaped to the rider's head, and you can change its colours and fabric pattern

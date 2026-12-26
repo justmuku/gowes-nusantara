@@ -5,7 +5,7 @@ import { pasangGerak, seragam } from './gerak_rambut.js';
 import { CHRS, T, rambutDari, Rangka, bahanKain, bahanKulit, bahanRambut, bahanBulu, bahanMata } from './karakter.js';
 import { Boneka, V, Q } from '../orang/boneka.js';
 import { warnai, bahanZona, tekanRambut } from './topi.js';
-import { melambai } from '../orang/gerak.js';
+import { melambai, kepalan } from '../orang/gerak.js';
 import { lembarDesain } from './desain.js';
 import { tubuh, pegangTubuh, lepasTubuh } from './bentuk.js';
 import { buatJanggut, lapisRambut } from './janggut.js';
@@ -90,8 +90,8 @@ export class Rider extends Boneka {
       // siku menekuk ke bawah-belakang pada bidang lengan, hanya sedikit terbuka ke samping
       const dy = wr.y - sh.y, dz = wr.z - sh.z, dl = Math.hypot(dy, dz) || 1, el = V(s * (0.34 + 0.06 * m.tuck + 0.1 * up + m.comp * 0.4 - s * S1 * (0.09 * up + 0.03 * ef) * ped * cp), -Math.abs(dz) / dl, dy / dl);
       // tangan kiri menyapa; kedua tangan tetap di setang saat berhenti
-      if (i === 1 && m.sapa > 0.01) { lp = m.sapa; const q = m.sapa * m.sapa * (3 - 2 * m.sapa), a = Math.min(1, Math.max(0, (m.sapa - 0.5) / 0.4)); this.wv = m.sapa < 0.06 && st.sapa ? 0 : (this.wv || 0) + dt; lb = melambai(1, this.wv, a * a * (3 - 2 * a), this.UA, this.FA); wr = wr.clone().lerp(V(sh.x + lb.p[0], sh.y + lb.p[1], sh.z + lb.p[2]), q); wr.x += Math.sin(q * Math.PI) * 0.09; wr.z -= Math.sin(q * Math.PI) * 0.03; el.normalize().lerp(V(...lb.el), q); }
-      this.ik(sh, wr, this.UA, this.FA, el, ...this.arms[i]); if (lp > 0.02) { const t = this.tgn[i], p0 = t.position.clone(), q0 = t.quaternion.clone(), w = lp * lp * (3 - 2 * lp), kn = this.gp[i], gm = this.gp[i] = this.buka, Z = V(...lb.z).normalize(), X = V(...lb.y).cross(Z).normalize(); t.quaternion.setFromRotationMatrix(_mb.makeBasis(X, V().crossVectors(Z, X), Z)); t.position.copy(this.end).sub(V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(t.quaternion)); if (w < 1) { t.position.lerp(p0, 1 - w); t.quaternion.slerp(q0, 1 - w); } if (lp < 0.35) this.gp[i] = kn; } if (i === 0 && this.mkn) this.mkn.tangan(el); }
+      if (i === 1 && m.sapa > 0.01) { lp = m.sapa; const q = m.sapa * m.sapa * (3 - 2 * m.sapa), a = Math.min(1, Math.max(0, (m.sapa - 0.5) / 0.4)); this.wv = m.sapa < 0.06 && st.sapa ? 0 : (this.wv || 0) + dt; lb = (this.lama?.sapaan === 'semangat' ? kepalan : melambai)(1, this.wv, a * a * (3 - 2 * a), this.UA, this.FA); wr = wr.clone().lerp(V(sh.x + lb.p[0], sh.y + lb.p[1], sh.z + lb.p[2]), q); wr.x += Math.sin(q * Math.PI) * 0.09; wr.z -= Math.sin(q * Math.PI) * 0.03; el.normalize().lerp(V(...lb.el), q); }
+      this.ik(sh, wr, this.UA, this.FA, el, ...this.arms[i]); if (lp > 0.02) { const t = this.tgn[i], p0 = t.position.clone(), q0 = t.quaternion.clone(), w = lp * lp * (3 - 2 * lp), kn = this.gp[i], gm = this.gp[i] = this.lama?.sapaan === 'semangat' ? this.tinju : this.buka, Z = V(...lb.z).normalize(), X = V(...lb.y).cross(Z).normalize(); t.quaternion.setFromRotationMatrix(_mb.makeBasis(X, V().crossVectors(Z, X), Z)); t.position.copy(this.end).sub(V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(t.quaternion)); if (w < 1) { t.position.lerp(p0, 1 - w); t.quaternion.slerp(q0, 1 - w); } if (lp < 0.35) this.gp[i] = kn; } if (i === 0 && this.mkn) this.mkn.tangan(el); }
     b.peds.forEach((p, i) => { p.position.set((i ? 1 : -1) * 0.07, kk[i].py, kk[i].pz); }); b.crank.rotation.x = c;
     for (const i of [0, 1]) { const s = i ? 1 : -1, h = this.paha(i), { a, tip, an } = kk[i]; // a=0: pedal di bawah; pi: di atas
       // ankling: tumit turun saat menekan, ujung kaki menunjuk saat menarik ke atas

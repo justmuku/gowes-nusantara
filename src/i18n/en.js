@@ -4215,6 +4215,60 @@ Celana training|Track pants
 Garis samping|Side stripes
 Kotak-kotak|Checked
 Motif celana|Trouser pattern
+Identitas|Identity
+Anak Kampung|Village Kid
+Tukang Antar|Delivery Rider
+Kurir Andalan|Trusted Courier
+Kaki Besi|Iron Legs
+Pelahap Kilometer|Kilometre Eater
+Raja Tanjakan|King of Climbs
+Si Kilat|The Flash
+Juara Jalanan|Street Champion
+Anak Rantau|The Wanderer
+Sultan Kampung|Village Sultan
+Suhu Gowes|Cycling Master
+Sudah milikmu sejak awal|Yours from the start
+Kumpulkan tanjakan * m|Climb {1} m in total
+Melaju * km/jam|Reach {1} km/h
+Menang * balapan|Win {1} races
+Sampai di Sumatera Barat|Reach West Sumatra
+Kumpulkan penghasilan Rp *|Earn Rp {1} in total
+Capai level *|Reach level {1}
+Lengkapi bagian * di Buku Nusantara|Complete the {1} section in the Nusantara Book
+Hijau sawah|Rice-field green
+Malam kota|City night
+Senja|Dusk
+Laut|Sea
+Emas|Gold
+Ungu wisteria|Wisteria purple
+Arang|Charcoal
+Kepalan tangan|Raised fist
+Tanpa ucapan|No words
+Halo!|Hello!
+Semangat, Kak!|Keep going!
+Permisi, duluan ya!|Excuse me, going ahead!
+Ayo gowes bareng!|Let's ride together!
+Hati-hati di jalan!|Ride safe!
+Assalamualaikum!|Assalamualaikum!
+Sampurasun!|Sampurasun!
+Horas!|Horas!
+Om swastiastu!|Om swastiastu!
+Monggo!|Monggo!
+Baa kaba?|Baa kaba?
+Penampilan tersimpan|Saved looks
+Hapus satu|Delete one
+Selesai menghapus|Done deleting
+Acak penampilan|Random look
+Acak hanya memakai barang yang sudah kamu miliki.|Random only uses items you already own.
+Kartu ini muncul saat pemain lain mengetuk namamu di Main online. Namanya diganti di Setelan.|This card appears when another player taps your name in Play online. Change the name in Settings.
+Warna kartu|Card colour
+Julukan|Title
+Terbuka|Unlocked
+Gaya menyapa|Greeting style
+Dipakai lewat tombol Sapa di menu Gerakan. Di atas sepeda, yang tersedia lambaian atau kepalan tangan.|Used with the Greet button in the Gestures menu. On the bike, you can wave or raise a fist.
+Ucapan saat menyapa|Greeting words
+Sapa|Greet
+Penampilanmu tersimpan.|Your look is saved.
 Model kerudung|Headscarf style
 Motif kerudung|Headscarf pattern
 Segi empat|Square
