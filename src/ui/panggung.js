@@ -10,13 +10,15 @@ export class Panggung {
   get on() { const G = this.G; return G.studioOn && G.ui?.isOpen && G.ui.tab === 'karakter' && !G.rag?.on; }
   // arahkan kamera ke satu bagian badan
   bidik(b) { if (!BIDIK[b] || (b === this.b && this.hidup)) return; this.b = b; this.tuju = BIDIK[b][3]; this.el = BIDIK[b][4]; }
+  // selama memilih rambut, topi dan kerudungnya dilepas dulu supaya rambutnya terlihat
+  lepasTopi(mau) { if (!!mau === !!this.tanpa) return; this.tanpa = mau ? 1 : 0; this.G.gantiGaya(this.G.ui.coba || this.G.S.gaya); }
   pose(dt) {
-    const G = this.G, R = G.rider, S = this.S; if (this.R !== R || !this.hidup) { this.R = R; this.lk = new Langkah(R.C); this.P = new Bangun.Pasang(); R.g.position.set(0, 0, 0); R.g.quaternion.identity(); if (!this.hidup) { this.hidup = 1; this.tuju = null; this.el = null; G.orb = BIDIK[this.b][3]; G.orbP = BIDIK[this.b][4]; this.k = null; } }
+    const G = this.G, R = G.rider, S = this.S; { const g = G.ui.coba || G.S.gaya; this.lepasTopi(G.ui.lm2?.b === 'rambut' && (g.kepala !== 'polos' || g.kerudung)); } if (this.R !== R || !this.hidup) { this.R = R; this.lk = new Langkah(R.C); this.P = new Bangun.Pasang(); R.g.position.set(0, 0, 0); R.g.quaternion.identity(); if (!this.hidup) { this.hidup = 1; this.tuju = null; this.el = null; G.orb = BIDIK[this.b][3]; G.orbP = BIDIK[this.b][4]; this.k = null; } }
     const d = Math.min(dt, 0.05); this.lk.tempuh(d, 0, 0, 0); this.lk.isi(S, 0, 0, 0, 0, 0, () => 0, {}); this.kd -= dt; if (this.kd < 0) this.kd = 2.2 + Math.random() * 3; Object.assign(this.P, { R, dt: d, kedip: Math.max(0, 1 - Math.abs(this.kd - 0.09) / 0.09), rah: 0 }); R.g.visible = true; G.bk.root.visible = false; if (R.tasM) R.tasM.visible = false; this.kaca(R, this.b !== 'wajah'); this.P.pasang(S);
   }
   // kacamata dilepas sebentar selama wajahnya diatur
   kaca(R, v) { for (const o of R.kep.children) if (o.name === 'kacamata') o.visible = v; }
-  pergi() { if (!this.hidup) return; this.hidup = 0; const G = this.G; this.kaca(G.rider, true); G.bk.root.visible = true; if (G.rider.tasM) G.rider.tasM.visible = true; G.rider.key = null; G.orbP = 0.16; }
+  pergi() { if (!this.hidup) return; this.hidup = 0; const G = this.G; this.lepasTopi(0); this.kaca(G.rider, true); G.bk.root.visible = true; if (G.rider.tasM) G.rider.tasM.visible = true; G.rider.key = null; G.orbP = 0.16; }
   // malam hari: satu lampu lembut dari samping kamera supaya wajah, badan, dan warna bajunya tetap terlihat jelas
   lampu(L, nt) {
     if (!this.on || nt < 0.02) { if (this.lp) { this.lp = 0; L.color.setHex(0xffe8c0); } return; } const G = this.G, c = G.cam.position, p = G.p, a = Math.atan2(c.x - p.x, c.z - p.z) + 0.55, y = G.pl.position.y; this.lp = 1; L.color.setHex(0xfff1e0); L.intensity = nt * 13; L.position.set(p.x + Math.sin(a) * 3.1, y + 2.5, p.z + Math.cos(a) * 3.1); L.target.position.set(p.x, y + 1.02, p.z); L.target.updateMatrixWorld();

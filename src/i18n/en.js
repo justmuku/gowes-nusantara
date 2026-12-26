@@ -4081,6 +4081,14 @@ Tanpa kumis|No moustache
 Baru tumbuh|Stubble
 Tipis rapi|Thin and neat
 Baplang|Handlebar
+Rapi|Neat
+Tapal kuda|Horseshoe
+Bawah bibir|Soul patch
+Lingkar mulut|Circle beard
+Jenggot kambing|Long goatee
+Garis rahang|Jawline
+Brewok lebat|Thick full beard
+Panjang lebat|Long and thick
 Jenggot|Beard
 Tanpa jenggot|No beard
 Brewok tipis|Light stubble

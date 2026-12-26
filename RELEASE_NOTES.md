@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Kumis dan jenggot sekarang terbuat dari helai rambut sungguhan yang tumbuh dari kulit, dengan tepi yang menipis alami. Ada 7 pilihan kumis dan 10 jenggot, termasuk tapal kuda, lingkar mulut, jenggot kambing, dan brewok lebat
+- Badan berotot sekarang seimbang: lengan atas, lengan bawah, pergelangan, telapak, leher, paha, dan betis ikut membesar, bukan cuma bahunya
+- Di Karakter ada lampu lembut saat malam, jadi wajah dan warna baju tetap terlihat jelas. Topi dan kerudung dilepas sebentar selama kamu memilih rambut
+- Tombol memperbaiki sepeda seperti Tambal ban sendiri dan Luruskan setang ikut pindah ke kanan, di samping Lompat, Wheelie, dan Rem
+- Tombol penunjuk arah ke warung dihilangkan. Saat perut atau tenaga hampir habis cukup muncul pesan singkat, dan letak warungnya ada di peta
 - Makan dan minum sambil gowes sekarang ada gerakannya: tangan kanan lepas dari setang, mengambil bekal, menyuapkannya sampai ke mulut, lalu kembali memegang setang. Tenaga terisi saat bekalnya benar-benar dimakan. Saat berjalan kaki pun begitu, dan teman yang main online melihatnya
 - Tempat botol di sepeda benar-benar dipakai. Sepeda balap, gravel, fixie, dan gunung mengambil botol dari rangka bawah, sedangkan ontel, jengki, city, dan lipat dari tempat di setang
 - Tombol menolong orang seperti Turun untuk menolong, Obati lututnya, dan Pinggirkan motornya sekarang ada di samping Lompat, Wheelie, dan Rem, dekat jempol kananmu
@@ -89,6 +94,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Moustaches and beards are now made of real strands growing from the skin, with soft natural edges. There are 7 moustaches and 10 beards to choose from, including horseshoe, circle beard, long goatee, and thick full beard
+- Muscular bodies are now balanced: upper arms, forearms, wrists, hands, neck, thighs, and calves grow too, not just the shoulders
+- Character now has a soft light at night, so your face and clothes stay easy to see. Hats and headscarves come off for a moment while you pick a hairstyle
+- Bike repair buttons such as Patch the tyre and Straighten the handlebar moved to the right, next to Jump, Wheelie, and Brake
+- The button that led you to a food stall is gone. When you are hungry or tired you get a short message instead, and food stalls are on the map
 - Eating and drinking while you ride is now animated: your right hand leaves the bar, takes the snack, brings it to your mouth, and returns to the bar. Energy fills as you actually eat. It works on foot too, and friends online can see it
 - The bottle cage on your bike is really used. Road, gravel, fixed-gear, and mountain bikes keep the bottle on the down tube, while classic, city, and folding bikes keep it in a holder on the handlebar
 - Buttons for helping people, such as Get off to help, Treat the knee, and Move the motorbike aside, are now next to Jump, Wheelie, and Brake, close to your right thumb
