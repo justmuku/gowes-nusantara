@@ -1,6 +1,7 @@
 // Bangunan ranah Minang: atap gonjong, rumah gadang, rangkiang, ruko bergonjong, menara jam, masjid, istano, dan gapura.
 // Bentuknya terinspirasi arsitektur Sumatera Barat; nama dan rinciannya karangan sendiri.
 import { Geo } from '../gfx/geo.js';
+import { kain } from '../gfx/bendera.js';
 import { P, dua, RC, sign } from './props.js';
 import { bohlam, dinding, jendela, pintu } from './bagian.js';
 import { SUMBAR } from './daerah.js';
@@ -111,7 +112,7 @@ if (SUMBAR) {
   // gapura gonjong melintang jalan
   dua(() => { const g = G(); for (const s of [-1, 1]) { const x = s * 5.0; g.s('batu', 0xb0a898, 0.9).box(x, -1, 0, 1.7, 2.0, 1.7, 1.6); g.s('plaster', 0x8a2418, 0.7).box(x, 1.0, 0, 1.15, 4.6, 1.15, 2); g.s('ukir', 0xffffff, 0.75); for (const r of [0, 1, 2, 3]) { g.push(x, 0, 0, r * PI / 2); g.quad([-0.46, 1.2, 0.585], [0.46, 1.2, 0.585], [0.46, 5.4, 0.585], [-0.46, 5.4, 0.585], [0, 0.17, 0.25, 0.86]); g.pop(); } g.push(x, 0, 0); gonjong(g, { y: 5.6, L: 1.1, Lt: 1.7, W: 1.05, H: 1.3, U: 1.1, n: RC ? 12 : 6 }); g.pop(); } g.s('wood', KAYU, 0.7).box(0, 5.1, 0, 9.2, 0.3, 0.7, 1).box(0, 6.5, 0, 9.0, 0.25, 0.7, 1); for (const r of [0, PI]) { g.push(0, 0, 0, r); g.s('papansb3', 0xffffff, 0.55, 1.6); g.quad([-3.9, 5.42, 0.3], [3.9, 5.42, 0.3], [3.9, 6.42, 0.3], [-3.9, 6.42, 0.3], [0, 0, 1, 0.125]); g.pop(); } gonjong(g, { y: 6.7, L: 4.6, Lt: 6.4, W: 1.55, H: 1.7, U: 2.1 }); gonjong(g, { y: 7.4, L: 2.3, Lt: 3.4, W: 1.35, H: 1.8, U: 1.7 }); daftar('mggapura', g, 13, 2, 1200); });
   // marawa: umbul-umbul tiga warna ranah Minang
-  dua(() => { const g = G(); g.s('wood', 0xc8b080, 0.8); g.path([[0, -0.3, 0], [0, 3, 0], [0.1, 5.2, 0], [0.55, 6.6, 0], [1.15, 7.0, 0]], [0.05, 0.045, 0.035, 0.02, 0.012], 6); [0x15120f, 0xc02418, 0xf2c21c].forEach((c, k) => { g.s('kain', c, 0.8); const n = RC ? 10 : 4; for (const b of [0, 1]) kisi(g, 1, n, (t, v) => [0.06 + (k + t) * 0.27 + Math.sin(v * 5 + 1) * 0.06 * v, 6.15 - v * 4.7 + (k + t) * 0.16 * (1 - v), Math.sin(v * 7 + k * 0.5 + t * 0.5) * 0.09 + (b ? 0.004 : -0.004)], (t, v) => [t * 0.4, v * 6], b); }); daftar('mgmarawa', g, 0.8, 0.4, 260); });
+  dua(() => { const g = G(); g.s('wood', 0xc8b080, 0.8); g.path([[0, -0.3, 0], [0, 3, 0], [0.1, 5.2, 0], [0.55, 6.6, 0], [1.15, 7.0, 0]], [0.05, 0.045, 0.035, 0.02, 0.012], 6); [0x15120f, 0xc02418, 0xf2c21c].forEach((c, k) => { g.s('kain', c, 0.8); const n = RC ? 10 : 4; kain(g, 2, RC ? 12 : 7, 0.81, 0.4, (t, v) => [0.06 + Math.sin(v * 5 + 1) * 0.06 * v, 6.15 - v * 4.7 + (k + t) * 0.16 * (1 - v), 0, (k + t) * 0.27], (t, v) => [t * 0.4, v * 6]); }); daftar('mgmarawa', g, 0.8, 0.4, 260); });
   // bengkel rangka Angku Malin: muka terbuka, daunnya (pintuBengkel) dipasang cerita sesuai keadaannya
   dua(() => { const g = G(), y = 0.3, h = 3.0, X = 4.1, Z = 2.6; g.s('concrete', 0xc0b8aa, 0.92).box(0, -1.3, 0.9, 8.6, 1.6, 7.2, 2); g.s('batu', 0xb0a898, 0.95).box(0, -0.14, 4.72, 3.2, 0.2, 0.5, 1.4);
     g.s('gedek', 0xb0906c, 0.9); for (const [ry, a, b] of [[PI / 2, Z * 2, X], [-PI / 2, Z * 2, X], [PI, X * 2, Z]]) { g.push(0, 0, 0, ry); g.quad([-a / 2, y, b], [a / 2, y, b], [a / 2, y + h, b], [-a / 2, y + h, b], [0, 0, a / 1.2, h / 1.2]).quad([a / 2, y, b - 0.08], [-a / 2, y, b - 0.08], [-a / 2, y + h, b - 0.08], [a / 2, y + h, b - 0.08], [0, 0, a / 1.2, h / 1.2]); g.pop(); }

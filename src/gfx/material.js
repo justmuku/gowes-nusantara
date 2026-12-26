@@ -10,6 +10,7 @@ export const TEX = ['white', 'plaster', 'genteng', 'wood', 'woodold', 'gedek', '
 export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 // isian sementara 1 piksel: pohon jauh dipotret sebelum tekstur gerak orang jadi, dan jenis teksturnya harus sudah cocok
 const kosongVP = () => { const x = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAIntegerFormat, THREE.UnsignedShortType); x.internalFormat = 'RGBA16UI'; x.minFilter = x.magFilter = THREE.NearestFilter; x.needsUpdate = true; return x; };
+export const ARAH_ANGIN = 0.95; // ke mana angin bertiup (yaw), sama dengan arah layangan
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uAl: { value: new THREE.Vector2() }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: kosongVP() }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uAwan: { value: new THREE.Vector4(0, 0, 0.4, 0) }, uRiak: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
 const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
@@ -80,7 +81,7 @@ ivec2 vatU(float k){ int a=int(k); // selalu bilangan bulat; +0.5 akan membulat 
   return ivec2(a&4095,a>>12); }
 // satu titik pada satu bingkai: xyz = letak (-8..8 m), w = arah permukaan (segi delapan, 8+8 bit). Kolom 0 = letak, kolom 1 = normal
 mat2x3 vatT(float k){ uvec4 q=texelFetch(uVP,vatU(k),0); vec2 o=vec2(float(q.w&255u),float(q.w>>8))/127.5-1.0; vec3 n=vec3(o,1.0-abs(o.x)-abs(o.y)); float t=max(-n.z,0.0); n.x+=n.x>=0.0?-t:t; n.y+=n.y>=0.0?-t:t; return mat2x3(vec3(q.xyz)/4095.9375-8.0,normalize(n)); }
-uniform float uTime;
+uniform float uTime,uAngin,uFs;
 // warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari, 3 melambai) + bobot. aSw.w = 11 + n + laju: orang yang bekerja (klip 1 = pekerjaannya, 8n bingkai, laju < 1 putaran per detik; tanpa klip lari dan lambai)
 mat2x3 vatA(float f0,float f1,float w){ return vatT(aSw.x+f0*aSw.z)*(1.0-w)+vatT(aSw.x+f1*aSw.z)*w; }
 mat2x3 vatW(){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); mat2x3 a=vatA(f0,mod(f0+1.0,16.0),fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
@@ -100,7 +101,19 @@ vec3 legA(){ float L=0.42; float t,k; if(aSw.w<6.5){ float a=iPh*1.26+(aSw.z>0.0
 // roda depan mobil dibelokkan pada porosnya
 vec3 belok(vec3 p){ float c=cos(iBl),s=sin(iBl); return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z); }
 bool rodaBelok(){ return aSw.w>1.5&&aSw.w<2.5&&aSw.y>0.3&&abs(aSw.w-2.0)>0.02; }
-mat2 swR(){ float a = aSw.w > 8.5 ? aSw.z*sin(iPh*0.5) : aSw.w < 1.5 ? aSw.z*sin(iPh) : aSw.z*iPh; float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }`;
+mat2 swR(){ float a = aSw.w > 8.5 ? aSw.z*sin(iPh*0.5) : aSw.w < 1.5 ? aSw.z*sin(iPh)*(0.55+1.5*uAngin) : aSw.z*iPh; float c=cos(a), s=sin(a); return mat2(c,s,-s,c); }
+// kain bendera (aSw.w = 0.3): aSw.xyz = jarak dari tiang, panjang kain, seberapa kain terkulai saat angin lemah. Kain diam membentang ke +x, di sini diputar ke arah angin lalu beriak
+vec3 kbN;
+vec3 kibar(vec3 p,float sisi){
+ #ifdef USE_INSTANCING
+  mat3 R=mat3(instanceMatrix); vec3 o=instanceMatrix[3].xyz;
+ #else
+  mat3 R=mat3(modelMatrix); vec3 o=modelMatrix[3].xyz;
+ #endif
+  float ph=o.x*0.7+o.z*0.9, f=clamp(uAngin*1.55,0.0,1.0), s=aSw.x, L=aSw.y, q=s/L, ar=${ARAH_ANGIN.toFixed(3)}+0.35*sin(uFs*0.31+ph)+0.15*sin(uFs*0.83+ph*1.7);
+  vec3 W=vec3(sin(ar),0.0,cos(ar)); vec2 d=normalize(vec2(dot(R[0],W),dot(R[2],W))), n=vec2(-d.y,d.x); float t=uFs*5.4+ph, U1=1.0-aSw.z, K=5.4/L, A=L*(0.05+0.085*f)*(1.0+2.2*U1)*pow(q+0.0001,0.75), yk=0.9+3.6*U1, a=s*K-t+p.y*yk, b=s*K*2.35-t*1.72+p.y*yk*2.2+1.0;
+  float w=A*(sin(a)+0.36*sin(b)), dw=A*K*(cos(a)+0.85*cos(b)), th=1.2*(1.0-f)*(1.0-f)*aSw.z, e=s*(1.0-0.12*f*q)*cos(th);
+  vec3 r=vec3(p.x-s,p.y-s*sin(th)*(0.5+0.5*q),p.z); r.xz+=d*e+n*w; vec2 m=n-d*dw*1.35; kbN=normalize(vec3(m.x,0.25*sin(th)-A*yk*cos(a)*1.2,m.y))*sisi; return r; }`;
 // dinding (plester, anyaman, bata, beton): percikan tanah di kaki dinding, lumut lembap, alur air hujan; tiap bangunan berbeda
 const KOTOR = `if(vM.x>0.5&&vM.x<7.5&&vM.w>-0.1&&vM.w<1.05&&abs(vM.x-2.0)>0.6&&abs(vM.x-3.5)>1.0){ vec2 q=vLk+vec2(vSeed*37.0,0.0); vec3 n1=texture2D(uNoise,q*vec2(0.09,0.07)).rgb, n2=texture2D(uNoise,q*vec2(0.42,0.018)+0.3).rgb; float t=max(vLk.y-0.2,0.0);
   float bw=smoothstep(0.55+n1.r*0.9,0.0,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.52,0.43,0.34)+vec3(0.035,0.022,0.012),bw*0.62*(0.35+vSeed*0.65)); float lm=smoothstep(0.5,0.72,n1.g+0.16*vSeed)*smoothstep(1.6,0.1,t); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.50,0.56,0.42),lm*0.55);
@@ -116,11 +129,11 @@ export function uber(opts = {}) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, envMapIntensity: 1, ...opts });
   const own = { iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }; m.userData.u = own;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP }, own);
+    Object.assign(s.uniforms, { uArr: U.uArr, uNoise: U.uNoise, uNight: U.uLampu, uWet: U.uWet, uTime: U.uTime, uVP: U.uVP, uAngin: U.uAngin, uFs: U.uFs }, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VP)
-      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat2x3 vT; if(aSw.w>9.5){ vT=vatO(); objectNormal=vT[1]; } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5&&(aSw.w<2.32||aSw.w>2.48)){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat2x3 vT; if(aSw.w>9.5){ vT=vatO(); objectNormal=vT[1]; } else if(aSw.w>0.25&&aSw.w<0.35){ vT[0]=kibar(position,sign(objectNormal.z)); objectNormal=kbN; } else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); objectNormal.yz = rt2(objectNormal.yz, mod(aSw.w,2.0)>0.5?g.x:g.y); } else if(aSw.w>0.5&&(aSw.w<2.32||aSw.w>2.48)){ objectNormal.yz = swR()*objectNormal.yz; if(rodaBelok()) objectNormal=belok(objectNormal); }')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        if(aSw.w>9.5) transformed=vT[0]; else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>2.32&&aSw.w<2.48){ vec2 c=vec2((position.x>0.0?2.3-aSw.w:aSw.w-2.3)*2.0,0.0); transformed.yz+=swR()*c-c; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.25,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
+        if(aSw.w>9.5||(aSw.w>0.25&&aSw.w<0.35)) transformed=vT[0]; else if(aSw.w>2.5&&aSw.w<8.5){ vec3 g=legA(); vec2 q=transformed.yz-aSw.xy; if(mod(aSw.w,2.0)>0.5) q=rt2(q,g.x); else { q-=vec2(-g.z,0.0); q=rt2(q,g.y)+rt2(vec2(-g.z,0.0),g.x); } transformed.yz=q+aSw.xy; } else if(aSw.w>2.32&&aSw.w<2.48){ vec2 c=vec2((position.x>0.0?2.3-aSw.w:aSw.w-2.3)*2.0,0.0); transformed.yz+=swR()*c-c; } else if(aSw.w>0.5){ transformed.yz = swR()*(transformed.yz-aSw.xy)+aSw.xy; if(rodaBelok()){ vec3 o=vec3((aSw.w-2.0)/0.25,0.0,aSw.y); transformed=belok(transformed-o)+o; } }
         vLp = aMat.w>2.25&&aMat.w<2.55 ? step(abs(mod(iLm,3.0)-(position.x>0.0?1.0:2.0)),0.5) : floor(iLm/3.0+0.01);
         vC = aCol*warnaKode(aMat.y); vM = aMat; vU = uv; vLk = vec2(position.x+position.z, position.y);
         #ifdef USE_INSTANCING

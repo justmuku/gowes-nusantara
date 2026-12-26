@@ -1,6 +1,7 @@
 // Perakit model sepeda detail (semua jenis) dari data katalog. Depan = +z, kaki pedal di x ±.
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
+import { benderaSepeda } from '../gfx/bendera.js';
 import { BIKES, BAN } from './catalog.js';
 import { Drive } from './drive.js';
 import { sadel } from './sadel.js';
@@ -55,7 +56,12 @@ export function buildBike(b, mat) {
   const sb = b.aks.spakbor || /jengki|ontel|city/.test(B.rangka); if (sb) spakbor(g, fb, rust ? krom : per, ra, R, tw, 0.82, 3.42, 0.068);
   if (/jengki|ontel|city/.test(B.rangka) || b.aks.pannier) { krom(g); const y = ra[1] + R + 0.06; for (const s of [-1, 1]) g.path([[s * 0.02, tt[1] - 0.05, tt[2] - 0.02], [s * 0.055, y, ra[2] + 0.2], [s * 0.055, y, ra[2] - 0.2]], 0.006, 6).cyl([s * 0.07, ra[1], ra[2]], [s * 0.055, y, ra[2] - 0.08], 0.005, 0.005, 6); for (let i = 0; i < 5; i++) g.cyl([-0.055, y, ra[2] - 0.2 + i * 0.09], [0.055, y, ra[2] - 0.2 + i * 0.09], 0.004, 0.004, 5); for (const s of [-1, 1]) g.path([[s * 0.019, y, ra[2] - 0.2], [s * 0.019, y - 0.006, ra[2] - 0.208], [s * 0.019, y - 0.03, ra[2] - 0.209]], 0.0024, 6); hit(g).box(0, y - 0.052, ra[2] - 0.2095, 0.064, 0.039, 0.005); g.s('white', 0xe02010, 0.3, 2).box(0, y - 0.05, ra[2] - 0.216, 0.06, 0.035, 0.011); if (b.aks.pannier) { g.s('kain', 0x34504a, 0.85); for (const s of [-1, 1]) g.box(s * 0.13, y - 0.32, ra[2] - 0.04, 0.12, 0.3, 0.3); g.s('kain', 0xd0a040, 0.7); for (const s of [-1, 1]) g.box(s * 0.192, y - 0.14, ra[2] - 0.04, 0.004, 0.02, 0.3); } }
   if (b.aks.botol) { const dr = unit3(sub3(hm, bb)), up = [0, Math.abs(dr[2]), -dr[1] * Math.sign(dr[2] || 1)], q = add(mid(bb, hm, 0.27), up, r * 1.25 * ae + 0.043); botol(g, q, dr, up.map((v) => -v), 0xe4eef0, w.aksen, w.rangka); }
-  if (b.aks.bendera) { g.s('white', 0xf0f0f0, 0.5).cyl([0.06, ra[1] + 0.1, ra[2] - 0.05], [0.08, ra[1] + 1.35, ra[2] - 0.18], 0.004, 0.003, 5); g.s('kain', 0xd01818, 0.8).box(0.08, ra[1] + 1.25, ra[2] - 0.35, 0.004, 0.1, 0.34); g.s('kain', 0xfafafa, 0.8).box(0.08, ra[1] + 1.15, ra[2] - 0.35, 0.004, 0.1, 0.34); }
+  if (b.aks.bendera) { // sepeda berboncengan: tiang di ujung boncengan. Sepeda balap: tiang pendek di tiang sadel. Yang lain: tiang lentur di poros roda belakang
+    const rak = /jengki|ontel|city/.test(B.rangka) || b.aks.pannier, balap = /road|aero|fixie/.test(B.rangka); let o; g.s('white', 0x24262a, 0.45, 0.4);
+    if (rak) { const y = ra[1] + R + 0.06, z = ra[2] - 0.196; g.cyl([0.05, y - 0.05, z], [0.05, y + 0.05, z - 0.004], 0.0085, 0.0085, 10).cyl([0.05, y - 0.012, z], [0.05, y + 0.012, z], 0.012, 0.012, 10); o = { a: [0.05, y + 0.03, z], arah: 0.12, t: 0.92, L: 0.34, H: 0.226 }; }
+    else if (balap) { const q = add(bb, sd, f.sh - 0.115), e = [0.0, 0.05, -0.052]; g.cyl(add(q, sd, -0.012), add(q, sd, 0.012), 0.0195, 0.0195, 14).path([add(q, [0, 0, -0.012]), add(q, [0, 0.004, -0.044]), add(q, e)], [0.0065, 0.0065, 0.006], 8); o = { a: add(q, e), arah: 0.42, t: 0.62, L: 0.25, H: 0.166 }; }
+    else { const x = 0.074; g.cyl([0.05, ra[1], ra[2]], [x + 0.007, ra[1], ra[2]], 0.009, 0.009, 10).box(x, ra[1] - 0.012, ra[2], 0.005, 0.07, 0.022).cyl([x, ra[1] + 0.03, ra[2]], [x, ra[1] + 0.12, ra[2] - 0.012], 0.0075, 0.006, 8); o = { a: [x, ra[1] + 0.08, ra[2] - 0.007], arah: 0.14, t: 1.5 - ra[1], L: 0.34, H: 0.226 }; }
+    root.add(benderaSepeda(mat, o)); }
   if (geared) { g.s('white', 0x101012, 0.5); kabel(g, [[-0.03, f.bb + 0.004, -0.03], [-0.056, mid(bb, ra, 0.55)[1], mid(bb, ra, 0.55)[2]], [-0.074, ra[1] - 0.004, ra[2] + 0.03], [-0.09, ra[1] - 0.008, ra[2] - 0.05], [-0.09, ra[1] - 0.045, ra[2] - 0.065], [-0.084, ra[1] - 0.066, ra[2] - 0.03]], 0.0025, 20); }
   { const q = add(sad, sd, -0.11); if (!/jengki|ontel/.test(B.rangka)) { hit(g).cyl(add(q, sd, -0.008), add(q, sd, 0.008), 0.0185, 0.0185, 12); g.s('white', 0xe02418, 0.25, 0.1).push(0, q[1], q[2] - 0.025, 0, -0.3).box(0, -0.014, 0, 0.034, 0.03, 0.008).pop(); } }
   mesh(g, root);

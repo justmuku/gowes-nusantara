@@ -25,7 +25,7 @@ export class Lemari {
   terkunci(k, id) { const S = this.G.S; if (k === 'kepala' && id === 'kerucut' && !S.punya.kerucut) return 'Hadiah Tahun Baru'; if (k === 'motif' && MOTIF[id]?.[2] === 'sumbar' && !SUMBAR && !S.bebas?.sumbar) return 'Terbuka setelah kamu sampai di Sumatera Barat'; return ''; }
   // ---- halaman ----
   html() {
-    const g = this.g, b = this.b; let h = this.ui.atas(b === 'desain' ? 'Desain' : 'Karakter') + (b === 'desain' ? '' : `<div class="lmb">${Object.entries(BAG).map(([i, q]) => `<button class="${i === b ? 'on' : ''}" data-a="lm:b:${i}">${q[0]}</button>`).join('')}</div>`);
+    const g = this.g, b = this.b; let h = this.ui.atas(b === 'desain' ? 'Desain' : 'Karakter') + (b === 'desain' ? '' : `<div class="lmkat">${Object.entries(BAG).map(([i, q]) => `<button class="${i === b ? 'on' : ''}" data-a="lm:b:${i}">${q[0]}</button>`).join('')}</div>`);
     if (b === 'tokoh') h += `<div class="lmk lebar">${Object.entries(TOKOH).map(([i, t]) => `<button class="${i === g.karakter ? 'on' : ''}" data-a="lm:tokoh:${i}"><b>${t.nama}</b><small>${t.ket}</small></button>`).join('')}</div>` + this.warna([['kulit', 'Warna kulit', WKUL]]);
     else if (b === 'desain') h += this.desain();
     else { const L = b === 'rambut' ? TOKOH[g.karakter].rambut.map((r, i) => ['rambut', i, RMB[r]]) : b === 'lain' ? [['kacamata', 'kacamata', 'Kacamata balap'], ['sarung', 'sarung', 'Sarung tangan']] : Object.entries(ISI[b]).map(([i, n]) => [b, i, n]); if (b === 'kepala' && g.karakter === 'wanita') L.push(['kerudung', 'kerudung', 'Kerudung']);

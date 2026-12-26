@@ -4006,7 +4006,6 @@ Pilih dari daftar|Pick from the list
 Rona|Hue
 Pekat|Strength
 Terang|Brightness
-Kurang Rp *|Rp $1 short
 Desain sendiri bisa dipasang di kaos, jersey, dan jaket. Yang sedang kamu pakai *.|Your own design works on T-shirts, jerseys, and jackets. You are wearing: {1}.
 kemeja|shirt
 flanel kotak|checked flannel

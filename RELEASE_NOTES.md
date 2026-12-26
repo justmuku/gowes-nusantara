@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Lawan balapan sekarang adil: mereka menghindari mobil, motor, dan orang, mengerem kalau jalannya tertutup, dan bisa jatuh kalau menabrak
+- Semua bendera, umbul-umbul, dan marawa berkibar mengikuti angin. Bendera di sepeda makin berkibar saat kamu ngebut, dan tiangnya dipasang sesuai jenis sepeda
+- Tombol jual sepeda sekarang langsung terlihat di Garasi
 - Desain baju sendiri untuk kaos, jersey, dan jaket: 25 motif, termasuk kawung, parang, mega mendung, tenun, dan songket, dengan tiga warna yang bisa diracik. Buka Karakter, lalu Desain
 - Pasang nama dan nomor punggung, nama tim di dada, empat bentuk huruf, dan 16 lambang. Teman yang main online ikut melihat desainmu
 - Menu Karakter baru: pemain berdiri di depan kamera, bagian yang sedang diatur langsung terlihat dari dekat, dan semua pakaian bisa dicoba dulu sebelum dibeli
@@ -71,6 +74,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Race opponents now play fair: they steer around cars, motorbikes, and people, brake when the road is blocked, and can crash if they hit something
+- Every flag, banner, and marawa waves with the wind. The flag on your bike flutters harder the faster you ride, and its pole is mounted to suit each kind of bike
+- The sell button for bikes is now right there in the Garage
 - Design your own T-shirt, jersey, or jacket: 25 patterns, including kawung, parang, mega mendung, woven, and songket, in three colours you can mix yourself. Open Character, then Design
 - Add a name and number on the back, a team name on the chest, four lettering styles, and 16 emblems. Friends you play with online see your design too
 - New Character menu: your rider stands in front of the camera, the part you are changing is shown up close, and you can try on any clothes before buying
