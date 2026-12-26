@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Banyak gaya rambut baru yang tumbuh per helai dari kulit kepala: cukur tipis, cepak, fade, jabrik, undercut, belah samping, belah tengah, mohawk, keriting, kribo, gondrong, mullet, kuncir samurai, botak, cepol, kuncir dua, ombak, ikal, lurus berponi, sebahu, pixie, bob, dan kepang. Semuanya pas dipakai dengan topi dan helm
+- Pesepeda di jalan sekarang memakai banyak jenis sepeda: MTB, enduro, gravel, lipat, fixie, aero, dan sepeda keranjang, selain ontel, city, dan balap. MTB dan enduro lebih sering kamu temui di jalan tanah
 - Kumis dan jenggot sekarang terbuat dari helai rambut sungguhan yang tumbuh dari kulit, dengan tepi yang menipis alami. Ada 7 pilihan kumis dan 10 jenggot, termasuk tapal kuda, lingkar mulut, jenggot kambing, dan brewok lebat
 - Badan berotot sekarang seimbang: lengan atas, lengan bawah, pergelangan, telapak, leher, paha, dan betis ikut membesar, bukan cuma bahunya
 - Di Karakter ada lampu lembut saat malam, jadi wajah dan warna baju tetap terlihat jelas. Topi dan kerudung dilepas sebentar selama kamu memilih rambut
@@ -94,6 +96,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Many new hairstyles that grow strand by strand from the scalp: buzz cut, crew cut, fade, spiky, undercut, side part, middle part, mohawk, curly, afro, long and loose, mullet, man bun, bald, top bun, pigtails, long waves, long curls, straight with bangs, shoulder length, pixie, bob, and braid. All of them fit under caps and helmets
+- Cyclists on the road now ride many kinds of bikes: mountain, enduro, gravel, folding, fixed-gear, aero, and city bikes with baskets, besides classic, city, and road bikes. You will meet more mountain and enduro bikes on dirt roads
 - Moustaches and beards are now made of real strands growing from the skin, with soft natural edges. There are 7 moustaches and 10 beards to choose from, including horseshoe, circle beard, long goatee, and thick full beard
 - Muscular bodies are now balanced: upper arms, forearms, wrists, hands, neck, thighs, and calves grow too, not just the shoulders
 - Character now has a soft light at night, so your face and clothes stay easy to see. Hats and headscarves come off for a moment while you pick a hairstyle
