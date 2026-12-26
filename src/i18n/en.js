@@ -1527,6 +1527,8 @@ Kamera samping|Side camera
 Di browser, kunci putaran butuh layar penuh.|In a browser, rotation lock needs full screen.
 Tahan Gowes supaya bangunnya lebih cepat.|Hold Ride to get up faster.
 Tahan pad Gowes di kanan. Makin ke atas makin bertenaga.|Hold the Ride pad on the right. The higher you hold, the harder you push.
+Tekan panah di kiri bawah untuk belok.|Press the arrows at the bottom left to steer.
+Miringkan HP untuk belok.|Tilt your phone to steer.
 Geser setang di kiri untuk belok.|Slide the handlebar on the left to steer.
 Buka HP di kanan atas untuk ambil order pertamamu.|Open the phone at the top right to take your first order.
 Naik level *! FTP sekarang * watt|Level {1}! Your FTP is now {2} watts
@@ -4001,6 +4003,106 @@ Mampir, Kak, ada ketupat.|Stop by, we have ketupat.
 Tokoh|Rider
 Desain|Design
 Desain baju|Shirt design
+Wajah|Face
+Panjang|Long
+Jangkung|Tall
+Lebat|Bushy
+Badan|Body
+Bentuk|Shape
+Mata|Eyes
+Hidung|Nose
+Mulut|Mouth
+Kumis|Moustache
+Tanda|Marks
+Riasan|Make-up
+Dasar wajah|Face base
+Asli|Original
+Bulat|Round
+Lonjong|Oval
+Kotak|Square
+Lancip|Pointed
+Wajik|Diamond
+Tirus|Lean cheeks
+Tembam|Full cheeks
+Pipi datar|Flat cheekbones
+Pipi menonjol|High cheekbones
+Rahang ramping|Slim jaw
+Rahang tegas|Strong jaw
+Dagu pendek|Short chin
+Dagu panjang|Long chin
+Dagu mundur|Chin back
+Dagu maju|Chin forward
+Mata kecil|Small eyes
+Mata besar|Big eyes
+Mata rapat|Close-set eyes
+Mata renggang|Wide-set eyes
+Ujung mata turun|Eyes tilt down
+Ujung mata naik|Eyes tilt up
+Mata sipit|Narrow eyes
+Mata belo|Wide-open eyes
+Alis rendah|Low brows
+Alis tinggi|High brows
+Alis landai|Soft brows
+Alis tajam|Sharp brows
+Hidung ramping|Slim nose
+Hidung lebar|Wide nose
+Hidung pendek|Short nose
+Hidung panjang|Long nose
+Hidung pesek|Flat nose
+Hidung mancung|Prominent nose
+Batang landai|Low bridge
+Batang tinggi|High bridge
+Ujung turun|Tip down
+Ujung naik|Tip up
+Mulut kecil|Small mouth
+Mulut lebar|Wide mouth
+Bibir tipis|Thin lips
+Bibir tebal|Full lips
+Sudut bibir turun|Lip corners down
+Sudut bibir naik|Lip corners up
+Mulut rendah|Low mouth
+Mulut tinggi|High mouth
+Kurus|Thin
+Gemuk|Heavy
+Lembut|Soft
+Berotot|Muscular
+Pendek|Short
+Kembalikan ke asli|Reset
+Acak wajah|Random face
+Warna mata|Eye colour
+Cokelat tua asli|Original dark brown
+Tanpa kumis|No moustache
+Baru tumbuh|Stubble
+Tipis rapi|Thin and neat
+Baplang|Handlebar
+Jenggot|Beard
+Tanpa jenggot|No beard
+Brewok tipis|Light stubble
+Jenggot dagu|Goatee
+Brewok|Full beard
+Warna kumis & jenggot|Moustache & beard colour
+Ikut warna rambut|Match hair colour
+Tahi lalat|Beauty mark
+Tidak ada|None
+Atas bibir|Above the lip
+Pipi|Cheek
+Bawah mata|Under the eye
+Dagu|Chin
+Sebelah kiri|Left side
+Sebelah kanan|Right side
+Cat wajah|Face paint
+Merah putih|Red and white
+Garis bawah mata|Under-eye stripe
+Dua garis|Two stripes
+Cipratan lumpur|Mud splatter
+Warna cat|Paint colour
+Lipstik|Lipstick
+Tanpa lipstik|No lipstick
+Perona pipi|Blush
+Tanpa perona|No blush
+Kelopak mata|Eyelids
+Tanpa riasan mata|No eye make-up
+Kembali ke Karakter|Back to Character
 Desain baju sendiri|Design your own shirt
 Milikmu|Owned
 Dipakai, ketuk untuk melepas|Wearing, tap to take off

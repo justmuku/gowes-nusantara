@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Buat wajahmu sendiri! 20 pengatur untuk pipi, rahang, dagu, mata, alis, hidung, dan mulut, tujuh dasar wajah, enam warna mata, dan tombol Acak wajah. Buka Karakter, lalu Wajah
+- Kumis, jenggot, dan brewok sampai baplang dan jenggot panjang, plus tahi lalat, cat wajah merah putih, garis bawah mata, cipratan lumpur, dan riasan. Semuanya gratis
+- Bentuk badan bisa diatur: kurus sampai gemuk, lembut sampai berotot, pendek sampai jangkung. Semua pakaian ikut menyesuaikan, dan teman yang main online melihatnya juga
+- Kemudi bawaan sekarang tombol panah. Bisa diganti ke geser atau miring di Setelan
+- Auto gowes pindah ke atas, geseran Gowes di bawah supaya lebih dekat dengan jempol
 - Tombol di layar ditata ulang supaya jempol lebih dekat: Lompat, Wheelie, dan Rem sekarang berjejer ke bawah dalam satu kolom di samping Gowes
 - Tombol Makan dan Minum di samping Bel. Bekal di tas bisa dipakai kapan saja sambil gowes, juga saat balapan, tanpa menunggu tenaga habis. Angkanya menunjukkan sisa bekal
 - Judul misi terbaca penuh saat kotaknya dibuka, dan daftar kerusakan sepeda ukurannya tetap, cukup bergeser ke bawah
@@ -77,6 +82,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Make your own face! 20 sliders for cheeks, jaw, chin, eyes, brows, nose, and mouth, seven face bases, six eye colours, and a Random face button. Open Character, then Face
+- Moustaches and beards, from stubble to handlebar and long beard, plus beauty marks, red and white face paint, under-eye stripes, mud splatter, and make-up. All free
+- Shape your body: thin to heavy, soft to muscular, short to tall. Every outfit adapts, and friends you play with online see it too
+- Steering now uses arrow buttons by default. Switch to slide or tilt in Settings
+- Auto ride moved to the top, with the Ride slider below it, closer to your thumb
 - The on-screen buttons are easier to reach: Jump, Wheelie, and Brake now sit in one column beside Ride
 - Eat and Drink buttons beside the Bell. Use what's in your bag any time while riding, even during a race, without waiting until you're out of stamina. The number shows how many you have left
 - Mission titles show in full when the box is open, and the bike damage list keeps its size and simply moves down
