@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Kejadian baru di jalan: pesepeda yang mogok sesuai jenis sepedanya. Bantu setel pemindah gigi, pasang rantai yang lepas, lumasi rantai kering, ganti kampas rem, luruskan setang, atau setel ruji pelek yang oleng
+- Warna rangka sepeda warga sekarang bermacam-macam, dan yang bannya bocor bisa siapa saja
+- Setelan baru: sensitivitas kamera untuk layar sentuh, tetikus, dan joystick
 - Banyak gaya rambut baru yang tumbuh per helai dari kulit kepala: cukur tipis, cepak, fade, jabrik, undercut, belah samping, belah tengah, mohawk, keriting, kribo, gondrong, mullet, kuncir samurai, botak, cepol, kuncir dua, ombak, ikal, lurus berponi, sebahu, pixie, bob, dan kepang. Semuanya pas dipakai dengan topi dan helm
 - Pesepeda di jalan sekarang memakai banyak jenis sepeda: MTB, enduro, gravel, lipat, fixie, aero, dan sepeda keranjang, selain ontel, city, dan balap. MTB dan enduro lebih sering kamu temui di jalan tanah
 - Kumis dan jenggot sekarang terbuat dari helai rambut sungguhan yang tumbuh dari kulit, dengan tepi yang menipis alami. Ada 7 pilihan kumis dan 10 jenggot, termasuk tapal kuda, lingkar mulut, jenggot kambing, dan brewok lebat
@@ -96,6 +99,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- New roadside event: cyclists whose bikes break down in ways that fit the bike. Help tune the gears, refit a dropped chain, oil a dry one, replace brake pads, straighten the bar, or true a wobbly wheel
+- Local cyclists' frames now come in many colours, and anyone can get a flat tyre
+- New setting: camera sensitivity for touch, mouse, and joystick
 - Many new hairstyles that grow strand by strand from the scalp: buzz cut, crew cut, fade, spiky, undercut, side part, middle part, mohawk, curly, afro, long and loose, mullet, man bun, bald, top bun, pigtails, long waves, long curls, straight with bangs, shoulder length, pixie, bob, and braid. All of them fit under caps and helmets
 - Cyclists on the road now ride many kinds of bikes: mountain, enduro, gravel, folding, fixed-gear, aero, and city bikes with baskets, besides classic, city, and road bikes. You will meet more mountain and enduro bikes on dirt roads
 - Moustaches and beards are now made of real strands growing from the skin, with soft natural edges. There are 7 moustaches and 10 beards to choose from, including horseshoe, circle beard, long goatee, and thick full beard

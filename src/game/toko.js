@@ -14,7 +14,7 @@ export class Toko {
   ke(s, a, b) { const c = Math.cos(s.yaw), q = Math.sin(s.yaw); return [s.x + c * a + q * b, s.z - q * a + c * b]; }
   buat() { // sekali saja: satu set pajangan dipindah ke toko terdekat
     const mk = new THREE.PlaneGeometry(0.46, 0.195), cm = new THREE.MeshStandardMaterial({ color: 0x24282c, roughness: 0.5, metalness: 0.4 });
-    this.isi = TS.pajang.map(([id, a, b, y]) => { const M = K[MODEL[id] || 'pj_' + id], W = new THREE.Color(BIKES[id].def.rangka), l = M.l[0], C = l.C.slice(); if (MODEL[id]) for (let i = 0; i < l.n; i++) if (l.M[i * 4 + 1] > 0.5) { C[i * 3] *= W.r; C[i * 3 + 1] *= W.g; C[i * 3 + 2] *= W.b; } const g = new THREE.Group(), m = new THREE.Mesh(geoDari({ ...l, C, S: null }), this.G.mat); m.castShadow = true; m.receiveShadow = true; g.add(m); g.position.set(a, F + (b < 5 ? 0.12 : 0.01), b); g.rotation.y = y;
+    this.isi = TS.pajang.map(([id, a, b, y]) => { const M = K[MODEL[id] || 'pj_' + id], W = new THREE.Color(BIKES[id].def.rangka), l = M.l[0], C = l.C.slice(); for (let i = 0; i < l.n; i++) if (l.M[i * 4 + 1] > 0.5) { C[i * 3] *= W.r; C[i * 3 + 1] *= W.g; C[i * 3 + 2] *= W.b; } const g = new THREE.Group(), m = new THREE.Mesh(geoDari({ ...l, C, S: null }), this.G.mat); m.castShadow = true; m.receiveShadow = true; g.add(m); g.position.set(a, F + (b < 5 ? 0.12 : 0.01), b); g.rotation.y = y;
       const k = new THREE.Mesh(mk, new THREE.MeshBasicMaterial({ map: kartu(id), side: THREE.DoubleSide })), st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 6), cm); k.position.set(0.34, 0.42, 0.62); k.rotation.set(-0.35, 0, 0); k.rotation.y = -y; st.position.set(0.34, 0.17, 0.6); g.add(k, st); this.g.add(g); return { id, a, b, g, m, k, penuh: null }; });
   }
   langkah(dt, p) {

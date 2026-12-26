@@ -1236,6 +1236,32 @@ Helm aero|Aero helmet
 Helm balap|Road helmet
 Helm kota|City helmet
 Ada pesepeda berhenti di depan. Bannya bocor.|A cyclist has stopped ahead with a flat tyre.
+Ada pesepeda berhenti di depan. Pemindah giginya bermasalah.|A cyclist has stopped ahead with gear trouble.
+Ada pesepeda berhenti di depan. Rantainya lepas.|A cyclist has stopped ahead. The chain came off.
+Ada pesepeda berhenti di depan. Rantainya kering.|A cyclist has stopped ahead with a dry chain.
+Ada pesepeda berhenti di depan. Remnya blong.|A cyclist has stopped ahead. The brakes have failed.
+Ada pesepeda berhenti di depan. Setangnya miring.|A cyclist has stopped ahead with a crooked handlebar.
+Ada pesepeda berhenti di depan. Peleknya oleng.|A cyclist has stopped ahead with a wobbly wheel.
+Bantu setel gigi|Help tune the gears
+Bantu pasang rantai|Help refit the chain
+Bantu lumasi rantai|Help oil the chain
+Bantu ganti kampas rem|Help replace the brake pads
+Bantu luruskan setang|Help straighten the bar
+Bantu setel ruji|Help true the wheel
+Giginya loncat-loncat terus, Kak.|The gears keep skipping.
+Pindah giginya macet di tengah.|It gets stuck between two gears.
+Rantainya berisik, tidak mau diam di satu gigi.|The chain is noisy and won't stay in one gear.
+Rantainya lepas waktu menanjak tadi.|My chain came off on that climb.
+Kayuhanku kosong, rantainya copot.|The pedals just spin. My chain is off.
+Aduh, rantainya lepas lagi.|Oh no, the chain came off again.
+Rantainya bunyi terus, kering sekali.|The chain keeps squeaking. It's bone dry.
+Berat sekali dikayuh, sudah lama tidak diberi oli.|It's so hard to pedal. It hasn't been oiled in ages.
+Remnya blong, aku tidak berani jalan.|My brakes don't work, so I don't dare ride.
+Kampas remnya habis. Untung belum turunan.|The brake pads are gone. Good thing I wasn't going downhill.
+Tadi kena lubang, setangnya jadi miring.|I hit a pothole and now the bar is crooked.
+Jalan lurus, tapi setangnya menengok ke samping.|I'm going straight but the bar points sideways.
+Roda belakangnya oleng, bergesek terus.|The back wheel wobbles and keeps rubbing.
+Rujinya kendur, rodanya meliuk-liuk.|The spokes are loose and the wheel wobbles.
 Seorang nenek ingin menyeberang di depan.|A grandmother ahead wants to cross the road.
 "Terima kasih, Nak. Ini buat jajan." +*|"Thank you, dear. Buy yourself a treat." +{1}
 Nenek sudah sampai di seberang.|Grandma made it across.
@@ -1843,6 +1869,11 @@ Tombol|Buttons
 Miring|Tilt
 Bantuan setir|Steering assist
 Sepeda mengikuti lekuk jalan saat kemudi dilepas|The bike follows the road when you let go of the steering
+Sensitivitas kamera|Camera sensitivity
+Seberapa cepat kamera berputar saat layar digeser|How fast the camera turns when you swipe
+Seberapa cepat kamera berputar saat tetikus digeser|How fast the camera turns when you drag the mouse
+Sensitivitas kamera joystick|Joystick camera sensitivity
+Kecepatan kamera dari stik kanan|Camera speed from the right stick
 Gigi otomatis|Automatic gears
 Matikan kalau ingin memindah gigi sendiri|Turn off to shift gears yourself
 Bisa juga diganti dari tombol kamera saat gowes|You can also switch with the camera button while riding

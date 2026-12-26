@@ -52,7 +52,7 @@ export class Kendali {
     }
     this.nol(); const main = G.jalan && !G.paused && (!R || waktu); if (main) {
       Object.assign(I, { steer: Math.sign(lx) * Math.abs(lx) ** 1.35, effort: b[7] > 0.06 ? 0.2 + 0.8 * b[7] : 0, brake: b[6] > 0.08 ? b[6] : 0, jx: lx, jy: -ly }); if (Math.hypot(lx, ly) > 1) { const l = Math.hypot(lx, ly); I.jx /= l; I.jy /= l; } if (I.brake > 0.3 && G.hud.lock) G.hud.kunci(false);
-      if ((rx || ry) && !R) { const k = (v) => Math.sign(v) * Math.abs(v) ** 1.6 * (G.kk.on ? 420 : 620) * dt; G.look(k(rx), k(ry) * (G.S.set.padY ? -0.7 : 0.7)); }
+      if ((rx || ry) && !R) { const k = (v) => Math.sign(v) * Math.abs(v) ** 1.6 * (G.kk.on ? 420 : 620) * (G.S.set.pekaP || 1) * dt; G.look(k(rx), k(ry) * (G.S.set.padY ? -0.7 : 0.7)); }
       if (!R) this.main(b, tekan, lx, dt, bc);
     }
     this.lx = lx; this.b0 = b;
@@ -71,7 +71,7 @@ export class Kendali {
   // ---- menu & dialog ----
   akar() { for (const [s, w] of LAPIS) { const e = document.querySelector(s); if (e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden') { this.wkt = !!w; return e; } } return null; }
   daftar(R) { return [...R.querySelectorAll(BISA)].filter((e) => !e.disabled && e.offsetWidth > 2 && e.type !== 'file' && e.type !== 'hidden' && getComputedStyle(e).visibility !== 'hidden'); }
-  cap(e) { return e ? ['a', 'h', 'g', 'p', 't', 'pil', 'vol', 'f'].map((k) => e.dataset?.[k] || '').join('|') + (e.id || '') : ''; }
+  cap(e) { return e ? ['a', 'h', 'g', 'p', 't', 'pil', 'vol', 'peka', 'f'].map((k) => e.dataset?.[k] || '').join('|') + (e.id || '') : ''; }
   awal(R) { const L = this.daftar(R); if (R.id === 'obrol') return L.find((e) => e.dataset.o === 'c') || L[0]; return R.id === 'menu' ? (this.G.ui.tab === 'jeda' && L.find((e) => e.dataset.a === 'tutup')) || L.find((e) => e.closest('.isi2') && !e.classList.contains('keluarm')) || L[0] : L.find((e) => e.matches('.tbl:not(.dua):not(.merah)')) || L.find((e) => e.classList.contains('on')) || L[0]; }
   // sorotan tetap di tempatnya walau isi menu digambar ulang
   jaga() {
