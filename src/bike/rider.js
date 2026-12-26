@@ -6,7 +6,7 @@ import { topi, warnai, bahanZona, tekanRambut } from './topi.js';
 import { melambai } from '../orang/gerak.js';
 import { lembarDesain } from './desain.js';
 import { tubuh, pegangTubuh, lepasTubuh } from './bentuk.js';
-import { catJanggut, buatJanggut } from './janggut.js';
+import { buatJanggut } from './janggut.js';
 import { rias } from './rias.js';
 import { Santap } from './santap.js';
 const _mb = new THREE.Matrix4();
@@ -28,8 +28,8 @@ export class Rider extends Boneka {
   constructor(style, mat, kecil) { super(tubuh(CHRS[style.karakter || 'pria'], style)); pegangTubuh(this.C); this.mat = mat; this.kecil = kecil; this.rk = new Rangka(this.C.tulang.length, this.m4); this.rk.skala = this.C.skala || 1; this.bag = {}; this.kedip = 2; this.set(style); }
   set(s) {
     for (const o of [...this.kul.children]) if (o !== this.kep && o !== this.tasM) { this.kul.remove(o); if (o.userData.milik) o.geometry.dispose(); else buang(o.material); if (o.userData.lepas2) o.geometry.dispose(); } for (const o of this.kep.children) o.geometry.dispose(); this.kep.clear(); this.bag = {}; const G = this.C.geo, id = this.C.id, sk = s.kulit || '#a87450', at = s.atasan, r = this.C.rata, add = (n, m, g = n) => { const o = this.rk.mesh(n === 'bawahan' && this.bag.atasan && (!bib || this.C.kunci) ? rapat(G[g], this.bag.atasan.geometry, bib) : G[g], m, n); this.kul.add(o); return (this.bag[n] = o); }, bib = s.bawahan === 'bib', pj = s.bawahan === 'panjang';
-    add('kepala', bahanKulit(id === 'pria' ? 'kepala' : 'kepala_' + id, sk, r, { tp: 'topeng_' + id, rambut: s.warnaRambut, janggut: s.warnaJanggut, kj: catJanggut(s), ...rias(s) }));
-    for (const [g2, m2] of buatJanggut(s, G.kepala, T['topeng_' + id], new THREE.Color(s.warnaJanggut || s.warnaRambut || '#1f1a17').multiplyScalar(1.5), this.kecil)) { const o = this.rk.mesh(g2, m2, 'janggut' + g2.userData.k); o.castShadow = false; o.userData.lepas2 = 1; this.kul.add(o); this.bag['janggut' + g2.userData.k] = o; }
+    add('kepala', bahanKulit(id === 'pria' ? 'kepala' : 'kepala_' + id, sk, r, { tp: 'topeng_' + id, rambut: s.warnaRambut, ...rias(s) }));
+    for (const [g2, m2] of buatJanggut(s, G.kepala, (this.C.dasar || this.C).geo.kepala, new THREE.Color(s.warnaJanggut || s.warnaRambut || '#1f1a17').multiplyScalar(2.2), (warna) => bahanRambut('rambut_kartu', { warna, kartu: 1, at: 0.3 }), this.kecil)) { const o = this.rk.mesh(g2, m2, 'janggut' + g2.userData.k); o.castShadow = false; o.userData.lepas2 = 1; this.kul.add(o); this.bag['janggut' + g2.userData.k] = o; }
     add('lengan', bahanKulit('kulit', sk, r), at === 'jaket' ? 'tangan' : 'lengan'); if (!pj) add('kaki', bahanKulit('kulit', sk, r, { r: 0.6 })); add('mata', bahanMata(s.warnaMata)); add('bulu', bahanBulu('bulu', { at: 0.3 })); this.bag.bulu.castShadow = false;
     const ds = G[at || 'kaos']?.attributes.pl ? lembarDesain(s, this.kecil) : null; // baju desain sendiri
     if (at === 'jersey') add('atasan', bahanKain('jersey', 'jersey_n', s.baju, s.aksen, '#f4f4f0', { r: 0.62, ds }), 'jersey'); else if (at === 'jaket') add('atasan', bahanKain('jaket', 'jaket_n', s.baju, s.aksen, null, { r: 0.62, ds }), 'jaket'); else if (at === 'kemeja' || at === 'flanel' || at === 'batik') add('atasan', bahanKain(at, 'kemeja_n', s.baju, s.aksen, '#f3efe2', { r: 0.86 }), 'kemeja'); else add('atasan', bahanKain('kaos', 'kaos_n', s.baju, s.aksen, null, { r: 0.9, ds }), 'kaos');

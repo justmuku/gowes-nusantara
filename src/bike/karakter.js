@@ -5,7 +5,7 @@ import { terang } from '../gfx/material.js';
 import { M4, siapkan } from '../orang/boneka.js';
 import { siapDesain } from './desain.js';
 import { siapBentuk } from './bentuk.js';
-import { siapJanggut } from './janggut.js';
+import { siapJanggut, adaJanggut } from './janggut.js';
 export const CHRS = {}; // karakter pemain yang sudah dimuat: id -> { sendi, geo, rata, ... }
 // ---- katalog karakter & lemari ----
 export const TOKOH = { pria: { nama: 'Bagas', ket: 'Tukang antar paling rajin se-kampung', rambut: ['short01', 'short03', 'short04'] }, wanita: { nama: 'Sari', ket: 'Lincah di tanjakan, jago di pasar', rambut: ['ponytail01', 'bob01', 'long01'] }, bapak: { nama: 'Pak Slamet', ket: 'Perut boleh maju, gowes jalan terus', rambut: ['short02', 'short01', 'short03'] } };
@@ -17,7 +17,7 @@ export async function muatTubuh(id) {
   if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), bin(`./char/${n}.bin`)]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata, tudung: j.tudung }); })());
 }
 // tekstur yang dibutuhkan satu gaya
-export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'topeng_' + (s.karakter || 'pria'), 'rambut_' + rambutDari(s)]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); if (s.bibir || s.pipi || s.kelopak) L.push('rias_' + (s.karakter || 'pria')); return [...new Set(L)]; }
+export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'topeng_' + (s.karakter || 'pria'), 'rambut_' + rambutDari(s)]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); if (adaJanggut(s)) L.push('rambut_kartu'); if (s.bibir || s.pipi || s.kelopak) L.push('rias_' + (s.karakter || 'pria')); return [...new Set(L)]; }
 export const rambutDari = (s) => { const R = TOKOH[s.karakter || 'pria'].rambut; return R[(s.rambut || 0) % R.length]; };
 // penutup kepala baru: satu berkas untuk semua karakter, dipindahkan ke tiap kepala memakai tabel jari-jari (tools/karakter/topi_baru.py)
 export const TOPI = {}; let jt = null;
@@ -65,7 +65,7 @@ export function bahanRambut(map, o = {}) {
   const m = new THREE.MeshStandardMaterial({ map: T[map], color: o.warna || '#ffffff', roughness: 0.82, metalness: 0, envMapIntensity: 0.55, alphaTest: o.at ?? 0.38, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
     pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n vec3 hD; float hL;')
-      .replace('#include <map_fragment>', 'vec4 hT=texture2D(map,vMapUv); hL=hT.r; diffuseColor.a*=hT.a; diffuseColor.rgb*=(0.16+1.5*hL*hL)*vAo;').replace('#include <alphatest_fragment>', TAJAM)
+      .replace('#include <map_fragment>', 'vec4 hT=texture2D(map,vMapUv); hL=' + (o.kartu ? 'mix(0.46,hT.r,0.55)' : 'hT.r') + '; diffuseColor.a*=hT.a; diffuseColor.rgb*=(0.16+1.5*hL*hL)*vAo;').replace('#include <alphatest_fragment>', TAJAM)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 q0=dFdx(-vViewPosition), q1=dFdy(-vViewPosition); vec2 t0=dFdx(vMapUv), t1=dFdy(vMapUv); float dt=t0.x*t1.y-t0.y*t1.x, sg=dt<0.0?-1.0:1.0; vec3 Tu=(q0*t1.y-q1*t0.y)*sg, Tv=(q1*t0.x-q0*t1.x)*sg; Tu/=max(length(Tu),1e-9); Tv/=max(length(Tv),1e-9);
           vec2 c2=hT.gb*2.0-1.0; float a=0.5*atan(c2.y,c2.x); hD=Tu*cos(a)+Tv*sin(a); hD-=normal*dot(hD,normal); hD/=max(length(hD),1e-5);
@@ -74,10 +74,11 @@ export function bahanRambut(map, o = {}) {
       #if NUM_DIR_LIGHTS > 0
       { vec3 L=directionalLights[0].direction, Vw=normalize(vViewPosition), Hf=normalize(L+Vw), Lc=directionalLights[0].color; float nl=clamp(dot(normal,L),0.0,1.0); vec3 lj=BRDF_Lambert(material.diffuseColor)*Lc*max(nl,0.02); float by=clamp(dot(reflectedLight.directDiffuse,vec3(1.0))/max(dot(lj,vec3(1.0)),1e-5),0.0,1.0)*smoothstep(0.0,0.25,nl);
         float g=(hL-0.5); vec3 t1=normalize(hD+normal*g*0.44), t2=normalize(hD+normal*g*0.70); float d1=dot(t1,Hf), d2=dot(t2,Hf), s1=pow(max(1.0-d1*d1,0.0),70.0), s2=pow(max(1.0-d2*d2,0.0),22.0);
-        reflectedLight.directSpecular*=0.0; reflectedLight.directSpecular+=Lc*by*vAo*(vec3(0.030,0.028,0.026)*s1*(0.25+1.4*hL)+(diffuse*0.22+vec3(0.0028,0.0024,0.0021))*s2*(0.2+1.5*hL)); }
+        reflectedLight.directSpecular*=0.0; reflectedLight.directSpecular+=Lc*by*vAo*(${o.kartu ? '0.45*' : ''}vec3(0.030,0.028,0.026)*s1*(0.25+1.4*hL)+(diffuse*0.22+vec3(0.0028,0.0024,0.0021))*s2*(0.2+1.5*hL)); }
       #endif
       reflectedLight.indirectSpecular*=0.25+0.9*hL;`);
-  }; m.customProgramCacheKey = () => 'rambut'; return m;
+    if (o.kartu) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal);'); /* arah permukaan kartu helai sudah dihitung menghadap keluar, tidak dibalik di sisi belakang */
+  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' : 'rambut'); return m;
 }
 // rangka: tiap tulang = matriks (sekarang x kebalikan istirahat), ditulis langsung
 export class Rangka {

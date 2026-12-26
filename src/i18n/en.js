@@ -1589,11 +1589,14 @@ Habiskan dulu yang ini.|Finish this one first.
 * masuk tas (* dari *)|{1} packed ({2} of {3})
 *. Selamat makan!|{1}. Enjoy!
 * dari bekal|{1} from your bag
-Perut kosong! Kayuhan jadi lemah. * * dari sini.|Empty stomach! Your pedalling is weak. {1} {2} from here.
+Perut kosong! Kayuhan jadi lemah. Warung terdekat: *, *.|Empty stomach! Your pedalling is weak. Nearest food stall: {1}, {2}.
+Perut kosong! Kayuhan jadi lemah. Ketuk Makan untuk membuka bekalmu.|Empty stomach! Your pedalling is weak. Tap Eat to have your snack.
 Perut kosong! Kayuhan jadi lemah.|Empty stomach! Your pedalling is weak.
-Perut mulai lapar. * * dari sini.|You are getting hungry. {1} {2} from here.
+Perut mulai lapar. Warung terdekat: *, *.|You are getting hungry. Nearest food stall: {1}, {2}.
+Perut mulai lapar. Ketuk Makan untuk membuka bekalmu.|You are getting hungry. Tap Eat to have your snack.
 Perut mulai lapar.|You are getting hungry.
-Tenaga hampir habis. Kayuh Santai sebentar, atau minum di warung.|Stamina is almost gone. Ride easy for a bit, or grab a drink at a stall.
+Tenaga hampir habis. Kayuh Santai sebentar, atau cari warung terdekat.|Stamina is almost gone. Ride easy for a bit, or find the nearest food stall.
+Tenaga hampir habis. Ketuk Minum, atau kayuh Santai sebentar.|Stamina is almost gone. Tap Drink, or ride easy for a bit.
 Tambal ban sendiri|Patch the tyre yourself
 Panggil tukang tambal (*)|Call a tyre repairman ({1})
 Kata abangnya, bayar kapan-kapan saja.|"Pay me some other time," says the repairman.
