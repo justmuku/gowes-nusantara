@@ -71,7 +71,7 @@ export class Audio {
 
   // ---- kejadian ----
   bel(tua) { this.main(tua ? 'bel_tua' : 'bel_baru', { v: tua ? 0.42 : 0.6, r: 0.98 + Math.random() * 0.04 }); }
-  klakson(t, q = {}) { const l = TANPA_KLAKSON[t]; if (l) return this.titik(l[0], q, { v: l[1], R: 12, r: l[2] * (0.97 + Math.random() * 0.06) }); const n = t === 'bus' ? 'telolet' : /^(truk|tangki|pasir|busmini)$/.test(t) ? 'klakson_truk' : /mpv|city|angkot|pickup|taksi|suv|travel|ambulans|boks/.test(t) ? 'klakson_mobil' : 'klakson_motor'; this.titik(n, q, { v: n === 'telolet' || n === 'klakson_truk' ? 0.58 : 0.4, R: 13, r: t === 'bus' ? 1 : 0.94 + Math.random() * 0.13 }); }
+  klakson(t, q = {}) { const l = TANPA_KLAKSON[t] || (/^spd_/.test(t) ? ['bel_baru', 0.55, 1.04] : null); if (l) return this.titik(l[0], q, { v: l[1], R: 12, r: l[2] * (0.97 + Math.random() * 0.06) }); const n = t === 'bus' ? 'telolet' : /^(truk|tangki|pasir|busmini)$/.test(t) ? 'klakson_truk' : /mpv|city|angkot|pickup|taksi|suv|travel|ambulans|boks/.test(t) ? 'klakson_mobil' : 'klakson_motor'; this.titik(n, q, { v: n === 'telolet' || n === 'klakson_truk' ? 0.58 : 0.4, R: 13, r: t === 'bus' ? 1 : 0.94 + Math.random() * 0.13 }); }
   duit() { this.main('koin', { v: 0.5, ke: this.antar }); this.main('koin', { v: 0.35, r: 1.12, at: 0.13, ke: this.antar }); }
   klik() { this.blip(720, 0.045, 0.05, 'triangle', 520); }
   gigi() { this.main('gigi', { v: 0.6, r: 0.94 + Math.random() * 0.12 }); }

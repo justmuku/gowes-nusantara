@@ -12,7 +12,7 @@ def sepeda():
     B.mentah('ontel',R['ontel'],(8000,2400,900),tambah=g); B.mentah('citybike',R['city'],(8000,2400,900)); B.mentah('roadbike',R['road'],(8000,2400,900))
 def pajang(): # sepeda pajangan di toko (versi ringan; yang paling dekat memakai model penuh)
     R=kecil.sepeda_mentah(['ontel','lipat','fixie','mtb','gravel','enduro','aero'])
-    for k,v in R.items(): B.mentah('pj_'+k,v,(6000,1500,300))
+    for k,v in R.items(): B.mentah('pj_'+k,v,(9500,2600,800))
 for k,f in D.items():
     if (not pilih or k in pilih) and not (HD and k=='pajang'): f()
 if HD: B.galat=.0007; B.tulis_hd(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/hd/kendaraan'),{k:16000 for k in B_nama()}); sys.exit()

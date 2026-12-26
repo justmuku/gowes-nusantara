@@ -2,7 +2,7 @@
 // kendaraan sungguhan, jadi belokan, pindah lajur, dan ekor truk bergerak wajar dengan sendirinya.
 import * as THREE from 'three';
 import { aturWarga } from '../orang/dekat.js';
-import { V, turunKaki, rakitHalus, muatTambahan, jenisAda } from './models.js';
+import { V, turunKaki, rakitHalus, muatTambahan, muatSepeda, jenisAda } from './models.js';
 import { MIRING } from '../orang/warga.js';
 import { K, muatHalus } from './muat.js';
 import { Korban, bisaJatuh } from './korban.js';
@@ -39,10 +39,11 @@ export class Traffic {
   // mutu Ultra: model yang jauh lebih halus untuk kendaraan di dekat kamera. Dipasang satu per satu supaya permainan tidak tersendat
   async haluskan() { try { const amb = await muatHalus(); for (const L of rakitHalus(amb)) { L.forEach(([v, g], i) => { const b = new Batch(g, v.eng && !v.motor ? this.mK : this.mat, v.n === 'goweser' ? 28 : 10, true, v.opsi[i]?.geo[1], 2); if (v.kayuh || v.dorong || v.kuda || turunKaki(v)) b.mesh.customDepthMaterial = this.dm ||= uberDalam(); this.sc.add(b.mesh); b.end(); this.B[v.n][i][3] = b; }); await new Promise((ok) => setTimeout(ok, 50)); } this.halus = 1; } catch (e) { console.warn('model halus tidak dimuat', e); } }
   // orang tambahan menyusul sedikit demi sedikit; f dipanggil tiap satu jenis siap dipakai
+  tambahSepeda(lama) { return muatSepeda((n, v) => { this.B[n] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, this.mat, 12, l < 2, l === 0 ? o.geo[1] : null, 2); b.mesh.customDepthMaterial = this.dm ||= uberDalam(); this.sc.add(b.mesh); b.end(); return b; })); this.kinds.push(n); }, lama).catch((e) => console.warn('pesepeda tambahan tidak dimuat', e)); }
   tambahOrang(lama, daftar, f) { return muatTambahan((n, v) => { this.B[n] = v.opsi.map((o) => o.geo.map((g, l) => { const b = new Batch(g, this.mat, 14, l < 2, l === 0 ? o.geo[1] : null, 2); b.mesh.customDepthMaterial = this.dm ||= uberDalam(); this.sc.add(b.mesh); b.end(); return b; })); f?.(n); }, lama, daftar).catch((e) => console.warn('orang tambahan tidak dimuat', e)); }
   get peds() { return this.pj.list; }
   clear() { this.kb.bersih(); this.list.length = 0; this.pj.list.length = 0; }
-  ok(t, e) { const v = V[t], id = e.t.id; if (e.b === 'kelokB' && e.a === 'ambunPagi' && (v.big || v.dorong || v.kuda || t === 'becak' || t === 'bentor')) return false; /* Kelok 22 terlalu tajam untuk truk dan bus */ if (id === 6) return (v.motor && t !== 'becak' && !v.dorong && !v.kuda) || t === 'pickup' || t === 'pasir'; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && !v.dorong; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
+  ok(t, e) { const v = V[t], id = e.t.id; if (v.aspal && id > 2) return false; if (e.b === 'kelokB' && e.a === 'ambunPagi' && (v.big || v.dorong || v.kuda || t === 'becak' || t === 'bentor')) return false; /* Kelok 22 terlalu tajam untuk truk dan bus */ if (id === 6) return (v.motor && t !== 'becak' && !v.dorong && !v.kuda) || t === 'pickup' || t === 'pasir'; if (id > 4) return false; if (id === 4) return v.motor && t !== 'becak' && !v.dorong; if (id === 3) return v.motor; return !v.city || id < 2 || region(e.x[e.n >> 1], e.z[e.n >> 1]).kampung > 0.4; }
   // ujung ruas ini tidak punya terusan bagi jenis t? id = simpul ujungnya
   mentok(t, e, id) { const M = this.mtk ||= new Map(), k = t + e.i + id; let q = M.get(k); if (q === undefined) M.set(k, (q = !nodes[id].edges.some((o) => o !== e && this.ok(t, o)))); return q; }
   // jarak dari simpul sampai jalur masuknya benar-benar berada di luar badan jalan lain. Di simpang menyerong bisa belasan meter: menunggu lebih dekat dari itu berarti menghalangi yang lewat
@@ -58,7 +59,7 @@ export class Traffic {
   baru(t, e, s) { return { t, e, dir: 1, s, k: 0.85 + R() * 0.3, fast: R() < 0.4, tint: tintOf(t, R()), ph: R() * 6, sh: 0, shv: 0, want: 0, block: 0, stop: 0, a: 0, st: 0, rl: 0, rlv: 0, pt: 0, tk: R() * 0.3, id: R(), sabar: 3 + R() * 4, op: Math.floor(R() * V[t].opsi.length) }; }
   spawn(p, far) { // pilih titik jalan acak pada jarak wajar
     for (let q = 0; q < 14; q++) {
-      const fr = R() < 0.62, a = fr ? p.yaw + (R() - 0.5) * 0.16 + (R() < 0.28 ? Math.PI : 0) : R() * 6.283, d = far ? 30 + R() * 170 : 125 + R() * 80, r = nearestRoad(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d); if (!r.e || r.edge > 40) continue; const e = r.e, s = r.s; let W = 0; const c = this.kinds.filter((t) => this.ok(t, e)); if (!c.length) continue; for (const t of c) W += V[t].w; let u = R() * W, t = c[0]; for (const k of c) { u -= V[k].w; if (u <= 0) { t = k; break; } } if (this.list.filter((v) => v.t === t).length >= 11) continue;
+      const fr = R() < 0.62, a = fr ? p.yaw + (R() - 0.5) * 0.16 + (R() < 0.28 ? Math.PI : 0) : R() * 6.283, d = far ? 30 + R() * 170 : 125 + R() * 80, r = nearestRoad(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d); if (!r.e || r.edge > 40) continue; const e = r.e, s = r.s; let W = 0; const c = this.kinds.filter((t) => this.ok(t, e)); if (!c.length) continue; const bb = (t) => V[t].w * (e.t.id > 2 && V[t].tanah || 1); for (const t of c) W += bb(t); let u = R() * W, t = c[0]; for (const k of c) { u -= bb(k); if (u <= 0) { t = k; break; } } if (this.list.filter((v) => v.t === t).length >= 11) continue;
       const v = this.baru(t, e, s);
       { const i = Math.min(e.n, Math.round(s / e.ds)), tw = (p.x - e.x[i]) * e.tx[i] + (p.z - e.z[i]) * e.tz[i] > 0 ? 1 : -1; v.dir = fr && R() < 0.72 ? tw : -tw; if (this.mentok(t, e, v.dir > 0 ? e.b : e.a)) { v.dir = -v.dir; if (this.mentok(t, e, v.dir > 0 ? e.b : e.a)) continue; } } v.off = this.lane(e, v); v.v = this.vmax(v) * 0.9; this.place(v, 0, true); if (Math.hypot(v.x - p.x, v.z - p.z) < (far ? 24 : 62) || (!far && !this.luarPandang(v, 165))) continue; if (this.list.some((o) => Math.hypot(o.x - v.x, o.z - v.z) < 12)) continue; { const sisa = v.dir > 0 ? e.len - v.s : v.s; if (sisa < 62) { this.rencana(v); v.v = Math.min(v.v, Math.sqrt(v.nx.v ** 2 + 2 * watak(V[t]).b * 0.55 * Math.max(0, sisa - v.nx.r))); } } this.list.push(v); return;
     }

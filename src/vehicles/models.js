@@ -7,6 +7,7 @@ import { muatHewan, buatHewan, kudaTarik } from '../satwa/model.js';
 import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang/tambahan.js';
 import { W, muatWarga, muatWarga2, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 import { PAKET } from '../orang/ranah.js';
+import { SPD, daftarSpd } from './pesepeda.js';
 import { clamp } from '../core/util.js';
 export const V = {};
 // posisi duduk per kendaraan (meter, ruang kendaraan)
@@ -37,7 +38,7 @@ const D = {
   busmini: { m: 'busmini', L: 7.05, W: 2.15, H: 2.85, w: 6, sp: 0.78, city: 1, stop: 1, eng: 'truk', big: 1, cat: ['#e8661c', '#2f9a48', '#d8b020', '#c83028'], opsi: [[['bapak', RMB, { baju: '#6a8ab0', celana: '#2c3038' }, { hip: [0, 1.2, 2.05], L: 0.06, lentur: 0.25, tangan: [[-0.2, 1.5, 2.56], [0.2, 1.5, 2.56]], kaki: [[-0.12, 0.7, 2.62], [0.12, 0.7, 2.62]], buka: 0.2, siku: 0.5 }, { x: -0.5, y: 0, z: 0, ry: 0 }], ['pria', RMB, { baju: '#c8502c', celana: '#3a4250', kulit: 'gelap' }, { diri: 1, kaki: 0.1, L: 0.05, lentur: 0.1, tg: [{ p: [-0.3, 1.42, 0.12], el: [-0.8, -0.8, 0.1], f: [0, 0.4, 0.9] }, null] }, { x: 0.8, y: 0.62, z: -2.8, ry: Math.PI / 2 }]]] },
   petani: { m: 'ontel', L: 1.85, W: 0.65, H: 1.7, w: 6, sp: 0.4, motor: true, eng: null, kayuh: 1, sepeda: 1, opsi: [[['petani', CAP, { baju: '#b0a080', celana: '#5a5048', kulit: 'gelap' }, { L: 0.1, lentur: 0.4 }, null, KL]]] },
   anaksd: { m: 'citybike', L: 1.75, W: 0.6, H: 1.4, w: 6, sp: 0.42, motor: true, eng: null, kayuh: 1, sepeda: 1, turun: 0.12, opsi: [[['sd', ['badan', 'rambut', 'tas', 'topi'], { baju: '#f4f4f4', celana: '#a82020', kepala: '#b02020', aksen: '#2a50a0' }, { L: 0.12, lentur: 0.3 }]]] },
-  goweser: { m: 'roadbike', L: 1.75, W: 0.55, H: 1.6, w: 9, sp: 0.62, motor: true, eng: null, kayuh: 1, sepeda: 1, opsi: [[['gowes', KACA, { celana: '#17191d', kepala: '#f0f0f0' }, { L: 0.72, lentur: 0.6, angguk: 0.12 }, null, 'baju']]] },
+  goweser: { m: 'roadbike', L: 1.75, W: 0.55, H: 1.6, w: 4, sp: 0.62, motor: true, eng: null, kayuh: 1, sepeda: 1, opsi: [[['gowes', KACA, { celana: '#17191d', kepala: '#f0f0f0' }, { L: 0.72, lentur: 0.6, angguk: 0.12 }, null, 'baju']]] },
   becak: { m: 'becak', L: 2.4, W: 1.25, H: 1.9, w: 6, sp: 0.36, city: 1, motor: true, eng: null, kayuh: 1, sepeda: 1, spd: { sad: [0, 0.975, -0.55], bb: [0, 0.42, -0.26], cl: 0.165, g: [0.419, 1.06, -0.03], ga: [0, 0, 1] }, opsi: [[['petani', CAP, { baju: '#6a7a8a', celana: '#3a3430', kulit: 'gelap' }, { L: 0.16, lentur: 0.3 }], ['ibu', HIJ, { baju: '#5a4a78', kepala: '#c0a8c8' }, { ...DUD, lentur: 0.2 }, { x: 0, y: 0.875, z: 0.42, ry: 0 }]]] },
   gerobak: { m: 'gerobak', L: 2.6, W: 1.1, H: 1.95, w: 3, sp: 0.12, city: 1, motor: true, eng: null, dorong: 1, stop: 1, benda: 'sendok', dagang: 'bakso', maju: 0.45, opsi: [[['bapak', RMB, { baju: '#d8d0b8', celana: '#4a4640', kulit: 'gelap' }, { tangan: [[-0.2, 1.085, 0.335], [0.2, 1.085, 0.335]], L: 0.12 }, { x: 0, y: 0, z: -0.78, ry: 0 }]]] },
   mieayam: { m: 'mieayam', L: 2.6, W: 1.1, H: 1.95, w: 3, sp: 0.12, city: 1, motor: true, eng: null, dorong: 1, stop: 1, benda: 'sendok', dagang: 'mieayam', maju: 0.45, opsi: [[['petani', CAP, { baju: '#3a6a8a', celana: '#3c3a3c', kulit: 'gelap' }, { tangan: [[-0.2, 1.085, 0.335], [0.2, 1.085, 0.335]], L: 0.12 }, { x: 0, y: 0, z: -0.78, ry: 0 }]]] },
@@ -70,7 +71,7 @@ function simpanVAT(cadang = 0) { const h = Math.ceil((VAT.n + cadang) / LEBAR), 
 export async function muatModel(maju = async () => {}) {
   await Promise.all([muatKendaraan(), muatWarga(), muatHewan()]); let k = 0; const N = Object.keys(D).length;
   for (const [n, d] of Object.entries(D)) { const v = V[n] = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }; v.opsi = (d.opsi || [[]]).map((org) => ({ org, geo: [0, 1, 2].map((l) => rakit(v, org, l)) })); if (v.eng) { const o = kendaraanDari(v, 0); o.zm = v.L / 2; v.lamp = letakLampu(o); } if (++k % 5 === 0) await maju(k / N); }
-  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] || 0));
+  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] || 0) + daftarSpd().reduce((s, n) => s + [0, 1].reduce((q, l) => { const [nm, gr, w] = SPD[n].opsi[0][0]; return q + susun(nm, gr, l, w).n * (FR + 8); }, 0), 4096));
 }
 // pose pengendara sesuai jenis kendaraan
 export const DUA = /^(matic2|ojol|sport|sayur|galon|kerupuk|trail)$/, turunKaki = (v) => (v.kayuh && v.n !== 'becak') || DUA.test(v.n);
@@ -149,13 +150,22 @@ export function poseSaat(v, ph, bl, tint, waktu, m4) {
 export function bendaJala(v, tint, mat) { return [v.benda || []].flat().map((t) => { const q = benda(t), C = q.C.slice(), M = q.M.slice(); for (let i = 0; i < q.n; i++) if (M[i * 4 + 1]) { const w = warnaKode(M[i * 4 + 1], tint); for (let k = 0; k < 3; k++) C[i * 3 + k] *= w[k]; M[i * 4 + 1] = 0; } const m = new THREE.Mesh(geoDari({ ...q, C, M }), mat); m.matrixAutoUpdate = false; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }); }
 // ---- orang tambahan: dipanggang sesudah game berjalan, sedikit tiap bingkai (lama = milidetik per bingkai), lalu satu per satu ikut dipakai ----
 const TITIK = { hemat: 75500, biasa: 96500, hd: 168300 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
-export const jenisAda = (t) => { while (!V[t]) t = D2[t]?.asal || 'orang0'; return t; };
+export const jenisAda = (t) => { while (!V[t]) t = (D2[t] || SPD[t])?.asal || 'orang0'; return t; };
 export async function muatTambahan(siap, lama = () => 4, daftar = Object.keys(D2)) {
   if (!VAT.A) return; await muatWarga2(); const sela = () => new Promise((ok) => { let s = 0; const f = () => { if (!s) { s = 1; ok(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); let t0 = performance.now();
   for (const n of daftar) {
     if (V[n]) continue; const d = D2[n], v = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }, org = d.opsi[0], a0 = VAT.n, geo = []; const [nm, gr] = org[0], perlu = [0, 1].reduce((s, l) => s + gr.reduce((q, g) => q + W[nm].g[g][l].n, 0) * (v.giat ? 24 + (NK[v.giat] || 8) : 56) + (l ? 0 : 25000), 0); if (VAT.n + perlu > VAT.isi) { console.warn('tempat orang tambahan habis', n); break; }
     for (const l of [0, 1]) { const g = wargaG(v, org[0], l, 1); let r; while (!(r = g.next()).done) if (performance.now() - t0 > lama()) { await sela(); t0 = performance.now(); } geo.push(r.value); }
     if (window.__uji) (window.__vat ||= []).push([n, VAT.n - a0]); const b0 = Math.floor(a0 / LEBAR), b1 = Math.floor((VAT.n - 1) / LEBAR); for (let b = b0; b <= b1; b++) VAT.x.addUpdateRange(b * LEBAR * 4, LEBAR * 4); VAT.x.needsUpdate = true; v.opsi = [{ org, geo: [geo[0], geo[1], geo[1]] }]; V[n] = v; siap(n, v); await sela(); t0 = performance.now();
+  }
+}
+// pesepeda dengan jenis sepeda lain, dipanggang per bingkai seperti orang tambahan
+export async function muatSepeda(siap, lama = () => 4) {
+  if (!VAT.A) return; const sela = () => new Promise((ok) => { let s = 0; const f = () => { if (!s) { s = 1; ok(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); let t0 = performance.now();
+  for (const n of daftarSpd()) {
+    const d = SPD[n]; if (V[n] || !K[d.m]?.spd) continue; const v = { sp: 1, w: 0, ...d, n }, org = d.opsi[0], a0 = VAT.n, [nm, gr, w] = org[0], geo = [], B = [0, 1].map((l) => susun(nm, gr, l, w)); if (VAT.n + (B[0].n + B[1].n) * (FR + 8) > VAT.isi) { console.warn('tempat pesepeda habis', n); break; }
+    for (const l of [0, 1]) { const b = boneka(nm), F = Array.from({ length: FR + 8 }, (_, f) => (b) => { poseOrang(v, org[0], b, f < FR ? f / FR : (f - FR) / 8, f < FR ? 0 : 1); return 0; }), q = panggangG([B[l]], b, F, null, 1.26 / 6.2832, 10.1, 1); let r; while (!(r = q.next()).done) if (performance.now() - t0 > lama()) { await sela(); t0 = performance.now(); } geo.push(geoDari(kendaraanDari(v, l), ...r.value)); await sela(); t0 = performance.now(); }
+    geo.push(geo[1]); const b0 = Math.floor(a0 / LEBAR), b1 = Math.floor((VAT.n - 1) / LEBAR); for (let b = b0; b <= b1; b++) VAT.x.addUpdateRange(b * LEBAR * 4, LEBAR * 4); VAT.x.needsUpdate = true; v.opsi = [{ org, geo }]; V[n] = v; siap(n, v); await sela(); t0 = performance.now();
   }
 }
 // satu bingkai sekali jalan; langsung = ditulis ke tekstur yang sudah ada (orang tambahan), tanpa itu dikumpulkan dulu untuk simpanVAT

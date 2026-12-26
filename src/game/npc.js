@@ -3,12 +3,13 @@
 // seperti biasa dan membagikan letaknya empat kali sedetik; pemain lain di dekatnya menampilkan itu, bukan membuat lalu lintas sendiri.
 import { V, jenisAda } from '../vehicles/models.js';
 import { D2 } from '../orang/tambahan.js';
+import { SPD } from '../vehicles/pesepeda.js';
 import { nearestRoad } from '../world/map.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
 const N = 19, DEKAT = 165, LEPAS = 205, KIRIM = 230, MAKS = 58, KELAS = 1, bs = (a) => { let s = ''; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }, bb = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const w8 = (v) => clamp(Math.round(v), 0, 255), s8 = (v) => clamp(Math.round(v), -127, 127), s16 = (v) => clamp(Math.round(v), -32767, 32767);
 export class Npc {
-  constructor(B) { this.B = B; this.G = B.G; this.J = [...new Set([...Object.keys(V), ...Object.keys(D2)])].sort(); this.sidik = this.J.length; this.no = 1; this.peta = new Map(); this.S = []; this.dari = null; this.t = 0; this.cek = 0; this.kabar = new Map(); }
+  constructor(B) { this.B = B; this.G = B.G; this.J = [...new Set([...Object.keys(V), ...Object.keys(D2), ...Object.keys(SPD)])].sort(); this.sidik = this.J.length; this.no = 1; this.peta = new Map(); this.S = []; this.dari = null; this.t = 0; this.cek = 0; this.kabar = new Map(); }
   get tr() { return this.G.traffic; }
   // urutan penggerak: host, lalu yang lebih dulu masuk
   pangkat(id) { const r = this.B.r; if (id === r.host) return [0, id]; return [id === r.id ? r.sejak || 9e15 : r.orang.get(id)?.sj || 9e15, id]; }
