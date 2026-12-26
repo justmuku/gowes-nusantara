@@ -1732,6 +1732,12 @@ geser untuk belok|slide to steer
 Belok kiri|Turn left
 Belok kanan|Turn right
 Bel|Bell
+Minum bekal|Drink
+Makan bekal|Eat
+Belum ada minuman di tas. Beli di warung, lalu pilih Bungkus.|No drinks in your bag yet. Buy one at a warung and choose Takeaway.
+Belum ada makanan di tas. Beli di warung, lalu pilih Bungkus.|No food in your bag yet. Buy some at a warung and choose Takeaway.
+Tenagamu masih penuh.|Your stamina is still full.
+Perutmu masih kenyang.|You're not hungry yet.
 Lompat|Jump
 Gigi naik|Shift up
 Gigi turun|Shift down
