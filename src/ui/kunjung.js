@@ -1,4 +1,4 @@
-// Jumlah kunjungan (web dan aplikasi jadi satu angka), tampil kecil di menu utama dan halaman pembuka web, di samping pilihan bahasa.
+// Jumlah kunjungan (web dan aplikasi jadi satu angka), tampil seukuran tombol di sebelahnya di menu utama dan halaman pembuka web.
 // Angkanya disimpan di Abacus (abacus.jasoncameron.dev), layanan penghitung gratis tanpa akun; yang dikirim hanya "tambah satu".
 // Satu kunjungan = membuka game lagi setelah lebih dari 30 menit ditinggal; memuat ulang atau pindah aplikasi sebentar tidak ikut dihitung.
 import { app } from '../core/alat.js';
