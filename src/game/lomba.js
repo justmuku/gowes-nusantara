@@ -16,7 +16,7 @@ export class Lomba {
     }, 300);
   }
   // berjajar di tepi air, tiga meter satu sama lain supaya tidak saling menutupi
-  tempat(sp, n) { const M = this.M, G = this.G, k = [C(sp.yaw), -S(sp.yaw)], f = [S(sp.yaw), C(sp.yaw)]; if (!n && M.tepi({ x: sp.x, z: sp.z }, sp.yaw)) return { x: sp.x, z: sp.z, yaw: sp.yaw }; for (const g of [0, 0.7, -0.7, 1.3]) { const d = ((n % 2 ? 1 : -1) * Math.ceil(n / 2)) * 3 + g; for (let i = 0; i < 26; i++) { const t = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.55, x = sp.x + k[0] * d + f[0] * t, z = sp.z + k[1] * d + f[1] * t; if (!G.giat.bebas(x, z, 0.35)) continue; const q = M.tepi({ x, z }, sp.yaw); if (q) return { x, z, yaw: q.yaw }; } } return null; }
+  tempat(sp, n) { const M = this.M, G = this.G, k = [C(sp.yaw), -S(sp.yaw)], f = [S(sp.yaw), C(sp.yaw)]; if (!n && M.tepi({ x: sp.x, z: sp.z }, sp.yaw, 0.4)) return { x: sp.x, z: sp.z, yaw: sp.yaw }; for (const g of [0, 0.7, -0.7, 1.3]) { const d = ((n % 2 ? 1 : -1) * Math.ceil(n / 2)) * 3 + g; for (let i = 0; i < 26; i++) { const t = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.55, x = sp.x + k[0] * d + f[0] * t, z = sp.z + k[1] * d + f[1] * t; if (!G.giat.bebas(x, z, 0.35)) continue; const q = M.tepi({ x, z }, sp.yaw, 0.4); if (q) return { x, z, yaw: q.yaw }; } } return null; }
   awal() { const s = this.s; this.t0 = s.mulai; this.i = 0; this.g = 0; this.n = 0; this.w = 0; this.N = new Map(s.P.map((i) => [i, { g: 0, n: 0 }])); this.akhir = 0; this.hit = 9; this.sudah = 0; this.A.panel.tutupHasil(); this.M.ke('siap'); this.M.ui.ket('Semua memakai joran dan umpan yang sama. Yang totalnya paling berat menang.'); this.segar(); }
   ulang(s) { this.s = s; this.awal(); }
   get kini() { return (this.A.r?.waktu() ?? this.t0) - this.t0; } // ms sejak mulai

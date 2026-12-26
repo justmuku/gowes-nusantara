@@ -10,7 +10,7 @@ export const NAMA = { mancing: 'Memancing', layang: 'Adu layangan', domino: 'Mai
 const APA = {
   mancing: 'Lempar kail, tunggu pelampungnya tenggelam, lalu gulung ikannya. Tiap ikan punya jam dan umpan kesukaannya.', layang: 'Silangkan benang dengan layangan anak kampung, lalu tarik dan ulur sampai benangnya putus.',
   domino: 'Duduk di lapau dan main satu putaran bersama tiga warga. Yang kalah telinganya dijepit.', pukek: 'Pegang talinya dan tarik jaring dari laut seirama dengan warga. Hasilnya dibagi.', rongsok: 'Beli sepeda tua dari warga, betulkan, amplas, cat, lalu simpan atau jual lagi.' };
-const DI = { mancing: 'Di tepi laut, danau, atau sungai mana saja. Yang bagus ditandai gambar ikan di peta.', layang: 'Di lapangan bergambar layang-layang di peta.', domino: 'Di lapau bergambar domino di peta.', pukek: 'Di pantai bergambar jaring di peta.', rongsok: 'Di pinggir jalan, berpindah-pindah. Kalau ada penjualnya, tandanya muncul di peta.' };
+const DI = { mancing: 'Di tepi laut, danau, atau sungai mana saja, boleh sambil masuk ke air dangkal. Yang bagus ditandai gambar ikan di peta.', layang: 'Di lapangan bergambar layang-layang di peta.', domino: 'Di lapau bergambar domino di peta.', pukek: 'Di pantai bergambar jaring di peta.', rongsok: 'Di pinggir jalan, berpindah-pindah. Kalau ada penjualnya, tandanya muncul di peta.' };
 const KAPAN = { mancing: 'Kapan saja.', rongsok: 'Kapan saja, mulai level 2.' }, ONLINE = { mancing: 'Lomba tiga menit, sampai 8 orang. Kapan saja.', layang: 'Satu lawan satu, dua kali menang. Pukul 06:00 sampai 18:00.', domino: 'Satu meja sampai 4 orang, kursi kosong diisi warga. Kapan saja.' };
 const jauhDi = (k) => JAM[k]?.di === 'sumbar' && !SUMBAR;
 function keadaan(G, k) {

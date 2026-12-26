@@ -87,7 +87,7 @@ Silangkan benang dengan layangan anak kampung, lalu tarik dan ulur sampai benang
 Duduk di lapau dan main satu putaran bersama tiga warga. Yang kalah telinganya dijepit.|Sit down at a coffee stall and play a round with three villagers. The loser wears a clothespin on the ear.
 Pegang talinya dan tarik jaring dari laut seirama dengan warga. Hasilnya dibagi.|Hold the rope and haul the net from the sea in time with the villagers. The catch is shared.
 Beli sepeda tua dari warga, betulkan, amplas, cat, lalu simpan atau jual lagi.|Buy an old bike from a villager, repair, sand and paint it, then keep it or sell it on.
-Di tepi laut, danau, atau sungai mana saja. Yang bagus ditandai gambar ikan di peta.|By the sea, any lake or river. Good spots have a fish on the map.
+Di tepi laut, danau, atau sungai mana saja, boleh sambil masuk ke air dangkal. Yang bagus ditandai gambar ikan di peta.|By the sea, any lake or river, or wading in the shallows. Good spots have a fish on the map.
 Di lapangan bergambar layang-layang di peta.|On fields marked with a kite on the map.
 Di lapau bergambar domino di peta.|At coffee stalls marked with a domino on the map.
 Di pantai bergambar jaring di peta.|On beaches marked with a net on the map.
@@ -199,7 +199,7 @@ Ringan dan sangat kuat, untuk ikan besar.|Light and very strong, for big fish.
 Jual * ikan, *|Sell $1 fish, $2
 Mancing|Fish here
 Turun, lalu mancing|Get off and fish
-*: tempat bagus untuk mancing. Joran lama Bapak ada di tasmu.|{1}: a good fishing spot. Dad's old rod is in your bag.
+*: tempat bagus untuk mancing. Turun, berdiri di tepi air, lalu ketuk Mancing.|{1}: a good fishing spot. Get off, stand at the water's edge, then tap Fish here.
 Air kawah terlalu panas dan asam. Tidak ada ikannya di sini.|Crater water is too hot and acidic. No fish live here.
 Tahan tombolnya untuk mengayun, lepas untuk melempar.|Hold the button to swing back, let go to cast.
 Ikannya lepas. Umpannya habis dimakan.|It got away, and it took the bait.

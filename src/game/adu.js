@@ -34,7 +34,7 @@ export class Adu {
     if (!this.teman().length) return this.B.T.size ? 'Pemain lain di sini masih memakai versi lama atau sedang di peta lain.' : 'Belum ada pemain lain di peta ini.'; if (j.adu && !(G.S.jam >= j.adu[0] && G.S.jam < j.adu[1])) return 'Terlalu gelap untuk main layangan. Tunggu pagi, ya.'; if (k === 'layang' && (G.traffic.hujan || 0) > 0.1) return 'Tunggu hujannya reda dulu.'; if (performance.now() - this.aT < 15000) return 'Tunggu sebentar sebelum mengajak lagi.'; return '';
   }
   // tombol di tempatnya, di samping tombol main dengan warga
-  tawar(L, k, sp) { if (!this.s && !this.nt && this.teman().length && !this.B.tahan()) L.push({ t: TOMBOL[k], k: L.length ? 'dua' : '', f: () => this.ajak(k, sp) }); }
+  tawar(L, k, sp) { if (!this.s && !this.nt && this.teman().length && !this.B.tahan()) L.push({ t: TOMBOL[k], k: L.length ? 'dua' : '', f: () => this.ajak(k, typeof sp === 'function' ? sp() : sp) }); }
   ajak(k, sp) {
     const G = this.G, h = this.alasan(k); if (h) return G.toast(h, 'bad', 4200); sp ||= terdekat(k, G.p); this.aT = performance.now(); const s = (this.s = { k, id: acak(), sp: { x: sp.x, z: sp.z, yaw: sp.yaw || 0 }, P: [this.id], f: 'lobi', t0: this.r.waktu() + TUNGGU * 1000, asal: this.letak(), mau: new Set() });
     s.nama = this.namaSp(k, sp.x, sp.z); this.r.kirim('adu', { a: 'ajak', s: s.id, k, x: Math.round(sp.x * 100) / 100, z: Math.round(sp.z * 100) / 100, w: Math.round(s.sp.yaw * 1000) / 1000, t0: Math.round(s.t0) }); this.datangi(s, 0); this.panel.lobi(s); G.aT = 0;

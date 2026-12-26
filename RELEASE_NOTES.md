@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Mancing bisa sambil masuk ke air. Tombol Mancing sekarang muncul di tepi air dan di air dangkal sampai sepinggang, ke mana pun kamu menghadap. Dari atas sepeda juga ada tombol Turun, lalu mancing.
 - Peta sekarang punya penunjuk mata angin, sama seperti di peta kecil.
 - Petunjuk jalan bisa dihapus langsung dari peta. Tempat yang sedang dituju dan sisa jaraknya terlihat di atas peta, lengkap dengan tombol Hapus. Berlaku juga saat mampir ke warung, bengkel, atau menyusul teman.
 - Daftar arti ikon di peta bisa dilipat, dan tidak lagi terpotong saat HP direbahkan.
@@ -64,6 +65,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- You can fish while wading. The Fish here button now shows at the water's edge and in the shallows up to your waist, whichever way you face. On the bike there is a Get off and fish button too.
 - The map now has a compass, just like the mini map.
 - You can remove a route right from the map. The place you are heading to and the distance left are shown at the top, with a Clear button. It also works for stops at food stalls and workshops, and when following a friend.
 - The list of map icons can be folded away, and is no longer cut off when you hold the phone sideways.
