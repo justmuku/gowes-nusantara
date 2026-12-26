@@ -1,0 +1,22 @@
+// Panggung lemari: pemain berdiri santai tanpa sepeda, kamera mendekat ke bagian yang sedang diatur. Geseran jari tetap bisa memutar.
+import { Langkah, NS } from '../orang/langkah.js';
+import { Bangun } from '../orang/bangun.js';
+import { clamp, damp, wrapPi } from '../core/util.js';
+// tinggi pusat (bagian dari tinggi kepala), jarak rebah, jarak tegak, sudut (0 = depan), ketinggian kamera
+const BIDIK = { utuh: [0.56, 3.1, 4.9, 0.5, 0.08], atas: [0.77, 1.75, 2.75, 0.35, 0.06], punggung: [0.77, 1.75, 2.75, Math.PI, 0.08], samping: [0.77, 1.75, 2.75, 1.45, 0.06], kepala: [1.02, 0.98, 1.5, 0.45, 0.04], wajah: [1.03, 0.78, 1.2, 0.12, 0.02], tengkuk: [1.02, 0.98, 1.5, 2.5, 0.08], bawah: [0.34, 1.95, 3, 0.45, 0.1], kaki: [0.08, 1.15, 1.8, 0.7, 0.28], tangan: [0.52, 1.1, 1.75, 1.2, 0.12] };
+export class Panggung {
+  constructor(G) { this.G = G; this.S = new Float32Array(NS); this.b = 'utuh'; this.kd = 2; }
+  get on() { const G = this.G; return G.studioOn && G.ui?.isOpen && G.ui.tab === 'karakter' && !G.rag?.on; }
+  // arahkan kamera ke satu bagian badan
+  bidik(b) { if (!BIDIK[b] || (b === this.b && this.hidup)) return; this.b = b; this.tuju = BIDIK[b][3]; this.el = BIDIK[b][4]; }
+  pose(dt) {
+    const G = this.G, R = G.rider, S = this.S; if (this.R !== R || !this.hidup) { this.R = R; this.lk = new Langkah(R.C); this.P = new Bangun.Pasang(); R.g.position.set(0, 0, 0); R.g.quaternion.identity(); if (!this.hidup) { this.hidup = 1; this.tuju = null; this.el = null; G.orb = BIDIK[this.b][3]; G.orbP = BIDIK[this.b][4]; this.k = null; } }
+    const d = Math.min(dt, 0.05); this.lk.tempuh(d, 0, 0, 0); this.lk.isi(S, 0, 0, 0, 0, 0, () => 0, {}); this.kd -= dt; if (this.kd < 0) this.kd = 2.2 + Math.random() * 3; Object.assign(this.P, { R, dt: d, kedip: Math.max(0, 1 - Math.abs(this.kd - 0.09) / 0.09), rah: 0 }); R.g.visible = true; G.bk.root.visible = false; if (R.tasM) R.tasM.visible = false; this.P.pasang(S);
+  }
+  pergi() { if (!this.hidup) return; this.hidup = 0; const G = this.G; G.bk.root.visible = true; if (G.rider.tasM) G.rider.tasM.visible = true; G.rider.key = null; G.orbP = 0.16; }
+  kamera(dt, c) {
+    const G = this.G, p = G.p, B = BIDIK[this.b], pot = G.pot, T = (this.G.rider.C.R.head.y + 0.05) * (this.G.rider.tg || 1), k = (this.k ||= { h: B[0] * T, r: pot ? B[2] : B[1] }); if (G.ui.drag || (this.lO !== undefined && Math.abs(G.orb - this.lO) > 1e-4)) this.tuju = this.el = null;
+    if (this.tuju != null) { const s = wrapPi(this.tuju - G.orb); G.orb += s * (1 - Math.exp(-6 * dt)); if (Math.abs(s) < 0.004) this.tuju = null; } if (this.el != null) G.orbP = damp(G.orbP ?? 0.1, this.el, 6, dt); this.lO = G.orb;
+    k.h = damp(k.h, B[0] * T, 7, dt); k.r = damp(k.r, pot ? B[2] : B[1], 7, dt); const el = clamp(G.orbP ?? 0.1, -0.12, 0.9), a = p.yaw + G.orb, y0 = G.pl.position.y; G.pl.rotation.x = 0; c.position.set(p.x + Math.sin(a) * Math.cos(el) * k.r, y0 + k.h + Math.sin(el) * k.r, p.z + Math.cos(a) * Math.cos(el) * k.r); c.position.y = Math.max(c.position.y, G.terr.h(c.position.x, c.position.z) + 0.12); c.lookAt(p.x, y0 + k.h, p.z); c.fov = 42; c.updateProjectionMatrix(); G.rider.fp(false);
+  }
+}

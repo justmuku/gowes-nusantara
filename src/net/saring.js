@@ -19,3 +19,5 @@ export function saringPesan(s) {
   for (let i = 0; i < K.length; i++) { let j = i; while (j < K.length && huruf(K[j]).length === 1) j++; if (j - i > 2 && kotor(K.slice(i, j).join(''))) for (let k = i; k < j; k++) H[k] = true; if (j > i) i = j - 1; } // k a t a yang dieja
   s = K.map((k, i) => (H[i] ? X : k)).join(' ').replace(/(\*\*\*)(?: \*\*\*)+/g, X); return [s, s === asal ? 0 : 1];
 }
+// tulisan di baju: nama punggung & nama tim. Kosong kalau kata kasar, nomor telepon, atau tautan
+export const saringSablon = (s, n = 10) => { const t = [...String(s ?? '').normalize('NFC').replace(/[^\p{L}\p{N} .'&-]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, n).join('').trim(); return !t || KASAR.test(t.replace(/[\s.'&-]/g, '')) || kotor(t.replace(/[\s.'&-]/g, '')) || saringPesan(t)[1] ? '' : t; };

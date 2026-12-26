@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Desain baju sendiri untuk kaos, jersey, dan jaket: 25 motif, termasuk kawung, parang, mega mendung, tenun, dan songket, dengan tiga warna yang bisa diracik. Buka Karakter, lalu Desain
+- Pasang nama dan nomor punggung, nama tim di dada, empat bentuk huruf, dan 16 lambang. Teman yang main online ikut melihat desainmu
+- Menu Karakter baru: pemain berdiri di depan kamera, bagian yang sedang diatur langsung terlihat dari dekat, dan semua pakaian bisa dicoba dulu sebelum dibeli
 - Semua warga lebih nyata dari dekat: wajah halus, mata dan bulu mata, serta rambut berhelai, di semua mutu grafis. Berlaku untuk tokoh cerita, montir, penjual, dan orang di jalan
 - Helm XC dibuat ulang dengan lubang angin sungguhan dan pelindung depan, jadi rambut tidak lagi menembus. Ada juga Helm balap dan Helm kota yang baru
 - Gaya rambutmu tetap terlihat saat memakai helm atau topi, dan kulit kepala ikut warna rambut
@@ -68,6 +71,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Design your own T-shirt, jersey, or jacket: 25 patterns, including kawung, parang, mega mendung, woven, and songket, in three colours you can mix yourself. Open Character, then Design
+- Add a name and number on the back, a team name on the chest, four lettering styles, and 16 emblems. Friends you play with online see your design too
+- New Character menu: your rider stands in front of the camera, the part you are changing is shown up close, and you can try on any clothes before buying
 - Everyone looks more real up close: smooth faces, eyes and lashes, and hair with visible strands, in every graphics quality. This covers story characters, mechanics, sellers, and people on the street
 - The XC helmet is rebuilt with real vents and a visor, so hair no longer pokes through. New Road helmet and City helmet too
 - Your hairstyle stays visible under a helmet or cap, and the scalp now matches your hair colour

@@ -3992,4 +3992,85 @@ Mohon maaf lahir dan batin, Kak!|Eid blessings to you!
 Mampir, Kak, ada ketupat.|Stop by, we have ketupat.
 * +Rp *|{1} +Rp $2
 * ke *. * km|{1} to {2}. $3 km
+Tokoh|Rider
+Desain|Design
+Desain baju|Shirt design
+Desain baju sendiri|Design your own shirt
+Milikmu|Owned
+Dipakai, ketuk untuk melepas|Wearing, tap to take off
+Terbuka setelah kamu sampai di Sumatera Barat|Unlocks once you reach West Sumatra
+Terkunci|Locked
+Topi & helm|Caps & helmets
+Racik warna sendiri|Mix your own colour
+Pilih dari daftar|Pick from the list
+Rona|Hue
+Pekat|Strength
+Terang|Brightness
+Kurang Rp *|Rp $1 short
+Desain sendiri bisa dipasang di kaos, jersey, dan jaket. Yang sedang kamu pakai *.|Your own design works on T-shirts, jerseys, and jackets. You are wearing: {1}.
+kemeja|shirt
+flanel kotak|checked flannel
+batik kawung|kawung batik
+Pilih baju dulu|Pick a shirt first
+Kembali ke Atasan|Back to Top
+Motif|Pattern
+Tulisan|Text
+Lambang|Emblem
+Utama|Main
+Kedua|Second
+Ketiga|Third
+Tukar warna|Swap colours
+Acak warna|Random colours
+Nama di punggung|Name on the back
+Nama tim di dada|Team name on the chest
+Nomor|Number
+Contoh: BAGAS|Example: BAGAS
+Contoh: KURIR 7|Example: COURIER 7
+Tulisan itu tidak bisa dipasang karena mengandung kata kasar.|That text can't be used because it contains a rude word.
+Bentuk huruf|Lettering
+Warna tulisan|Text colour
+Warna lambang & tulisan|Emblem & text colour
+Besar di punggung|Large, on the back
+Kecil di dada kiri|Small, left chest
+Besar di tengah|Large, center
+Tegas|Bold
+Kampus|College
+Tebal|Heavy
+Spidol|Marker
+Polos|Plain
+Garis dada|Chest band
+Garis lebar|Hoops
+Garis tegak|Stripes
+Belah dua|Halves
+Raglan|Raglan
+Sudut|Chevron
+Selempang|Sash
+Gradasi|Fade
+Bintik|Polka dots
+Kotak balap|Checkers
+Pecahan kaca|Shards
+Cipratan cat|Paint splash
+Loreng|Camo
+Ombak|Waves
+Garis gunung|Contour lines
+Kilat|Lightning
+Langit malam|Night sky
+Kamboja|Frangipani
+Kawung|Kawung
+Parang|Parang
+Mega mendung|Mega mendung
+Tenun|Woven
+Songket|Songket
+Tanpa lambang|No emblem
+Gunung|Mountain
+Bintang|Star
+Matahari|Sun
+Daun|Leaf
+Api|Flame
+Hati|Heart
+Mahkota|Crown
+Kopi|Coffee
+Sayap|Wings
+Rumah gadang|Rumah gadang
+Bulan|Moon
 `;
