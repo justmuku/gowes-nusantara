@@ -11,7 +11,7 @@ const rd = { e: null, d: 0, edge: 0, s: 0, y: 0, side: 0 };
 export function ground(terr, x, z, o) { tanah(terr, x, z, o); const l = lantai(x, z, o.y); if (l !== null) { o.y = l; o.surf = 'beton'; } return o; }
 function tanah(terr, x, z, o) {
   nearestRoad(x, z, rd); const t = terr.h(x, z); o.road = rd.e; o.edge = rd.edge; o.s = rd.s; o.side = rd.side;
-  if (rd.e && rd.e.t.id < 2 && rd.edge > -6 && rd.edge < 8) { const y = diTrotoar(x, z, rd, t); if (y) { o.y = y[0]; o.surf = y[1]; return o; } }
+  if (rd.e && !rd.e.t.layang && rd.edge > -7 && rd.edge < 8) { /* semua jenis jalan: jalan desa pun bertrotoar di dalam batas kota */ const y = diTrotoar(x, z, rd, t); if (y) { o.y = y[0]; o.surf = y[1]; return o; } }
   if (rd.e && rd.edge < 0) { o.y = rd.y + lapis(rd.e, rd.s, rd.d); o.surf = rd.e.t.surf; o.padat = rd.e.t.id === 6; return o; } o.padat = false;
   if (rd.e && rd.edge < 0.7) { o.y = lerp(rd.y + lapis(rd.e, rd.s, rd.d), t, rd.edge / 0.7); o.surf = rd.e.t.id < 2 ? 'trotoar' : rd.e.t.surf === 'aspal' ? 'tanah' : rd.e.t.surf; }
   else { const g = region(x, z); o.y = t; o.surf = g.pantai > 0.75 ? 'pasir' : g.kota > 0.5 ? 'trotoar' : g.kampung > 0.45 || g.hutan > 0.5 ? 'tanah' : 'rumput'; }

@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Sepeda dan warga tidak lagi terbenam di trotoar jalan yang keluar dari kota, di kedua peta. Ujung trotoarnya sekarang landai, jadi bisa dilewati tanpa tersandung
+- Tombol aksi seperti Ke Warung Bu Tini pindah ke kiri di bawah misi, jadi jalan di depanmu tidak tertutup lagi
 - Buat wajahmu sendiri! 20 pengatur untuk pipi, rahang, dagu, mata, alis, hidung, dan mulut, tujuh dasar wajah, enam warna mata, dan tombol Acak wajah. Buka Karakter, lalu Wajah
 - Kumis, jenggot, dan brewok sampai baplang dan jenggot panjang, plus tahi lalat, cat wajah merah putih, garis bawah mata, cipratan lumpur, dan riasan. Semuanya gratis
 - Bentuk badan bisa diatur: kurus sampai gemuk, lembut sampai berotot, pendek sampai jangkung. Semua pakaian ikut menyesuaikan, dan teman yang main online melihatnya juga
@@ -82,6 +84,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Bikes and people no longer sink into the pavement on roads leading out of town, on both maps. Pavement ends are now ramps you can roll over
+- Action buttons such as To Warung Bu Tini moved to the left under your mission, so the road ahead stays clear
 - Make your own face! 20 sliders for cheeks, jaw, chin, eyes, brows, nose, and mouth, seven face bases, six eye colours, and a Random face button. Open Character, then Face
 - Moustaches and beards, from stubble to handlebar and long beard, plus beauty marks, red and white face paint, under-eye stripes, mud splatter, and make-up. All free
 - Shape your body: thin to heavy, soft to muscular, short to tall. Every outfit adapts, and friends you play with online see it too

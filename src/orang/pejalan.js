@@ -5,6 +5,7 @@ import { V } from '../vehicles/models.js';
 import { PAKET } from './ranah.js';
 import { pointAt, region, nearestRoad } from '../world/map.js';
 import { rgb } from '../gfx/geo.js';
+import { ground } from '../bike/physics.js';
 import { clamp, damp, lerp, wrapPi } from '../core/util.js';
 // siapa yang biasa ada di mana
 const KOTA = PAKET?.KOTA || ['orang0', 'orang0', 'orang1', 'orang2', 'orang3', 'orang4', 'orang6', 'orang8', 'orang8', 'orang9', 'orang10', 'orang10', 'orang11', 'orang11', 'orang12', 'orang12', 'orang15', 'orang17', 'orang19'], DESA = PAKET?.DESA || ['orang0', 'orang1', 'orang2', 'orang3', 'orang3', 'orang4', 'orang5', 'orang5', 'orang6', 'orang7', 'orang13', 'orang14', 'orang15', 'orang17', 'orang18', 'orang19'], pilih = (L, malam) => { let t; do t = L[Math.floor(R() * L.length)]; while (!V[t] || (malam && V[t].anak)); return t; };
@@ -13,7 +14,7 @@ const acakBaju = () => BAJU[Math.floor(R() * BAJU.length)].map((v) => clamp(v * 
 // siapa yang bisa memakai payung saat hujan, dan jadi orang yang mana. Hanya sebagian (undian py), yang lain bergegas kehujanan
 const PAYUNG = { orang0: 'payung0', orang1: 'payung1', orang3: PAKET ? 'payung1' : 'payung2', orang4: 'payung3', orang8: 'payung0', orang10: 'payung0', orang11: 'payung1', orang12: 'payung1', orang14: PAKET ? 'payung1' : 'payung2', orang15: 'payung0', orang17: 'payung3', orang19: 'payung1' }, PELUANG = 0.45;
 export function gantiPayung(p, hj, tr, jauh = 45) { const m = V[p.t]; if (p.korban || p.acak || p.atap || p.gt) return; if (m.payung) { if (hj < 0.06 && tr.luarPandang(p, jauh)) p.t = p.t0 || m.asal; return; } if (hj < 0.25 || !PAYUNG[p.t]) return; p.py ??= Math.random() < PELUANG; if (p.py && tr.luarPandang(p, jauh)) { p.t0 = p.t; p.t = PAYUNG[p.t]; } }
-const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0'].map(rgb), R = Math.random, tP = {};
+const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', '#30343c', '#e89a78', '#2f6f6a', '#b8c4d0'].map(rgb), R = Math.random, tP = {}, tG = {};
 
 // titik yang dihampiri penolong: pemain yang jatuh, atau pengendara lain (p.tv). jt = masih tergeletak atau sedang bangun
 export const pusat = (p, pl) => { const v = p.tv, jt = v ? !!v.korban && !v.mati : pl.crash > 0; if (!v) return { x: jt ? pl.rx ?? pl.x : pl.x, z: jt ? pl.rz ?? pl.z : pl.z, jt }; if (jt) { p.tx = v.x; p.tz = v.z; } return { x: p.tx, z: p.tz, jt }; };
@@ -65,7 +66,7 @@ export class Pejalan {
       for (const t of tr.tamu) if (!p.hd && !p.acak && t.k.v > 2) { const k = t.k, dx = p.x - k.x, dz = p.z - k.z, f = dx * Math.sin(k.yaw) + dz * Math.cos(k.yaw); if (f > 0 && f / k.v < 1 && Math.abs(dx * Math.cos(k.yaw) - dz * Math.sin(k.yaw)) < 0.8) this.minggir(p, k, 0.4); }
       if (p.hd) { p.hd.t -= dt; vo = p.hd.v; vs *= 0.4; if (p.hd.t <= 0) p.hd = null; } if (p.kaget && (p.kaget -= dt * 0.4) < 0) p.kaget = 0;
       const k = p.hd ? 12 : 5; p.vs = damp(p.vs, vs, k, dt); p.vo = damp(p.vo, vo, k, dt); p.s += p.vs * dt; p.o = clamp(p.o + p.vo * dt, -hw - 5, hw + 5); if (p.s < 3 || p.s > p.e.len - 3) { p.dir *= -1; p.s = clamp(p.s, 3, p.e.len - 3); }
-      const q = pointAt(p.e, p.s, p.o, tP), mv = Math.hypot(p.vs, p.vo), ed = Math.abs(p.o) - hw; p.x = q.x; p.z = q.z; p.y = damp(p.y || q.y, ed < 0 ? q.y + 0.03 : p.e.t.id < 2 && region(q.x, q.z).kota > 0.6 ? q.y + 0.18 : tr.terr.h(q.x, q.z), 14, dt); if (Math.abs(p.y - q.y) > 3) p.y = q.y;
+      const q = pointAt(p.e, p.s, p.o, tP), mv = Math.hypot(p.vs, p.vo), ed = Math.abs(p.o) - hw; p.x = q.x; p.z = q.z; if (ed < -0.2) p.gy = q.y + 0.03; else if ((p.gT = (p.gT || 0) - dt) <= 0 || p.gy === undefined) { p.gT = 0.09; p.gy = ground(tr.terr, q.x, q.z, tG).y; } /* tinggi pijakan sama persis dengan yang dipakai sepeda, jadi tidak ada yang terbenam di trotoar */ p.y = damp(p.y || q.y, p.gy, 14, dt); if (Math.abs(p.y - q.y) > 3) p.y = q.y;
       const ya = mv > 0.12 ? Math.atan2(q.tx * p.vs - q.tz * p.vo, q.tz * p.vs + q.tx * p.vo) : hadap; if (ya !== null) p.yaw += wrapPi(ya - p.yaw) * Math.min(1, dt * (hew ? 7 : 6));
       if (hew && !m.lk) { if (mv > 0.12) p.ph += mv * dt * (p.t === 'ayam' ? 16 : 8.4); } else { // klip: jalan -> diam / ngobrol / lari, dilebur halus; panjang langkah mengikuti klip supaya telapak tidak meluncur
         const kl = mv < 0.14 + 0.12 * p.v ? (p.sp > 0 || p.klp === 3 ? 3 : p.jd === 'ngobrol' || ((p.jd === 'acak' || p.jd === 'beli') && p.dekat) ? 1 : 0) : 2, tg = kl !== 2 ? 1 : m.lari ? 0 : clamp((mv / m.v - 1.42) / 0.35); if (p.cl === undefined) { p.cl = 0; p.cw = 0; } if (kl !== p.cl) { p.cw = damp(p.cw, 0, 14, dt); if (p.cw < 0.06 || tg < 0.01) { if (p.cw < 0.06) p.cl = kl; } } else p.cw = damp(p.cw, tg, kl === 2 ? 7 : 5.5, dt);

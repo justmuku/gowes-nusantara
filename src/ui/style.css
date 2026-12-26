@@ -51,8 +51,10 @@ svg{width:1.4em;height:1.4em;display:block}
 .toast{display:grid;gap:6px;justify-items:center;width:min(100%,400px)}
 .toast p{background:rgba(18,22,24,.86);padding:6px 13px;border-radius:9px;font-weight:600;font-size:17px;line-height:1.2;text-align:center;animation:naik .25s ease-out}.toast p.ok{background:var(--hijau);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.toast p.bad{background:#8e1f18}
 @keyframes naik{from{opacity:0;transform:translateY(10px)}}
-.tengah{display:grid;justify-items:center;gap:7px}
-.tengah button{background:var(--kuning);color:#20190a;font-weight:700;font-size:18px;padding:11px 18px;border-radius:11px;text-shadow:none;white-space:nowrap}
+/* tombol aksi: di kiri, di bawah misi dan kerusakan, supaya jalan di depan tidak tertutup */
+.tengah{display:grid;justify-items:start;gap:6px;max-width:250px}.tengah:empty{display:none}
+.tengah button{background:var(--kuning);color:#20190a;font-weight:700;font-size:16.5px;padding:8px 13px;border-radius:10px;text-shadow:none;text-align:left}
+.tumpuk.dua{grid-template-columns:auto auto;max-width:none;column-gap:8px;align-items:start}.tumpuk.dua .misi,.tumpuk.dua .rusaks{grid-column:1}.tumpuk.dua .tengah{grid-column:2;grid-row:1/3;max-width:clamp(100px,calc(var(--lw,100vw) - 540px),180px)}
 #hud .tengah button.dua{background:rgba(18,22,24,.86);color:var(--putih)}
 #hud button:active,#hud button.on,#hud button.tkn{background:var(--hijau2);color:#fff}
 /* kemudi kiri */
@@ -78,7 +80,7 @@ svg{width:1.4em;height:1.4em;display:block}
 .htb{position:absolute;left:50%;top:calc(136px + var(--st));transform:translateX(-50%);display:none;pointer-events:none;text-align:center;white-space:nowrap;z-index:2}.htb.on{display:grid;justify-items:center}
 .htb.kecilkan{position:relative;left:auto;top:auto;transform:none;justify-self:center;background:rgba(16,22,74,.82);border:1.5px solid rgba(255,214,96,.7);border-radius:12px;padding:4px 14px 5px;line-height:1.05}.htb.kecilkan small{font-size:14px;font-weight:600;color:#ffe6a0}.htb.kecilkan b{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}
 .htb.besarkan{top:24%;line-height:.95;text-shadow:0 2px 18px rgba(10,12,50,.85),0 1px 3px rgba(0,0,0,.7);animation:tbm .7s cubic-bezier(.2,1.5,.4,1)}.htb.besarkan b{font-size:clamp(34px,min(9.5vw,13vh),68px);font-weight:700}.htb.besarkan i{font-style:normal;font-weight:700;font-size:clamp(76px,min(23vw,32vh),150px);color:#ffd45a}@keyframes tbm{0%{opacity:0;transform:translateX(-50%) scale(.6)}100%{opacity:1;transform:translateX(-50%)}}
-#hud.tbs .pesan{visibility:hidden}
+#hud.tbs .pesan,#hud.tbs .tengah{visibility:hidden}
 .besar.tbh{animation:tbh .95s ease-out both;color:#ffd45a;font-size:170px}@keyframes tbh{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:.25;transform:scale(.94)}}
 @media (orientation:landscape){.htb.besarkan{top:20%}.besar.tbh{font-size:min(170px,40vh)}}
 @media (prefers-reduced-motion:reduce){.htb.besarkan,.besar.tbh{animation:none}}
@@ -173,7 +175,7 @@ svg{width:1.4em;height:1.4em;display:block}
 /* order masuk */
 #orderm{position:fixed;left:50%;top:calc(8px + var(--st));transform:translateX(-50%);z-index:7;display:none;width:min(94vw,316px)}#orderm.on{display:block;animation:turunom .25s ease-out}@keyframes turunom{from{transform:translate(-50%,-30px);opacity:0}}
 #orderm>div{background:#f6f3ea;color:#1c211e;border-radius:16px;padding:10px 13px 12px;display:grid;gap:3px;box-shadow:0 8px 30px rgba(0,0,0,.4)}#orderm h4{display:flex;justify-content:space-between;gap:10px;font-size:19px;line-height:1.1;font-weight:700}#orderm em{font-style:normal;color:#0b6a44;white-space:nowrap}#orderm p{font-weight:600;font-size:17px;line-height:1.15}#orderm small{font-size:15px;line-height:1.25;color:#4a534d}#orderm u{display:block;height:4px;border-radius:2px;background:#d9d4c6;overflow:hidden;margin:5px 0}#orderm s{display:block;height:100%;background:#0b8a55;transform-origin:0 50%}#orderm .deret{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}#orderm .tbl{min-height:42px}#orderm .tbl.dua{background:#dcd7c9;color:#2a302c}
-@media (orientation:portrait){#orderm{top:calc(144px + var(--st))}}#hud.order .pesan{visibility:hidden}
+@media (orientation:portrait){#orderm{top:calc(144px + var(--st))}}#hud.order .pesan,#hud.order .tengah{visibility:hidden}
 /* kamera */
 #kamera{position:fixed;inset:0;display:none;z-index:7;pointer-events:none}#kamera.on{display:block}#hud.foto{opacity:0;visibility:hidden}
 #kamera button,#kamera input{pointer-events:auto}.kx{position:absolute;left:calc(14px + var(--sl));top:calc(14px + var(--st));width:48px;height:48px;border-radius:50%;background:rgba(18,22,24,.55);display:grid;place-items:center;font-size:18px}
@@ -310,13 +312,15 @@ body.sinema #hud,body.sinema #toast,body.sinema #aksi,body.sinema #orderm{visibi
 /* HUD menyesuaikan layar: diperkecil/diperbesar utuh, dan susunan rapat untuk layar lanskap yang pendek */
 #hud.skala{inset:auto;left:0;top:0;width:var(--lw);height:var(--lh);transform:scale(var(--ks));transform-origin:0 0}
 @media (orientation:landscape){#hud.pendek .kanan{grid-template-columns:auto 60px var(--gw) var(--gw)}#hud.pendek .aksi3{grid-column:2;grid-row:2/4;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:7px}#hud.pendek.kaki .aksi3{grid-template-rows:1fr 1fr}#hud.pendek .aksi3 button{height:auto}#hud.pendek .rl{grid-column:3}#hud.pendek .gowes,#hud.pendek #lock{grid-column:4}#hud.pendek.kaki #lari{grid-column:4}#hud.pendek.kaki #naik{grid-column:3}
-#hud.pendek .sisi{grid-template-rows:repeat(3,auto);grid-auto-flow:column;direction:rtl;align-content:start}#hud.sempit .toast p:nth-last-child(n+3){display:none}#hud.sempit .toast p{font-size:16px;padding:5px 11px}#hud.sempit .tengah button{font-size:17px;padding:9px 14px;white-space:normal;max-width:100%;line-height:1.1}#hud.sempit .tengah,#hud.sempit .toast{width:100%}}
+#hud.pendek .sisi{grid-template-rows:repeat(3,auto);grid-auto-flow:column;direction:rtl;align-content:start}#hud.sempit .toast p:nth-last-child(n+3){display:none}#hud.sempit .toast p{font-size:16px;padding:5px 11px}#hud.sempit .toast{width:100%}}
 @media (orientation:portrait) and (max-height:720px){#hud .toast p:nth-last-child(n+3){display:none}}@media (orientation:portrait) and (max-height:620px){#hud .toast p:nth-last-child(n+2){display:none}}
-.pesan,.tengah,.toast{grid-template-columns:minmax(0,auto);justify-content:center}.tengah,.toast{max-width:100%}.tengah button{white-space:normal;max-width:100%;line-height:1.1}
-@media (orientation:portrait) and (max-height:700px){.gowes{height:142px}.setir{height:158px}#turun{bottom:calc(170px + var(--sb))}.gowes .zs{inset:10px 0 34px}}@media (orientation:portrait) and (max-height:620px){.tengah button{font-size:16px;padding:9px 13px}#hud .toast p{font-size:16px;padding:5px 11px}}
+.pesan,.toast{grid-template-columns:minmax(0,auto);justify-content:center}.toast{max-width:100%}.tengah button{white-space:normal;max-width:100%;line-height:1.1}
+@media (orientation:portrait) and (max-height:700px){.gowes{height:142px}.setir{height:158px}#turun{bottom:calc(170px + var(--sb))}.gowes .zs{inset:10px 0 34px}}@media (orientation:portrait) and (max-height:620px){#hud .toast p{font-size:16px;padding:5px 11px}}
 @media (max-width:310px){.aksi3{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.aksi3 button{font-size:10.500px}}@media (orientation:landscape) and (max-height:345px){#hud .toast p:nth-last-child(n+2){display:none}}
 /* layar sangat pendek: pesan dan tombol aksi dirapatkan di antara peta kecil dan panel data */
-#hud.sesak .toast p:nth-last-child(n+2){display:none}#hud.sesak .toast p{font-size:14px;padding:4px 9px}#hud.sesak .tengah{gap:4px}#hud.sesak .tengah button{font-size:15px;padding:5px 11px}
+#hud.sesak .toast p:nth-last-child(n+2){display:none}#hud.sesak .toast p{font-size:14px;padding:4px 9px}
+/* rebah dengan tombol panah: Turun di samping panah, jadi tidak pernah bergeser karena tumpukan di atasnya */
+@media (orientation:landscape){#hud.tombol #turun{left:calc(188px + var(--sl));bottom:calc(16px + var(--sb))}}
 /* menu dan jendela di layar kecil */
 .hpg{grid-template-columns:repeat(4,minmax(0,1fr))}.atas .saldo{margin-left:6px}
 @media (orientation:landscape){.hpg{grid-template-columns:repeat(8,minmax(0,1fr))}}
