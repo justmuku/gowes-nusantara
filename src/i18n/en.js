@@ -1995,6 +1995,27 @@ Cukur tipis|Buzz cut
 Poni pendek|Short fringe
 Poni samping|Side fringe
 Klimis|Slicked back
+Kepang|Braid
+Ikal panjang|Long curls
+Bob poni samping|Side-swept bob
+Bob berponi|Bob with bangs
+Pixie|Pixie
+Sebahu|Shoulder length
+Lurus berponi|Straight with bangs
+Ombak panjang|Long waves
+Kuncir dua|Pigtails
+Cepol|Top bun
+Botak|Bald
+Kuncir samurai|Man bun
+Mullet|Mullet
+Gondrong|Long and loose
+Kribo|Afro
+Keriting|Curly
+Mohawk|Mohawk
+Belah tengah|Middle part
+Belah samping|Side part
+Undercut|Undercut
+Fade depan|Crop fade
 Jabrik|Spiky
 Kuncir kuda|Ponytail
 Bob|Bob
