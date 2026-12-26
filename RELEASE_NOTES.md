@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Sarung tangan dibuat ulang dan warnanya bisa dipilih: setengah jari atau penuh, warna kain dan talinya terpisah, dengan bantalan telapak dan jahitan yang rapi
+- Halaman Aksesori di Karakter: manset tangan, serta warna bingkai dan lensa kacamata, dan warna jam tangan
+- Kaus kaki bisa diatur: pendek, sedang, setinggi betis, selutut, atau tanpa kaus kaki, lengkap dengan warna dan garisnya
 - Rambut sekarang bergerak: tersapu angin saat gowes, berayun saat menoleh, melompat, atau mengerem, dan bergoyang pelan saat diam. Bisa dimatikan di Setelan, Layar
 - Di komputer ada tombol Minum dan Makan di samping geseran Gowes (Z dan R di papan ketik). Di joystick: ketuk D-pad kiri untuk makan dan kanan untuk minum, tahan kiri untuk HP dan tahan kanan untuk aksi kedua
 - Rambut kepang tersambung utuh sampai ujung, dan kuncir dua lebih rapi
@@ -102,6 +105,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Gloves are rebuilt and you can pick their colour: half-finger or full, with separate fabric and strap colours, padded palms, and clean stitching
+- New Accessories page in Character: arm sleeves, plus frame and lens colours for glasses and a watch colour
+- Choose your socks: short, medium, calf, knee-high, or none, with their own colour and stripes
 - Hair now moves: it streams back as you ride, swings when you turn, jump, or brake, and sways gently when you stand still. You can turn it off in Settings, Screen
 - On computers, Drink and Eat buttons now sit next to the Ride slider (Z and R on the keyboard). On a gamepad: tap D-pad left to eat and right to drink, hold left for the phone and hold right for the second action
 - Braids are now joined all the way to the tip, and pigtails are neater

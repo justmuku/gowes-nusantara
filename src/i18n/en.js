@@ -2138,6 +2138,23 @@ Dipakai|Wearing
 Ketuk untuk mencoba|Tap to try on
 Kerudung|Headscarf
 Bisa dipakai bersama topi atau helm|Works with a cap or helmet
+Tanpa sarung|No gloves
+Sarung setengah jari|Half-finger gloves
+Sarung penuh|Full gloves
+Manset tangan|Arm sleeves
+Kaus kaki|Socks
+Betis|Calf
+Selutut|Knee-high
+Tanpa|None
+Tanpa garis|No stripes
+Garis kaus kaki|Sock stripes
+Sarung|Gloves
+Tali sarung|Glove strap
+Manset|Sleeves
+Garis manset|Sleeve stripes
+Bingkai|Frame
+Lensa|Lens
+Jam tangan|Watch
 Kacamata balap|Race glasses
 Sarung tangan|Gloves
 Warna kerudung|Headscarf colour
