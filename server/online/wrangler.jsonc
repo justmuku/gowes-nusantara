@@ -2,6 +2,6 @@
   "name": "online",
   "main": "index.js",
   "compatibility_date": "2026-08-01",
-  "durable_objects": { "bindings": [{ "name": "LOBI", "class_name": "Lobi" }, { "name": "RUANG", "class_name": "Ruang" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobi", "Ruang"] }]
+  "durable_objects": { "bindings": [{ "name": "LOBI", "class_name": "Lobi" }, { "name": "RUANG", "class_name": "Ruang" }, { "name": "TITIP", "class_name": "Titip" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobi", "Ruang"] }, { "tag": "v2", "new_sqlite_classes": ["Titip"] }]
 }

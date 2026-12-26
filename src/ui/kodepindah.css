@@ -1,0 +1,13 @@
+.kpk{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:12px}.kpq svg{display:block;width:150px;height:150px;border-radius:10px}.kpq:empty{display:none}
+.kpi{min-width:0}.kpn{display:block;font-size:52px;line-height:1;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}#dlg .kpi p{margin-top:8px;font-size:17px;line-height:1.2}.kpi small{display:block;margin-top:8px;font-size:17px}.kpi small b{font-variant-numeric:tabular-nums;color:var(--kuning)}
+.kpo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0 10px}.kpo i{display:grid;place-items:center;height:50px;border-radius:11px;background:rgba(8,12,11,.42);font-style:normal;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}.kpo i:nth-child(3){margin-right:6px}.kpo i.kini{box-shadow:inset 0 0 0 2px var(--putih)}
+.kpt{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.kpt button{height:46px;border-radius:11px;background:rgba(255,255,255,.14);font-size:24px;font-weight:600;display:grid;place-items:center;touch-action:manipulation}.kpt button:active{background:rgba(255,255,255,.3)}.kpt svg{width:24px;height:24px}
+#dlg button:disabled{opacity:.45}
+@media (max-width:400px){.kpk{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}}
+@media (max-height:480px) and (orientation:landscape){#dlg .rambu:has(.kpo){padding:12px 20px 14px;width:min(100%,520px)}#dlg .rambu:has(.kpk){width:min(100%,520px);padding:14px 20px 14px}#dlg .rambu:has(.kpo) h2,#dlg .rambu:has(.kpk) h2{font-size:30px}#dlg .kpp{font-size:16px;margin-top:4px}.kpo{margin:8px 0}.kpo i{height:42px;font-size:28px}.kpt button{height:40px}.kpq svg{width:136px;height:136px}#dlg .rambu:has(.kpk) .ukuran{margin-top:8px;font-size:16px}}
+.brg .kartu>.tbl+.tbl{margin-top:8px}
+@media (max-height:480px) and (orientation:landscape){#dlg .rinci2{grid-template-columns:1fr 1fr;column-gap:24px;margin:10px 0}}
+@media (orientation:portrait){#judul .jdat{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}#judul .jdat .jdt{justify-self:start}#judul .jdat>[data-a="kpd:terima"]{grid-area:2/1}#judul .jdr{grid-area:1/2/span 2/auto;margin-left:0}}
+@media (orientation:portrait) and (max-width:340px){#judul .jdat .jdt svg{display:none}}
+@media (orientation:portrait) and (max-width:385px){#judul .jdat button,#judul .jdat .jdk{padding-left:10px;padding-right:10px;font-size:15px}#judul .jdat{gap:6px}#judul .jdat .jdt{gap:7px}}
+@media (orientation:portrait) and (max-width:340px){#judul .jdat button,#judul .jdat .jdk{padding-left:8px;padding-right:8px;font-size:14px}}

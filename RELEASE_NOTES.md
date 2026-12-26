@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Kode pindah di halaman Simpanan: pindahkan progres ke perangkat lain cukup dengan 6 angka atau memindai QR, tanpa akun dan tanpa berkas. Kodenya sekali pakai dan berlaku 10 menit
+- Di perangkat baru, tombol Punya kode pindah? langsung ada di menu utama
+- Ekspor dan impor sekarang juga membawa alat dan catatan mancing, domino, layangan, maelo pukek, sepeda rongsok, dan penampilan tersimpan
 - Halaman Identitas di Karakter: kartu pemain dengan julukan, warna kartu, level, jarak, order, dan kemenangan. Ketuk nama pemain lain di Main online untuk melihat kartunya
 - 17 julukan yang terbuka dari kebiasaan bermainmu, dan tampil di bawah namamu saat online
 - Tombol Sapa di menu Gerakan memakai gaya dan ucapan pilihanmu. Di atas sepeda bisa melambai atau mengangkat kepalan tangan
@@ -120,6 +123,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Transfer code on the Saves page: move your progress to another device with just 6 digits or by scanning a QR, no account and no file needed. Each code works once and lasts 10 minutes
+- On a new device, the Have a transfer code? button is right on the main menu
+- Export and import now also carry fishing gear and records, dominoes, kites, maelo pukek, scrap bikes, and saved looks
 - Identity page in Character: a player card with your title, card colour, level, distance, orders, and wins. Tap another player's name in Play online to see their card
 - 17 titles that unlock from how you play, shown under your name online
 - The Greet button in the Gestures menu uses the style and words you choose. On the bike you can wave or raise a fist

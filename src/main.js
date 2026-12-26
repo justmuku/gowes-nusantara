@@ -78,7 +78,7 @@ import { Togar } from './game/togar.js';
 import { Acara } from './game/acara.js';
 import { Peringkat } from './game/peringkat.js';
 import { duluan, laju, terunduh } from './core/unduh.js';
-import { awalWeb, siapWeb, tawarkanVersi, tutupHalaman } from './ui/web.js';
+import { awalWeb, bukaKodeQR, siapWeb, tawarkanVersi, tutupHalaman } from './ui/web.js';
 import { mulaiBahasa } from './i18n/bahasa.js';
 import { V as KEND, muatModel } from './vehicles/models.js';
 import { load, save, xpNeed, newBike, menonton } from './core/save.js';
@@ -346,4 +346,4 @@ class Game {
   }
 }
 const _cA = new THREE.Color(), _go = {}, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
-if (/[?&]cekserver/.test(location.search)) import('./net/cek.js').then((m) => m.cek()); else { mulaiBahasa().catch(() => {}).then(() => awalWeb()).then(() => new Game().init()).then(async () => { const g = window.G; meja.ubah = () => g.size(); siapWeb(g.ui); const u = await cekUpdate(); if (u?.url && !g.jalan && !g.ui.isOpen) popUpdate(g.ui, u); else if (u?.url) g.update = u; }).catch((e) => { window.gagal = 1; console.error(e); $('muatT').textContent = /webgl/i.test(e.message) ? 'Browser ini tidak bisa menampilkan grafis 3D. Coba Chrome atau Edge terbaru, dan nyalakan akselerasi perangkat keras.' : 'Gagal memuat: ' + e.message + '. Coba tutup lalu buka lagi.'; }); }
+if (/[?&]cekserver/.test(location.search)) import('./net/cek.js').then((m) => m.cek()); else { mulaiBahasa().catch(() => {}).then(() => awalWeb()).then(() => new Game().init()).then(async () => { const g = window.G; meja.ubah = () => g.size(); siapWeb(g.ui); bukaKodeQR(g.ui); const u = await cekUpdate(); if (u?.url && !g.jalan && !g.ui.isOpen && !g.ui.dlg.classList.contains('on')) popUpdate(g.ui, u); else if (u?.url) g.update = u; }).catch((e) => { window.gagal = 1; console.error(e); $('muatT').textContent = /webgl/i.test(e.message) ? 'Browser ini tidak bisa menampilkan grafis 3D. Coba Chrome atau Edge terbaru, dan nyalakan akselerasi perangkat keras.' : 'Gagal memuat: ' + e.message + '. Coba tutup lalu buka lagi.'; }); }

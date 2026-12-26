@@ -3,8 +3,11 @@
 //   Ruang : satu objek per server permainan, berisi sampai 25 orang. Kalau semua penuh, lobi membuat nama ruang baru.
 // Ruang memakai WebSocket yang bisa tidur (hibernasi) dan tidak punya pewaktu sendiri, jadi waktu diam tidak memakan jatah.
 // Yang dihitung Cloudflare hanya pesan masuk; pesan keluar gratis. Karena itu penyaringan jarak dilakukan di sini, bukan di HP pemain.
+//   Titip : satu objek untuk kode pindah simpanan (titip.js).
 // Tiap peta punya kelompok ruangnya sendiri (/main?d=sumbar), dikenali dari huruf pertama nama ruang. Aplikasi lama yang tidak menyebut peta masuk ke Pulau Samudra.
 import { DurableObject } from 'cloudflare:workers';
+import { titipan, Titip } from './titip.js';
+export { Titip };
 
 const MAKS = 25, PETA = { samudra: 'R', sumbar: 'S' }, HURUFNYA = Object.values(PETA).join('');
 const RUANG = new RegExp(`^[${HURUFNYA}][A-Z0-9]{7}$`);
@@ -19,6 +22,7 @@ export default {
     if (u.pathname === '/jumlah') {
       try { return Response.json(await env.LOBI.getByName('lobi').jumlah(), { headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } }); } catch { return Response.json({ n: null }, { status: 503 }); }
     }
+    if (/^\/(titip|ambil|titipan|batal)$/.test(u.pathname)) return asal && !ASAL.test(asal) ? new Response('asal ditolak', { status: 403 }) : titipan(req, env, u.pathname, asal);
     if (u.pathname !== '/main') return new Response('Server main online Gowes Nusantara.\n');
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('perlu websocket', { status: 426 });
     if (asal && !ASAL.test(asal)) return new Response('asal ditolak', { status: 403 });

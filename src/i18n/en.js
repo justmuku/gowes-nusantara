@@ -3259,6 +3259,40 @@ Ini bukan berkas simpanan Gowes Nusantara.|This is not a Gowes Nusantara save fi
 Berkas ini dari versi yang lebih baru. Perbarui gamenya dulu.|This file comes from a newer version. Update the game first.
 Isi berkasnya rusak atau pernah diubah.|The file is damaged or has been altered.
 Pindah perangkat|Move to another device
+Kode pindah|Transfer code
+Coba lagi|Try again
+Paling cepat. Perangkat lama memberi 6 angka, perangkat baru tinggal mengetiknya. Perlu internet, tanpa akun.|The fastest way. Your old device gives you 6 digits, and you type them on the new one. Needs internet, no account.
+Kirim simpanan ini|Send this save
+Masukkan kode|Enter a code
+Punya kode pindah?|Have a transfer code?
+Lanjutkan progresmu di HP lain, di APK, atau di browser.|Continue your progress on another phone, in the APK, or in a browser.
+Satu berkas berisi semua progres. Cocok untuk cadangan atau saat tidak ada internet.|One file with all your progress. Good for backups or when there is no internet.
+Menyiapkan kode…|Preparing the code…
+Di perangkat baru, buka Simpanan lalu ketuk Masukkan kode. Bisa juga pindai QR ini dengan kamera HP.|On the new device, open Saves and tap Enter a code. You can also scan this QR with a phone camera.
+Sisa waktu|Time left
+Sekali pakai. Foto album tidak ikut. Progres di perangkat ini tetap ada.|Works once. Album photos are not included. Your progress stays on this device.
+Kodenya habis waktu|The code has expired
+Buat kode baru kalau simpanannya belum sempat diambil.|Create a new code if the save has not been collected yet.
+Simpanan sudah diambil|Save collected
+Lanjutkan di perangkat baru. Progres di perangkat ini tetap ada dan mulai sekarang berjalan sendiri.|Continue on the new device. The progress here stays, and from now on the two run separately.
+Kodenya sudah terisi dari QR. Main lewat aplikasi? Buka aplikasinya, lalu ketik angka ini di Simpanan.|The code is filled in from the QR. Playing in the app? Open the app and type these digits under Saves.
+Di perangkat lama, buka Simpanan lalu ketuk Kirim simpanan ini.|On your old device, open Saves and tap Send this save.
+Hapus angka|Delete digit
+Kosongkan|Clear
+Ambil di sini|Get it here
+Ambil simpanan|Get the save
+Mengambil simpanan…|Getting the save…
+Sebentar ya.|Just a moment.
+Belum berhasil|That did not work
+Belum ada progres di perangkat ini, jadi bisa langsung dipakai.|There is no progress on this device yet, so you can use it right away.
+Simpanannya terlalu besar untuk kode pindah. Pakai ekspor ke berkas.|This save is too large for a transfer code. Use export to file instead.
+Terlalu sering dicoba. Tunggu 10 menit, lalu coba lagi.|Too many tries. Wait 10 minutes, then try again.
+Kodenya tidak ditemukan. Cek lagi angkanya, atau buat kode baru.|Code not found. Check the digits, or create a new code.
+Kode ini sudah dipakai. Buat kode baru di perangkat lama.|This code has already been used. Create a new one on your old device.
+Tidak ada internet. Pakai ekspor ke berkas.|No internet. Use export to file instead.
+Server tidak bisa dihubungi. Coba lagi sebentar, atau pakai ekspor ke berkas.|The server cannot be reached. Try again shortly, or use export to file.
+Server sedang sibuk. Coba lagi sebentar, atau pakai ekspor ke berkas.|The server is busy. Try again shortly, or use export to file.
+Browser ini terlalu lama untuk kode pindah. Pakai ekspor ke berkas.|This browser is too old for transfer codes. Use export to file instead.
 Simpan progres ke satu berkas, lalu buka lagi di HP lain, di APK, atau di browser.|Save your progress to one file, then open it on another phone, in the APK, or in a browser.
 Ekspor|Export
 Impor|Import

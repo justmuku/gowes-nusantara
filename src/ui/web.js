@@ -2,6 +2,7 @@
 import { WEB, android, ios, terpasang, meja } from '../core/alat.js';
 import { T } from '../i18n/bahasa.js';
 import { butir, aman } from './update.js';
+import { kodeDariTautan, terimaKode } from './kodepindah.js';
 const APK = '/api/unduh', KUNCI = 'gowes-web', HARI = 864e5;
 const S = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IK = { apk: S('<path d="M12 3.500v11M7.500 10.500 12 15l4.500-4.500M4.500 19.500h15"/>'), pwa: S('<rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 8v7M8.500 11.500h7"/>'), main: S('<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>') };
@@ -33,13 +34,17 @@ export async function tentang(ui) { const m = (ttg = await import('./tentang.js'
 export function tutupHalaman() { if (!ttg?.terbuka()) return false; ttg.tutupTentang(); return true; }
 function tutup() { ttg?.tutupTentang(); const e = el; el = null; if (!e) return; e.classList.add('pergi'); setTimeout(() => e.remove(), 260); }
 // dipanggil paling awal, jadi pilihannya sudah tampil selagi dunia dimuat
+let kodeQR = '';
+export function bukaKodeQR(ui) { if (!kodeQR || !ui) return false; const k = kodeQR; kodeQR = ''; if (ui.G.jalan && !ui.isOpen) ui.open('simpan'); terimaKode(ui, k); return true; }
 export function awalWeb() {
   if (!WEB) return; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ajakan = e; }); addEventListener('appinstalled', () => { ajakan = null; });
   // dimuat ulang di tengah permainan (pindah peta, ganti mutu): langsung lanjut tanpa halaman pembuka, dan layar penuh kembali di sentuhan pertama
   let t = 0, lagi = null; try { t = +localStorage.getItem(KUNCI) || 0; lagi = sessionStorage.getItem('gowes-lanjut'); sessionStorage.removeItem('gowes-lanjut'); } catch {}
   addEventListener('pagehide', () => { try { if (window.G?.jalan || window.G?.bareng?.plg) sessionStorage.setItem('gowes-lanjut', document.fullscreenElement ? '2' : '1'); } catch {} });
   if (lagi === '2') { const f = () => { removeEventListener('pointerup', f, true); layarPenuh(); }; addEventListener('pointerup', f, true); }
-  if (!lagi && !terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
+  // datang dari QR kode pindah: langsung ke game, papan angkanya dibuka setelah game siap
+  kodeQR = kodeDariTautan(); addEventListener('hashchange', () => { kodeQR = kodeDariTautan(); bukaKodeQR(window.G?.ui); });
+  if (!lagi && !kodeQR && !terpasang() && Date.now() - t > 3 * HARI && !window.__uji) tentang();
 }
 // Yang baru di versi yang menunggu, diambil langsung dari situs. Isinya sama dengan yang tampil di aplikasi
 async function yangBaru() { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); try { const r = await fetch('./catatan.md', { cache: 'no-store', signal: c.signal }); return r.ok ? butir(await r.text()).slice(0, 7) : []; } catch { return []; } finally { clearTimeout(t); } }

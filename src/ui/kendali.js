@@ -99,7 +99,8 @@ export class Kendali {
   kunci(e) {
     const G = this.G, t = e.target; if (e.ctrlKey || e.altKey || e.metaKey || (t?.tagName === 'INPUT' && t.type !== 'range') || t?.tagName === 'TEXTAREA') return; const R = this.akar(); if (!R || (G.srv?.on && !R.matches('#dlg,#menu'))) return; const k = e.code, w = this.wkt, habis = () => { e.preventDefault(); e.stopImmediatePropagation(); this.pakai(false); ganti(true); };
     const d = { ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r' }[k] || (!w && R.id !== 'tentang' && { KeyW: 'u', KeyS: 'd', KeyA: 'l', KeyD: 'r' }[k]); if (d && !(R.id === 'tentang' && !this.nv && (d === 'u' || d === 'd'))) { habis(); return this.geser(d); }
-    if (k === 'Enter' || k === 'NumpadEnter' || (k === 'KeyF' && R.id === 'dlg')) { if (w && !this.nv) return; habis(); if (!e.repeat) this.tekan(); return; }
+    if (k === 'Enter' || k === 'NumpadEnter' || (k === 'KeyF' && R.id === 'dlg')) { if (w && !this.nv) return; habis(); if (!e.repeat) { const kp = !this.nv && R.id === 'dlg' && R.querySelector('[data-kpot]'); if (kp) R.querySelector('[data-a="dlg:ya"]:not(:disabled)')?.click(); else this.tekan(); } return; }
+    if (R.id === 'dlg' && R.querySelector('[data-kpot]') && /^((Digit|Numpad)[0-9]|Backspace)$/.test(k)) { habis(); R.querySelector(`[data-kpd="${k === 'Backspace' ? k : k.slice(-1)}"]`)?.click(); return; }
     if (R.id === 'dlg' && /^(Digit|Numpad)[1-9]$/.test(k)) { habis(); R.querySelectorAll('.deret [data-a]')[+k.slice(-1) - 1]?.click(); return; } if (R.id === 'menu' && !e.repeat && G.jalan && (k === 'KeyP' || (k === 'KeyM' && G.ui.tab === 'peta'))) { habis(); G.ui.close(); return; } // tombol yang membuka juga menutup
     if (R.id === 'menu' && (k === 'KeyQ' || k === 'KeyE') && !e.repeat) { habis(); this.tampil(); this.tab(k === 'KeyE' ? 1 : -1); }
   }
