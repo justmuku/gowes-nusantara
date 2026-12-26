@@ -1,12 +1,13 @@
 // Pesepeda pemain: IK dua ruas utk tangan & kaki, tulang punggung melengkung, jari menggenggam; semuanya menggerakkan kulit di karakter.js.
 import * as THREE from 'three';
+import { adaGaya, dasarRambut } from './rambut.js';
 import { CHRS, T, rambutDari, Rangka, bahanKain, bahanKulit, bahanRambut, bahanBulu, bahanMata } from './karakter.js';
 import { Boneka, V, Q } from '../orang/boneka.js';
 import { topi, warnai, bahanZona, tekanRambut } from './topi.js';
 import { melambai } from '../orang/gerak.js';
 import { lembarDesain } from './desain.js';
 import { tubuh, pegangTubuh, lepasTubuh } from './bentuk.js';
-import { buatJanggut } from './janggut.js';
+import { buatJanggut, lapisRambut } from './janggut.js';
 import { rias } from './rias.js';
 import { Santap } from './santap.js';
 const _mb = new THREE.Matrix4();
@@ -35,7 +36,7 @@ export class Rider extends Boneka {
     if (at === 'jersey') add('atasan', bahanKain('jersey', 'jersey_n', s.baju, s.aksen, '#f4f4f0', { r: 0.62, ds }), 'jersey'); else if (at === 'jaket') add('atasan', bahanKain('jaket', 'jaket_n', s.baju, s.aksen, null, { r: 0.62, ds }), 'jaket'); else if (at === 'kemeja' || at === 'flanel' || at === 'batik') add('atasan', bahanKain(at, 'kemeja_n', s.baju, s.aksen, '#f3efe2', { r: 0.86 }), 'kemeja'); else add('atasan', bahanKain('kaos', 'kaos_n', s.baju, s.aksen, null, { r: 0.9, ds }), 'kaos');
     if (bib) add('bawahan', bahanKain('bib', 'bib_n', s.celana, s.aksen, null, { r: 0.55 }), 'bib'); else add('bawahan', bahanKain('celana', 'celana_n', s.celana, s.aksen, null, { r: 0.92 }), pj ? 'panjang' : 'celana');
     if (s.kaki === 'sandal') { add('telapak', bahanKulit('kulit', sk, r, { r: 0.6 })); add('sandal', bahanKain('sandal', null, s.sepatu, s.aksen, null, { r: 0.7 })); } else { add('sepatu', bahanKain('sepatu', null, s.sepatu, s.aksen, '#efefe9', { r: 0.6 })); add('kauskaki', bahanKain('kauskaki', null, s.kaos || '#f0f0ea', '#fff', null, { r: 0.95 })); } if (s.sarung) add('sarung', bahanKain('kauskaki', null, s.aksen, '#fff', null, { r: 0.8 }));
-    const kr = id === 'wanita' && s.kerudung, rb = 'rambut_' + rambutDari(s), wr = new THREE.Color(s.warnaRambut || '#1f1a17').multiplyScalar(2.6); if (kr) add('kerudung', bahanKain('kauskaki', null, s.warnaKerudung || '#e8dcc8', '#fff', null, { r: 0.9 }), at === 'kaos' || at === 'jersey' ? 'kerudung' : 'kerudung2'); else { const o = add('rambut', bahanRambut(rb, { warna: wr }), rb); if (s.kepala !== 'polos' && s.kepala !== 'kerucut') o.geometry = tekanRambut(G[rb], id, s.kepala); }
+    const kr = id === 'wanita' && s.kerudung, rb = 'rambut_' + rambutDari(s), wr = new THREE.Color(s.warnaRambut || '#1f1a17').multiplyScalar(2.6); if (kr) add('kerudung', bahanKain('kauskaki', null, s.warnaKerudung || '#e8dcc8', '#fff', null, { r: 0.9 }), at === 'kaos' || at === 'jersey' ? 'kerudung' : 'kerudung2'); else { const o = add('rambut', adaGaya(rb.slice(7)) ? bahanRambut('rambut_kartu', { warna: wr, kartu: 1, at: 0.3, kl: 0.9 }) : bahanRambut(rb, { warna: wr }), rb); if (s.kepala !== 'polos' && s.kepala !== 'kerucut') o.geometry = tekanRambut(G[rb], id, s.kepala); if (adaGaya(rb.slice(7))) { const D0 = this.C.dasar || this.C, l = lapisRambut(id + rb, G.kepala, D0.geo.kepala, dasarRambut(D0, rb.slice(7)), new THREE.Color(s.warnaRambut || '#1f1a17').multiplyScalar(2.2), 0.82); if (l) { const m = this.rk.mesh(l[0], l[1], 'janggut2'); m.castShadow = false; m.userData.lepas2 = 1; this.kul.add(m); this.bag.janggut2 = m; } } }
     topi(this.kep, s, this.mz ||= bahanZona(), kr && G.tali2 ? { ...G, tali: G.tali2 } : G); this.kep.children.forEach((o) => { if (kr && o.name !== 'kacamata' && o.name !== 'tali') tudung(o.geometry, this.C.tudung); }); { const o = this.rk.mesh(warnai(G.jam, s), this.mz, 'jam'); o.userData.milik = 1; this.kul.add(o); this.bag.jam = o; } this.rk.kotor = true; this.lama = s;
   }
   // tas/bawaan di punggung: geometri di ruang istirahat tubuh, ikut tulang punggung

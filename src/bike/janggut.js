@@ -11,7 +11,7 @@ export const KUMIS = { polos: ['Tanpa kumis'], halus: ['Baru tumbuh', { L: 0, cp
 export const JANGGUT = { polos: ['Tanpa jenggot'], halus: ['Brewok tipis', { L: null, cp: 0.52, bt: 'p' }], bibir: ['Bawah bibir', { L: [0.004, 0.007], cp: 0.6, bt: 'b', r: 40 }], dagu: ['Jenggot dagu', { L: [0.006, 0.014], cp: 0.65, bt: 'd', r: 34 }], lingkar: ['Lingkar mulut', { L: [0.0055, 0.0095], cp: 0.65, bt: 'l', r: 36 }], kambing: ['Jenggot kambing', { L: [0.006, 0.042], cp: 0.6, bt: 'd', r: 28, lr: 0.8 }], rahang: ['Garis rahang', { L: [0.005, 0.009], cp: 0.65, bt: 'r', r: 30 }], brewok: ['Brewok', { L: [0.0062, 0.011], cp: 0.62, bt: 'p', r: 25 }], tebal: ['Brewok lebat', { L: [0.0115, 0.022], cp: 0.72, bt: 'p', r: 21 }], panjang: ['Panjang lebat', { L: [0.014, 0.062], cp: 0.72, bt: 'p', r: 17 }] };
 const km = (s) => (LM[s.karakter || 'pria'] ? KUMIS[s.kumis]?.[1] : null), jg = (s) => (LM[s.karakter || 'pria'] ? JANGGUT[s.janggut]?.[1] : null);
 export const adaJanggut = (s) => !!(km(s) || jg(s));
-let hl = null; export const siapJanggut = (s) => { if (!adaJanggut(s)) return null; return (hl ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; hl.t = t; ok(t); }; i.onerror = () => { hl = null; no(new Error('gagal memuat helai')); }; i.src = './tex/helai.webp'; })); };
+let hl = null; export const siapJanggut = (s, mau) => { if (!mau && !adaJanggut(s)) return null; return (hl ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; hl.t = t; ok(t); }; i.onerror = () => { hl = null; no(new Error('gagal memuat helai')); }; i.src = './tex/helai.webp'; })); };
 const ada = (a, b) => (a > b ? a : b), kc = (...a) => Math.min(...a);
 // ---- kerapatan kumis di titik wajah dasar ----
 function rapatKumis(q, o, p) {
@@ -56,6 +56,8 @@ function tanam(id, g0, K, J, kecil) {
     if (pj) r.u = [x * 9, 0.42, 1]; if (pj && tg > 0.15) r.arus = (P, v, D3) => { /* mengumpul ke tengah tanpa saling menyilang */ const X = x * (1 - (J.lr ? 0.72 : 0.42) * v * v) + (r.a - 0.5) * 0.004 * v; D3.x = D3.x * 0.3 + ((X - P[0]) / (r.L / 5)) * 0.7; D3.z += (0.17 - 0.2 * v) * tg; }; return Math.min(1, d * 1.35); }, J.r * hm, rn, L);
   return { D, L, cp };
 }
+// bayangan pangkal rambut kepala, memakai cara yang sama
+export function lapisRambut(k, g, g0, f, warna, kuat) { const kc = 'r' + k; let t = TN.get(kc); if (t) TN.delete(kc); else t = { D: daerah(g0, f) }; TN.set(kc, t); if (TN.size > 10) TN.delete(TN.keys().next().value); if (!t.D || !hl?.t) return null; const G = dasar(g, t.D); G.userData.k = 2; return [G, bahanDasar(warna.clone().multiplyScalar(0.5), kuat)]; }
 // [geometri, bahan] untuk ditambahkan ke badan. g kepala yang sudah dibentuk, g0 kepala dasar, kartu() bahan helai rambut
 export function buatJanggut(s, g, g0, warna, kartu, kecil) {
   const id = s.karakter || 'pria', o = [], K = km(s), J = jg(s); if (!LM[id] || !hl?.t || !(K || J)) return o; const kc = `${id}|${K ? s.kumis : ''}|${J ? s.janggut : ''}|${kecil ? 1 : 0}`; let t = TN.get(kc); if (t) TN.delete(kc); else t = tanam(id, g0, K, J, kecil); TN.set(kc, t); if (TN.size > 8) TN.delete(TN.keys().next().value);

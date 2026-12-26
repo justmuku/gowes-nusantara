@@ -6,23 +6,24 @@ import { M4, siapkan } from '../orang/boneka.js';
 import { siapDesain } from './desain.js';
 import { siapBentuk } from './bentuk.js';
 import { siapJanggut, adaJanggut } from './janggut.js';
+import { GAYA, adaGaya, buatRambut } from './rambut.js';
 export const CHRS = {}; // karakter pemain yang sudah dimuat: id -> { sendi, geo, rata, ... }
 // ---- katalog karakter & lemari ----
-export const TOKOH = { pria: { nama: 'Bagas', ket: 'Tukang antar paling rajin se-kampung', rambut: ['short01', 'short03', 'short04'] }, wanita: { nama: 'Sari', ket: 'Lincah di tanjakan, jago di pasar', rambut: ['ponytail01', 'bob01', 'long01'] }, bapak: { nama: 'Pak Slamet', ket: 'Perut boleh maju, gowes jalan terus', rambut: ['short02', 'short01', 'short03'] } };
+export const TOKOH = { pria: { nama: 'Bagas', ket: 'Tukang antar paling rajin se-kampung', rambut: ['short01', 'short03', 'short04', 'short02', 'cukur', 'cepak', 'fade', 'jabrik', 'undercut', 'belah', 'tengah', 'mohawk', 'keriting', 'kribo', 'gondrong', 'mullet', 'samurai'] }, wanita: { nama: 'Sari', ket: 'Lincah di tanjakan, jago di pasar', rambut: ['ponytail01', 'bob01', 'long01', 'cepol', 'kuncir2', 'ombak', 'poni', 'sebahu', 'pixie', 'keriting', 'kribo'] }, bapak: { nama: 'Pak Slamet', ket: 'Perut boleh maju, gowes jalan terus', rambut: ['short02', 'short01', 'short03'] } };
 const GEO = { pria: ['pemain', 'pria'], wanita: ['wanita'], bapak: ['bapak'] }, SRGB = (n) => !/_n$|^(rambut|topeng|rias)_/.test(n);
 const tex = {}, jl = {};
 export const T = {};
 export const gambar = (n) => (tex[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); if (SRGB(n)) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; T[n] = t; ok(t); }; i.onerror = () => { delete tex[n]; no(new Error('gagal memuat ' + n)); }; i.src = `./char/${n}.webp`; }));
 export async function muatTubuh(id) {
-  if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), bin(`./char/${n}.bin`)]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata, tudung: j.tudung }); })());
+  if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), bin(`./char/${n}.bin`)]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } const C0 = { id, geo }; for (const n in GAYA) Object.defineProperty(geo, 'rambut_' + n, { enumerable: true, configurable: true, get() { const g = buatRambut(C0, n); Object.defineProperty(geo, 'rambut_' + n, { enumerable: true, configurable: true, writable: true, value: g }); return g; } }); /* gaya rambut tanam dibuat saat pertama dipakai */ return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata, tudung: j.tudung }); })());
 }
 // tekstur yang dibutuhkan satu gaya
-export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'topeng_' + (s.karakter || 'pria'), 'rambut_' + rambutDari(s)]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); if (adaJanggut(s)) L.push('rambut_kartu'); if (s.bibir || s.pipi || s.kelopak) L.push('rias_' + (s.karakter || 'pria')); return [...new Set(L)]; }
+export function perlu(s) { const L = [s.karakter === 'pria' || !s.karakter ? 'kepala' : 'kepala_' + s.karakter, 'kulit', 'mata', 'bulu', 'topeng_' + (s.karakter || 'pria'), adaGaya(rambutDari(s)) ? 'rambut_kartu' : 'rambut_' + rambutDari(s)]; const A = { kaos: ['kaos', 'kaos_n'], jersey: ['jersey', 'jersey_n'], flanel: ['flanel', 'kemeja_n'], batik: ['batik', 'kemeja_n'], kemeja: ['kemeja', 'kemeja_n'], jaket: ['jaket', 'jaket_n'] }; L.push(...(A[s.atasan] || A.kaos)); L.push(...(s.bawahan === 'bib' ? ['bib', 'bib_n'] : ['celana', 'celana_n'])); L.push(...(s.kaki === 'sandal' ? ['sandal'] : ['sepatu', 'kauskaki'])); if (s.sarung || s.kerudung) L.push('kauskaki'); if (adaJanggut(s)) L.push('rambut_kartu'); if (s.bibir || s.pipi || s.kelopak) L.push('rias_' + (s.karakter || 'pria')); return [...new Set(L)]; }
 export const rambutDari = (s) => { const R = TOKOH[s.karakter || 'pria'].rambut; return R[(s.rambut || 0) % R.length]; };
 // penutup kepala baru: satu berkas untuk semua karakter, dipindahkan ke tiap kepala memakai tabel jari-jari (tools/karakter/topi_baru.py)
 export const TOPI = {}; let jt = null;
 const muatTopi = () => (jt ||= (async () => { try { const [j, b] = await Promise.all([fetch('./char/topi.json').then((r) => r.json()), bin('./char/topi.bin')]); for (const [n, m] of Object.entries(j.bagian)) TOPI[n] = bacaGeo(b, m); TOPI.meta = j; } catch (e) { jt = null; throw e; } })());
-export const muatGaya = (s) => Promise.all([muatTubuh(s.karakter || 'pria').then((C) => siapDesain(s, C.geo)), muatTopi(), siapBentuk(s), siapJanggut(s), ...perlu(s).map(gambar)]);
+export const muatGaya = (s) => Promise.all([muatTubuh(s.karakter || 'pria').then((C) => siapDesain(s, C.geo)), muatTopi(), siapBentuk(s), siapJanggut(s, adaGaya(rambutDari(s))), ...perlu(s).map(gambar)]);
 export function bacaGeo(buf, m) { // posisi/uv terkuantisasi -> dikembalikan ke meter supaya normal & skinning tetap sederhana
   const g = new THREE.BufferGeometry(), q = new Uint16Array(buf, m.p, m.n * 4), p = new Float32Array(m.n * 3), t = new Uint16Array(buf, m.uv, m.n * 2), uv = new Float32Array(m.n * 2); for (let i = 0; i < m.n; i++) { for (let k = 0; k < 3; k++) p[i * 3 + k] = m.lo[k] + q[i * 4 + k] / 65535 * m.sc[k]; for (let k = 0; k < 2; k++) uv[i * 2 + k] = m.tl[k] + t[i * 2 + k] / 65535 * m.ts[k]; }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, m.no, m.n * 4), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('ao', new THREE.BufferAttribute(new Uint8Array(buf, m.ao, m.n), 1, true));
@@ -74,11 +75,11 @@ export function bahanRambut(map, o = {}) {
       #if NUM_DIR_LIGHTS > 0
       { vec3 L=directionalLights[0].direction, Vw=normalize(vViewPosition), Hf=normalize(L+Vw), Lc=directionalLights[0].color; float nl=clamp(dot(normal,L),0.0,1.0); vec3 lj=BRDF_Lambert(material.diffuseColor)*Lc*max(nl,0.02); float by=clamp(dot(reflectedLight.directDiffuse,vec3(1.0))/max(dot(lj,vec3(1.0)),1e-5),0.0,1.0)*smoothstep(0.0,0.25,nl);
         float g=(hL-0.5); vec3 t1=normalize(hD+normal*g*0.44), t2=normalize(hD+normal*g*0.70); float d1=dot(t1,Hf), d2=dot(t2,Hf), s1=pow(max(1.0-d1*d1,0.0),70.0), s2=pow(max(1.0-d2*d2,0.0),22.0);
-        reflectedLight.directSpecular*=0.0; reflectedLight.directSpecular+=Lc*by*vAo*(${o.kartu ? '0.45*' : ''}vec3(0.030,0.028,0.026)*s1*(0.25+1.4*hL)+(diffuse*0.22+vec3(0.0028,0.0024,0.0021))*s2*(0.2+1.5*hL)); }
+        reflectedLight.directSpecular*=0.0; reflectedLight.directSpecular+=Lc*by*vAo*(${o.kartu ? (o.kl ?? 0.45).toFixed(2) + '*' : ''}vec3(0.030,0.028,0.026)*s1*(0.25+1.4*hL)+(diffuse*0.22+vec3(0.0028,0.0024,0.0021))*s2*(0.2+1.5*hL)); }
       #endif
       reflectedLight.indirectSpecular*=0.25+0.9*hL;`);
     if (o.kartu) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal);'); /* arah permukaan kartu helai sudah dihitung menghadap keluar, tidak dibalik di sisi belakang */
-  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' : 'rambut'); return m;
+  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' + (o.kl ?? 0.45) : 'rambut'); return m;
 }
 // rangka: tiap tulang = matriks (sekarang x kebalikan istirahat), ditulis langsung
 export class Rangka {
