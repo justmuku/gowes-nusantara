@@ -40,6 +40,7 @@ def baca(f):
         N=m['n']; o[n]=np.frombuffer(b,np.uint16,N*4,m['p']).reshape(-1,4)[:,:3]/65535*np.array(m['sc'])+np.array(m['lo'])
     return j,o
 halus=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+TULANG_ANGGOTA=[b for b in ('upperarm01','upperarm02','lowerarm01','lowerarm02','upperleg01','upperleg02','lowerleg01','lowerleg02') if b+'.L' in TULANG]
 def segitiga(mask): F=mh.BF[mask]; return np.r_[F[:,[0,1,2]],F[:,[0,2,3]]]
 def kerja(c):
     T=Tubuh(**SPEK[c]); V0=T.V; sk=T.sk; j,G=baca('pemain' if c=='pria' else c); J0=T.J; hd=J0['head'][0]
@@ -76,13 +77,15 @@ def kerja(c):
     pr=sp.get('sex')=='female'
     RES=dict(gemuk=(dict(weight=1.),(1.5 if pr else 1.7),[('stomach-pregnant-incr',.34),('stomach-tone-decr',.5),('neck-double-incr',.9),('buttocks-volume-incr',.3)]),
         kurus=(dict(weight=0.),(1.25 if pr else 1.5),[('stomach-tone-incr',.3)]),
-        otot=(dict(muscle=1.),(1.1 if pr else 1.7),[('torso-vshape-incr',.35 if pr else .75),('torso-muscle-pectoral-incr',.2 if pr else .8),('torso-muscle-dorsi-incr',.6)]),
+        otot=(dict(muscle=1.),(.95 if pr else 1.1),[('torso-vshape-incr',.3 if pr else .5),('torso-muscle-pectoral-incr',.12 if pr else .38),('torso-muscle-dorsi-incr',.4),('neck-scale-horiz-incr',.25 if pr else .6),('neck-scale-depth-incr',.2 if pr else .5),('measure-wrist-circ-incr',.25 if pr else .5),
+            *LR('upperarm-muscle-incr',.6 if pr else .95),*LR('upperarm-shoulder-muscle-incr',.25 if pr else .4),*LR('lowerarm-muscle-incr',.7 if pr else 1.15),*LR('lowerarm-scale-horiz-incr',.1 if pr else .3),*LR('lowerarm-scale-depth-incr',.1 if pr else .3),*LR('upperleg-muscle-incr',.5 if pr else .7),*LR('lowerleg-muscle-incr',.6 if pr else .9)]),
         lembek=(dict(muscle=0.),1.2,[('stomach-tone-decr',.4)]))
     for n,(u,kd,ex) in RES.items():
         rs=.5/max(.12,abs(list(u.values())[0]-sp[list(u)[0]])); kd=kd*min(rs,2.2); Vb,Jb=varian(**u); D=(Vb-V0)*kd; Dj={b:(Jb[b]-Ja[b])*kd for b in TULANG}
         for t,w in ex:
             i,d=mh.target(t); D[i]+=d*w*sk
-        D=haluskan(D,10)
+        # anggota badan yang ramping hanya dihaluskan sedikit: penghalusan panjang menghapus tebalnya otot
+        ang=np.array([IX[b+'.'+q] for q in 'LR' for b in TULANG_ANGGOTA]); ma=halus(.35,.8,W[:,ang].sum(1))[:,None]; D=haluskan(D,2)*ma+haluskan(D,10)*(1-ma); D=haluskan(D,1)
         # kaki berdiri di tempat yang sama; kepala, tangan, dan telapak kaki hanya ikut bergeser, bentuknya tetap
         dh=Dj['head'][0].copy(); ys=J0['spine05'][0][1]; yk=hd[1]
         def lepas(Y): return halus(ys+.12,yk-.02,Y)[...,None]*dh # leher & kepala kembali ke tempat semula
@@ -94,6 +97,7 @@ def kerja(c):
                 if b.endswith('.'+s) and (b.startswith('finger') or b.startswith('wrist')): Dj[b]=np.array([w,w])
                 if b=='foot.'+s: Dj[b]=np.array([f,f])
             hh=np.array([IX[b+'.'+s] for b in ['wrist']+JARI]); mw=halus(.15,.85,W[:,hh].sum(1))[:,None]; D=D*(1-mw)+w*mw; mf=halus(.15,.85,W[:,IX['foot.'+s]])[:,None]; D=D*(1-mf)+f*mf
+            if n=='otot': jr_=halus(.2,.8,W[:,np.array([IX[b+'.'+s] for b in JARI])].sum(1)); D=D+np.asarray(trimesh.Trimesh(V0,B,process=False).vertex_normals)*(mw[:,0]*((.0015 if pr else .0032)*(1-jr_)+(.0006 if pr else .0014)*jr_))[:,None] # telapak dan jari ikut tebal
         BJ[n]=D; JD[n]=np.array([Dj[b][0] for b in TULANG]+[Dj[f'finger{i}-3.{q}'][1] for q in 'LR' for i in range(1,6)])
         S['b_'+n]=[(D[f]*b[...,None]).sum(1)*(jaga(p)[:,None] if q==0 else 0) for q,((f,b,_),p) in enumerate(zip(I,P))]
     # ---- pakaian: geseran kulit terdekat, dihaluskan di permukaan pakaiannya, lalu dijaga supaya tetap di luar kulit ----
