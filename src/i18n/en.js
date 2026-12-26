@@ -4215,6 +4215,19 @@ Celana training|Track pants
 Garis samping|Side stripes
 Kotak-kotak|Checked
 Motif celana|Trouser pattern
+Model kerudung|Headscarf style
+Motif kerudung|Headscarf pattern
+Segi empat|Square
+Pasmina|Pashmina
+Olahraga|Sport
+Tas|Bag
+Tanpa tas|No bag
+Ransel|Backpack
+Tas minum|Hydration pack
+Tas selempang|Sling bag
+Tas pinggang|Waist bag
+Motif tas|Bag pattern
+Garis tas|Bag trim
 Tanpa kacamata|No glasses
 Klasik|Classic
 Aviator|Aviator

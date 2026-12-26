@@ -4,7 +4,7 @@ import { Langkah, NS } from '../orang/langkah.js';
 import { Bangun } from '../orang/bangun.js';
 import { clamp, damp, wrapPi } from '../core/util.js';
 // tinggi pusat (bagian dari tinggi kepala), jarak rebah, jarak tegak, sudut (0 = depan), ketinggian kamera
-const BIDIK = { utuh: [0.53, 3.1, 6.1, 0.5, 0.06], atas: [0.77, 1.75, 2.75, 0.35, 0.06], punggung: [0.77, 1.75, 2.75, Math.PI, 0.08], samping: [0.77, 1.75, 2.75, 1.45, 0.06], kepala: [1.02, 0.98, 1.5, 0.45, 0.04], wajah: [1.005, 0.7, 1.1, 0.14, 0.02], tengkuk: [1.02, 0.98, 1.5, 2.5, 0.08], bawah: [0.34, 1.95, 3, 0.45, 0.1], pinggir: [0.4, 1.95, 3, 1.05, 0.1], kaki: [0.08, 1.15, 1.8, 0.7, 0.28], tangan: [0.52, 1.1, 1.75, 1.2, 0.12] };
+const BIDIK = { utuh: [0.53, 3.1, 6.1, 0.5, 0.06], atas: [0.77, 1.75, 2.75, 0.35, 0.06], punggung: [0.77, 1.75, 2.75, Math.PI, 0.08], tas: [0.68, 2.0, 3.1, 2.45, 0.12], samping: [0.77, 1.75, 2.75, 1.45, 0.06], kepala: [1.02, 0.98, 1.5, 0.45, 0.04], wajah: [1.005, 0.7, 1.1, 0.14, 0.02], tengkuk: [1.02, 0.98, 1.5, 2.5, 0.08], bawah: [0.34, 1.95, 3, 0.45, 0.1], pinggir: [0.4, 1.95, 3, 1.05, 0.1], kaki: [0.08, 1.15, 1.8, 0.7, 0.28], tangan: [0.52, 1.1, 1.75, 1.2, 0.12] };
 export class Panggung {
   constructor(G) { this.G = G; this.S = new Float32Array(NS); this.b = 'utuh'; this.kd = 2; this.v = new Vector3(); }
   get on() { const G = this.G; return G.studioOn && G.ui?.isOpen && G.ui.tab === 'karakter' && !G.rag?.on; }

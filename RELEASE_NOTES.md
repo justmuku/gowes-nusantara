@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Tas untuk pemain: ransel, tas minum dengan selangnya, tas selempang, dan tas pinggang. Talinya mengikuti bentuk badan dan baju, dan warnanya bisa diganti atau diberi motif
+- Kerudung dibuat ulang supaya jatuhnya rapi di bahu dan dada, dengan empat model: segi empat, pasmina, panjang, dan olahraga, lengkap dengan pilihan motif
 - Penutup kepala baru di Karakter: peci, blangkon, udeng, deta Minang, caping, topi rimba, kupluk, bandana, dan topi terbalik. Bentuknya mengikuti kepala tiap tokoh, dan warna serta motif kainnya bisa diganti
 - Helm dan topi bisa diberi motif dua warna, seperti garis balap, api, karbon, bintang, gradasi, loreng, dan batik
 - Lima kacamata baru: klasik, bulat, aviator, kacamata baca, dan mata kucing, dengan warna bingkai dan lensa sendiri
@@ -114,6 +116,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Bags for your rider: backpack, hydration pack with its hose, sling bag, and waist bag. The straps follow the body and clothes, and you can change the colours or add a pattern
+- The headscarf is rebuilt so it falls neatly over the shoulders and chest, in four styles: square, pashmina, long, and sport, with a choice of patterns
 - New headwear in Character: peci, blangkon, udeng, Minang deta, caping, bush hat, beanie, bandana, and backwards cap. Each one is shaped to the rider's head, and you can change its colours and fabric pattern
 - Helmets and caps can have a two-colour pattern, such as racing stripes, flames, carbon, stars, gradient, camo, and batik
 - Five new glasses: classic, round, aviator, reading, and cat-eye, each with its own frame and lens colours
