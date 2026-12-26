@@ -2,12 +2,12 @@
 Keluar per karakter: public/char/bentuk_{pria,wanita,bapak}.{json,bin}
  - wajah: geseran tiap titik kepala/mata/bulu untuk tiap pengatur (int8, jarang). Tengkorak di atas alis tidak berubah, jadi topi, helm, dan rambut tetap pas
  - badan: medan geseran di titik-titik kendali kulit (gemuk, kurus, otot, lembek) + geseran sendi. Semua lapis pakaian mengikuti medan yang sama
-pakai: python3 bentuk.py"""
+pakai: python3 bentuk.py ; pakaian tambahan saja: python3 bentuk.py busana"""
 import json,sys,struct,numpy as np,mh
 from tubuh import *
 from scipy.spatial import cKDTree
 import trimesh
-OUT='../../public/char/'
+OUT='../../public/char/'; BUSANA='busana' in sys.argv
 R2={'asian':.72,'african':.14,'caucasian':.14}
 SPEK=dict(pria=dict(muscle=.62,weight=.45),wanita=dict(sex='female',age={'young':1},race=R2,muscle=.52,weight=.42,height=.75,prop=1.),bapak=dict(sex='male',age={'old':.42,'young':.58},race={'asian':.62,'african':.26,'caucasian':.12},muscle=.5,weight=.70,height=.5))
 LR=lambda n,w=1:[('l-'+n,w),('r-'+n,w)]
@@ -101,8 +101,8 @@ def kerja(c):
         BJ[n]=D; JD[n]=np.array([Dj[b][0] for b in TULANG]+[Dj[f'finger{i}-3.{q}'][1] for q in 'LR' for i in range(1,6)])
         S['b_'+n]=[(D[f]*b[...,None]).sum(1)*(jaga(p)[:,None] if q==0 else 0) for q,((f,b,_),p) in enumerate(zip(I,P))]
     # ---- pakaian: geseran kulit terdekat, dihaluskan di permukaan pakaiannya, lalu dijaga supaya tetap di luar kulit ----
-    G2=dict(G); idx={}
-    for f in (['pemain','pria'] if c=='pria' else [c]):
+    G2=dict(G) if not BUSANA else {}; idx={}
+    for f in (['busana_'+c] if BUSANA else ['pemain','pria'] if c=='pria' else [c]):
         jj=json.load(open(OUT+f+'.json')); bb=open(OUT+f+'.bin','rb').read(); G2.update(baca(f)[1])
         for n,m in jj['bagian'].items(): idx[n]=np.frombuffer(bb,np.uint16 if m['n']<65536 else np.uint32,m['ni'],m['ix']).reshape(-1,3).astype(int)
     kecuali=('mata','bulu','topi','kacamata','tali','tali2','kepala'); BD={}
@@ -131,6 +131,13 @@ def kerja(c):
             o.append(D[w])
         BD[n]=o
     print(c,'geseran terbesar mm',{n:[round(float(np.abs(x).max())*1000) for x in o] for n,o in BD.items()})
+    if BUSANA: # geseran badan untuk pakaian tambahan (busana2.py), disimpan di berkasnya sendiri
+        bf=bytearray(); mb={}
+        for n,o in BD.items():
+            r=[]
+            for x in o: sc=float(np.abs(x).max()) or 1; r.append([len(bf),round(sc/127,9)]); bf.extend(np.round(x/sc*127).astype(np.int8).T.tobytes())
+            mb[n]=[len(o[0]),r]
+        f=OUT+f'busana_{c}'; j=json.load(open(f+'.json')); j['b']=mb; json.dump(j,open(f+'.json','w'),separators=(',',':')); open(f'{f}_badan.bin','wb').write(bf); print(c,'KB',len(bf)//1024); return
     # ---- simpan ----
     buf=bytearray(); isi=lambda a:(lambda o:(buf.extend(a.tobytes()),buf.extend(b'\0'*(-len(buf)%4)),o)[2])(len(buf)); meta={'n':[len(p) for p in P],'set':{},'j':{}}
     for n,L in S.items():
@@ -144,4 +151,4 @@ def kerja(c):
     meta['b']=mb; open(OUT+f'badan_{c}.bin','wb').write(bf); import zlib as zl; print(c,'badan KB',len(bf)//1024,'padat',len(zl.compress(bytes(bf),9))//1024)
     json.dump(meta,open(OUT+f'bentuk_{c}.json','w'),separators=(',',':')); open(OUT+f'bentuk_{c}.bin','wb').write(buf); import zlib; print(c,'KB',len(buf)//1024,'padat',len(zlib.compress(bytes(buf),9))//1024,{n:(round(float(np.abs(np.concatenate([np.broadcast_to(l,(len(p),3)) for l,p in zip(S[n],P)])).max())*1000,1)) for n in S})
 if __name__=='__main__':
-    for c in (sys.argv[1:] or SPEK): kerja(c)
+    for c in ([a for a in sys.argv[1:] if a in SPEK] or SPEK): kerja(c)

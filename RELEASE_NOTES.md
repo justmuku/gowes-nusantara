@@ -1,5 +1,9 @@
 Yang baru di versi ini:
 
+- Atasan baru: kaos lengan panjang dan kemeja lengan panjang. Kemeja, flanel, dan batik dibuat ulang dengan potongan yang lebih rapi, dan sekarang bisa didesain sendiri seperti jersey
+- Bawahan baru: kolor santai, kargo pendek, tiga perempat, celana kain, kargo panjang bersaku, dan celana training bergaris samping
+- Celana bisa diberi motif dengan dua warna: kotak-kotak, lurik, kawung, parang, mega mendung, loreng, tenun, kamboja, bintik, garis gunung, atau garis samping
+- Motif baju baru: flanel kotak dan lurik. Ada juga sepatu kulit di Alas kaki
 - Sarung tangan dibuat ulang dan warnanya bisa dipilih: setengah jari atau penuh, warna kain dan talinya terpisah, dengan bantalan telapak dan jahitan yang rapi
 - Halaman Aksesori di Karakter: manset tangan, serta warna bingkai dan lensa kacamata, dan warna jam tangan
 - Kaus kaki bisa diatur: pendek, sedang, setinggi betis, selutut, atau tanpa kaus kaki, lengkap dengan warna dan garisnya
@@ -105,6 +109,10 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- New tops: long-sleeve T-shirt and long-sleeve shirt. Shirts, flannel, and batik are rebuilt with a neater cut, and you can now design them yourself like the jerseys
+- New bottoms: lounge shorts, cargo shorts, three-quarter trousers, chinos, cargo trousers with pockets, and track pants with side stripes
+- Trousers can have a two-colour pattern: checks, lurik, kawung, parang, mega mendung, camo, woven, frangipani, polka dots, contour lines, or side stripes
+- New top patterns: checked flannel and lurik stripes. There are also leather shoes under Footwear
 - Gloves are rebuilt and you can pick their colour: half-finger or full, with separate fabric and strap colours, padded palms, and clean stitching
 - New Accessories page in Character: arm sleeves, plus frame and lens colours for glasses and a watch colour
 - Choose your socks: short, medium, calf, knee-high, or none, with their own colour and stripes

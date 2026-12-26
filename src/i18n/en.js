@@ -4198,11 +4198,29 @@ Terbuka setelah kamu sampai di Sumatera Barat|Unlocks once you reach West Sumatr
 Terkunci|Locked
 Topi & helm|Caps & helmets
 Racik warna sendiri|Mix your own colour
+Kaos lengan panjang|Long-sleeve T-shirt
+Kemeja lengan panjang|Long-sleeve shirt
+kaos lengan panjang|long-sleeve T-shirt
+kemeja lengan panjang|long-sleeve shirt
+Flanel|Flannel
+Batik|Batik
+Sepatu kulit|Leather shoes
+Lurik|Lurik stripes
+Kolor santai|Lounge shorts
+Kargo pendek|Cargo shorts
+Tiga perempat|Three-quarter
+Celana kain|Chinos
+Kargo panjang|Cargo trousers
+Celana training|Track pants
+Garis samping|Side stripes
+Kotak-kotak|Checked
+Motif celana|Trouser pattern
+Warna kedua|Second colour
 Pilih dari daftar|Pick from the list
 Rona|Hue
 Pekat|Strength
 Terang|Brightness
-Desain sendiri bisa dipasang di kaos, jersey, dan jaket. Yang sedang kamu pakai *.|Your own design works on T-shirts, jerseys, and jackets. You are wearing: {1}.
+Desain sendiri bisa dipasang di kaos, kemeja, jersey, dan jaket. Yang sedang kamu pakai *.|Your own design works on T-shirts, shirts, jerseys, and jackets. You are wearing: {1}.
 kemeja|shirt
 flanel kotak|checked flannel
 batik kawung|kawung batik

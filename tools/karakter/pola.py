@@ -42,8 +42,8 @@ def bentang(p,t,n):
     K=[]
     for l in np.argsort(-sz):
         s=L==l; q=p[s]; lo,hi=q.min(0),q.max(0); w=hi-lo; 
-        if lo[1]>1.45 or (n=='jaket' and lo[1]>1.2 and w[0]<.15): jenis=4                       # krah, tudung
-        elif abs(q[:,0].mean())>.2 and sz[l]>90 and w[1]>.13: jenis=2 if q[:,0].mean()>0 else 3
+        if lo[1]>(1.42 if n.startswith('kemeja') else 1.45) or (n=='jaket' and lo[1]>1.2 and w[0]<.15): jenis=4                       # krah, tudung
+        elif abs(q[:,0].mean())>.2 and sz[l]>(60 if n.startswith('kemeja') else 90) and w[1]>.13: jenis=2 if q[:,0].mean()>0 else 3
         elif n=='jaket' and sz[l]<200: jenis=-1
         elif w[1]>.3 or (n=='jersey' and w[1]>.17 and abs(q[:,0].mean())<.15): jenis=0 if (q[:,2].mean()>.035 if n!='jersey' else hi[2]>.1 and w[0]>.3) else 1
         else: jenis=-1
@@ -73,7 +73,7 @@ def bentang(p,t,n):
         o=np.argsort(sg*P[:,0]); a=P[o[:len(P)//5]].mean(0); b=P[o[-len(P)//5:]].mean(0); d=b-a; d/=np.linalg.norm(d); return c+d*((P-c)@d).min(),d
     for k in range(4):
         ls=[l for l,q in K if q==k]
-        if ls: pasang(ls,k,k==1 or (k==0 and n!='jaket'))
+        if ls: pasang(ls,k,k==1 or (k==0 and n!='jaket') or n.startswith('kemeja'))
     from scipy.spatial import cKDTree
     ada=np.nonzero(panel>=0)[0]; ks=cKDTree(p[ada])
     for l,k in K:
@@ -90,10 +90,10 @@ TATA={'pendek':dict(uk=[1.30,1.04],p=[[-.335,.335,.87,1.62,0,0],[-.300,.300,.87,
  'panjang':dict(uk=[1.42,1.42],p=[[-.395,.395,.84,1.605,0,0],[-.300,.300,.84,1.605,.81,0],[-.225,.305,-.63,.01,.0,.775],[-.225,.305,-.63,.01,.55,.775],[0,.03,0,.03,1.2,1.2]])}
 if __name__=='__main__':
     H={}; meta={'tata':TATA,'b':{}}; data=b''
-    for c,F in dict(pria=dict(kaos='pemain',jersey='pemain',jaket='pria'),wanita=dict(kaos='wanita',jersey='wanita',jaket='wanita'),bapak=dict(kaos='bapak',jersey='bapak',jaket='bapak')).items():
+    for c,F in dict(pria=dict(kaos='pemain',jersey='pemain',jaket='pria',kaospj='busana_pria',kemejapj='busana_pria',kemejapd='busana_pria'),wanita=dict(kaos='wanita',jersey='wanita',jaket='wanita',kaospj='busana_wanita',kemejapj='busana_wanita',kemejapd='busana_wanita'),bapak=dict(kaos='bapak',jersey='bapak',jaket='bapak',kaospj='busana_bapak',kemejapj='busana_bapak',kemejapd='busana_bapak')).items():
         meta['b'][c]={}
         for n,f in F.items():
-            p,uv,t=baca(f,n); q,k,i=bentang(p,t,n); H[c,n]=(q,k,p,t); T=TATA['panjang' if n=='jaket' else 'pendek']; W,Hh=T['uk']; o=np.zeros((len(p),2))
+            p,uv,t=baca(f,n); q,k,i=bentang(p,t,n); H[c,n]=(q,k,p,t); T=TATA['panjang' if n in('jaket','kaospj','kemejapj') else 'pendek']; W,Hh=T['uk']; o=np.zeros((len(p),2))
             for a in range(5):
                 s=k==a; s0,s1,t0,t1,x,y=T['p'][a]
                 if a==4: o[s]=[(x+.015)/W,(y+.015)/Hh]; continue

@@ -1,5 +1,6 @@
 // Bentuk wajah dan badan pilihan pemain. Datanya dari tools/karakter/bentuk.py: geseran titik wajah untuk tiap pengatur, dan geseran tiap lapis pakaian untuk berat/otot.
 // Baju, celana, sepatu, dan jam punya geseran sendiri yang sudah dicocokkan dengan kulit di bawahnya, jadi tidak ditembus badan.
+import { BSN } from './busana.js';
 import * as THREE from 'three';
 import { bin } from '../core/unduh.js';
 import { clamp } from '../core/util.js';
@@ -45,11 +46,13 @@ export function tubuh(C, s) {
   const wj = J['wrist.L'] || [0, 0, 0], tn = (p) => ({ ...p, c: p.c.map((v, i) => (v + wj[i]) * sc) }), L = new Map(), geo = {}; T = { ...C, dasar: C, kunci: k, skala: sc, R, genggam: C.genggam.map(tn), rem: C.rem.map(tn), lemas: tn(C.lemas), geo, pakai: 0 };
   const bagi = { kepala: [0, nk], mata: [nk, nm], bulu: [nk + nm, nb] }, buat = (n) => {
     const g = C.geo[n], N = g.attributes.position.count; if (bagi[n]) return geser(g, H.subarray(bagi[n][0] * 3, (bagi[n][0] + bagi[n][1]) * 3)); const dD = new Float32Array(N * 3); let ada = 0;
-    const L4 = D.bdn[n], G4 = ['gemuk', 'kurus', 'otot', 'lembek']; if (L4 && bb) { const [c, r] = L4, sb = g.userData.sumber; for (const [nb_, a] of B) { const [o, k] = r[G4.indexOf(nb_)], d = new Int8Array(bb, o, c * 3); for (let v = 0; v < N; v++) { const u = v < c ? v : sb?.[v - c] ?? 0; dD[v * 3] += d[u] * k * a; dD[v * 3 + 1] += d[u + c] * k * a; dD[v * 3 + 2] += d[u + c * 2] * k * a; } } ada = B.length; }
+    const X = BSN[C.id], L4 = D.bdn[n] || X?.b[n], bf = D.bdn[n] ? bb : X?.bb, G4 = ['gemuk', 'kurus', 'otot', 'lembek']; if (L4 && bf) { const [c, r] = L4, sb = g.userData.sumber; for (const [nb_, a] of B) { const [o, k] = r[G4.indexOf(nb_)], d = new Int8Array(bf, o, c * 3); for (let v = 0; v < N; v++) { const u = v < c ? v : sb?.[v - c] ?? 0; dD[v * 3] += d[u] * k * a; dD[v * 3 + 1] += d[u + c] * k * a; dD[v * 3 + 2] += d[u + c * 2] * k * a; } } ada = B.length; }
     const m = EK.test(n) ? peta(C, g) : null; if (m && (S.length || B.length)) { for (let v = 0; v < N; v++) { const hb = m.hb[v]; if (!hb) continue; let a = 0, b = 0, c = 0; for (let k = 0; k < 3; k++) { const q = m.hi[v * 3 + k] * 3, u = m.hw[v * 3 + k]; a += H[q] * u; b += H[q + 1] * u; c += H[q + 2] * u; } dD[v * 3] += (a - dD[v * 3]) * hb; dD[v * 3 + 1] += (b - dD[v * 3 + 1]) * hb; dD[v * 3 + 2] += (c - dD[v * 3 + 2]) * hb; } ada = 1; }
     if (!ada) return g; if (n === 'kacamata') { let x = 0, y = 0, z = 0, c = 0; for (let v = 0; v < N; v++) if (m.hb[v] > 0.5 && Math.abs(g.attributes.position.getX(v)) < 0.03) { x += dD[v * 3]; y += dD[v * 3 + 1]; z += dD[v * 3 + 2]; c++; } if (c) for (let v = 0; v < N; v++) { dD[v * 3] = 0; dD[v * 3 + 1] = y / c; dD[v * 3 + 2] = Math.max(0, z / c); } } // kacamata kaku: ikut pangkal hidung
     return geser(g, dD); };
-  for (const n of Object.keys(C.geo)) Object.defineProperty(geo, n, { enumerable: true, configurable: true, get() { let g = L.get(n); const q = C.geo[n]; if (g && g !== q && q.attributes.pl && !g.attributes.pl) { g.dispose(); g = null; } if (!g) L.set(n, (g = buat(n))); return g; }, set(v) { L.set(n, v); } });
+  const pasang = (n) => Object.defineProperty(geo, n, { enumerable: true, configurable: true, get() { let g = L.get(n); const q = C.geo[n]; if (g && g !== q && q.attributes.pl && !g.attributes.pl) { g.dispose(); g = null; } if (!g) L.set(n, (g = buat(n))); return g; }, set(v) { L.set(n, v); } }); for (const n of Object.keys(C.geo)) pasang(n); T.pasang = pasang;
   T.buang = () => { for (const [n, g] of L) if (g !== C.geo[n]) { for (const q of g.userData.rapat?.values() || []) q.dispose(); for (const q of Object.values(g.userData.tekan || {})) q.dispose(); g.dispose(); } L.clear(); }; JD.set(k, T); for (const [q, t] of JD) if (JD.size > 6 && !t.pakai && t !== T) { t.buang(); JD.delete(q); } return T;
 }
+// pakaian yang baru diunduh juga dikenali oleh tubuh yang sudah dibentuk
+export const tambahBagian = (id, L) => { for (const T of JD.values()) if (T.id === id) for (const n of L) T.pasang(n); };
 export const pegangTubuh = (C) => { if (C.kunci) C.pakai++; }, lepasTubuh = (C) => { if (C.kunci) C.pakai = Math.max(0, C.pakai - 1); };
