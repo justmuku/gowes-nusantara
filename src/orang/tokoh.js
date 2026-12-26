@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { buatOrang } from '../vehicles/korban.js';
 import { Bangun } from './bangun.js';
 import { W, muatWarga2 } from './warga.js';
+import { aturDekat, lepasDekat } from './dekat.js';
 import { Langkah, NS } from './langkah.js';
 import { melambai } from './gerak.js';
 import { clamp, damp, lerp, smooth, wrapPi } from '../core/util.js';
@@ -14,7 +15,7 @@ export class Tokoh {
   constructor(G, o) { this.G = G; this.o = o; this.x = o.x; this.z = o.z; this.yaw = this.y0 = o.yaw || 0; this.S = new Float32Array(NS); this.B = new Float32Array(NS); this.b = null; this.v = 0; this.t = Math.random() * 9; this.lh = this.la = 0; this.sp = 0; this.bicara = 0; this.kd = 2; this.lb = 0; this.jl = null; this.kerja = null; this.d = 1e9; this.tanah = (x, z) => G.kk.tanah(x, z); }
   get y() { return this.tanah(this.x, this.z); }
   buat() { const { b, m } = buatOrang(this.o.org, Array.isArray(this.o.tint) ? this.o.tint : this.o.tint ? rgb(this.o.tint) : null, this.G.traffic.kb.mat); this.b = b; this.m = m; m.castShadow = true; this.G.sc.add(b.g); this.lk = new Langkah(b.C, this.o.gaya); this.ps = new Bangun.Pasang(); this.ps.R = b; }
-  buang() { if (!this.b) return; this.b.g.removeFromParent(); this.b.g.traverse((q) => q.geometry?.dispose()); this.b = null; this.lb = 0; }
+  buang() { if (!this.b) return; lepasDekat(this); this.b.g.removeFromParent(); this.b.g.traverse((q) => q.geometry?.dispose()); this.b = null; this.lb = 0; }
   hapus() { this.buang(); this.mati = 1; }
   // berjalan lewat titik-titik, lalu menghadap yaw dan memanggil f
   pergi(jl, yaw, f, laju = 1.25) { this.jl = jl.map((q) => ({ x: q.x ?? q[0], z: q.z ?? q[1] })); this.ty = yaw; this.f = f; this.laju = laju; }
@@ -26,7 +27,7 @@ export class Tokoh {
     this.t += dt; let vt = 0; if (this.jl) { let q = this.jl[0], e = Math.hypot(q.x - this.x, q.z - this.z); if (e < 0.09 && this.jl.length > 1) { this.jl.shift(); q = this.jl[0]; e = Math.hypot(q.x - this.x, q.z - this.z); } if (e < 0.05) { const a = wrapPi((this.ty ?? this.yaw) - this.yaw); this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 7))); if (Math.abs(a) < 0.08) { this.jl = null; const f = this.f; this.f = null; f?.(); } } else { const a = wrapPi(Math.atan2(q.x - this.x, q.z - this.z) - this.yaw); this.yaw = wrapPi(this.yaw + clamp(a, -1, 1) * Math.min(1, dt * 9)); vt = Math.min(this.laju, 0.15 + e * 2.6) * smooth(1.7, 0.4, Math.abs(a)); this.v = this.v < vt ? Math.min(vt, this.v + dt * 4) : Math.max(vt, this.v - dt * 6); const s = Math.min(e, this.v * dt), u = Math.atan2(q.x - this.x, q.z - this.z); this.x += Math.sin(u) * s; this.z += Math.cos(u) * s; } } if (!vt) this.v = Math.max(0, this.v - dt * 5);
     // orang tidak bisa ditembus pemain
     if (p.crash <= 0 && d < 0.5 && d > 1e-3 && !G.kk.tj) { const k = (0.5 - d) / d; p.x += (p.x - this.x) * k; p.z += (p.z - this.z) * k; if (!p.kaki) p.v *= 0.8; }
-    if (this.b && dt > 0) this.gambar(dt);
+    if (this.b) aturDekat(this, d); if (this.b && dt > 0) this.gambar(dt);
   }
   gambar(dt) {
     const G = this.G, p = G.p, S = this.S, dkt = this.d < (this.o.lihat ?? 9) && !this.kerja && !this.jl, kp = clamp(wrapPi(Math.atan2(p.x - this.x, p.z - this.z) - this.yaw), -1.2, 1.2); if (dkt && this.o.putar !== 0 && this.bicara) { const a = wrapPi(Math.atan2(p.x - this.x, p.z - this.z) - this.yaw); this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 3))); } else if (!this.jl && !this.kerja && this.o.putar !== 0) { const a = wrapPi((this.ty ?? this.y0) - this.yaw); if (this.d > 7) this.yaw = wrapPi(this.yaw + a * (1 - Math.exp(-dt * 1.5))); }

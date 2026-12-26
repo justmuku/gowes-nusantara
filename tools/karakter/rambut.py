@@ -18,7 +18,8 @@ def helai(n):
     # tepi: di daerah pudar, helai yang terang bertahan lebih jauh daripada celahnya
     ujung=np.clip(.55*T+.65*K,-2,2); band=np.clip(1-np.abs(A-.45)/.45,0,1); A2=np.clip(A+.20*ujung*band,0,1); lum=np.where(ada>0,lum,G(lum*ada,5)/np.maximum(G(ada,5),1e-3)); c2,s2=np.cos(-2*th),np.sin(-2*th)
     o=np.stack([lum*255,(c2*.5+.5)*255,(s2*.5+.5)*255,A2*255],-1); Image.fromarray(np.clip(o,0,255).astype(np.uint8)).save(CH+f'rambut_{n}.webp',quality=78,method=6,exact=True); print(n,os.path.getsize(CH+f'rambut_{n}.webp')//1024,'KB'); return o
-P=[helai(n) for n in('short01','short02','short03','short04','ponytail01','bob01','long01')]
+SM=('short01','short02','short03','short04','ponytail01','bob01','long01','bob02','afro01','braid01'); PL=[n for n in SM if n in sys.argv]; P=[helai(n) for n in PL or SM] # sebut nama untuk membuat ulang sebagian saja
+if PL: sys.exit()
 if len(sys.argv)>1: Image.fromarray(np.vstack([np.hstack([cv2.resize(np.repeat(p[...,:1],3,-1)*(p[...,3:]/255),(480,480),interpolation=cv2.INTER_AREA) for p in P[k:k+4]]+[np.zeros((480,480,3))]*(4-len(P[k:k+4]))) for k in(0,4)]).astype(np.uint8)).save(sys.argv[1])
 # arah permukaan: kartu-kartu kecil mengikuti lengkung kepala, supaya kilapnya menyambung
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))

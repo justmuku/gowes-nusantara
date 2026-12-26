@@ -1,12 +1,13 @@
 // Daftar kendaraan & orang di jalan: model kendaraan + pengendara berpose, digabung jadi satu geometri per LOD.
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
-import { U, MUTU } from '../gfx/material.js';
+import { U, MUTU, warnaKode } from '../gfx/material.js';
 import { K, muatKendaraan, geoDari } from './muat.js';
 import { muatHewan, buatHewan, kudaTarik } from '../satwa/model.js';
 import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang/tambahan.js';
 import { W, muatWarga, muatWarga2, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 import { PAKET } from '../orang/ranah.js';
+import { clamp } from '../core/util.js';
 export const V = {};
 // posisi duduk per kendaraan (meter, ruang kendaraan)
 const BEB = { hip: [0, 0.865, -0.17], L: 0.12, lentur: 0.35, grip: [0.27, 1.004, 0.335], kaki: [[-0.205, 0.365, 0.02], [0.205, 0.365, 0.02]], buka: 0.12, ft: 0.05, siku: 0.75 }, MAT = { hip: [0, 0.855, -0.22], L: 0.06, lentur: 0.35, grip: [0.27, 0.99, 0.318], kaki: [[-0.1, 0.405, 0.1], [0.1, 0.405, 0.1]], buka: 0.1, ft: 0.02, siku: 0.75 }, SPO = { hip: [0, 0.905, -0.27], L: 0.32, lentur: 0.45, grip: [0.285, 1.016, 0.325], kaki: [[-0.215, 0.4, -0.155], [0.215, 0.4, -0.155]], buka: 0.1, ft: 0.12, siku: 0.8 };
@@ -135,6 +136,17 @@ function* wargaG(v, o, l, langsung = 0) {
   const [n, g, w, p, , tint] = o, b = boneka(n); if (!p.lari && !p.am1) { p.am1 = 1; p.am = v.tua ? Math.max(p.am, amAlami(b, v.v) * 0.86) : amAlami(b, v.v) * (n === 'ibu' ? 0.92 : 1); if (n === 'ibu' && !v.giat) p.rok = 1; } if (p.tali && !p.tg) { const R = b.C.R; p.tg = TALI.map((q, i) => ({ ...q, p: [q.p[0] * 0.9, R['upperarm01.L'].y - 0.12, R['upperarm01.L'].z + 0.115] })); } const s = susun(n, g, l ? 1 : 0, w, tint), F = v.F ||= klip(v, p), bg = [s]; if (v.benda && l < 2) for (const n of [v.benda].flat()) bg.push(benda(n));
   if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...(yield* panggangG(bg, b, F, undefined, 1, v.giat ? 11 + (NK[v.giat] || 8) / 8 + v.laju : 11, langsung)));
 }
+// ---- pose satu orang kerumunan dihitung di CPU, sama persis dengan vatW di material.js: dipakai pemeran pengganti dari dekat (src/orang/dekat.js) ----
+const bingkai = (v, o, k) => { const M = (v.mf ||= []); if (M[k]) return M[k]; const [n, , , p] = o, b = boneka(n), F = v.F || (v.F = v.dorong ? klipDagang(p) : klip(v, p)), dz = F[k](b) || 0, m = new Float32Array(b.m4.length * 16); b.m4.forEach((x, i) => m.set(x.elements, i * 16)); const B = v.benda ? [v.benda].flat().map((t) => { const j = BENDA[t]?.t || '2' + t; if (j === 'tkt' && k >= 32 && k < 48) { const w = b.uj[0], f = new THREE.Vector3(0, -0.08, 0).applyQuaternion(b.arms[0][1].quaternion).add(w); b.tkt = [f.clone().add(new THREE.Vector3(0, 0.1, 0.3)), f.clone().add(new THREE.Vector3(0, -0.17, -0.5))]; } return letakBenda(b, j, new THREE.Matrix4()).elements.slice(); }) : []; return (M[k] = { m, B, dz }); };
+export const nBingkai = (v) => (v.giat ? 24 + (NK[v.giat] || 8) : v.dorong ? 32 : 56);
+// ph, bl, tint: angka yang sama dengan yang dikirim ke kartu grafis. Hasil: matriks tulang (ke m4), letak benda, dan geseran maju
+export function poseSaat(v, ph, bl, tint, waktu, m4) {
+  const o = v.opsi[0].org[0], fr = (x) => x - Math.floor(x), W = [], tb = (f, w) => { if (w > 1e-4) W.push([bingkai(v, o, f), w]); }, c = fr(ph * (v.dorong ? v.sik : 1)) * 16, f0 = Math.floor(c) % 16, k = Math.floor(bl + 0.001); let w = clamp((bl - k) * 1.03, 0, 1); if (w < 0.004 || (v.giat && k === 2)) w = 0;
+  tb(f0, (1 - (c - f0)) * (1 - w)); tb((f0 + 1) % 16, (c - f0) * (1 - w)); if (w) { if (k === 2) { tb(32 + f0, (1 - (c - f0)) * w); tb(32 + (f0 + 1) % 16, (c - f0) * w); } else { const nk = v.giat && k > 0 ? NK[v.giat] || 8 : 8, lj = k < 1 ? 0.16 : v.giat ? v.laju : k < 2 ? 0.3 : 0.8, q = fr(waktu * lj + fr(tint[0] * 13.7 + tint[2] * 7.3)) * nk, g = Math.floor(q) % nk, a = k < 1 ? 16 : k < 2 || v.giat ? 24 : 48; tb(a + g, (1 - (q - Math.floor(q))) * w); tb(a + (g + 1) % nk, (q - Math.floor(q)) * w); } }
+  const B = [], nb = W[0][0].B.length; let dz = 0; for (let i = 0; i < m4.length; i++) { const e = m4[i].elements; for (let j = 0; j < 16; j++) { let s = 0; for (const [f, u] of W) s += f.m[i * 16 + j] * u; e[j] = s; } } for (let i = 0; i < nb; i++) { const e = new Float32Array(16); for (const [f, u] of W) for (let j = 0; j < 16; j++) e[j] += f.B[i][j] * u; B.push(e); } for (const [f, u] of W) dz += f.dz * u; return { B, dz };
+}
+// benda di tangan sebagai jala sendiri, warnanya mengikuti orangnya
+export function bendaJala(v, tint, mat) { return [v.benda || []].flat().map((t) => { const q = benda(t), C = q.C.slice(), M = q.M.slice(); for (let i = 0; i < q.n; i++) if (M[i * 4 + 1]) { const w = warnaKode(M[i * 4 + 1], tint); for (let k = 0; k < 3; k++) C[i * 3 + k] *= w[k]; M[i * 4 + 1] = 0; } const m = new THREE.Mesh(geoDari({ ...q, C, M }), mat); m.matrixAutoUpdate = false; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }); }
 // ---- orang tambahan: dipanggang sesudah game berjalan, sedikit tiap bingkai (lama = milidetik per bingkai), lalu satu per satu ikut dipakai ----
 const TITIK = { hemat: 75500, biasa: 96500, hd: 168300 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
 export const jenisAda = (t) => { while (!V[t]) t = D2[t]?.asal || 'orang0'; return t; };

@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Semua warga lebih nyata dari dekat: wajah halus, mata dan bulu mata, serta rambut berhelai, di semua mutu grafis. Berlaku untuk tokoh cerita, montir, penjual, dan orang di jalan
 - Helm XC dibuat ulang dengan lubang angin sungguhan dan pelindung depan, jadi rambut tidak lagi menembus. Ada juga Helm balap dan Helm kota yang baru
 - Gaya rambutmu tetap terlihat saat memakai helm atau topi, dan kulit kepala ikut warna rambut
 - Mancing bisa sambil masuk ke air. Tombol Mancing sekarang muncul di tepi air dan di air dangkal sampai sepinggang, ke mana pun kamu menghadap. Dari atas sepeda juga ada tombol Turun, lalu mancing.
@@ -67,6 +68,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Everyone looks more real up close: smooth faces, eyes and lashes, and hair with visible strands, in every graphics quality. This covers story characters, mechanics, sellers, and people on the street
 - The XC helmet is rebuilt with real vents and a visor, so hair no longer pokes through. New Road helmet and City helmet too
 - Your hairstyle stays visible under a helmet or cap, and the scalp now matches your hair colour
 - You can fish while wading. The Fish here button now shows at the water's edge and in the shallows up to your waist, whichever way you face. On the bike there is a Get off and fish button too.

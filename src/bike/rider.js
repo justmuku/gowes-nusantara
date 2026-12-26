@@ -1,10 +1,9 @@
 // Pesepeda pemain: IK dua ruas utk tangan & kaki, tulang punggung melengkung, jari menggenggam; semuanya menggerakkan kulit di karakter.js.
 import * as THREE from 'three';
-import { CHRS, T, rambutDari, Rangka, bahanKain, bahanKulit, bahanRambut, bahanBulu } from './karakter.js';
+import { CHRS, T, rambutDari, Rangka, bahanKain, bahanKulit, bahanRambut, bahanBulu, bahanMata } from './karakter.js';
 import { Boneka, V, Q } from '../orang/boneka.js';
 import { topi, warnai, bahanZona, tekanRambut } from './topi.js';
 import { melambai } from '../orang/gerak.js';
-import { terang } from '../gfx/material.js';
 const _mb = new THREE.Matrix4();
 export const TOP = { kaos: 'Kaos oblong', kemeja: 'Kemeja', flanel: 'Flanel kotak', batik: 'Batik kawung', jersey: 'Jersey balap', jaket: 'Jaket' }, BAWAH = { pendek: 'Celana pendek', panjang: 'Celana panjang', bib: 'Celana balap' }, KAKI = { sepatu: 'Sepatu', sandal: 'Sandal jepit' }, KEPALA = { polos: 'Tanpa penutup', topi: 'Topi', helm: 'Helm XC', jalan: 'Helm balap', aero: 'Helm aero', kota: 'Helm kota', kerucut: 'Topi kerucut' };
 // bagian celana yang tertutup baju dirapatkan ke badan supaya tidak menembus ujung baju saat duduk. bj = baju yang dipakai
@@ -17,7 +16,7 @@ export class Rider extends Boneka {
   constructor(style, mat) { super(CHRS[style.karakter || 'pria']); this.mat = mat; this.rk = new Rangka(this.C.tulang.length, this.m4); this.bag = {}; this.kedip = 2; this.set(style); }
   set(s) {
     for (const o of [...this.kul.children]) if (o !== this.kep && o !== this.tasM) { this.kul.remove(o); if (o.userData.milik) o.geometry.dispose(); else o.material.dispose(); } for (const o of this.kep.children) o.geometry.dispose(); this.kep.clear(); this.bag = {}; const G = this.C.geo, id = this.C.id, sk = s.kulit || '#a87450', at = s.atasan, r = this.C.rata, add = (n, m, g = n) => { const o = this.rk.mesh(n === 'bawahan' && !bib && this.bag.atasan ? rapat(G[g], this.bag.atasan.geometry) : G[g], m, n); this.kul.add(o); return (this.bag[n] = o); }, bib = s.bawahan === 'bib', pj = s.bawahan === 'panjang';
-    add('kepala', bahanKulit(id === 'pria' ? 'kepala' : 'kepala_' + id, sk, r, { tp: 'topeng_' + id, rambut: s.warnaRambut })); add('lengan', bahanKulit('kulit', sk, r), at === 'jaket' ? 'tangan' : 'lengan'); if (!pj) add('kaki', bahanKulit('kulit', sk, r, { r: 0.6 })); const mt = new THREE.MeshStandardMaterial({ map: T.mata, roughness: 0.08, envMapIntensity: 1.3 }); mt.onBeforeCompile = (s) => { terang(s); }; mt.customProgramCacheKey = () => 'mata'; add('mata', mt); add('bulu', bahanBulu('bulu', { at: 0.3 })); this.bag.bulu.castShadow = false;
+    add('kepala', bahanKulit(id === 'pria' ? 'kepala' : 'kepala_' + id, sk, r, { tp: 'topeng_' + id, rambut: s.warnaRambut })); add('lengan', bahanKulit('kulit', sk, r), at === 'jaket' ? 'tangan' : 'lengan'); if (!pj) add('kaki', bahanKulit('kulit', sk, r, { r: 0.6 })); add('mata', bahanMata()); add('bulu', bahanBulu('bulu', { at: 0.3 })); this.bag.bulu.castShadow = false;
     if (at === 'jersey') add('atasan', bahanKain('jersey', 'jersey_n', s.baju, s.aksen, '#f4f4f0', { r: 0.62 }), 'jersey'); else if (at === 'jaket') add('atasan', bahanKain('jaket', 'jaket_n', s.baju, s.aksen, null, { r: 0.62 }), 'jaket'); else if (at === 'kemeja' || at === 'flanel' || at === 'batik') add('atasan', bahanKain(at, 'kemeja_n', s.baju, s.aksen, '#f3efe2', { r: 0.86 }), 'kemeja'); else add('atasan', bahanKain('kaos', 'kaos_n', s.baju, s.aksen, null, { r: 0.9 }), 'kaos');
     if (bib) add('bawahan', bahanKain('bib', 'bib_n', s.celana, s.aksen, null, { r: 0.55 }), 'bib'); else add('bawahan', bahanKain('celana', 'celana_n', s.celana, s.aksen, null, { r: 0.92 }), pj ? 'panjang' : 'celana');
     if (s.kaki === 'sandal') { add('telapak', bahanKulit('kulit', sk, r, { r: 0.6 })); add('sandal', bahanKain('sandal', null, s.sepatu, s.aksen, null, { r: 0.7 })); } else { add('sepatu', bahanKain('sepatu', null, s.sepatu, s.aksen, '#efefe9', { r: 0.6 })); add('kauskaki', bahanKain('kauskaki', null, s.kaos || '#f0f0ea', '#fff', null, { r: 0.95 })); } if (s.sarung) add('sarung', bahanKain('kauskaki', null, s.aksen, '#fff', null, { r: 0.8 }));

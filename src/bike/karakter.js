@@ -9,7 +9,7 @@ export const TOKOH = { pria: { nama: 'Bagas', ket: 'Tukang antar paling rajin se
 const GEO = { pria: ['pemain', 'pria'], wanita: ['wanita'], bapak: ['bapak'] }, SRGB = (n) => !n.endsWith('_n') && !n.startsWith('rambut_');
 const tex = {}, jl = {};
 export const T = {};
-const gambar = (n) => (tex[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); if (SRGB(n)) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; T[n] = t; ok(t); }; i.onerror = () => { delete tex[n]; no(new Error('gagal memuat ' + n)); }; i.src = `./char/${n}.webp`; }));
+export const gambar = (n) => (tex[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); if (SRGB(n)) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; T[n] = t; ok(t); }; i.onerror = () => { delete tex[n]; no(new Error('gagal memuat ' + n)); }; i.src = `./char/${n}.webp`; }));
 export async function muatTubuh(id) {
   if (CHRS[id]) return CHRS[id]; return (jl[id] ||= (async () => { const F = await Promise.all(GEO[id].map((n) => Promise.all([fetch(`./char/${n}.json`).then((r) => r.json()), bin(`./char/${n}.bin`)]))), geo = {}; for (const [j, b] of F) for (const [n, m] of Object.entries(j.bagian)) geo[n] = bacaGeo(b, m); const j = F[0][0]; if (id === 'pria') { delete geo.rambut; } return (CHRS[id] = { id, ...siapkan(j, j.tulang), geo, rata: j.rata, tudung: j.tudung }); })());
 }
@@ -44,6 +44,7 @@ export function bahanKulit(map, warna, rata, o = {}) {
       { float nl=dot(normal,directionalLights[0].direction); float w=clamp((nl+0.38)/1.38,0.0,1.0); w=w*w-clamp(nl,0.0,1.0)*0.72; reflectedLight.directDiffuse+=max(w,0.0)*directionalLights[0].color*diffuseColor.rgb*vec3(0.95,0.34,0.20)*0.13*vAo; }
       #endif`); }; m.customProgramCacheKey = () => 'kulit' + (tp ? 't' : ''); return m;
 }
+export const bahanMata = () => { const m = new THREE.MeshStandardMaterial({ map: T.mata, roughness: 0.08, envMapIntensity: 1.3 }); m.onBeforeCompile = (s) => { terang(s); }; m.customProgramCacheKey = () => 'mata'; return m; };
 // bulu mata: kartu bergambar biasa
 export function bahanBulu(map, o = {}) { const m = new THREE.MeshStandardMaterial({ map: T[map], color: o.warna || '#ffffff', roughness: 0.42, metalness: 0, alphaTest: o.at ?? 0.35, side: THREE.DoubleSide }); m.onBeforeCompile = (s) => { pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb*=vAo;').replace('#include <alphatest_fragment>', TAJAM); }; m.customProgramCacheKey = () => 'bulu'; return m; }
 const TAJAM = 'diffuseColor.a=(diffuseColor.a-alphaTest)/max(fwidth(diffuseColor.a),0.0001)+0.5; if(diffuseColor.a<0.5) discard; diffuseColor.a=1.0;';
