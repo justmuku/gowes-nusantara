@@ -2100,7 +2100,12 @@ Tunjukkan jalan|Show the way
 Pickup *|Pickup {1}
 Ketuk titik di peta untuk lihat tempat. * dari * tempat wisata sudah dikunjungi.|Tap an icon on the map to see the place. {1} of {2} landmarks visited.
 Ketuk ikon di peta untuk lihat tempat. * dari * tempat wisata sudah dikunjungi.|Tap an icon on the map to see the place. {1} of {2} landmarks visited.
-Hentikan navigasi|Stop navigation
+Hapus petunjuk jalan|Remove the route
+Hapus petunjuk|Remove route
+Petunjuk jalan dihapus|Route removed
+Kembali ke jalur ordermu|Back to your order route
+Arti ikon|Map icons
+Arah mata angin, utara di atas|Compass, north is up
 Gowes sekarang|This ride
 Gowes terakhir|Last ride
 Waktu bergerak|Moving time

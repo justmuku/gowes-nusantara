@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Peta sekarang punya penunjuk mata angin, sama seperti di peta kecil.
+- Petunjuk jalan bisa dihapus langsung dari peta. Tempat yang sedang dituju dan sisa jaraknya terlihat di atas peta, lengkap dengan tombol Hapus. Berlaku juga saat mampir ke warung, bengkel, atau menyusul teman.
+- Daftar arti ikon di peta bisa dilipat, dan tidak lagi terpotong saat HP direbahkan.
 - Adu antar pemain saat Main online! Lomba mancing tiga menit sampai 8 orang, domino satu meja sampai 4 orang, dan adu layangan satu lawan satu. Ajakannya muncul di layar. Yang ikut langsung dibawa ke tempatnya, lalu kembali ke tempat semula.
 - Adunya adil: joran, umpan, dan urutan ikannya sama untuk semua, kursi domino yang kosong diisi warga, dan adu layangan tetap seimbang walau sinyalnya berbeda. Hadiahnya XP dan catatan menang, tanpa taruhan uang.
 - Menu baru, Kegiatan. Isinya tempat terdekat, jamnya, dan tombol Tunjukkan jalan untuk mancing, layangan, domino, maelo pukek, dan sepeda rongsok. Semua tempatnya juga bertanda di peta.
@@ -61,6 +64,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The map now has a compass, just like the mini map.
+- You can remove a route right from the map. The place you are heading to and the distance left are shown at the top, with a Clear button. It also works for stops at food stalls and workshops, and when following a friend.
+- The list of map icons can be folded away, and is no longer cut off when you hold the phone sideways.
 - Challenge other players while you play online! A three-minute fishing contest for up to 8, dominoes for up to 4 at one table, and one-on-one kite duels. The invitation shows up on screen. Everyone who joins is taken straight there, then back to where they were.
 - The games are fair: everyone gets the same rod, bait and order of fish, villagers fill empty domino seats, and kite duels stay balanced even on different connections. You win XP and a place in your records, never money.
 - New menu: Activities. It shows the nearest place, the hours, and a Show the way button for fishing, kites, dominoes, net hauling and scrap bikes. Every place is marked on the map too.
