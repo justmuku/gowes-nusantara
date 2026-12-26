@@ -4215,6 +4215,33 @@ Celana training|Track pants
 Garis samping|Side stripes
 Kotak-kotak|Checked
 Motif celana|Trouser pattern
+Tanpa kacamata|No glasses
+Klasik|Classic
+Aviator|Aviator
+Kacamata baca|Reading glasses
+Mata kucing|Cat-eye
+Kacamata|Glasses
+Masker|Mask
+Tanpa masker|No mask
+Masker kain|Cloth mask
+Masker medis|Medical mask
+Buff wajah|Face buff
+Buff leher|Neck buff
+Motif masker|Mask pattern
+Tepi masker|Mask trim
+Garis|Stripes
+Peci|Peci cap
+Blangkon|Blangkon
+Udeng|Udeng
+Deta|Deta
+Caping|Caping
+Topi rimba|Bush hat
+Kupluk|Beanie
+Bandana|Bandana
+Topi terbalik|Backwards cap
+Motif kain|Fabric pattern
+Garis balap|Racing stripes
+Karbon|Carbon
 Warna kedua|Second colour
 Pilih dari daftar|Pick from the list
 Rona|Hue

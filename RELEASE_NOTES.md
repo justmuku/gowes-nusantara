@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Penutup kepala baru di Karakter: peci, blangkon, udeng, deta Minang, caping, topi rimba, kupluk, bandana, dan topi terbalik. Bentuknya mengikuti kepala tiap tokoh, dan warna serta motif kainnya bisa diganti
+- Helm dan topi bisa diberi motif dua warna, seperti garis balap, api, karbon, bintang, gradasi, loreng, dan batik
+- Lima kacamata baru: klasik, bulat, aviator, kacamata baca, dan mata kucing, dengan warna bingkai dan lensa sendiri
+- Masker kain, masker medis, buff wajah, dan buff leher. Masker otomatis diturunkan saat makan dan minum
+- Gaya rambut Poni pendek untuk Bagas bisa dipakai lagi
 - Atasan baru: kaos lengan panjang dan kemeja lengan panjang. Kemeja, flanel, dan batik dibuat ulang dengan potongan yang lebih rapi, dan sekarang bisa didesain sendiri seperti jersey
 - Bawahan baru: kolor santai, kargo pendek, tiga perempat, celana kain, kargo panjang bersaku, dan celana training bergaris samping
 - Celana bisa diberi motif dengan dua warna: kotak-kotak, lurik, kawung, parang, mega mendung, loreng, tenun, kamboja, bintik, garis gunung, atau garis samping
@@ -109,6 +114,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- New headwear in Character: peci, blangkon, udeng, Minang deta, caping, bush hat, beanie, bandana, and backwards cap. Each one is shaped to the rider's head, and you can change its colours and fabric pattern
+- Helmets and caps can have a two-colour pattern, such as racing stripes, flames, carbon, stars, gradient, camo, and batik
+- Five new glasses: classic, round, aviator, reading, and cat-eye, each with its own frame and lens colours
+- Cloth masks, medical masks, face buffs, and neck buffs. The mask comes down by itself while you eat and drink
+- Bagas can wear the short fringe hairstyle again
 - New tops: long-sleeve T-shirt and long-sleeve shirt. Shirts, flannel, and batik are rebuilt with a neater cut, and you can now design them yourself like the jerseys
 - New bottoms: lounge shorts, cargo shorts, three-quarter trousers, chinos, cargo trousers with pockets, and track pants with side stripes
 - Trousers can have a two-colour pattern: checks, lurik, kawung, parang, mega mendung, camo, woven, frangipani, polka dots, contour lines, or side stripes
