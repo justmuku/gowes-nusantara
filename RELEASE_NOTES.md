@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Rambut sekarang bergerak: tersapu angin saat gowes, berayun saat menoleh, melompat, atau mengerem, dan bergoyang pelan saat diam. Bisa dimatikan di Setelan, Layar
+- Di komputer ada tombol Minum dan Makan di samping geseran Gowes (Z dan R di papan ketik). Di joystick: ketuk D-pad kiri untuk makan dan kanan untuk minum, tahan kiri untuk HP dan tahan kanan untuk aksi kedua
+- Rambut kepang tersambung utuh sampai ujung, dan kuncir dua lebih rapi
 - Kejadian baru di jalan: pesepeda yang mogok sesuai jenis sepedanya. Bantu setel pemindah gigi, pasang rantai yang lepas, lumasi rantai kering, ganti kampas rem, luruskan setang, atau setel ruji pelek yang oleng
 - Warna rangka sepeda warga sekarang bermacam-macam, dan yang bannya bocor bisa siapa saja
 - Setelan baru: sensitivitas kamera untuk layar sentuh, tetikus, dan joystick
@@ -99,6 +102,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Hair now moves: it streams back as you ride, swings when you turn, jump, or brake, and sways gently when you stand still. You can turn it off in Settings, Screen
+- On computers, Drink and Eat buttons now sit next to the Ride slider (Z and R on the keyboard). On a gamepad: tap D-pad left to eat and right to drink, hold left for the phone and hold right for the second action
+- Braids are now joined all the way to the tip, and pigtails are neater
 - New roadside event: cyclists whose bikes break down in ways that fit the bike. Help tune the gears, refit a dropped chain, oil a dry one, replace brake pads, straighten the bar, or true a wobbly wheel
 - Local cyclists' frames now come in many colours, and anyone can get a flat tyre
 - New setting: camera sensitivity for touch, mouse, and joystick

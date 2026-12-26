@@ -1,6 +1,7 @@
 // Menanam helai rambut langsung di kulit kepala dan wajah: tiap pita tipis (kartu) berpangkal di kulit, tumbuh mengikuti arah sisirnya, dibelokkan supaya tidak masuk ke kepala.
 // Dipakai janggut.js (kumis, jenggot) dan rambut.js (gaya rambut). Gambar helainya public/char/rambut_kartu.webp dari tools/karakter/kartu.py. Acaknya tetap, jadi semua pemain melihat bentuk yang sama.
 import * as THREE from 'three';
+import { tulisJarak } from './gerak_rambut.js';
 export const benih = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 export const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // kolom gambar: lebat 0-1, mengumpul 2-3, jarang 4, pendek 5, pendek jarang 6, berombak 7
@@ -34,8 +35,8 @@ export function pindah(L, g) {
 }
 // ---- pita ---- tiap pangkal r: d arah tumbuh, naik sudut berdiri (rad), L panjang, w lebar, kol kolom gambar, seg ruas, g jatuh, k [lebar, putaran] ikal, arus(p, t, d) belokan, lp jarak lapis dari kulit, lk kuat menempel ke lapisnya (di atas tinggi ly)
 const S = new THREE.Vector3(), D = new THREE.Vector3(), U = new THREE.Vector3(), W = new THREE.Vector3(), Q = new THREE.Vector3(), M = new THREE.Vector3();
-export function pita(L, o) { // o: J jari kepala, bulat 0..1 kadar arah cahaya membulat, tb tebal rambut untuk gelapnya bagian dalam, tulang [i, i..] pengganti
-  let nv = 0, ni = 0; for (const r of L) { nv += (r.seg + 1) * 2; ni += r.seg * 6; } const p = new Float32Array(nv * 3), n = new Int8Array(nv * 4), uv = new Float32Array(nv * 2), ao = new Uint8Array(nv), s1 = new Uint8Array(nv * 4), s2 = new Uint8Array(nv * 4), ix = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), J = o.J, c = J?.c; let q = 0, h = 0;
+export function pita(L, o) { // o: J jari kepala, bulat 0..1 kadar arah cahaya membulat, tb tebal rambut untuk gelapnya bagian dalam, tulang [i, i..] pengganti. r.lg, r.gs(t), r.fs: kebebasan, jarak dari ikatan, dan fase gerak saat tertiup angin (gerak_rambut.js), dipakai kalau o.gerak
+  let nv = 0, ni = 0; for (const r of L) { nv += (r.seg + 1) * 2; ni += r.seg * 6; } const p = new Float32Array(nv * 3), n = new Int8Array(nv * 4), uv = new Float32Array(nv * 2), ao = new Uint8Array(nv), gr = o.gerak && new Uint8Array(nv * 4), s1 = new Uint8Array(nv * 4), s2 = new Uint8Array(nv * 4), ix = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), J = o.J, c = J?.c; let q = 0, h = 0;
   for (const r of L) {
     const nn = r.n, dn = r.d[0] * nn[0] + r.d[1] * nn[1] + r.d[2] * nn[2]; D.set(r.d[0] - nn[0] * dn, r.d[1] - nn[1] * dn, r.d[2] - nn[2] * dn); if (D.lengthSq() < 1e-8) D.set(nn[1], -nn[0], 0.01); D.normalize().multiplyScalar(Math.cos(r.naik)).addScaledVector(U.set(nn[0], nn[1], nn[2]), Math.sin(r.naik)); let x = r.p[0] + nn[0] * (r.kd ?? 0.0002), y = r.p[1] + nn[1] * (r.kd ?? 0.0002), z = r.p[2] + nn[2] * (r.kd ?? 0.0002); const st = r.L / r.seg, ro = r.rol ?? (r.a - 0.5) * 1.1, cr = Math.cos(ro), sr = Math.sin(ro), kol = r.kol, u0 = (kol + 0.03) / KOL, u1 = (kol + 0.97) / KOL, bl = r.b < 0.5, v0 = q, fk = r.fk ?? r.b * 6.283;
     for (let i = 0; i <= r.seg; i++) {
@@ -44,9 +45,9 @@ export function pita(L, o) { // o: J jari kepala, bulat 0..1 kadar arah cahaya m
       if (c) U.set(x - c[0], y - c[1], z - c[2]).normalize(); else if (r.u) U.set(r.u[0], r.u[1], r.u[2]).normalize(); else U.set(nn[0], nn[1], nn[2]); S.crossVectors(D, U); if (S.lengthSq() < 1e-4) S.set(nn[2], 0, -nn[0]); S.normalize(); W.crossVectors(S, D).normalize(); Q.copy(S).multiplyScalar(cr).addScaledVector(W, sr); M.crossVectors(Q, D).normalize(); if (M.dot(U) < 0) M.negate();
       let ex = 0, ey = 0, ez = 0; if (r.k) { const A = r.k[0] * sm(0, 0.35, t), f = t * r.k[1] * 6.283 + fk, C = Math.cos(f) * A, E = Math.sin(f) * A; ex = S.x * C + W.x * E; ey = S.y * C + W.y * E; ez = S.z * C + W.z * E; }
       const lb = r.w * 0.5 * (r.pf ? r.pf(t) : 0.82 + 0.18 * sm(0, 0.25, t)); M.lerp(U, o.bulat ?? 0.6).normalize(); if (r.gt) M.lerp(Q, (r.a - 0.5) * r.gt).normalize(); const g = Math.round(255 * (r.ao ?? 1) * (0.42 + 0.58 * sm(0, 0.55, t)));
-      for (const s of [-1, 1]) { p[q * 3] = x + ex + Q.x * lb * s; p[q * 3 + 1] = y + ey + Q.y * lb * s; p[q * 3 + 2] = z + ez + Q.z * lb * s; n[q * 4] = M.x * 127; n[q * 4 + 1] = M.y * 127; n[q * 4 + 2] = M.z * 127; uv[q * 2] = (s > 0) === bl ? u0 : u1; uv[q * 2 + 1] = 0.004 + t * 0.97; ao[q] = g; for (let e = 0; e < 4; e++) { s1[q * 4 + e] = r.si[e]; s2[q * 4 + e] = Math.round(r.sw[e] * 255); } q++; }
+      for (const s of [-1, 1]) { p[q * 3] = x + ex + Q.x * lb * s; p[q * 3 + 1] = y + ey + Q.y * lb * s; p[q * 3 + 2] = z + ez + Q.z * lb * s; n[q * 4] = M.x * 127; n[q * 4 + 1] = M.y * 127; n[q * 4 + 2] = M.z * 127; uv[q * 2] = (s > 0) === bl ? u0 : u1; uv[q * 2 + 1] = 0.004 + t * 0.97; ao[q] = g; if (gr) { tulisJarak(gr, q * 4, r.gs ? r.gs(t) : t * r.L); gr[q * 4 + 1] = Math.round(((r.fs ?? r.b) - Math.floor(r.fs ?? r.b)) * 255); gr[q * 4 + 2] = (r.lg ?? 1) * 255; } for (let e = 0; e < 4; e++) { s1[q * 4 + e] = r.si[e]; s2[q * 4 + e] = Math.round(r.sw[e] * 255); } q++; }
     }
     for (let i = 0; i < r.seg; i++) { const e = v0 + i * 2; ix[h++] = e; ix[h++] = e + 1; ix[h++] = e + 2; ix[h++] = e + 1; ix[h++] = e + 3; ix[h++] = e + 2; }
   }
-  const G = new THREE.BufferGeometry(), A = (a, b, e, f) => G.setAttribute(a, new THREE.BufferAttribute(b, e, f)); A('position', p, 3); A('normal', n, 4, true); A('uv', uv, 2); A('ao', ao, 1, true); A('skinIndex', s1, 4); A('skinWeight', s2, 4, true); G.setIndex(new THREE.BufferAttribute(ix, 1)); G.computeBoundingSphere(); return G;
+  const G = new THREE.BufferGeometry(), A = (a, b, e, f) => G.setAttribute(a, new THREE.BufferAttribute(b, e, f)); A('position', p, 3); A('normal', n, 4, true); A('uv', uv, 2); A('ao', ao, 1, true); if (gr) A('gr', gr, 4, true); A('skinIndex', s1, 4); A('skinWeight', s2, 4, true); G.setIndex(new THREE.BufferAttribute(ix, 1)); G.computeBoundingSphere(); return G;
 }

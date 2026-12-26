@@ -1902,7 +1902,10 @@ Sprint, atau lari|Sprint, or run
 Aksi|Action
 Naik/turun sepeda|Get on or off the bike
 Pindah gigi|Change gear
-Aksi kedua, atau gerakan|Second action, or gestures
+Makan. Tahan untuk HP|Eat. Hold for the phone
+Minum. Tahan untuk aksi kedua atau gerakan|Drink. Hold for the second action or gestures
+Tahan ←|Hold ←
+Tahan →|Hold →
 Mengikuti kemampuan PC. Sekarang: *|Matches your PC. Now: {1}
 Mengikuti kemampuan HP. Sekarang: *|Matches your phone. Now: {1}
 Paling indah, perlu kartu grafis yang kuat. Ketajamannya menyesuaikan|The best looking. Needs a strong graphics card. Sharpness adapts
@@ -1928,6 +1931,8 @@ Tinggi kamera belakang|Rear camera height
 Tinggi memperlihatkan jalan di depan|High shows the road ahead
 Sangat rendah|Very low
 Untuk HP dan komputer lama. Paling ringan|For older phones and computers. The lightest option
+Rambut bergerak|Moving hair
+Tertiup angin dan berayun saat gowes atau menoleh|Blows in the wind and swings as you ride or turn
 Batas FPS|FPS limit
 60 membuat HP lebih adem dan baterai awet|60 keeps your phone cooler and saves battery
 Mengikuti layar, atau dibatasi supaya PC lebih adem|Follow the screen, or limit it to keep your PC cooler

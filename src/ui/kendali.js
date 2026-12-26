@@ -2,6 +2,7 @@
 // Di browser dibaca lewat Gamepad API; di APK dikirim MainActivity lewat window.__pad supaya tombol B tidak dianggap tombol Kembali.
 import { meja, ganti } from '../core/alat.js';
 import { clamp } from '../core/util.js';
+import { T } from '../i18n/bahasa.js';
 
 // nama tombol menurut jenis joysticknya; kunci = nama Xbox
 const NAMA = { ps: { A: '✕', B: '○', X: '□', Y: '△', LB: 'L1', RB: 'R1', LT: 'L2', RT: 'R2', Start: 'Options', Select: 'Share' }, nin: { A: 'B', B: 'A', X: 'Y', Y: 'X', LB: 'L', RB: 'R', LT: 'ZL', RT: 'ZR', Start: '+', Select: '−' } };
@@ -9,11 +10,11 @@ let jenis = ''; export const tb = (k) => NAMA[jenis]?.[k] || k;
 // petunjuk tombol: papan ketik (kb) atau joystick (pd), berganti sendiri. pd kosong = tidak ditampilkan saat memakai joystick
 export const kbd = (kb, pd = '') => `<kbd data-kb="${kb}" data-pd="${pd}">${meja.pad ? tb(pd) : kb}</kbd>`;
 // tombol di sisi kanan HUD: huruf papan ketik -> joystick
-const SISI = { P: 'Start', M: 'Select', C: 'R3', H: '←', V: '→' };
+const SISI = { P: 'Start', M: 'Select', C: 'R3', H: 'Tahan ←', V: 'Tahan →' };
 // lapisan yang bisa dinavigasi, dari yang paling atas. waktu = permainan tetap berjalan di belakangnya
 const LAPIS = [['#pilihw'], ['#dlg.on'], ['#tentang'], ['#menu.on'], ['#tata.on'], ['#bengkel.on', 1], ['#jajan.on', 1], ['#ponsel.on', 1], ['#gerak.on', 1], ['#obrol.on', 1], ['#bicara.tny', 1], ['#judul']];
 const BISA = 'button,a[href],input,select,[data-a],[data-h]', mati = (v) => (Math.abs(v) < 0.14 ? 0 : (v - Math.sign(v) * 0.14) / 0.86);
-export const PETA_PAD = [['Stik kiri', 'Belok, atau jalan kaki'], ['Stik kanan', 'Melihat sekitar'], ['RT', 'Gowes, makin dalam makin kuat'], ['LT', 'Rem, tahan untuk mundur'], ['A', 'Sprint, atau lari'], ['X', 'Aksi'], ['Y', 'Naik/turun sepeda'], ['B', 'Bel'], ['RB', 'Lompat'], ['LB', 'Wheelie'], ['L3', 'Auto gowes'], ['R3', 'Ganti kamera'], ['D-pad ↑↓', 'Pindah gigi'], ['D-pad ←', 'HP'], ['D-pad →', 'Aksi kedua, atau gerakan'], ['Start', 'Jeda'], ['Select', 'Peta']];
+export const PETA_PAD = [['Stik kiri', 'Belok, atau jalan kaki'], ['Stik kanan', 'Melihat sekitar'], ['RT', 'Gowes, makin dalam makin kuat'], ['LT', 'Rem, tahan untuk mundur'], ['A', 'Sprint, atau lari'], ['X', 'Aksi'], ['Y', 'Naik/turun sepeda'], ['B', 'Bel'], ['RB', 'Lompat'], ['LB', 'Wheelie'], ['L3', 'Auto gowes'], ['R3', 'Ganti kamera'], ['D-pad ↑↓', 'Pindah gigi'], ['D-pad ←', 'Makan. Tahan untuk HP'], ['D-pad →', 'Minum. Tahan untuk aksi kedua atau gerakan'], ['Start', 'Jeda'], ['Select', 'Peta']];
 
 export class Kendali {
   constructor(G) {
@@ -29,7 +30,7 @@ export class Kendali {
   nol() { Object.assign(this.in, { steer: 0, effort: 0, brake: 0, sprint: false, wheelie: false, lari: false, jx: 0, jy: 0 }); }
   // petunjuk di layar mengikuti alat yang terakhir dipakai
   pakai(on) { if (!!meja.pad === on) return; meja.pad = on; document.documentElement.classList.toggle('pad', on); if (on) ganti(true); this.segar(); this.tp = 16; }
-  segar() { for (const e of document.querySelectorAll('kbd[data-kb]')) e.textContent = meja.pad ? tb(e.dataset.pd) : e.dataset.kb; for (const e of document.querySelectorAll('.sisi [data-k]')) { e.dataset.k0 ||= e.dataset.k; e.dataset.k = meja.pad ? tb(SISI[e.dataset.k0] || '') : e.dataset.k0; } this.G.hud?.tuts(true); }
+  segar() { for (const e of document.querySelectorAll('kbd[data-kb]')) e.textContent = meja.pad ? tb(e.dataset.pd) : e.dataset.kb; for (const e of document.querySelectorAll('.sisi [data-k]')) { e.dataset.k0 ||= e.dataset.k; e.dataset.k = meja.pad ? T(tb(SISI[e.dataset.k0] || '')) : e.dataset.k0; } this.G.hud?.tuts(true); }
   getar(ms) { const g = [...(navigator.getGamepads?.() || [])].find(Boolean); if (meja.pad && this.G.S.set.padG !== 0) g?.vibrationActuator?.playEffect?.('dual-rumble', { duration: Math.min(400, ms * 1.6), strongMagnitude: clamp(ms / 160, 0.15, 0.9), weakMagnitude: clamp(ms / 90, 0.2, 1) })?.catch?.(() => {}); }
   // keadaan joystick yang seragam: b = 17 tombol (0..1), a = [kiri x, y, kanan x, y]
   baca() {
@@ -50,7 +51,7 @@ export class Kendali {
       if (tekan(0)) this.tekan(); if (tekan(1)) G.back(); if (R.id === 'menu') { if (tekan(4)) this.tab(-1); if (tekan(5)) this.tab(1); if (tekan(9)) G.ui.close(); if (G.ui.tab === 'peta') { const M = G.ui.mp, z = 1 + (b[7] - b[6]) * dt * 1.8; if (rx || ry || z !== 1) { M.x += rx * dt * 420 / M.s; M.z += ry * dt * 420 / M.s; M.s = clamp(M.s * z, 0.03, 1.2); G.ui.pdr?.(); } } }
       if (ry && G.ui.tab !== 'peta') this.gulung(ry * dt * 1100);
     }
-    this.nol(); const main = G.jalan && !G.paused && (!R || waktu); if (main) {
+    this.nol(); const main = G.jalan && !G.paused && (!R || waktu); if (!main) this.th = null; else {
       Object.assign(I, { steer: Math.sign(lx) * Math.abs(lx) ** 1.35, effort: b[7] > 0.06 ? 0.2 + 0.8 * b[7] : 0, brake: b[6] > 0.08 ? b[6] : 0, jx: lx, jy: -ly }); if (Math.hypot(lx, ly) > 1) { const l = Math.hypot(lx, ly); I.jx /= l; I.jy /= l; } if (I.brake > 0.3 && G.hud.lock) G.hud.kunci(false);
       if ((rx || ry) && !R) { const k = (v) => Math.sign(v) * Math.abs(v) ** 1.6 * (G.kk.on ? 420 : 620) * (G.S.set.pekaP || 1) * dt; G.look(k(rx), k(ry) * (G.S.set.padY ? -0.7 : 0.7)); }
       if (!R) this.main(b, tekan, lx, dt, bc);
@@ -66,8 +67,10 @@ export class Kendali {
     if (G.kamera.on) { const e = G.kamera.el, k = (n) => e.querySelector(`[data-k="${n}"]`)?.click(); if (tekan(0) || tekan(7)) k('jepret'); if (tekan(1)) k('tutup'); if (tekan(2)) k('gaya'); if (tekan(3)) k('balik'); if (b[12] > 0.5 || b[13] > 0.5) { const z = G.kamera.zm; z.value = +z.value + (b[12] > 0.5 ? 70 : -70) * dt; z.dispatchEvent(new Event('input', { bubbles: true })); } return; }
     I.sprint = !kk && b[0] > 0.5; if (I.sprint) I.effort = 1; I.lari = b[0] > 0.5 || b[7] > 0.5; I.wheelie = b[4] > 0.5; const tw = G.ponsel.tw;
     if (tekan(2)) { if (tw) { G.ponsel.tutupTawaran(); tw.cb(); } else G.action(); } if (tekan(1)) { if (tw) G.ponsel.tolak(); else if (!kk) G.bell(); } if (tekan(3)) kk ? G.naikSepeda() : G.turunSepeda(); if (tekan(5)) G.hud.in.hop = true; if (tekan(10) && !kk) G.hud.kunci(!G.hud.lock); if (tekan(11)) G.nextCam();
-    if (tekan(12)) G.gear(1); if (tekan(13)) G.gear(-1); if (tekan(14)) G.bukaHP(); if (tekan(15)) G.ak?.length > 1 ? G.action(1) : G.lbr.buka(); if (tekan(8)) G.ui.open('peta'); if (tekan(9)) G.ui.open('jeda');
+    if (tekan(12)) G.gear(1); if (tekan(13)) G.gear(-1); this.tahan(14, dt, b, 'l', () => G.bekalCepat('makan'), () => G.bukaHP()); this.tahan(15, dt, b, 'r', () => G.bekalCepat('minum'), () => (G.ak?.length > 1 ? G.action(1) : G.lbr.buka())); if (tekan(8)) G.ui.open('peta'); if (tekan(9)) G.ui.open('jeda');
   }
+  // satu tombol untuk dua hal: diketuk, atau ditahan sebentar. Menu yang terbuka karena tahanan tidak ikut membaca arah tombol yang masih ditekan
+  tahan(i, dt, b, ar, ketuk, lama) { const H = (this.th ||= {}); if (b[i] > 0.5) { if (H[i] === undefined) { if (this.b0[i] > 0.5) return; H[i] = 0; } if (H[i] >= 0 && (H[i] += dt) > 0.36) { H[i] = -1; this.ar = ar; this.arT = 9; lama(); } } else { if (H[i] >= 0) ketuk(); H[i] = undefined; } }
   // ---- menu & dialog ----
   akar() { for (const [s, w] of LAPIS) { const e = document.querySelector(s); if (e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden') { this.wkt = !!w; return e; } } return null; }
   daftar(R) { return [...R.querySelectorAll(BISA)].filter((e) => !e.disabled && e.offsetWidth > 2 && e.type !== 'file' && e.type !== 'hidden' && getComputedStyle(e).visibility !== 'hidden'); }

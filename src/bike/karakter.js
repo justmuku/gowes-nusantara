@@ -7,6 +7,7 @@ import { siapDesain } from './desain.js';
 import { siapBentuk } from './bentuk.js';
 import { siapJanggut, adaJanggut } from './janggut.js';
 import { GAYA, adaGaya, buatRambut } from './rambut.js';
+import { sisipTiup } from './gerak_rambut.js';
 export const CHRS = {}; // karakter pemain yang sudah dimuat: id -> { sendi, geo, rata, ... }
 // ---- katalog karakter & lemari ----
 export const TOKOH = { pria: { nama: 'Bagas', ket: 'Tukang antar paling rajin se-kampung', rambut: ['short01', 'short03', 'short04', 'short02', 'cukur', 'cepak', 'fade', 'jabrik', 'undercut', 'belah', 'tengah', 'mohawk', 'keriting', 'kribo', 'gondrong', 'mullet', 'samurai', 'botak'] }, wanita: { nama: 'Sari', ket: 'Lincah di tanjakan, jago di pasar', rambut: ['ponytail01', 'bob01', 'long01', 'cepol', 'kuncir2', 'ombak', 'poni', 'sebahu', 'pixie', 'keriting', 'kribo', 'bobponi', 'ikal', 'kepang'] }, bapak: { nama: 'Pak Slamet', ket: 'Perut boleh maju, gowes jalan terus', rambut: ['short02', 'short01', 'short03', 'cukur', 'cepak', 'fade', 'jabrik', 'undercut', 'belah', 'tengah', 'mohawk', 'keriting', 'kribo', 'gondrong', 'mullet', 'samurai', 'botak'] } };
@@ -65,7 +66,7 @@ const TAJAM = 'diffuseColor.a=(diffuseColor.a-alphaTest)/max(fwidth(diffuseColor
 export function bahanRambut(map, o = {}) {
   const m = new THREE.MeshStandardMaterial({ map: T[map], color: o.warna || '#ffffff', roughness: 0.82, metalness: 0, envMapIntensity: 0.55, alphaTest: o.at ?? 0.38, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
-    pakaiAO(s); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n vec3 hD; float hL;')
+    pakaiAO(s); if (o.gerak) sisipTiup(s, o.gerak); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n vec3 hD; float hL;')
       .replace('#include <map_fragment>', 'vec4 hT=texture2D(map,vMapUv); hL=' + (o.kartu ? 'mix(0.46,hT.r,0.55)' : 'hT.r') + '; diffuseColor.a*=hT.a; diffuseColor.rgb*=(0.16+1.5*hL*hL)*vAo;').replace('#include <alphatest_fragment>', TAJAM)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 q0=dFdx(-vViewPosition), q1=dFdy(-vViewPosition); vec2 t0=dFdx(vMapUv), t1=dFdy(vMapUv); float dt=t0.x*t1.y-t0.y*t1.x, sg=dt<0.0?-1.0:1.0; vec3 Tu=(q0*t1.y-q1*t0.y)*sg, Tv=(q1*t0.x-q0*t1.x)*sg; Tu/=max(length(Tu),1e-9); Tv/=max(length(Tv),1e-9);
@@ -79,7 +80,7 @@ export function bahanRambut(map, o = {}) {
       #endif
       reflectedLight.indirectSpecular*=0.25+0.9*hL;`);
     if (o.kartu) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal);'); /* arah permukaan kartu helai sudah dihitung menghadap keluar, tidak dibalik di sisi belakang */
-  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' + (o.kl ?? 0.45) : 'rambut'); return m;
+  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' + (o.kl ?? 0.45) : 'rambut') + (o.gerak ? 'g' : ''); return m;
 }
 // rangka: tiap tulang = matriks (sekarang x kebalikan istirahat), ditulis langsung
 export class Rangka {
