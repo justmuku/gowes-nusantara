@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Semua warung, toko, dan rumah makan sekarang ada penjaganya, siang dan malam, sesuai namanya: Bu Tini mengelap meja, Pak De mengaduk kopi, penjual soto dan bakso menyendok kuah, pelayan Padang membawa piring bersusun, apoteker menulis etiket, dan pegawai laundry menyetrika
+- Di Sumatera Barat tiap ruko terbuka dengan isi yang cocok: sate dikipasi di panggangan, keripik balado diaduk di kuali, songket dibentangkan, kawa dituang ke batok, lamang tapai, martabak mesir, dan nasi kapau dengan sendok bergagang panjang
+- Apotek berisi rak obat dan laundry berisi mesin cuci, lapau memakai nama setempat, dan bagian dalam semua toko terang di malam hari
 - Kode pindah di halaman Simpanan: pindahkan progres ke perangkat lain cukup dengan 6 angka atau memindai QR, tanpa akun dan tanpa berkas. Kodenya sekali pakai dan berlaku 10 menit
 - Di perangkat baru, tombol Punya kode pindah? langsung ada di menu utama
 - Ekspor dan impor sekarang juga membawa alat dan catatan mancing, domino, layangan, maelo pukek, sepeda rongsok, dan penampilan tersimpan
@@ -123,6 +126,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Every stall, shop, and eatery now has someone minding it, day and night, to match its name: Bu Tini wipes the counter, Pak De stirs coffee, the soto and bakso sellers ladle broth, the Padang waiter carries stacked plates, the pharmacist writes labels, and the laundry worker irons
+- In West Sumatra every shophouse is open with the right things inside: satay fanned over charcoal, balado crisps stirred in a wok, songket held up to show, kawa poured into coconut shells, lamang tapai, martabak mesir, and nasi kapau served with a long ladle
+- The pharmacy has medicine shelves and the laundry has washing machines, the stalls there use their local names, and every shop is lit inside at night
 - Transfer code on the Saves page: move your progress to another device with just 6 digits or by scanning a QR, no account and no file needed. Each code works once and lasts 10 minutes
 - On a new device, the Have a transfer code? button is right on the main menu
 - Export and import now also carry fishing gear and records, dominoes, kites, maelo pukek, scrap bikes, and saved looks

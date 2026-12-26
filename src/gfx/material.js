@@ -38,7 +38,7 @@ const LN = 160, LC = 1.5; export function terang(s, basah) {
   cw=instanceMatrix*cw;
   #endif
   vCw=(modelMatrix*cw).xyz; }`);
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;\n' + RG_FN + (basah ? '\nuniform int uKn; uniform vec3 uKl[10]; uniform vec3 uKc[10];' : '')).replace('#include <opaque_fragment>', `if(uLp.w>0.01&&rgD<0.5){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*(0.46+0.54*ny)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCw; uniform sampler2D uLm; uniform vec4 uLp;\n' + RG_FN + (basah ? '\nuniform int uKn; uniform vec3 uKl[10]; uniform vec3 uKc[10];' : '')).replace('#include <opaque_fragment>', `if(uLp.w>0.01&&rgD<0.5){ vec2 lm=texture2D(uLm,(vCw.xz-uLp.xy)*uLp.z).rg; if(lm.r>0.004){ float ny=dot(normal,(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz); outgoingLight+=(diffuseColor.rgb+0.012)*vec3(1.0,0.66,0.34)*(lm.r*uLp.w*max(0.46+0.54*ny,0.1)*smoothstep(7.3,5.2,vCw.y-lm.g/lm.r)); } }
   ${basah ? KILAP : ''}
   #include <opaque_fragment>`);
 }
@@ -54,7 +54,7 @@ const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload =
 export let leafTex, waterN;
 // relief tiap tekstur: kuat, lalu bobot tinggi dari merah/hijau/biru (nat bata lebih pucat daripada batanya, jadi dihitung dari selisih merah-biru)
 const RELIEF = { papan9: [0.6], spandek: [1.2], plaster: [0.75], genteng: [1.5], wood: [0.8], woodold: [1], gedek: [1.25], brick: [1.1, [1.3, -0.2, -1.1]], concrete: [0.9], seng: [1.3], ijuk: [1.1], ubin: [1], paving: [1.3], jendela: [0.9], pintu: [1], rolling: [1.2], ruko2: [0.9], tower: [0.35], office: [0.4], warung: [0.35], terpal: [0.25], karung: [0.8], karat: [0.5], ban: [0.9], kulit: [0.8], kain: [0.7], rumput: [1.25], tanah: [1.35], batu: [1.7], pasir: [1.1], hutan: [1.35], kerikil: [1.6], aspal: [1.5], bulu: [0.5], sisik: [0.8], hide: [0.6], jati: [0.35], parket: [0.6], tegel: [0.3], rajut: [0.9], sprei: [1.1], rotan: [1.3], batik: [0.25], karpet: [0.6], karpet2: [0.6], benda1: [0.5], daunrumah: [0.6], helai: [0.9], ukir: [1.4], ukirj: [1.2] };
-const NM = SUMBAR ? { detail: 'detail_sb' } : {}; // plat nomor dan stiker setempat
+const NM = SUMBAR ? { detail: 'detail_sb', papan1: 'papan1_sb' } : {}; // plat nomor, stiker, dan nama warung setempat
 export async function loadTextures(renderer, size, prog) {
   let done = 0; const biasa = (n) => img(`./tex/${NM[n] || n}.webp`), besar = (i) => { if (!MUTU.hd || i.width >= size) return i; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = size; x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, size, size); return c; }, imgs = await Promise.all(TEX.map((n) => (MUTU.hd && n !== 'white' ? img(`./hd/tex/${NM[n] || n}.webp`).catch(() => biasa(n)) : biasa(n)).then((i) => { prog(++done / TEX.length * 0.5); return besar(i); }))), lum = [0.3, 0.5, 0.2];
   const pd = new Padat(renderer, TEX.length, size, MUTU.relief), isi = () => imgs.forEach((im, k) => { const r = RELIEF[TEX[k]]; pd.lapis(k, im, r?.[1] || lum, r ? r[0] : 0); });

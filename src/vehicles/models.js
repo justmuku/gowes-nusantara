@@ -5,6 +5,7 @@ import { U, MUTU, warnaKode } from '../gfx/material.js';
 import { K, muatKendaraan, geoDari } from './muat.js';
 import { muatHewan, buatHewan, kudaTarik } from '../satwa/model.js';
 import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang/tambahan.js';
+import { siapJaga } from '../orang/jaga.js';
 import { W, muatWarga, muatWarga2, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 import { PAKET } from '../orang/ranah.js';
 import { SPD, daftarSpd } from './pesepeda.js';
@@ -71,7 +72,7 @@ function simpanVAT(cadang = 0) { const h = Math.ceil((VAT.n + cadang) / LEBAR), 
 export async function muatModel(maju = async () => {}) {
   await Promise.all([muatKendaraan(), muatWarga(), muatHewan()]); let k = 0; const N = Object.keys(D).length;
   for (const [n, d] of Object.entries(D)) { const v = V[n] = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }; v.opsi = (d.opsi || [[]]).map((org) => ({ org, geo: [0, 1, 2].map((l) => rakit(v, org, l)) })); if (v.eng) { const o = kendaraanDari(v, 0); o.zm = v.L / 2; v.lamp = letakLampu(o); } if (++k % 5 === 0) await maju(k / N); }
-  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] || 0) + daftarSpd().reduce((s, n) => s + [0, 1].reduce((q, l) => { const [nm, gr, w] = SPD[n].opsi[0][0]; return q + susun(nm, gr, l, w).n * (FR + 8); }, 0), 4096));
+  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] || 0) + siapJaga((n) => benda(n).n) + daftarSpd().reduce((s, n) => s + [0, 1].reduce((q, l) => { const [nm, gr, w] = SPD[n].opsi[0][0]; return q + susun(nm, gr, l, w).n * (FR + 8); }, 0), 4096));
 }
 // pose pengendara sesuai jenis kendaraan
 export const DUA = /^(matic2|ojol|sport|sayur|galon|kerupuk|trail)$/, turunKaki = (v) => (v.kayuh && v.n !== 'becak') || DUA.test(v.n);
@@ -135,7 +136,7 @@ function rakitWarga(v, o, l) {
 function panggangWarga(v, o, l) { const g = wargaG(v, o, l); let r; while (!(r = g.next()).done); return r.value; }
 function* wargaG(v, o, l, langsung = 0) {
   const [n, g, w, p, , tint] = o, b = boneka(n); if (!p.lari && !p.am1) { p.am1 = 1; p.am = v.tua ? Math.max(p.am, amAlami(b, v.v) * 0.86) : amAlami(b, v.v) * (n === 'ibu' ? 0.92 : 1); if (n === 'ibu' && !v.giat) p.rok = 1; } if (p.tali && !p.tg) { const R = b.C.R; p.tg = TALI.map((q, i) => ({ ...q, p: [q.p[0] * 0.9, R['upperarm01.L'].y - 0.12, R['upperarm01.L'].z + 0.115] })); } const s = susun(n, g, l ? 1 : 0, w, tint), F = v.F ||= klip(v, p), bg = [s]; if (v.benda && l < 2) for (const n of [v.benda].flat()) bg.push(benda(n));
-  if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...(yield* panggangG(bg, b, F, undefined, 1, v.giat ? 11 + (NK[v.giat] || 8) / 8 + v.laju : 11, langsung)));
+  if (!v.lk) v.lk = [panjangLangkah(b, p.lari ? F.lr : p), panjangLangkah(b, F.lr)]; return geoDari(...(yield* panggangG(bg, b, v.jaga ? F.slice(24) : F, undefined, 1, v.giat ? 11 + (NK[v.giat] || 8) / 8 + v.laju : 11, langsung, v.jaga ? 24 : 0)));
 }
 // ---- pose satu orang kerumunan dihitung di CPU, sama persis dengan vatW di material.js: dipakai pemeran pengganti dari dekat (src/orang/dekat.js) ----
 const bingkai = (v, o, k) => { const M = (v.mf ||= []); if (M[k]) return M[k]; const [n, , , p] = o, b = boneka(n), F = v.F || (v.F = v.dorong ? klipDagang(p) : klip(v, p)), dz = F[k](b) || 0, m = new Float32Array(b.m4.length * 16); b.m4.forEach((x, i) => m.set(x.elements, i * 16)); const B = v.benda ? [v.benda].flat().map((t) => { const j = BENDA[t]?.t || '2' + t; if (j === 'tkt' && k >= 32 && k < 48) { const w = b.uj[0], f = new THREE.Vector3(0, -0.08, 0).applyQuaternion(b.arms[0][1].quaternion).add(w); b.tkt = [f.clone().add(new THREE.Vector3(0, 0.1, 0.3)), f.clone().add(new THREE.Vector3(0, -0.17, -0.5))]; } return letakBenda(b, j, new THREE.Matrix4()).elements.slice(); }) : []; return (M[k] = { m, B, dz }); };
@@ -154,7 +155,7 @@ export const jenisAda = (t) => { while (!V[t]) t = (D2[t] || SPD[t])?.asal || 'o
 export async function muatTambahan(siap, lama = () => 4, daftar = Object.keys(D2)) {
   if (!VAT.A) return; await muatWarga2(); const sela = () => new Promise((ok) => { let s = 0; const f = () => { if (!s) { s = 1; ok(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); let t0 = performance.now();
   for (const n of daftar) {
-    if (V[n]) continue; const d = D2[n], v = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }, org = d.opsi[0], a0 = VAT.n, geo = []; const [nm, gr] = org[0], perlu = [0, 1].reduce((s, l) => s + gr.reduce((q, g) => q + W[nm].g[g][l].n, 0) * (v.giat ? 24 + (NK[v.giat] || 8) : 56) + (l ? 0 : 25000), 0); if (VAT.n + perlu > VAT.isi) { console.warn('tempat orang tambahan habis', n); break; }
+    if (V[n]) continue; const d = D2[n], v = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }, org = d.opsi[0], a0 = VAT.n, geo = []; const [nm, gr] = org[0], perlu = [0, 1].reduce((s, l) => s + gr.reduce((q, g) => q + (W[nm].g[g]?.[l].n || 700), 0) * (v.giat ? (v.jaga ? 0 : 24) + (NK[v.giat] || 8) : 56) + (l ? 0 : 25000), 0); if (VAT.n + perlu > VAT.isi) { console.warn('tempat orang tambahan habis', n); break; }
     for (const l of [0, 1]) { const g = wargaG(v, org[0], l, 1); let r; while (!(r = g.next()).done) if (performance.now() - t0 > lama()) { await sela(); t0 = performance.now(); } geo.push(r.value); }
     if (window.__uji) (window.__vat ||= []).push([n, VAT.n - a0]); const b0 = Math.floor(a0 / LEBAR), b1 = Math.floor((VAT.n - 1) / LEBAR); for (let b = b0; b <= b1; b++) VAT.x.addUpdateRange(b * LEBAR * 4, LEBAR * 4); VAT.x.needsUpdate = true; v.opsi = [{ org, geo: [geo[0], geo[1], geo[1]] }]; V[n] = v; siap(n, v); await sela(); t0 = performance.now();
   }
@@ -170,9 +171,9 @@ export async function muatSepeda(siap, lama = () => 4) {
 }
 // satu bingkai sekali jalan; langsung = ditulis ke tekstur yang sudah ada (orang tambahan), tanpa itu dikumpulkan dulu untuk simpanVAT
 function panggangKlip(bg, b, F, tf, sik) { const g = panggangG(bg, b, F, tf, sik); let r; while (!(r = g.next()).done); return r.value; }
-function* panggangG(bg, b, F, tf, sik = 1, kode = 11, langsung = 0) {
+function* panggangG(bg, b, F, tf, sik = 1, kode = 11, langsung = 0, lompat = 0) { // lompat = bingkai di depan yang tidak ikut dipanggang (penjaga tempat usaha tidak pernah berjalan)
   const nf = F.length, M = new THREE.Matrix4(), N3 = new THREE.Matrix3(), A = new THREE.Vector3(), H = bg.map((q) => ({ q, base: (VAT.n += q.n * nf) - q.n * nf, P: new Float32Array(q.n * 3 * (langsung ? 1 : nf)), N: new Float32Array(q.n * 3 * (langsung ? 1 : nf)) })); for (let k = 0; k < nf; k++) { const f = F[k], kk = langsung ? 0 : k; const dz = f(b) || 0, T = tf && { ...tf, z: tf.z + dz }; for (const h of H) { const { q } = h; if (!q.b) { const r = pindah(kuliti(q, b, h.tP ||= new Float32Array(q.n * 3), h.tN ||= new Float32Array(q.n * 3)), T); h.P.set(r.P, kk * q.n * 3); h.N.set(r.N, kk * q.n * 3); continue; } if (q.b === 'tkt' && k >= 32 && k < 48) { const w = b.uj[0], f = new THREE.Vector3(0, -0.08, 0).applyQuaternion(b.arms[0][1].quaternion).add(w); b.tkt = [f.clone().add(new THREE.Vector3(0, 0.1, 0.3)), f.clone().add(new THREE.Vector3(0, -0.17, -0.5))]; } letakBenda(b, q.b, M); if (T) M.premultiply(new THREE.Matrix4().makeRotationY(T.ry).setPosition(T.x, T.y, T.z)); N3.getNormalMatrix(M); for (let i = 0; i < q.n; i++) { A.fromArray(q.P, i * 3).applyMatrix4(M).toArray(h.P, (kk * q.n + i) * 3); A.fromArray(q.N, i * 3).applyMatrix3(N3).normalize().toArray(h.N, (kk * q.n + i) * 3); } } if (langsung) for (const h of H) { tulisVAT(VAT.A, (h.base + k * h.q.n) * 4, h.P, h.N); if (!k) { h.P0 = h.P.slice(); h.N0 = h.N.slice(); } } yield; }
-  return H.map(({ q, base, P, N, P0, N0 }) => { if (!langsung) { VAT.P.push(P); VAT.N.push(N); } const S = new Float32Array(q.n * 4); for (let i = 0; i < q.n; i++) { S[i * 4] = base + i; S[i * 4 + 1] = sik; S[i * 4 + 2] = q.n; S[i * 4 + 3] = kode; } return { ...q, P: P0 || P.slice(0, q.n * 3), N: N0 || N.slice(0, q.n * 3), S }; });
+  return H.map(({ q, base, P, N, P0, N0 }) => { if (!langsung) { VAT.P.push(P); VAT.N.push(N); } const S = new Float32Array(q.n * 4); for (let i = 0; i < q.n; i++) { S[i * 4] = base + i - lompat * q.n; S[i * 4 + 1] = sik; S[i * 4 + 2] = q.n; S[i * 4 + 3] = kode; } return { ...q, P: P0 || P.slice(0, q.n * 3), N: N0 || N.slice(0, q.n * 3), S }; });
 }
 const badan = (v, o) => (v.maju ? geser(o, v.maju, v.dorong) : v.turun ? sadelPendek(o, K[v.m].spd.sad, v.turun) : o);
 // kendaraan paling halus + penumpang yang sama (pose penumpangnya sudah tersimpan)
