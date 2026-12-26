@@ -53,6 +53,7 @@ export class Traffic {
   lane(e, v) { const m = V[v.t], big = !m.motor; if (m.dorong || m.dagang || m.kayuh || m.kuda) return Math.max(e.t.hw - m.W / 2 - (e.t.hw < 3 ? 0.12 : 0.3), 0.9); if (e.t.lanes === 2) return v.fast ? 1.9 : big ? 5.1 : 5.7; return big ? Math.max(e.t.hw * 0.47, 1.3) : Math.min(e.t.hw - 0.9, e.t.hw * 0.62); }
   vmax(v) { if (v.lajuT !== undefined) return Math.max(1.5, v.lajuT); return Math.max(1.1, v.e.t.speed * V[v.t].sp * v.k * (this.malam ? 1.05 : 1) * (1 - 0.2 * (this.hujan || 0))); }
 
+  sumbu(t) { return as(t); }
   baru(t, e, s) { return { t, e, dir: 1, s, k: 0.85 + R() * 0.3, fast: R() < 0.4, tint: tintOf(t, R()), ph: R() * 6, sh: 0, shv: 0, want: 0, block: 0, stop: 0, a: 0, st: 0, rl: 0, rlv: 0, pt: 0, tk: R() * 0.3, id: R(), sabar: 3 + R() * 4, op: Math.floor(R() * V[t].opsi.length) }; }
   spawn(p, far) { // pilih titik jalan acak pada jarak wajar
     for (let q = 0; q < 14; q++) {

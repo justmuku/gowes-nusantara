@@ -43,7 +43,7 @@ export class Usaha {
   step(dt) {
     const G = this.G, p = G.p, s = this.s; if (!s) { if ((this.t -= dt) < 0) { this.t = 8; this.kabar(); } this.kiosk(false, dt); return; } if (!this.mulaiOk) { this.mulaiOk = 1; this.offline(); } this.kiosk(true, dt);
     const m0 = s.kas; s.kas = Math.min(this.muat, s.kas + this.laju * dt / 60); if (m0 < this.muat && s.kas >= this.muat) G.ponsel.pesan('Sari', 'Kasnya penuh! Ambil dulu, aku deg-degan menyimpannya.'); if ((this.t -= dt) < 0) { this.t = 4; s.w = Date.now(); for (const q of s.k) q.m = clamp(q.m - 0.0009); this.warnai(); }
-    if (G.togar.sibuk || G.tutN || G.kawan.r || (this.kT -= dt) > 0) return; this.kT = 380 + R() * 260; this.kejadian();
+    if (G.togar.sibuk || G.tutN || G.kawan.ada || (this.kT -= dt) > 0) return; this.kT = 380 + R() * 260; this.kejadian();
   }
   // penghasilan selama game ditutup: seperempat laju biasa, paling lama delapan jam
   offline() { const s = this.s, G = this.G, mnt = clamp((Date.now() - (s.w || Date.now())) / 60000, 0, 480); s.w = Date.now(); if (mnt < 5) return; const n = bulat(Math.min(this.muat - s.kas, this.laju * mnt * 0.25)); if (n < 1000) return; s.kas += n; setTimeout(() => G.ponsel.pesan('Sari', `Selama kamu istirahat, kurir kita mengumpulkan ${rupiah(n)}. Uangnya di kas.`), 3000); }

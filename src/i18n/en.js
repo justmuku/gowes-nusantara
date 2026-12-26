@@ -3099,6 +3099,9 @@ Hampir. Hampir itu tetap kalah, ya.|Close. Close is still losing.
 Kamu habis di akhir. Simpan tenaga.|You faded at the end. Save some energy.
 Tenang, es tehnya yang murah saja.|Relax, the cheap iced tea is fine.
 Sengaja aku percepat di akhir. Biar kamu kesal.|I sped up at the end on purpose. To annoy you.
+Aku duluan. Kapan-kapan kutantang lagi.|I'm going ahead. I'll challenge you again sometime.
+Duluan, ya. Latihan dulu sana.|Off I go. Get some training in.
+Aku lanjut. Jangan lupa minum.|I'm moving on. Don't forget to drink.
 Jaga jarak satu ban saja. Anginnya hilang.|Stay one wheel behind. The wind disappears.
 Bahu jangan tegang. Itu setang, bukan jemuran.|Relax your shoulders. That is a handlebar, not a clothes rack.
 Kalau masih kuat ngobrol, berarti masih kuat gowes.|If you can still chat, you can still ride.

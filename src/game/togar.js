@@ -13,11 +13,12 @@ export class Togar {
   get s() { return (this.G.S.tgr ||= { m: 0, k: 0 }); }
   get siap() { const c = this.G.S.crt; return !!c && !SUMBAR && (c.usai || (c.b > 4 && c.b !== 17 && this.G.cerita.lk?.di !== 'togar')); }
   get tahap() { const s = this.s, n = s.m + s.k, c = this.G.S.crt; return c?.usai || c?.b > 15 || n >= 6 || this.G.akrab.hati('togar') >= 3 ? 2 : n >= 2 ? 1 : 0; }
+  pamit() { return acak(['Aku duluan. Kapan-kapan kutantang lagi.', 'Duluan, ya. Latihan dulu sana.', 'Aku lanjut. Jangan lupa minum.']); }
   get sibuk() { const G = this.G; return G.balap || G.p.crash > 0 || G.misi || G.mampir || G.kk.on || G.ponsel.on || G.ponsel.tw || G.cerita.bc || G.cerita.bawaan || G.acak.e || G.bareng?.on || G.paused; }
   step(dt) {
     const G = this.G, p = G.p, K = G.kawan; if (this.nt && !G.kk.on && p.v > 1.2 && !G.balap) { const n = this.nt; this.nt = null; K.ajak(n, G.JRS[n], 480); this.x0 = G.S.stat.m; this.bT = 25; }
     if (K.bareng && this.x0 !== undefined) { if ((this.bT -= dt) < 0) { this.bT = 55 + R() * 45; G.toast(`${TOKOH[K.n].nama}: “${acak(OBROL[K.n])}”`, '', 5200); } this.nk = K.n; } else if (this.x0 !== undefined && !this.nt && !G.balap) { const m = G.S.stat.m - this.x0; this.x0 = undefined; if (m > 400 && this.nk) { G.akrab.tambah(this.nk, 8); G.toast(`${TOKOH[this.nk].nama} pamit pulang. Gowes bareng ${(m / 1000).toFixed(1).replace('.', ',')} km.`, 'ok', 4600); } }
-    if (!this.siap || this.sibuk || K.r || (this.t -= dt) > 0) return; this.t = 6; if (p.v < 3.2 || !G.acak.lintasan(p)) return; if (K.datang('togar', G.JRS.togar, () => this.tantang(1))) { this.t = 420 + R() * 260; G.toast('Ada yang menyusul dari belakang…', '', 3200); }
+    if (!this.siap || this.sibuk || K.ada || (this.t -= dt) > 0) return; this.t = 6; if (p.v < 3.2 || !G.acak.lintasan(p)) return; if (K.datang('togar', G.JRS.togar, () => this.tantang(1))) { this.t = 420 + R() * 260; G.toast('Ada yang menyusul dari belakang…', '', 3200); }
   }
   // ---- adu sprint ----
   tantang(jalan) {
