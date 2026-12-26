@@ -1,7 +1,7 @@
 Yang baru di versi ini:
 
-- Tombol di layar ditata ulang supaya jempol lebih dekat: Lompat sekarang di atas Rem dalam satu kolom, lalu Bel dan Wheelie pas di atasnya
-- Tombol kecil Minum dan Makan di samping Rem. Bekal di tas bisa dipakai kapan saja sambil gowes, juga saat balapan, tanpa menunggu tenaga habis. Angkanya menunjukkan sisa bekal
+- Tombol di layar ditata ulang supaya jempol lebih dekat: Lompat, Wheelie, dan Rem sekarang berjejer ke bawah dalam satu kolom di samping Gowes
+- Tombol Makan dan Minum di samping Bel. Bekal di tas bisa dipakai kapan saja sambil gowes, juga saat balapan, tanpa menunggu tenaga habis. Angkanya menunjukkan sisa bekal
 - Lawan balapan sekarang adil: mereka menghindari mobil, motor, dan orang, mengerem kalau jalannya tertutup, dan bisa jatuh kalau menabrak
 - Semua bendera, umbul-umbul, dan marawa berkibar mengikuti angin. Bendera di sepeda makin berkibar saat kamu ngebut, dan tiangnya dipasang sesuai jenis sepeda
 - Tombol jual sepeda sekarang langsung terlihat di Garasi
@@ -76,8 +76,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
-- The on-screen buttons are easier to reach: Jump now sits above Brake in one column, with Bell and Wheelie right above them
-- Small Drink and Eat buttons beside Brake. Use what's in your bag any time while riding, even during a race, without waiting until you're out of stamina. The number shows how many you have left
+- The on-screen buttons are easier to reach: Jump, Wheelie, and Brake now sit in one column beside Ride
+- Eat and Drink buttons beside the Bell. Use what's in your bag any time while riding, even during a race, without waiting until you're out of stamina. The number shows how many you have left
 - Race opponents now play fair: they steer around cars, motorbikes, and people, brake when the road is blocked, and can crash if they hit something
 - Every flag, banner, and marawa waves with the wind. The flag on your bike flutters harder the faster you ride, and its pole is mounted to suit each kind of bike
 - The sell button for bikes is now right there in the Garage
