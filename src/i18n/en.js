@@ -1989,6 +1989,9 @@ Warna kulit|Skin colour
 Pendek rapi|Neat short
 Cepak|Crew cut
 Cukur tipis|Buzz cut
+Poni pendek|Short fringe
+Poni samping|Side fringe
+Klimis|Slicked back
 Jabrik|Spiky
 Kuncir kuda|Ponytail
 Bob|Bob

@@ -31,10 +31,15 @@ export function remV(g, bahan, perak, R, tw, hw, pusat, sudut, lu) {
 }
 // kaliper cakram: badan dua belah, baut, piston
 export function kalCakram(g, bahan, perak, aks, c, putar) { g.push(...c, 0, putar); bahan(g); for (const s of [-1, 1]) g.loft([[-0.03, 0.006, 0.008], [-0.026, 0.0085, 0.015], [-0.008, 0.0095, 0.019], [0.012, 0.0095, 0.019], [0.026, 0.0085, 0.014], [0.031, 0.006, 0.007]].map(([z, w, h]) => Array.from({ length: 10 }, (_, i) => { const a = i / 10 * 6.2832; return [s * 0.0105 + Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.6 * w, Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** 0.6 * h, z]; }))); aks(g).cyl([0.0185, 0, 0.001], [0.0215, 0, 0.001], 0.0095, 0.008, 14); perak(g); for (const z of [-0.022, 0.022]) g.cyl([-0.02, 0.004, z], [0.0215, 0.004, z], 0.0026, 0.0026, 6); g.pop(); }
-// botol + tempatnya. p alas, d arah sumbu, k arah menuju pipa
-export function botol(g, p, d, k, badan, tutup, pita) {
-  const Q = (t, o = 0, x = 0) => [p[0] + x, p[1] + d[1] * t + k[1] * o, p[2] + d[2] * t + k[2] * o], P = [[0, 0.03], [0.004, 0.0345], [0.012, 0.0362], [0.085, 0.0362], [0.093, 0.0325], [0.1, 0.0318], [0.108, 0.0325], [0.115, 0.0362], [0.145, 0.0362], [0.153, 0.034], [0.158, 0.030]]; g.s('white', badan, 0.28).path(P.map(([t]) => Q(t)), P.map((q) => q[1]), 16, false).cyl(Q(-0.0005), Q(0.0005), 0.03, 0.03, 14);
-  g.s('white', pita, 0.35).path([[0.03, 0.03655], [0.07, 0.03655]].map(([t]) => Q(t)), 0.03655, 16, false); const T = [[0.155, 0.0335], [0.157, 0.0345], [0.17, 0.0345], [0.176, 0.029], [0.181, 0.014], [0.19, 0.0125], [0.197, 0.0125], [0.2, 0.009], [0.2, 0.0005]]; g.s('white', tutup, 0.45).path(T.map(([t]) => Q(t)), T.map((q) => q[1]), 14, false);
+// badan botol minum: sumbu +y ke arah mulut botol, titik nol di tempat tangan menggenggam (PEG dari alasnya). Terpisah dari tempatnya supaya bisa diambil dan diminum
+export const PEG = 0.126, UJUNG_BOTOL = 0.2 - PEG;
+export function badanBotol(g, badan, tutup, pita) {
+  const p = (L, r, seg) => g.path(L.map(([t]) => [0, t - PEG, 0]), r || L.map((q) => q[1]), seg, false); g.s('white', badan, 0.28); p([[0, 0.0005], [0.0005, 0.0285], [0.004, 0.0345], [0.012, 0.0362], [0.085, 0.0362], [0.093, 0.0325], [0.1, 0.0318], [0.108, 0.0325], [0.115, 0.0362], [0.145, 0.0362], [0.153, 0.034], [0.158, 0.030]], null, 16); g.s('white', pita, 0.35); p([[0.03, 0.03655], [0.07, 0.03655]], null, 16);
+  g.s('white', tutup, 0.45); p([[0.155, 0.0335], [0.157, 0.0345], [0.17, 0.0345], [0.176, 0.029], [0.181, 0.014], [0.19, 0.0125], [0.197, 0.0125], [0.1995, 0.009], [0.2, 0.0005]], null, 14); return g;
+}
+// tempat botol. p alas, d arah sumbu, k arah menuju pipa atau setang
+export function tempatBotol(g, p, d, k) {
+  const Q = (t, o = 0, x = 0) => [p[0] + x, p[1] + d[1] * t + k[1] * o, p[2] + d[2] * t + k[2] * o];
   g.s('white', 0x18191c, 0.4, 0.1); for (const s of [-1, 1]) g.path(lurus([Q(-0.004, 0.036, s * 0.004), Q(-0.006, 0.0, s * 0.012), Q(-0.002, -0.028, s * 0.016), Q(0.03, -0.022, s * 0.031), Q(0.075, 0.006, s * 0.0385), Q(0.108, 0.02, s * 0.031), Q(0.118, 0.038, s * 0.01)], 18), 0.0027, 6); g.path([Q(-0.006, 0.04), Q(0.06, 0.0405), Q(0.12, 0.04)], [0.0045, 0.004, 0.0045], 6); for (const t of [0.022, 0.092]) g.cyl(Q(t, 0.038), Q(t, 0.06), 0.0042, 0.0042, 8); g.path(lurus([Q(-0.002, -0.028, -0.016), Q(-0.003, -0.032, 0), Q(-0.002, -0.028, 0.016)], 6), 0.0027, 6); g.path(lurus([Q(0.108, 0.02, -0.031), Q(0.106, -0.018, -0.032), Q(0.105, -0.037, 0), Q(0.106, -0.018, 0.032), Q(0.108, 0.02, 0.031)], 16), 0.0026, 6);
 }
 // spakbor membulat mengikuti ban, penyangga kawat ke as, karet lumpur di ujung

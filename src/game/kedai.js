@@ -25,6 +25,7 @@ export class Kedai {
 export const BEKAL_MAKS = 5, jumlahBekal = (S) => Object.values(S.bekal || {}).reduce((a, n) => a + n, 0);
 // bekal terbagi dua: yang diminum (menambah tenaga) dan yang dimakan (menambah isi perut)
 const DIMINUM = new Set(['air', 'isotonik', 'vitamin', 'madu', 'esteh', 'jeruk', 'kopi', 'kawa', 'tehtalua', 'tebak']);
+export const diminum = (k) => DIMINUM.has(k);
 export const isiTas = (S, j) => Object.keys(S.bekal || {}).filter((k) => MAKAN[k] && S.bekal[k] > 0 && DIMINUM.has(k) === (j === 'minum')), banyakTas = (S, j) => isiTas(S, j).reduce((a, k) => a + S.bekal[k], 0);
 // pilih yang paling pas dengan kekurangannya (kr 0..1): yang terbesar tanpa banyak terbuang, atau yang terkecil kalau semuanya kebesaran
 export function pilihBekal(S, j, kr) { const i = j === 'minum' ? 3 : 2, L = isiTas(S, j).sort((a, b) => MAKAN[b][i] - MAKAN[a][i]); return L.find((k) => MAKAN[k][i] <= kr + 0.1) || L[L.length - 1]; }

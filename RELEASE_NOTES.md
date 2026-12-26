@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Makan dan minum sambil gowes sekarang ada gerakannya: tangan kanan lepas dari setang, mengambil bekal, menyuapkannya sampai ke mulut, lalu kembali memegang setang. Tenaga terisi saat bekalnya benar-benar dimakan. Saat berjalan kaki pun begitu, dan teman yang main online melihatnya
+- Tempat botol di sepeda benar-benar dipakai. Sepeda balap, gravel, fixie, dan gunung mengambil botol dari rangka bawah, sedangkan ontel, jengki, city, dan lipat dari tempat di setang
+- Tombol menolong orang seperti Turun untuk menolong, Obati lututnya, dan Pinggirkan motornya sekarang ada di samping Lompat, Wheelie, dan Rem, dekat jempol kananmu
+- Geseran di Karakter dan Setelan hanya bergerak kalau bulatan putihnya yang disentuh, jadi menggulir layar tidak lagi mengubah bentuk wajahmu
+- Nama gaya rambut sekarang sesuai modelnya
 - Sepeda dan warga tidak lagi terbenam di trotoar jalan yang keluar dari kota, di kedua peta. Ujung trotoarnya sekarang landai, jadi bisa dilewati tanpa tersandung
 - Tombol aksi seperti Ke Warung Bu Tini pindah ke kiri di bawah misi, jadi jalan di depanmu tidak tertutup lagi
 - Buat wajahmu sendiri! 20 pengatur untuk pipi, rahang, dagu, mata, alis, hidung, dan mulut, tujuh dasar wajah, enam warna mata, dan tombol Acak wajah. Buka Karakter, lalu Wajah
@@ -84,6 +89,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Eating and drinking while you ride is now animated: your right hand leaves the bar, takes the snack, brings it to your mouth, and returns to the bar. Energy fills as you actually eat. It works on foot too, and friends online can see it
+- The bottle cage on your bike is really used. Road, gravel, fixed-gear, and mountain bikes keep the bottle on the down tube, while classic, city, and folding bikes keep it in a holder on the handlebar
+- Buttons for helping people, such as Get off to help, Treat the knee, and Move the motorbike aside, are now next to Jump, Wheelie, and Brake, close to your right thumb
+- Sliders in Character and Settings only move when you touch the white knob, so scrolling no longer changes your face
+- Hairstyle names now match how they look
 - Bikes and people no longer sink into the pavement on roads leading out of town, on both maps. Pavement ends are now ramps you can roll over
 - Action buttons such as To Warung Bu Tini moved to the left under your mission, so the road ahead stays clear
 - Make your own face! 20 sliders for cheeks, jaw, chin, eyes, brows, nose, and mouth, seven face bases, six eye colours, and a Random face button. Open Character, then Face
