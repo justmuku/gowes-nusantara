@@ -1,10 +1,12 @@
 // Pemeriksaan sambungan main bareng (buka dengan ?cekserver): 25 pemain bayangan berkumpul di server utama, lalu dua pemain bertukar pesan lewat tiap server cadangan.
 import { Ruang, HURUFSERVER } from './ruang.js';
 import { ALAMAT, MAKS_UMUM } from './awan.js';
+import { titipkan, ambilTitipan, keadaanTitipan } from '../core/titip.js';
 const tunggu = (f, ms) => new Promise((ok, no) => { const t0 = Date.now(), t = setInterval(() => { if (f()) { clearInterval(t); ok(Date.now() - t0); } else if (Date.now() - t0 > ms) { clearInterval(t); no(new Error('waktu habis')); } }, 20); });
 export async function cek() {
   document.body.innerHTML = '<div class="plang" style="margin:auto;margin-top:10vh;background:var(--hijau)"><b>Cek server</b><ol id="cekL" style="padding-left:22px;font-size:20px;display:grid;gap:8px"></ol></div>'; const L = document.getElementById('cekL'), tulis = (n, t) => { const e = document.createElement('li'); e.textContent = `Server ${n}: ${t}`; L.append(e); return e; };
   { const e = tulis('umum 443', 'menyambung…'); await new Promise((ok) => { const w = new WebSocket('wss://ws.postman-echo.com/raw'), t = setTimeout(() => { e.textContent = 'WebSocket umum: waktu habis'; ok(); }, 7000); w.onopen = () => { e.textContent = 'WebSocket umum: baik'; clearTimeout(t); w.close(); ok(); }; w.onclose = (q) => { if (!/baik/.test(e.textContent)) e.textContent = 'WebSocket umum: gagal, kode ' + q.code; clearTimeout(t); ok(); }; }); }
+  await kode(tulis('kode pindah', 'menguji…'));
   await utama(tulis('utama', 'menyambung…')).catch(() => {});
   for (const h of HURUFSERVER) {
     const e = tulis(h, 'menyambung…'); let a, b; try {
@@ -14,6 +16,13 @@ export async function cek() {
     } catch (x) { e.textContent = `Server ${h}: gagal (${x.message})`; } a?.keluar(true); b?.keluar(true);
   }
   tulis('semua', 'selesai dicek.');
+}
+// kode pindah: titip isi acak, ambil lagi, bandingkan, lalu pastikan kodenya tidak bisa dipakai dua kali
+async function kode(e) {
+  try {
+    const isi = JSON.stringify({ uji: Array.from(crypto.getRandomValues(new Uint8Array(20000))) }), t0 = Date.now(), q = await titipkan(isi), t1 = Date.now(), k1 = await keadaanTitipan(q), sama = (await ambilTitipan(q.kode)) === isi, t2 = Date.now(), k2 = await keadaanTitipan(q); let dua = 'bisa dipakai lagi'; try { await ambilTitipan(q.kode); } catch (x) { dua = x.message; }
+    e.textContent = `Kode pindah: ${sama && k1 === 'ada' && k2 === 'diambil' && /sudah dipakai/.test(dua) ? 'baik' : 'SALAH'}. Titip ${t1 - t0} ms, ambil ${t2 - t1} ms, isi ${sama ? 'sama' : 'beda'}, keadaan ${k1} lalu ${k2}. Dipakai lagi: ${dua}`;
+  } catch (x) { e.textContent = 'Kode pindah: gagal (' + x.message + ')'; }
 }
 // server utama: semua pemain bayangan mengirim posisi tiga kali sedetik di tempat yang sama, keadaan paling berat yang bisa terjadi
 async function utama(e) {
