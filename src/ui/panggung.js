@@ -17,6 +17,10 @@ export class Panggung {
   // kacamata dilepas sebentar selama wajahnya diatur
   kaca(R, v) { for (const o of R.kep.children) if (o.name === 'kacamata') o.visible = v; }
   pergi() { if (!this.hidup) return; this.hidup = 0; const G = this.G; this.kaca(G.rider, true); G.bk.root.visible = true; if (G.rider.tasM) G.rider.tasM.visible = true; G.rider.key = null; G.orbP = 0.16; }
+  // malam hari: satu lampu lembut dari samping kamera supaya wajah, badan, dan warna bajunya tetap terlihat jelas
+  lampu(L, nt) {
+    if (!this.on || nt < 0.02) { if (this.lp) { this.lp = 0; L.color.setHex(0xffe8c0); } return; } const G = this.G, c = G.cam.position, p = G.p, a = Math.atan2(c.x - p.x, c.z - p.z) + 0.55, y = G.pl.position.y; this.lp = 1; L.color.setHex(0xfff1e0); L.intensity = nt * 13; L.position.set(p.x + Math.sin(a) * 3.1, y + 2.5, p.z + Math.cos(a) * 3.1); L.target.position.set(p.x, y + 1.02, p.z); L.target.updateMatrixWorld();
+  }
   kamera(dt, c) {
     const G = this.G, p = G.p, B = BIDIK[this.b], pot = G.pot, T = (this.G.rider.C.R.head.y + 0.05) * (this.G.rider.tg || 1), k = (this.k ||= { h: B[0] * T, r: pot ? B[2] : B[1] }); if (G.ui.drag || (this.lO !== undefined && Math.abs(G.orb - this.lO) > 1e-4)) this.tuju = this.el = null;
     if (this.tuju != null) { const s = wrapPi(this.tuju - G.orb); G.orb += s * (1 - Math.exp(-6 * dt)); if (Math.abs(s) < 0.004) this.tuju = null; } if (this.el != null) G.orbP = damp(G.orbP ?? 0.1, this.el, 6, dt); this.lO = G.orb;
