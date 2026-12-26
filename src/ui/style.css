@@ -40,11 +40,12 @@ svg{width:1.4em;height:1.4em;display:block}
 .sisi{grid-area:sisi;display:grid;gap:7px}
 .sisi button{width:42px;height:42px;border-radius:11px;background:var(--gelas);display:grid;place-items:center;font-size:16px}
 /* tumpukan kiri: kotak order, lalu tanda kerusakan berjejer di bawahnya dan selebar kotak itu */
-.tumpuk{position:absolute;left:0;top:124px;width:max-content;max-width:250px;display:grid;gap:5px;justify-items:stretch}
+.tumpuk{position:absolute;left:0;top:124px;width:max-content;max-width:250px;display:grid;gap:5px;justify-items:start}
 .misi{width:226px;pointer-events:auto;touch-action:none}
 .misi:empty{display:none}.misi>div{background:var(--hijau);border-radius:10px;padding:6px 10px 7px;box-shadow:inset 0 0 0 1.5px var(--hijau),inset 0 0 0 2.5px rgba(251,250,244,.9);text-shadow:none;display:grid;gap:1px}
 .misi h4{font-size:16px;line-height:1.15;font-weight:700;display:flex;align-items:center;gap:8px}.misi h4 span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.misi h4 svg{font-size:9px;flex:none;opacity:.85;transform:rotate(90deg)}
 .misi p{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.15}.misi p b{font-variant-numeric:tabular-nums}.misi .awas{color:var(--kuning)}.misi .bar{height:4px;border-radius:2px;background:rgba(0,0,0,.32);overflow:hidden;margin-top:3px}.misi .bar i{display:block;height:100%;background:var(--kuning)}.misi .mp{color:var(--kuning);font-weight:600}
+.misi:not(.ringkas) h4{align-items:flex-start}.misi:not(.ringkas) h4 span{white-space:normal;overflow:visible;overflow-wrap:break-word}.misi:not(.ringkas) h4 svg{margin-top:5px}
 .misi.ringkas{width:auto;min-width:104px}.misi.ringkas>div{padding:5px 9px}.misi.ringkas h4 svg{transform:rotate(-90deg)}.misi.ringkas h4 span{overflow:visible}
 .pesan{display:grid;justify-items:center;gap:8px}
 .toast{display:grid;gap:6px;justify-items:center;width:min(100%,400px)}
@@ -253,11 +254,10 @@ kbd{display:none}.tutsp{display:none}.tuts kbd{display:inline}
 .bgs{margin:0 0 8px;color:#b5beb8;font-size:16px}.bgd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:8px;margin-bottom:10px}.bgd>div{background:var(--aspal2);border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.bgd h4{font-size:19px;line-height:1.1;font-weight:700;display:flex;justify-content:space-between;gap:8px}.bgd h4 em{font-style:normal;font-weight:600;color:#cfd6d1}.bgd .rwb{flex:none}.bgd small{flex:1}.bgd .deret{margin:2px 0 0;flex-wrap:wrap}.bgo{font-size:15px;color:#7fcf98;font-weight:600;padding:7px 0}
 .jjl .lebar{width:100%;margin-bottom:12px}.jjl h3{font-size:18px;font-weight:700;margin:4px 0 6px}.bgb{display:grid;gap:6px}.bgb>div{display:flex;align-items:center;gap:12px;background:var(--aspal2);border-radius:11px;padding:8px 12px}.bgb>div>div{flex:1;min-width:0}.bgb b{font-size:17px;font-weight:700}
 .pilb{display:grid;gap:8px;margin:10px 0 2px}.pilb>div{background:rgba(0,0,0,.18);border-radius:10px;padding:8px 11px;text-align:left}.pilb b{display:block;font-size:18px}.pilb small{font-size:15px;line-height:1.25;display:block;opacity:.88}.tbl.mati{opacity:.45;pointer-events:none}
-.rusaks{display:grid;gap:4px;transition:gap .15s}.rusaks:empty{display:none}
-.rusak{background:#c8321e;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700;font-size:15px;line-height:1.15;white-space:nowrap}.rusak.ringan{background:#d9941a;color:#20160a;text-shadow:none}
-/* kotak order dibuka: tandanya mengecil supaya tetap muat di layar pendek; lebih dari empat keluhan baru berpasangan */
-.misi:not(.ringkas):not(:empty)+.rusaks{gap:3px}.misi:not(.ringkas):not(:empty)+.rusaks .rusak{font-size:13.5px;padding:3px 9px;border-radius:7px}
-.rusaks.banyak{grid-template-columns:repeat(2,auto)}.rusaks.banyak .rusak{font-size:13px;padding:3px 7px;overflow:hidden;text-overflow:ellipsis}
+.rusaks{display:grid;gap:3px;width:max-content;max-width:calc(var(--lw,100vw) - 120px)}.rusaks:empty{display:none}
+.rusak{background:#c8321e;color:#fff;border-radius:7px;padding:3px 9px;font-weight:700;font-size:14px;line-height:1.15;white-space:nowrap}.rusak.ringan{background:#d9941a;color:#20160a;text-shadow:none}
+/* ukurannya sama saat kotak misi dibuka atau dilipat; kalau tidak muat ke bawah, dibuat dua kolom (hud.js) */
+.rusaks.banyak{grid-template-columns:repeat(2,auto)}
 #tirai{position:fixed;inset:0;z-index:40;background:#0b0f0e;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .36s}#tirai.on{opacity:1;pointer-events:auto}#tirai p{color:#f4f1e6;font:700 26px/1.2 "Barlow Condensed",sans-serif;text-align:center;padding:0 24px;max-width:22em}
 .bgd .tbl.dua,.bgb .tbl.dua{background:#3b434b}
 .pjf{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:44vh;overflow:auto;margin:8px 0 2px;touch-action:pan-y}.pjf button{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:8px;border:2px solid transparent;position:relative;opacity:.72}.pjf .on{border-color:#f6c21a;opacity:1}.pjf b{position:absolute;right:3px;bottom:3px;background:#f6c21a;color:#20190a;border-radius:6px;min-width:18px;font-size:14px;line-height:18px}
@@ -315,6 +315,8 @@ body.sinema #hud,body.sinema #toast,body.sinema #aksi,body.sinema #orderm{visibi
 .pesan,.tengah,.toast{grid-template-columns:minmax(0,auto);justify-content:center}.tengah,.toast{max-width:100%}.tengah button{white-space:normal;max-width:100%;line-height:1.1}
 @media (orientation:portrait) and (max-height:700px){.gowes{height:142px}.setir{height:158px}#turun{bottom:calc(170px + var(--sb))}.gowes .zs{inset:10px 0 34px}}@media (orientation:portrait) and (max-height:620px){.tengah button{font-size:16px;padding:9px 13px}#hud .toast p{font-size:16px;padding:5px 11px}}
 @media (max-width:310px){.aksi3{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.aksi3 button{font-size:10.500px}}@media (orientation:landscape) and (max-height:345px){#hud .toast p:nth-last-child(n+2){display:none}}
+/* layar sangat pendek: pesan dan tombol aksi dirapatkan di antara peta kecil dan panel data */
+#hud.sesak .toast p:nth-last-child(n+2){display:none}#hud.sesak .toast p{font-size:14px;padding:4px 9px}#hud.sesak .tengah{gap:4px}#hud.sesak .tengah button{font-size:15px;padding:5px 11px}
 /* menu dan jendela di layar kecil */
 .hpg{grid-template-columns:repeat(4,minmax(0,1fr))}.atas .saldo{margin-left:6px}
 @media (orientation:landscape){.hpg{grid-template-columns:repeat(8,minmax(0,1fr))}}
