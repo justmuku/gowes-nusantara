@@ -45,7 +45,8 @@ export class Rongsok {
   // ---- tombol ----
   aksi(A) {
     const G = this.G, p = G.p, kk = G.kk, S = G.S; if (G.akt || G.balap || p.crash > 0 || this.sb) return; const kaki = kk.on; if (kaki ? kk.fase !== 'jalan' || kk.kerja || kk.tj || kk.tt : p.v > 1.5) return; const push = (t, f) => A.push({ t, k: A.length ? 'dua' : '', f }); if (this.g && this.jarak() < (kaki ? 2.6 : 6)) push('Lihat sepeda tuanya', () => this.lihat());
-    const b = S.sepeda[S.aktif]; if (!b?.bekas || (kaki && kk.jarakSepeda() > 2.6)) return; if (b.karat) push('Amplas karatnya', () => G.rawat.sendiri('amplas')); else if (b.dasar) push('Cat ulang', () => this.pilihCat()); else { const n = nilaiJual(b), bg = n && G.rawat.dekat(kaki ? kk.park : p); if (bg && !G.misi) push('Jual sepeda ini', () => this.jual(bg)); }
+    const b = S.sepeda[S.aktif]; if (!b?.bekas || (kaki && kk.jarakSepeda() > 2.6)) return; /* memperbaiki sepeda: di kanan seperti tombol perbaikan lain (bt), sebelum Tuntun sepeda */ const urus = (t, f) => { const i = A.findIndex((q) => q.t === 'Tuntun sepeda'); A.splice(i < 0 ? A.length : i, 0, { t, k: A.length ? 'dua' : '', f, bt: 1 }); };
+    if (b.karat) urus('Amplas karatnya', () => G.rawat.sendiri('amplas')); else if (b.dasar) urus('Cat ulang', () => this.pilihCat()); else { const n = nilaiJual(b), bg = n && G.rawat.dekat(kaki ? kk.park : p); if (bg && !G.misi) push('Jual sepeda ini', () => this.jual(bg)); }
   }
   lihat(tawar = 0) {
     const G = this.G, q = this.spot; if (!q) return; const B = BIKES[q.id], c = CERITA[q.id], h = q.h, jl = RONGSOK[q.id][1]; this.tk.bicara = 1; G.pause(true); G.ui.dialog(`<h2>${B.jenis} tua</h2><p>"${SUMBAR && c[0] ? c[0] : c[1]}"</p><p>Berkarat, ${q.c.map((k) => CACAT[k]).join(', ')}. Kalau sudah dipulihkan, bisa laku sampai ${rupiah(jl)}, atau dipakai sendiri.</p>`, [['beli', `Beli ${rupiah(h)}`, S0(G, h)], ...(q.tw ? [] : [['tawar', 'Tawar', 'dua']]), ['batal', 'Nanti dulu', 'dua']], (a) => {
