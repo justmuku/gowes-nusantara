@@ -97,6 +97,13 @@ export class Boneka {
     const gm = this.capit(t), s = i ? 1 : -1, m = this.tgn[i], bs = (a, b, o) => { const X = a.clone().normalize(), Y = b.clone().addScaledVector(X, -b.dot(X)).normalize(); return o.makeBasis(X, Y, V().crossVectors(X, Y)); }; (this.gp ||= [])[i] = gm; m.quaternion.setFromRotationMatrix(bs(g, y, _m)).multiply(_q.setFromRotationMatrix(bs(V(gm.g.x * s, gm.g.y, gm.g.z), V(0, 1, 0), _m2)).invert());
     const p0 = V(gm.c.x * s, gm.c.y, gm.c.z).applyQuaternion(m.quaternion).negate().add(c), w = V(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion).add(p0); this.ik(this.bahu(i, w), w, this.UA, this.FA, pole, ...this.arms[i]); m.position.copy(p0).add(this.end).sub(w);
   }
+  // memegang gagang kecil seperti pena (sendok, kocokan): jempol dan telunjuk menjepit di titik c, pergelangan lurus mengikuti lengan bawah.
+  // turun = ujung jari menunduk (rad), guling = punggung tangan miring ke luar (rad), masuk = jari menyerong ke arah tengah badan (rad)
+  pena(i, c, t, pole, { turun = 0.45, guling = 0.6, masuk = 0.15, atas = V(0, 1, 0) } = {}) {
+    const gm = this.capit(t), s = i ? 1 : -1, m = this.tgn[i], el = this.ik(this.bahu(i, c), c, this.UA, this.FA, pole, ...this.arms[i]).clone(), X = V(), Y = V(), Z = V(), w = V(), p0 = V(); (this.gp ||= [])[i] = gm;
+    for (let n = 0; n < 5; n++) { Z.subVectors(c, el).normalize(); X.crossVectors(atas, Z).normalize(); Z.applyAxisAngle(X, turun).applyAxisAngle(atas, -s * masuk); X.crossVectors(atas, Z).normalize(); Y.crossVectors(Z, X); Y.applyAxisAngle(Z, -s * guling); X.crossVectors(Y, Z); m.quaternion.setFromRotationMatrix(_m2.makeBasis(X, Y, Z)); p0.set(gm.c.x * s, gm.c.y, gm.c.z).applyQuaternion(m.quaternion).negate().add(c); w.set(gm.w.x * s, gm.w.y, gm.w.z).applyQuaternion(m.quaternion).add(p0); el.copy(this.ik(this.bahu(i, w), w, this.UA, this.FA, pole, ...this.arms[i])); }
+    m.position.copy(p0).add(this.end).sub(w);
+  }
   // telapak rapat: jari lurus sejajar jari tengah (hormat, terima kasih)
   get rapat() { if (this.rp1) return this.rp1; const R = this.C.R, a = (f) => V().copy(R[`finger${f}-3.L`]).sub(R[`finger${f}-1.L`]).normalize(), m = a(3); return (this.rp1 = { m: this.lm.m, w: this.lm.w, q: this.lm.q.map((q, n) => (n % 3 ? Q() : Q().slerpQuaternions(ID, Q().setFromUnitVectors(a(n / 3 + 1), m), n ? 0.88 : 0.62))) }); }
   // kepalan tinju: genggaman setang yang ditutup lebih rapat
