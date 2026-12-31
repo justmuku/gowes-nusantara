@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Semua tombol ajakan, seperti Bicara, Jajan, Serahkan, Servis, dan Turun, sekarang di kanan dekat jempol. Kiri layar hanya untuk kemudi
+- Kamera orang pertama setelah jatuh: karakternya tetap utuh sampai kamera masuk ke matanya
+- Menara pandang di Puncak, Kawah Candra, dan Telaga memakai papan namanya sendiri
 - Semua warung, toko, dan rumah makan sekarang ada penjaganya, siang dan malam, sesuai namanya: Bu Tini mengelap meja, Pak De mengaduk kopi, penjual soto dan bakso menyendok kuah, pelayan Padang membawa piring bersusun, apoteker menulis etiket, dan pegawai laundry menyetrika
 - Di Sumatera Barat tiap ruko terbuka dengan isi yang cocok: sate dikipasi di panggangan, keripik balado diaduk di kuali, songket dibentangkan, kawa dituang ke batok, lamang tapai, martabak mesir, dan nasi kapau dengan sendok bergagang panjang
 - Apotek berisi rak obat dan laundry berisi mesin cuci, lapau memakai nama setempat, dan bagian dalam semua toko terang di malam hari
@@ -126,6 +129,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Every prompt button, such as Talk, Eat, Hand over, Service, and Get off, is now on the right, close to your thumb. The left side is only for steering
+- First-person camera after a fall: your character stays whole until the camera reaches the eyes
+- The viewing towers at the Summit, Candra Crater, and the Lake now carry their own name signs
 - Every stall, shop, and eatery now has someone minding it, day and night, to match its name: Bu Tini wipes the counter, Pak De stirs coffee, the soto and bakso sellers ladle broth, the Padang waiter carries stacked plates, the pharmacist writes labels, and the laundry worker irons
 - In West Sumatra every shophouse is open with the right things inside: satay fanned over charcoal, balado crisps stirred in a wok, songket held up to show, kawa poured into coconut shells, lamang tapai, martabak mesir, and nasi kapau served with a long ladle
 - The pharmacy has medicine shelves and the laundry has washing machines, the stalls there use their local names, and every shop is lit inside at night
