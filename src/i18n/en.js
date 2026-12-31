@@ -4414,6 +4414,7 @@ Kopi|Coffee
 Sayap|Wings
 Rumah gadang|Rumah gadang
 Bulan|Moon
+Kedai kopi|Coffee shop
 Kerja barista|Work as barista
 Memakai celemek…|Putting on the apron…
 Melepas celemek…|Taking off the apron…
