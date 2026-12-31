@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Kerja barista di kedai kopi: giling, padatkan, seduh, kukus susu, dan tuang latte art dengan jarimu. Dapat upah dan tip, menu baru terbuka bertahap
 - Kedai kopi baru di kedua peta: Kedai Kopi Kayuh di kota dan Lapau Kopi Ranah bergonjong di Sumatera Barat, dengan kaca bening, mesin espresso, etalase kue, teras berpayung, dan sepeda parkir
 - Di cafe kamu bisa duduk, memesan kopi atau kue, menunggu barista, lalu menyeruputnya sedikit demi sedikit untuk mengisi tenaga
 - Semua tombol ajakan, seperti Bicara, Jajan, Serahkan, Servis, dan Turun, sekarang di kanan dekat jempol. Kiri layar hanya untuk kemudi
@@ -131,6 +132,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Work as a barista at the café: grind, tamp, brew, steam milk and pour latte art with your finger. Earn wages and tips, and unlock new drinks
 - A new coffee house on both maps: Kayuh Coffee House in the city and Lapau Kopi Ranah with horned gonjong roofs in West Sumatra, with clear glass, an espresso machine, a cake case, a terrace with umbrellas and parked bikes
 - Sit down at the cafe, order coffee or cake, wait for the barista, then sip it bit by bit to regain energy
 - Every prompt button, such as Talk, Eat, Hand over, Service, and Get off, is now on the right, close to your thumb. The left side is only for steering

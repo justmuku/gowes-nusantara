@@ -4414,6 +4414,51 @@ Kopi|Coffee
 Sayap|Wings
 Rumah gadang|Rumah gadang
 Bulan|Moon
+Kerja barista|Work as barista
+Memakai celemek…|Putting on the apron…
+Melepas celemek…|Taking off the apron…
+Selesai kerja|Stop working
+Racik sekarang|Start making
+Pelanggan berikutnya|Next customer
+Menu berikutnya terbuka setelah|Next menu item unlocks after
+pesanan lagi|more orders
+tip|tip
+Sajikan|Serve
+Tahan|Hold
+Sudah jadi|Done
+Susu|Milk
+Pesanan|Order slip
+Kurang|Too little
+Kelebihan|Too much
+Pelan-pelan, airnya muncrat|Gently, the water is splashing
+Enak sekali, rasanya pas!|Delicious, spot on!
+Lumayan enak, terima kasih.|Quite nice, thank you.
+Hmm, rasanya kurang pas.|Hmm, it tastes a bit off.
+Giling biji|Grind the beans
+Padatkan bubuk|Tamp the grounds
+Seduh espresso|Pull the espresso
+Kukus susu|Steam the milk
+Takar kopi bubuk|Measure the coffee
+Tuang air mendidih|Pour boiling water
+Aduk|Stir
+Tuang gula aren|Pour the palm sugar
+Tuang susu segar|Pour fresh milk
+Tuang air melingkar|Pour in circles
+Kocok kuning telur|Whisk the egg yolk
+Tuang teh panas|Pour hot tea
+Tuang latte art|Pour latte art
+Tahan untuk menggiling, lepas di 17 sampai 19 gram.|Hold to grind, release at 17 to 19 grams.
+Tahan untuk menggiling, lepas di 14 sampai 16 gram.|Hold to grind, release at 14 to 16 grams.
+Tahan untuk menekan tamper, lepas saat tekanannya pas.|Hold to press the tamper, release at the right pressure.
+Tahan selama ekstraksi, lepas di detik 25 sampai 30, sebelum pahit.|Hold during extraction, release at 25 to 30 seconds, before it turns bitter.
+Tahan untuk mengukus, lepas di 58 sampai 66 derajat.|Hold to steam, release at 58 to 66 degrees.
+Tahan untuk menyendok, lepas di 10 sampai 12 gram.|Hold to spoon, release at 10 to 12 grams.
+Tahan untuk menuang, lepas tepat di garis.|Hold to pour, release right at the line.
+Tahan untuk menuang gula aren, lepas tepat di garis.|Hold to pour palm sugar, release right at the line.
+Geser melingkar di atas gelas, tiga putaran, jangan terburu-buru.|Swipe in circles over the glass, three turns, no rushing.
+Geser melingkar pelan untuk menyiram bubuk, empat putaran.|Swipe slow circles to wet the grounds, four turns.
+Geser melingkar cepat sampai telurnya mengembang.|Swipe quick circles until the egg turns fluffy.
+Sentuh dan geser di atas cangkir untuk menuang susu. Buat pola yang seimbang kiri dan kanan.|Touch and drag over the cup to pour milk. Draw a pattern that is balanced left and right.
 Duduk ngopi|Sit down
 Pesan minum|Order
 Seruput|Sip

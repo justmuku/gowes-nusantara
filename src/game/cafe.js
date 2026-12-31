@@ -1,6 +1,7 @@
 // Isi cafe yang bergerak atau tembus pandang (kaca, papan bertulisan, sepeda parkir, uap) dan kegiatan duduk ngopi.
 import * as THREE from 'three';
 import { Aktif } from './aktif.js';
+import { Barista, diMeja } from './barista.js';
 import { MAKAN, MENU_CAFE } from './kedai.js';
 import { KURSI, KACA, RAK, F, BAR, MEJA, diCafe, keCafe } from '../world/cafe.js';
 import { SUMBAR } from '../world/daerah.js';
@@ -15,7 +16,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI;
 const kanvas = (w, h, gambar) => { const c = document.createElement('canvas'); c.width = w; c.height = h; gambar(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 
 export class Cafe {
-  constructor(G) { this.G = G; this.q = G.world.cafe; this.g = new THREE.Group(); this.g.visible = false; this.t = 0; this.T = 0; this.sepeda = []; this.duduk = null; this.kt = G.world.cafe ? new Ngopi(G, this) : null; if (this.q) G.sc.add(this.g); }
+  constructor(G) { this.G = G; this.q = G.world.cafe; this.g = new THREE.Group(); this.g.visible = false; this.t = 0; this.T = 0; this.sepeda = []; this.duduk = null; this.kt = G.world.cafe ? new Ngopi(G, this) : null; this.kerja = G.world.cafe ? new Barista(G) : null; if (this.q) G.sc.add(this.g); }
   buat() {
     const q = this.q, g = this.g; g.position.set(q.x, q.y, q.z); g.rotation.y = q.yaw; this.ada = 1;
     // kaca: hampir bening, memantulkan langit di sudut miring
@@ -49,7 +50,7 @@ export class Cafe {
   }
   // kursi kosong terdekat dari pemain
   kursiDekat(p) { const q = this.q; if (!q) return null; const [a, b] = keCafe(q, p.x, p.z); let k = null, bd = 1.25; for (const s of KURSI) { const d = Math.hypot(s.x - a, s.z - b); if (d < bd) { bd = d; k = s; } } return k; }
-  aksi(L) { const G = this.G; if (!G.kk.on || G.kk.fase !== 'jalan' || G.akt || (this.d ?? 99) > 14) return; const k = this.kursiDekat(G.p); if (k) L.push({ t: 'Duduk ngopi', k: L.length ? 'dua' : '', f: () => this.kt.ajak(k) }); }
+  aksi(L) { const G = this.G; if (!G.kk.on || G.kk.fase !== 'jalan' || G.akt || (this.d ?? 99) > 14) return; const [a, b] = keCafe(this.q, G.p.x, G.p.z); if (diMeja(a, b)) L.push({ t: 'Kerja barista', k: L.length ? 'dua' : '', f: () => this.kerja.ajak() }); const k = this.kursiDekat(G.p); if (k) L.push({ t: 'Duduk ngopi', k: L.length ? 'dua' : '', f: () => this.kt.ajak(k) }); }
 }
 
 // ---- duduk di kursi cafe: memesan, menunggu diantar, menyeruput sedikit demi sedikit ----
