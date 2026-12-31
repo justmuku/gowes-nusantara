@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Sepeda lebih detail: nepel ruji, mata kucing, bel, dinamo, standar, emblem rangka, tuas pelepas roda, pelindung rantai, baut gir, dan kaset bertingkat
 - Kerja barista di kedai kopi: giling, padatkan, seduh, kukus susu, dan tuang latte art dengan jarimu. Dapat upah dan tip, menu baru terbuka bertahap
 - Kedai kopi baru di kedua peta: Kedai Kopi Kayuh di kota dan Lapau Kopi Ranah bergonjong di Sumatera Barat, dengan kaca bening, mesin espresso, etalase kue, teras berpayung, dan sepeda parkir
 - Di cafe kamu bisa duduk, memesan kopi atau kue, menunggu barista, lalu menyeruputnya sedikit demi sedikit untuk mengisi tenaga
@@ -132,6 +133,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- More detailed bikes: spoke nipples, wheel reflectors, bell, bottle dynamo, kickstand, head badge, quick-release levers, chainstay guard, chainring bolts and a layered cassette
 - Work as a barista at the café: grind, tamp, brew, steam milk and pour latte art with your finger. Earn wages and tips, and unlock new drinks
 - A new coffee house on both maps: Kayuh Coffee House in the city and Lapau Kopi Ranah with horned gonjong roofs in West Sumatra, with clear glass, an espresso machine, a cake case, a terrace with umbrellas and parked bikes
 - Sit down at the cafe, order coffee or cake, wait for the barista, then sip it bit by bit to regain energy
