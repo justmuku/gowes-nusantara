@@ -1,7 +1,7 @@
 Yang baru di versi ini:
 
 - Meracik kopi di kedai sekarang sepenuhnya 3D dan layar penuh: mesin espresso, penggiling, portafilter, tamper, kendi susu, ceret, gelas, dan cangkir dibuat ulang sedetail aslinya, dengan pantulan dan latar dari kedai itu sendiri.
-- Tangan karaktermu sendiri yang bekerja: memegang gagang portafilter, menekan tamper, mengukus susu, menuang air, dan menjepit sendok saat mengaduk.
+- Tangan karaktermu sendiri yang bekerja: memegang gagang portafilter, menekan tamper, mengukus susu, menuang air, dan menjepit sendok saat mengaduk. Cara memegangnya dicocokkan dengan foto barista: kendi dirangkul saat dikukus, cangkir ditadah saat menuang latte art, dan gelas ditahan saat diaduk.
 - Latte art mengalir seperti susu sungguhan: tuangan baru mendesak pola yang lama, jadi bentuk daun dan hati bisa dibuat dengan gerakan jari.
 - Sepeda lebih detail: nepel ruji, mata kucing, bel, dinamo, standar, emblem rangka, tuas pelepas roda, pelindung rantai, baut gir, dan kaset bertingkat
 - Kerja barista di kedai kopi: giling, padatkan, seduh, kukus susu, dan tuang latte art dengan jarimu. Dapat upah dan tip, menu baru terbuka bertahap
@@ -137,7 +137,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 English
 
 - Making coffee at the shop is now fully 3D and full screen: the espresso machine, grinder, portafilter, tamper, milk pitcher, kettles, glasses and cups were rebuilt in fine detail, with reflections and a background taken from the shop itself.
-- Your own character's hands do the work: holding the portafilter, pressing the tamper, steaming milk, pouring water and pinching the spoon to stir.
+- Your own character's hands do the work: holding the portafilter, pressing the tamper, steaming milk, pouring water and pinching the spoon to stir. The grips were matched against photos of real baristas: the pitcher is cradled while steaming, the cup is held from below for latte art, and the glass is steadied while stirring.
 - Latte art flows like real milk: each new pour pushes the older pattern outward, so you can draw leaves and hearts with your finger.
 - More detailed bikes: spoke nipples, wheel reflectors, bell, bottle dynamo, kickstand, head badge, quick-release levers, chainstay guard, chainring bolts and a layered cassette
 - Work as a barista at the café: grind, tamp, brew, steam milk and pour latte art with your finger. Earn wages and tips, and unlock new drinks
