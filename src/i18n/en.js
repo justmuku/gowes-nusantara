@@ -4414,4 +4414,23 @@ Kopi|Coffee
 Sayap|Wings
 Rumah gadang|Rumah gadang
 Bulan|Moon
+Duduk ngopi|Sit down
+Pesan minum|Order
+Seruput|Sip
+Gigit|Bite
+Berdiri|Stand up
+Uangmu|Your money
+Espresso|Espresso
+Cappuccino|Cappuccino
+Caffe latte|Caffe latte
+Kopi susu gula aren|Palm sugar milk coffee
+Kopi seduh manual|Hand-brewed coffee
+Croissant mentega|Butter croissant
+Roti pisang|Banana bread
+Duduk di kursi cafe…|Taking a seat…
+Bangkit dari kursi…|Getting up…
+* sedang disiapkan barista.|The barista is making your {1}.
+Pesananmu sudah datang. Selamat menikmati!|Your order is here. Enjoy!
+Habis. Enak sekali!|All gone. That was good!
+Kedai Kopi Kayuh|Kayuh Coffee House
 `;

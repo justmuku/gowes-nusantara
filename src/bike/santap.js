@@ -11,6 +11,12 @@ const botol = (badan, label, garis, tutup, k = 1) => () => {
   g.s('white', label, 0.5); p([[0.066, 0.0308], [0.0662, 0.0314], [0.1238, 0.0314], [0.124, 0.0308]]); g.s('white', garis, 0.5); p([[0.098, 0.0313], [0.0982, 0.03165], [0.1138, 0.03165], [0.114, 0.0313]]);
   g.s('white', tutup, 0.45); p([[0.174, 0.0129], [0.1742, 0.0150], [0.1865, 0.0150], [0.1885, 0.0095], [0.1895, 0.0078], [0.1985, 0.0074], [0.2005, 0.0060], [0.2007, 0.0005]], 16); return g.build();
 };
+// cangkir keramik: digenggam badannya. isi = warna permukaan minuman, buih = gambar daun di atasnya
+const cangkirTangan = (badan, isi, buih) => () => {
+  const g = new Geo(), p = (L, seg = 22) => g.path(L.map(([t]) => [0, t, 0]), L.map((q) => q[1]), seg, false); g.s('white', badan, 0.18); p([[-0.04, 0.0005], [-0.0395, 0.022], [-0.034, 0.029], [-0.01, 0.033], [0.024, 0.0355], [0.042, 0.037], [0.045, 0.0362], [0.0448, 0.0335], [0.04, 0.0325]]);
+  g.s('white', isi, 0.2); p([[0.04, 0.0325], [0.0401, 0.0005]]); if (buih) { g.s('white', buih, 0.45); for (let i = 0; i < 4; i++) g.ball(0, 0.0405, -0.016 + i * 0.01, 0.015 - i * 0.0028, 0.0008, 0.006, 12, 4); } return g.build().translate(0, 0.02, 0); /* digenggam agak di bawah, bibir cangkirnya tetap kelihatan di atas tangan */
+};
+const CGK = (isi, buih, badan = 0xf4f2ec) => ({ m: 1, r: 0.034, tip: [0.067], b: [cangkirTangan(badan, isi, buih)] });
 // lempeng makanan: garis tepi melonjong, dipotong bekas gigitan di ujung atas. a setengah lebar, b setengah panjang, t tebal, e kebulatan, y0 titik nol di dalam lempeng, ab = batas gigitan (1 utuh)
 const lempeng = (a, b, t, e, y0, ab, w1, w2, isi) => {
   const g = new Geo(), N = 30, yp = -b + 2 * b * ab, L = Array.from({ length: N }, (_, i) => { const h = i / N * 6.28318 - 1.5708, c = Math.cos(h), s = Math.sin(h); let x = Math.sign(c) * Math.abs(c) ** e * a, y = Math.sign(s) * Math.abs(s) ** e * b, gg = 0; if (ab < 1) { const q = yp - 0.0062 * Math.cos(cl(Math.abs(x) / a) * 1.5) + 0.0013 * Math.sin(x * 900); if (y > q) { y = q; gg = 1; } } return [x, y - y0, gg]; }), cy = L.reduce((s, q) => s + q[1], 0) / N;
@@ -25,6 +31,8 @@ const pisang = (n) => () => { // n: gigitan 0..3. Kulitnya terbuka tiga helai di
 // jenis benda. tip: jarak titik nol ke ujung tiap tahap (m). r: jari-jari genggaman (tongkat). t: tebal jepitan
 const ROTI = [0.09, 0.066, 0.04], L3 = (f) => [1, 0.76, 0.5].map((k) => () => f(k));
 const BENDA = {
+  espresso: CGK(0x5a2c10, 0xb8752c), cappuccino: CGK(0xc8945c, 0xf6ecd8), latte: CGK(0xb8804a, 0xf6ecd8), kopiaren: CGK(0x9a6434), kopiseduh: CGK(0x2c140a), kopi: CGK(0x241008), kawa: CGK(0x3a2008, 0, 0x6a4a2a), tehtalua: CGK(0xc8843c, 0xf8e8c0),
+  croissant: { t: 0.034, tip: ROTI, b: L3((k) => lempeng(0.028, 0.06, 0.036, 0.9, -0.038, k, 0xdb9a40, 0xc8812e, 0xf4dfae)) }, rotipisang: { t: 0.024, tip: ROTI, b: L3((k) => lempeng(0.033, 0.052, 0.024, 0.55, -0.033, k, 0xe0b868, 0x8a5424, 0xf4e2b0)) },
   air: { m: 1, r: 0.031, tip: [0.1367], b: [botol(0xcfe4ee, 0x2b6fd1, 0xf2f6fa, 0x2f80e0)] }, isotonik: { m: 1, r: 0.031, tip: [0.1367], b: [botol(0xe6eef2, 0x1746a4, 0xf4f7f9, 0xf0f3f5)] }, vitamin: { m: 1, r: 0.027, tip: [0.1189], b: [botol(0xe48a1c, 0xf6cf3a, 0xd4541c, 0xf4f1e8, 0.87)] }, madu: { m: 1, r: 0.027, tip: [0.1189], b: [botol(0xc27a14, 0xf0e2b8, 0x6b3d12, 0xd9a92a, 0.87)] },
   pisang: { r: 0.0172, tip: [0.1052, 0.0752, 0.0412], b: [pisang(0), pisang(1), pisang(2)], sisa: pisang(3) },
   roti: { t: 0.034, tip: ROTI, b: L3((k) => lempeng(0.036, 0.055, 0.04, 0.62, -0.035, k, 0xf0d9a2, 0xb9722c, 0xf7ecd0)) }, cokelat: { t: 0.015, tip: [0.082, 0.0605, 0.037], b: L3((k) => lempeng(0.0165, 0.045, 0.015, 0.28, -0.037, k, 0x4a2514, 0x5a2d18, 0xd9b27a)) },
@@ -33,6 +41,11 @@ const BENDA = {
 const geo = new Map(), ambilGeo = (f) => geo.get(f) || (geo.set(f, f()), geo.get(f));
 // celah bibir tiap tokoh: tinggi dan kedalamannya (m), dari tools/karakter/kumis.py
 const BIBIR = { pria: [1.5795, 0.1615], wanita: [1.5557, 0.147], bapak: [1.5802, 0.1565] };
+// titik tengah celah bibir tokoh (ruang rangkanya)
+export function bibirTokoh(R) {
+    const C = R.C, A = (C.dasar || C).geo.kepala, B = C.geo.kepala, sk = C.skala || 1, b = BIBIR[C.id] || BIBIR.pria, D = (A.userData.bibir ??= (() => { const P = A.attributes.position; let n = 0, d = 9; for (let i = 0; i < P.count; i++) { const e = Math.hypot(P.getX(i) * 2, P.getY(i) - b[0], P.getZ(i) - b[1]); if (e < d) { d = e; n = i; } } return n; })()), P = A.attributes.position, T = B.attributes.position;
+    /* titik tengah celah bibir, ikut bergeser kalau bentuk wajahnya diubah */ return V(0, b[0] + T.getY(D) - P.getY(D), b[1] + T.getZ(D) - P.getZ(D)).multiplyScalar(sk).applyMatrix4(R.m4[C.ix.head]);
+  }
 export const bendaSantap = (id, minum) => BENDA[id] || (minum ? BENDA.air : BENDA.roti);
 // ---- naskah gerak ---- [detik, tempat]: S setang, K saku, M mulut, D dada, B botol di tempatnya, C botol baru lepas dari tempatnya
 const NB = [[0, 'S'], [0.66, 'B'], [0.84, 'B'], [1.12, 'C'], [1.66, 'M'], [3.38, 'M'], [3.96, 'C'], [4.24, 'B'], [4.4, 'B'], [4.98, 'S']];
@@ -63,10 +76,7 @@ export class Santap {
   // tambahan bungkuk badan [maju, miring, putar]
   bungkuk() { const j = this.x?.jk || 0; return j ? [j * this.dL, j * 0.15, j * 0.2] : null; }
   // ---- letak tujuan (ruang badan) ----
-  titik() {
-    const R = this.R, C = R.C, A = (C.dasar || C).geo.kepala, B = C.geo.kepala, sk = C.skala || 1, b = BIBIR[C.id] || BIBIR.pria, D = (A.userData.bibir ??= (() => { const P = A.attributes.position; let n = 0, d = 9; for (let i = 0; i < P.count; i++) { const e = Math.hypot(P.getX(i) * 2, P.getY(i) - b[0], P.getZ(i) - b[1]); if (e < d) { d = e; n = i; } } return n; })()), P = A.attributes.position, T = B.attributes.position;
-    /* titik tengah celah bibir, ikut bergeser kalau bentuk wajahnya diubah */ return V(0, b[0] + T.getY(D) - P.getY(D), b[1] + T.getZ(D) - P.getZ(D)).multiplyScalar(sk).applyMatrix4(R.m4[C.ix.head]);
-  }
+  titik() { return bibirTokoh(this.R); }
   saku() { const R = this.R, C = R.C, g = R.bag.atasan?.geometry, h = C.R['upperleg01.R'], sk = C.skala || 1; let x = g?.userData.sk; if (g && x === undefined) { x = 0; const P = g.attributes.position, y0 = h.y / sk; for (let i = 0; i < P.count; i++) { const y = P.getY(i) - y0, z = P.getZ(i); if (y > 0.03 && y < 0.14 && z > -0.11 && z < 0.01 && P.getX(i) > -0.26) x = Math.min(x, P.getX(i)); } g.userData.sk = x; } return V((x || -0.15) * sk - 0.022, h.y + 0.085 * sk, h.z - 0.075).applyMatrix4(R.m4[C.ix.spine05]); }
   sasaran(n) { // pusat genggaman c, arah ke mulut a, jepit n (jempol ke telunjuk), arah siku p
     const R = this.R, mn = this.mn, tongkat = !this.B.t, S = R.fpA; if (n === 'K') { const c = this.saku(), qd = R.torso.quaternion; return { c, a: (tongkat ? V(0.04, 0.86, 0.5) : V(0.1, -0.93, 0.28)).normalize().applyQuaternion(_q.copy(qd)), n: this.hd(V(0.25, 0.1, -0.96)), p: this.hd(V(-0.72, -0.35, -0.6)) }; }

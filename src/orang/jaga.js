@@ -126,6 +126,7 @@ const j = (giat, laju, benda, asal, n, grup, warna, p = {}, tint = KL) => ({ v: 
 export const JAGA = {
   j_tini: SUMBAR ? j('lap', 0.17, ['lapkain'], 'orang3', 'uni', [...HIJ, CLM], { baju: '#8a2f4a', kepala: '#f0d8a0', celana: '#4a2a34', celemek: '#e8dcc0' }) : j('lap', 0.17, ['lapkain'], 'orang3', 'ibu', [...HIJ, CLM], { baju: '#4a7a5a', kepala: '#e8d8a8', celemek: '#c8553a' }),
   j_kopi: SUMBAR ? j('seduh', 0.17, ['kopiset', 'sdteh'], 'orang2', 'uda', [...RMB, 'peci'], { baju: '#7a5a3a', celana: '#3a3634', kepala: '#15161a', kulit: 'gelap' }) : j('seduh', 0.17, ['kopiset', 'sdteh'], 'orang2', 'bapak', RMB, { baju: '#6a4a34', celana: '#3a3634', rambut: '#8a8680', kulit: 'gelap' }),
+  j_barista: j('lap', 0.17, ['lapkain'], 'orang2', 'pria', RMB, { baju: '#1f2a28', celana: '#2a2c30', celemek: '#8a5a34' }),
   j_sembako: j('tulis', 0.15, ['buku', 'pena'], 'orang1', SUMBAR ? 'uni' : 'mbak', HIJ, { celana: '#3a4458' }, {}, WH),
   j_soto: j('sendok', 0.2, ['irus', 'mangkuk'], 'orang2', 'pria', [...RMB, CLM], { celana: '#2f3542', celemek: '#1f6a44' }, { pn: ALAT.panciSoto }, WB),
   j_bakso: j('sendok', 0.2, ['irus', 'mangkuk'], 'orang2', 'gemuk', [...RMB, CLM], { celana: '#2f3542', celemek: '#1c6a4a' }, { pn: ALAT.panciBakso }, WB),

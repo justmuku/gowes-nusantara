@@ -3,6 +3,7 @@ import { rng } from '../core/util.js';
 import { ground } from '../bike/physics.js';
 import { nearestRoad } from '../world/map.js';
 import { DI } from '../world/jaga_data.js';
+import { TAMU, F } from '../world/cafe.js';
 const BJ = [[0.75, 0.2, 0.16], [0.16, 0.35, 0.6], [0.9, 0.88, 0.82], [0.2, 0.42, 0.3], [0.85, 0.6, 0.15], [0.45, 0.3, 0.5], [0.32, 0.34, 0.38]];
 export class Tetap {
   constructor(world, terr, kedai) {
@@ -16,9 +17,11 @@ export class Tetap {
     // penjaga berdiri di balik mejanya, siang malam: tiap tempat yang buka selalu ada yang melayani
     this.J = []; world.lampuToko = []; /* lampu di dalam tiap tempat usaha: ikut peta terang malam hari, tanpa kilau seperti lampu jalan */ for (const c of world.cells) for (const o of c) { const d = DI[o.t]; if (!d) continue; const [x, z] = ke(o, d[1], d[3]); this.J.push({ t: d[0], jaga: 1, atap: 1, x, z, y: o.y + d[2], yaw: o.yaw + d[4], cl: 1, cw: 1, ph: 0, k: 0, tint: BJ[Math.floor(r() * BJ.length)], tw: 0.5, tini: d[0] === 'j_tini' }); world.lampuToko.push({ x: x + Math.sin(o.yaw) * 0.5, z: z + Math.cos(o.yaw) * 0.5, y: o.y + 5.3, tr: o.t[0] === 'w' || o.t === 'tenda' ? 0.42 : 0.36 }); }
     const jaga = (t, x, z, yaw, y, tint) => this.J.push({ t, jaga: 1, atap: 1, x, z, y, yaw, cl: 1, cw: 1, ph: 0, k: 0, tint, tw: 0.5 });
-    jm = [5.5, 22.5]; for (const k of kedai.L) { if (r() < 0.5) { const [a, b] = ke(k, (r() - 0.5) * 2.4, 0.75); add('orang' + Math.floor(r() * 2), a, b, k.yaw + Math.PI + (r() - 0.5) * 0.6, r() < 0.6 ? 1 : 0); } }
+    jm = [5.5, 22.5]; for (const k of kedai.L) { if (!k.cafe && r() < 0.5) { const [a, b] = ke(k, (r() - 0.5) * 2.4, 0.75); add('orang' + Math.floor(r() * 2), a, b, k.yaw + Math.PI + (r() - 0.5) * 0.6, r() < 0.6 ? 1 : 0); } }
     // koperasi desa: kasir, pembeli di antara rak, orang gudang, dan yang mengobrol di halaman
     jm = [7, 21]; for (const q of world.kopdes || []) { const y = q.y + 0.16; let p = ke(q, 3.72, 6.62); jaga('j_sembako', p[0], p[1], q.yaw, y + 0.036, [0.72, 0.1, 0.1]); p = ke(q, -7.6, 8.3); add('orang2', p[0], p[1], q.yaw + 2.6, 1, y); p = ke(q, -0.6, 8.4); add('orang0', p[0], p[1], q.yaw + 3.3, 1, y); p = ke(q, 12.9, 6.2); add('orang3', p[0], p[1], q.yaw + 0.5, 0, y); p = ke(q, -3.5, 13.6); atap = 0; obrol(p[0], p[1], 2); atap = 1; }
+    // cafe: tamu yang duduk ngopi, satu yang memesan di bar, dan pesepeda di dekat rak
+    { const q = world.cafe; if (q) { jm = [6.5, 23]; const y = q.y + F; for (const t of TAMU) { const p = ke(q, t.x, t.z); add('g_ngopi', p[0], p[1], q.yaw + t.arah, 1, y); } let p = ke(q, -0.75, -1.12); add('orang1', p[0], p[1], q.yaw + Math.PI + 0.15, 0, y); atap = 0; p = ke(q, -1.55, 6.6); add('orang8', p[0], p[1], q.yaw - 1.9, 0); atap = 1; } }
     // loket kedua di pelabuhan
     { const q = world.angkutan?.pelabuhan; if (q) { const [x, z] = ke(q, 12.6, 5.74); jaga('j_apotek', x, z, q.yaw, q.y + 0.31, [0.9, 0.9, 0.9]); } }
     for (const q of world.lahan) {
