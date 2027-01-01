@@ -8,20 +8,21 @@ import { halaman, pasangTempat, fase } from './ranah_giat.js';
 import { nearestRoad, terrainH } from '../world/map.js';
 import { mukaAir } from '../world/wilayah.js';
 import { SUNGAI_KD } from '../world/kandangan.js';
+import { Api } from '../world/api.js';
 import { clamp } from '../core/util.js';
 const PI2 = Math.PI * 2, cs = (u) => [Math.cos(u * PI2), Math.sin(u * PI2)];
 
 // ==================== gerak ====================
 // ---- mengaduk dodol: pengaduk kayu panjang (tusuk) digenggam dua tangan, daunnya berputar menyusuri dasar kawah; badan ikut mengayun ----
-const KAWAH = { z: 1.02, r: 0.54, y: 0.66 }, TSK = 1.34; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
+const KAWAH = { z: 1.02, r: 0.54, y: 0.66 }, TSK = 1.2; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
 NK.dodol = 16;
 GIAT.dodol = {
   jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.26, 0.9, 0.12], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); const a = V(-0.26, 1.3, -0.34), e = V(-0.27, 0.34, 0.58); pegang(b, 0, a, e, 0.58, V(-0.6, -0.5, -0.6), 0.0165); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
   diam(b, f, p) { poseDiam(b, f / 8, p); const e = V(-0.33, 0.01, 0.3), a = V(-0.27, 1.33, 0.2); pegang(b, 0, a, e, 0.3, V(-0.7, -0.7, -0.3), 0.0165); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
   kerja(b, f, p) {
-    const [c, s] = cs(f / NK.dodol), e = V(0.27 * s, 0.47, KAWAH.z + 0.2 * c), q = V(-0.02 + 0.09 * s, 1.13 + 0.015 * c, 0.34 + 0.085 * c), d = q.clone().sub(e).normalize(), a = e.clone().addScaledVector(d, TSK);
-    poseDiam(b, 0.25, { ...p, L: 0.2 + 0.07 * c, lentur: 0.26 + 0.05 * c, gz: 0.03 * c, gx: 0.025 * s, py: 0.13 * s, kpl: [0.24, 0.1 * s, 0], tapak: [[-0.17, 0, -0.16, 0, -0.35, [-0.25, 0.1, 1]], [0.15, 0, 0.16, 0, 0.12, [0.12, 0.1, 1]]] });
-    genggamAlat(b, 1, a, e, 0.16, V(0.9, -0.5, -0.35), 0.0165, 0.25); genggamAlat(b, 0, a, e, 0.52, V(-0.9, -0.65, -0.25), 0.0165, 0.3); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
+    const [c, s] = cs(f / NK.dodol), e = V(0.27 * s, 0.47, KAWAH.z + 0.2 * c), q = V(-0.02 + 0.09 * s, 1.09 + 0.015 * c, 0.47 + 0.075 * c), d = q.clone().sub(e).normalize(), a = e.clone().addScaledVector(d, TSK);
+    poseDiam(b, 0.25, { ...p, L: 0.2 + 0.07 * c, lentur: 0.17 + 0.05 * c, gz: 0.03 * c, gx: 0.025 * s, py: 0.13 * s, kpl: [0.24, 0.1 * s, 0], tapak: [[-0.17, 0, -0.16, 0, -0.35, [-0.25, 0.1, 1]], [0.15, 0, 0.16, 0, 0.12, [0.12, 0.1, 1]]] });
+    genggamAlat(b, 1, a, e, 0.09, V(0.9, -0.6, -0.15), 0.0165, 0.25); genggamAlat(b, 0, a, e, 0.4, V(-0.9, -0.65, -0.25), 0.0165, 0.3); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
   },
 };
 // ---- menganyam ketupat: duduk, tangan kiri menahan anyaman, tangan kanan menyusupkan lalu menarik helai janur ----
@@ -111,11 +112,22 @@ GIAT.lunta = {
 
 // ==================== alat yang dipegang ====================
 const lingkar = (r, n, y) => Array.from({ length: n }, (_, i) => { const a = -i / n * PI2; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
-// ketupat: bantal segi empat bercorak papan catur. Tegak pada salah satu sudutnya
-function ketupat(g, s = 0.036, tua = 0) {
-  const W = tua ? [0xb0a458, 0xc8bc74] : [0x86a83c, 0xbccb62], n = 4, P = (i, j, z) => { const a = i / n * 2 - 1, c = j / n * 2 - 1, t = (1 - a * a * 0.75) * (1 - c * c * 0.75); return [(a - c) * s * 0.72, (a + c) * s * 0.72, z * s * 0.52 * t]; };
-  for (const z of [1, -1]) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.s('white', W[(i + j) % 2], 0.55); const q = [P(i, j, z), P(i + 1, j, z), P(i + 1, j + 1, z), P(i, j + 1, z)]; z > 0 ? g.quad(...q) : g.quad(q[3], q[2], q[1], q[0]); } return g;
+// ketupat: bantal tebal bersudut empat dari bilah janur lebar yang saling menimpa (empat bilah tiap sisi), dengan ekor daun di dua sudut. Tegak pada salah satu sudutnya.
+// s = setengah sisi, tua = sudah direbus (kuning kecokelatan), n = kehalusan, ek = panjang ekor daunnya
+const JNR = [0xe8f0b0, 0xfff8d8, 0xffffff], RBS = [0xe8c070, 0xf4d488, 0xd8b064];
+function ketupat(g, s = 0.036, tua = 0, n = 4, ek = 0.05) {
+  const w = (tua ? RBS : JNR)[Math.abs(Math.round(s * 1e4)) % 3], f = (v) => Math.sin(v * Math.PI / 2) * 0.5 + v * 0.5, nb = (c, e) => { const t = Math.cos(c * Math.PI / 2) * Math.cos(e * Math.PI / 2); return Math.max(0, t) ** 0.42; };
+  // (a, c) di muka -1..1, lalu z; sudutnya sedikit meruncing dan sisinya sedikit cekung
+  const ttk = (a, c, z) => { const q = 1 - 0.055 * (1 - a * a) * (Math.abs(c) ** 3) , r = 1 - 0.055 * (1 - c * c) * (Math.abs(a) ** 3), A = a * r * s, C = c * q * s * 0.94; return [(A - C) * 0.707, (A + C) * 0.707, z]; }, muka = (a, c, sg) => ttk(a, c, sg * s * (0.36 + 0.3 * nb(a, c)));
+  const kisi = (P, nu, nv, uv) => { const N = (i, j) => { const e = 1e-3, u = i / nu, v = j / nv, a = P(Math.max(0, u - e), v), b = P(Math.min(1, u + e), v), c = P(u, Math.max(0, v - e)), d = P(u, Math.min(1, v + e)), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [d[0] - c[0], d[1] - c[1], d[2] - c[2]]; return [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; }, I = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) I.push(g.v(...P(i / nu, j / nv), ...N(i, j), uv[0] + (uv[2] - uv[0]) * i / nu, uv[1] + (uv[3] - uv[1]) * j / nv)); for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const o = j * (nu + 1) + i; g.tri(I[o], I[o + 1], I[o + nu + 2]); g.tri(I[o], I[o + nu + 2], I[o + nu + 1]); } };
+  g.s('ketupat', w, 0.5); kisi((u, v) => muka(f(u * 2 - 1), f(v * 2 - 1), 1), n, n, [0, 0, 1, 1]); kisi((u, v) => muka(f(1 - u * 2), f(v * 2 - 1), -1), n, n, [0.25, 0, 1.25, 1]);
+  // keempat sisi: bilahnya melipat dari muka ke belakang, perutnya sedikit menggembung
+  const L = [[1, 0], [0, 1], [-1, 0], [0, -1]]; for (const [x, y] of L) kisi((u, v) => { const t = f(u * 2 - 1), b = 1 + 0.05 * Math.sin(v * Math.PI) * (1 - t * t), a = x ? x * b : -y * t, c = y ? y * b : x * t; return ttk(a, c, s * 0.36 * (v * 2 - 1)); }, n, n > 3 ? 2 : 1, [0, 0, 1, 0.25]);
+  // ekor daun: pita tipis yang melengkung keluar dari dua sudut
+  if (ek) for (const [x, y, q] of [[1, 1, 1], [1, 1, -0.6], [-1, -1, 0.4]].slice(0, n > 3 ? 3 : 1)) pita(g, [0, x > 0 ? s * 1.3 : -s * 1.3, 0], [q * ek * 0.25, (x > 0 ? s * 1.3 + ek * 0.6 : -s * 1.3 - ek * 0.5), ek * 0.12 * q], [q * ek * 0.75, x > 0 ? s * 1.3 + ek * 0.95 : -s * 1.3 - ek * 0.7, ek * 0.3 * q], s * 0.3, tua ? 0xb89a50 : 0xa8bc48); return g;
 }
+// pita daun dua sisi dari a lewat b ke c, makin lancip
+function pita(g, a, b, c, w, warna) { g.s('white', warna, 0.55); const n = 4, P = (t) => [0, 1, 2].map((i) => a[i] * (1 - t) * (1 - t) + 2 * b[i] * t * (1 - t) + c[i] * t * t); for (let i = 0; i < n; i++) { const p = P(i / n), q = P((i + 1) / n), w0 = w / 2 * (1 - 0.75 * i / n), w1 = w / 2 * (1 - 0.75 * (i + 1) / n), A = [p[0] - w0, p[1], p[2]], B = [p[0] + w0, p[1], p[2]], C = [q[0] + w1, q[1], q[2]], D = [q[0] - w1, q[1], q[2]]; g.quad(A, B, C, D); g.quad(B, A, D, C); } return g; }
 // jukung: batang kayu ramping, lancip di dua ujungnya. y = 0 di muka air
 function geoJukung(z0, z1, isi) {
   const g = new Geo(), n = 9, P = []; for (let i = 0; i <= n; i++) { const t = i / n, q = t * 2 - 1, w = 0.37 * Math.sqrt(Math.max(0, 1 - q * q * q * q)) + 0.02, h = 0.2 + 0.17 * q * q * q * q, d = -0.17 + 0.25 * q * q * q * q; P.push([z0 + (z1 - z0) * t, w, h, d]); }
@@ -126,8 +138,8 @@ function geoJukung(z0, z1, isi) {
 Object.assign(BENDA2, {
   // tusuk: gagang bulat, daunnya pipih seperti dayung di ujung bawah
   tusuk: () => new Geo().s('wood', 0xa87c4e, 0.7).cyl([0, 0, 0], [0, -1.0, 0], 0.0165, 0.0185, 8).cyl([0, -0.98, 0], [0, -1.08, 0], 0.02, 0.026, 8).box(0, -TSK, 0, 0.1, 0.28, 0.018, 0.6).s('white', 0x2a140a, 0.25).box(0, -TSK - 0.002, 0, 0.104, 0.16, 0.022),
-  ktpt: () => { const g = ketupat(new Geo(), 0.05); g.s('white', 0xa9bc50, 0.55); for (let i = 0; i < 6; i++) { const a = -0.9 + i * 0.36; g.path([[Math.sin(a) * 0.03, 0.02, 0], [Math.sin(a) * 0.1, 0.07 + 0.03 * Math.cos(a), 0.01 * (i - 3)], [Math.sin(a) * 0.17, 0.07 + 0.05 * Math.cos(a * 2), 0.016 * (i - 2)]], [0.0055, 0.0045, 0.0015], 3, false); } return g; },
-  janur: () => new Geo().s('white', 0xc2cf68, 0.55).box(0, -0.12, 0, 0.011, 0.24, 0.0022),
+  ktpt: () => { const g = ketupat(new Geo(), 0.05, 0, 4, 0); for (let i = 0; i < 6; i++) { const a = -1.1 + i * 0.44, x = Math.sin(a), y = Math.cos(a); pita(g, [x * 0.035, 0.035 * y + 0.02, 0.006 * (i - 2.5)], [x * 0.1, 0.1 * y + 0.04, 0.02 * (i - 2.5)], [x * 0.2, 0.1 * y - 0.01 + 0.02 * (i % 2), 0.03 * (i - 2.5)], 0.017, i % 2 ? 0xb8c858 : 0xd0d888); } return g; },
+  janur: () => new Geo().s('white', 0xc2cf68, 0.5).box(0, -0.12, 0, 0.018, 0.24, 0.0018),
   kipas: () => { const g = new Geo().s('wood', 0xb08a5a, 0.8).cyl([0, 0.06, 0], [0, -0.13, 0], 0.0115, 0.009, 7); g.s('gedek', 0xe0c68c, 0.85).box(0, -0.32, 0, 0.23, 0.22, 0.006, 3); return g.s('kain', 0x9a2c30, 0.9).box(0, -0.325, 0, 0.24, 0.014, 0.009).box(-0.115, -0.325, 0, 0.012, 0.23, 0.009).box(0.115, -0.325, 0, 0.012, 0.23, 0.009); },
   bumbung: () => bumbung(new Geo(), 0.66, 1),
   campa: () => new Geo().s('wood', 0xc8a464, 0.6).box(0, -0.4, 0, 0.02, 0.4, 0.008, 0.5),
@@ -152,7 +164,6 @@ function bumbung(g, L, tg = 0) { return g.s('white', tg ? 0x8a9a4a : 0x94a050, 0
 function keping(w) { const g = new Geo().s('wood', w, 0.45), P = [[0, 0.034], [-0.034, 0.008], [-0.021, -0.032], [0.021, -0.032], [0.034, 0.008]]; return g.loft([-0.0065, 0.0065].map((z) => P.map(([x, y]) => [x, y, z]))); }
 
 // ==================== benda di tempatnya ====================
-const api = (g, x, z, k = 1) => { for (let i = 0; i < 7; i++) { const a = i * 2.4, r = 0.03 + 0.035 * (i % 3), h = (0.12 + 0.06 * (i % 3)) * k; g.s('white', [0xff8a1c, 0xffc23c, 0xff6410][i % 3], 0.4, 2).path([[x + Math.cos(a) * r, 0.03, z + Math.sin(a) * r], [x + Math.cos(a) * r * 0.7 + 0.012, 0.03 + h * 0.55, z + Math.sin(a) * r * 0.7], [x + 0.01 * Math.sin(a * 3), 0.03 + h, z]], [0.022 * k, 0.016 * k, 0.001], 5, false); } };
 const kayu = (g, x, z, yaw, n, l = 0.7) => { g.push(x, 0, z, yaw); for (let i = 0; i < n; i++) g.s('woodold', [0x9a7a5a, 0x7a5c42, 0xb0906a][i % 3], 0.9).cyl([-l / 2, 0.035 + 0.06 * Math.floor(i / 5), ((i % 5) - 2) * 0.075], [l / 2, 0.035 + 0.06 * Math.floor(i / 5), ((i % 5) - 2) * 0.075 + 0.02 * (i % 2)], 0.035, 0.031, 6); g.pop(); };
 const atapS = (g, w, d, h0, h1) => { g.s('woodold', 0xe0c8a8, 0.85); for (const x of [-1, 1]) for (const z of [-1, 1]) g.box(x * w * 0.46, 0, z * d * 0.44, 0.08, z > 0 ? h1 : h0, 0.08, 1); for (const x of [-1, 0, 1]) g.path([[x * w * 0.46, h0, -d * 0.5], [x * w * 0.46, h1, d * 0.5]], 0.035, 4); for (const [z, h] of [[-0.44, h0], [0.44, h1]]) g.box(0, h - 0.02, z * d, w * 0.96, 0.07, 0.06, 1); g.s('seng', 0xb8b4ac, 0.6, 0.35); const y = 0.06, a = [-w / 2, h0 + y, -d * 0.54], b = [-w / 2, h1 + y, d * 0.54], c = [w / 2, h1 + y, d * 0.54], e = [w / 2, h0 + y, -d * 0.54]; g.quad(a, b, c, e, [0, 0, 2, 2]); g.quad(e, c, b, a, [0, 0, 2, 2]); };
 // dapur dodol: tungku bata, kawah besi besar berisi dodol hitam mengilap, api kayu di bawahnya, dan atap seng. Asalnya di tempat berdiri pengaduk
@@ -161,7 +172,7 @@ function geoDodol() {
   for (let i = 0; i < 16; i++) { const a = (i + 0.5) / 16 * PI2; if (Math.abs(Math.atan2(Math.sin(a - Math.PI / 2), Math.cos(a - Math.PI / 2))) < 0.5) continue; for (let k = 0; k < 5; k++) { const t = a + (k % 2) * 0.1; g.push(Math.cos(t) * (r - 0.02), k * 0.108, Math.sin(t) * (r - 0.02), Math.PI / 2 - t).s('brick', k > 3 ? 0xc8a890 : 0xffffff, 0.95).box(0, 0, 0, 0.22, 0.104, 0.11, 0.4).pop(); } }
   const K = [[r + 0.045, y + 0.01], [r + 0.02, y], [r * 0.9, y - 0.12], [r * 0.66, y - 0.22], [r * 0.3, y - 0.27]]; g.s('white', 0x2c2a2a, 0.5, 0.6).loft(K.map(([a, b]) => lingkar(a, n, b - 0.01)), { capA: false }); const L = K.map(([a, b]) => lingkar(a - 0.012, n, b + 0.004)); for (let i = 0; i < 4; i++) for (let j = 0; j < n; j++) { const e = (j + 1) % n; g.quad(L[i][j], L[i][e], L[i + 1][e], L[i + 1][j]); } const KL = lingkar(r + 0.045, n, y), DL = L[0]; for (let j = 0; j < n; j++) { const e = (j + 1) % n; g.quad(KL[j], KL[e], DL[e], DL[j]); }
   const D = [[0.36, 0], [0.3, 0.014], [0.2, 0.006], [0.1, 0.02], [0.002, 0.012]].map(([a, h], k) => lingkar(a * 1.16, n, y - 0.2 + h).map(([X, Y, Z], i) => [X, Y + 0.008 * Math.sin(i / n * PI2 * 2 + k), Z])); g.s('white', 0x24100a, 0.16).loft(D); for (const s of [-1, 1]) g.s('white', 0x2c2a2a, 0.5, 0.6).path([[s * (r + 0.02), y, -0.08], [s * (r + 0.1), y + 0.03, -0.07], [s * (r + 0.1), y + 0.03, 0.07], [s * (r + 0.02), y, 0.08]], 0.011, 5);
-  g.s('white', 0x1a1210, 0.95).cyl([0, 0, 0], [0, 0.02, 0], r * 0.9, r * 0.9, 14); g.s('white', 0xff6a18, 0.5, 2); for (let i = 0; i < 9; i++) g.ball(Math.cos(i * 2.4) * 0.07 * (i % 4), 0.04, 0.14 + Math.sin(i * 2.4) * 0.06 * (i % 4), 0.05, 0.03, 0.05, 6, 4); api(g, 0, 0.2, 1.5); for (let i = 0; i < 4; i++) g.s('woodold', 0x8a6a4c, 0.9).cyl([(i - 1.5) * 0.08, 0.06, 0.2], [(i - 1.5) * 0.14, 0.05, 1.05], 0.036, 0.04, 6);
+  g.s('white', 0x1a1210, 0.95).cyl([0, 0, 0], [0, 0.02, 0], r * 0.9, r * 0.9, 14); g.s('white', 0xff5a14, 0.6, 2); for (let i = 0; i < 16; i++) g.ball(Math.cos(i * 2.4) * 0.042 * (i % 4), 0.035, 0.2 + Math.sin(i * 2.4) * 0.05 * (i % 4), 0.028, 0.02, 0.024, 6, 4); for (let i = 0; i < 4; i++) g.s('woodold', 0x8a6a4c, 0.9).cyl([(i - 1.5) * 0.08, 0.06, 0.2], [(i - 1.5) * 0.14, 0.05, 1.05], 0.036, 0.04, 6);
   g.pop(); kayu(g, 1.15, 1.35, 1.45, 13, 0.8);
   // meja kecil berisi dodol yang sudah dibungkus
   g.push(-1.2, 0, 1.2, 0.1).s('woodold', 0xe8ccaa, 0.75).box(0, 0.6, 0, 0.5, 0.035, 0.9, 1); for (const a of [-1, 1]) for (const c of [-1, 1]) g.box(a * 0.21, 0, c * 0.4, 0.045, 0.6, 0.045, 1); for (let i = 0; i < 18; i++) g.s('white', [0x3a1a10, 0xc83028, 0xe8b030][i % 3], 0.35).push(((i % 3) - 1) * 0.14, 0.635 + 0.05 * Math.floor(i / 9), (Math.floor(i / 3) % 3 - 1) * 0.24, 0.1 * (i % 4)).cyl([-0.055, 0.025, 0], [0.055, 0.025, 0], 0.025, 0.025, 8).pop(); g.pop();
@@ -170,8 +181,9 @@ function geoDodol() {
 // lapak ketupat: meja rendah berisi ketupat, untaian ketupat di palang, dan bakul janur. Asalnya di tempat duduk penganyam
 function geoKetupat() {
   const g = new Geo(); g.push(0.02, 0, 0.98).s('woodold', 0xe8ccaa, 0.75).box(0, 0.44, 0, 1.35, 0.035, 0.55, 1.2); for (const a of [-1, 1]) for (const c of [-1, 1]) g.box(a * 0.62, 0, c * 0.23, 0.05, 0.44, 0.05, 1); g.s('white', 0x3f7a34, 0.6).box(-0.3, 0.476, 0, 0.66, 0.004, 0.46).s('gedek', 0xd8b878, 0.9).cyl([0.38, 0.476, 0], [0.38, 0.53, 0], 0.2, 0.24, 16, true, 5, 1);
-  for (let i = 0; i < 22; i++) { const k = i < 15; g.push(k ? -0.55 + (i % 5) * 0.125 : 0.38 + Math.cos(i * 1.05) * 0.1, k ? 0.5 : 0.55 + 0.02 * (i % 2), k ? (Math.floor(i / 5) - 1) * 0.15 : Math.sin(i * 1.05) * 0.1, i * 1.3, -Math.PI / 2); ketupat(g, 0.06, i % 3 === 0 ? 1 : 0); g.pop(); } g.pop();
-  for (const x of [-0.78, 0.82]) g.s('wood', 0xb89a62, 0.75).cyl([x, 0, 1.42], [x, 1.72, 1.42], 0.022, 0.02, 7); g.cyl([-0.86, 1.68, 1.42], [0.9, 1.68, 1.42], 0.02, 0.02, 7); for (let u = 0; u < 5; u++) { const x = [-0.7, -0.5, 0.42, 0.6, 0.76][u]; g.s('white', 0xa9b860, 0.7); for (let k = 0; k < 5; k++) g.path([[x, 1.68, 1.42], [x + (k - 2) * 0.02, 1.45, 1.42 + 0.02 * (k % 2)]], 0.004, 3, false); for (let k = 0; k < 7; k++) { const a = k * 2.1; g.push(x + Math.cos(a) * 0.055, 1.4 - 0.055 * Math.floor(k / 2), 1.42 + Math.sin(a) * 0.05, a); ketupat(g, 0.052, u % 2); g.pop(); } }
+  for (let i = 0; i < 22; i++) { const k = i < 15; g.push(k ? -0.55 + (i % 5) * 0.125 : 0.38 + Math.cos(i * 1.05) * 0.1, k ? 0.508 : 0.55 + 0.03 * (i % 2), k ? (Math.floor(i / 5) - 1) * 0.15 : Math.sin(i * 1.05) * 0.1, i * 1.3, -Math.PI / 2); ketupat(g, k ? 0.056 : 0.05, k ? 0 : 1, 3, k ? 0.05 : 0); g.pop(); } g.pop();
+  for (const x of [-0.78, 0.82]) g.s('wood', 0xb89a62, 0.75).cyl([x, 0, 1.42], [x, 1.72, 1.42], 0.022, 0.02, 7); g.cyl([-0.86, 1.68, 1.42], [0.9, 1.68, 1.42], 0.02, 0.02, 7); for (let u = 0; u < 5; u++) { const x = [-0.68, -0.46, 0.42, 0.62, 0.8][u], m = 8; g.s('wood', 0xc8b080, 0.9).cyl([x, 1.7, 1.42], [x, 1.5, 1.42], 0.006, 0.006, 5).ball(x, 1.5, 1.42, 0.017, 0.022, 0.017, 7, 5); // seikat ketupat: ekor-ekor daunnya disatukan dengan tali, ketupatnya berdesakan di bawah
+    for (let k = 0; k < m; k++) { const a = k * 2.4 + u, t = Math.floor(k / 3), R = 0.052 + 0.012 * (k % 2), X = x + Math.cos(a) * R, Z = 1.42 + Math.sin(a) * R, Y = 1.33 - 0.07 * t - 0.012 * (k % 3); pita(g, [x, 1.5, 1.42], [x + Math.cos(a) * 0.02, (1.5 + Y) / 2 + 0.05, 1.42 + Math.sin(a) * 0.02], [X, Y + 0.06, Z], 0.02, k % 2 ? 0xa8bc48 : 0xc8cc78); g.push(X, Y, Z, Math.PI / 2 - a, 0.12 + 0.1 * (k % 3), 0.16 * Math.sin(k * 3 + u)); ketupat(g, 0.05 + 0.0021 * (k % 3), 0, 3, 0.055); g.pop(); } }
   g.push(-0.52, 0, 0.28).s('gedek', 0xd0ac74, 0.9).cyl([0, 0, 0], [0, 0.26, 0], 0.14, 0.19, 12, true, 4, 1.2).s('white', 0xb4c45a, 0.6); for (let i = 0; i < 12; i++) { const a = i * 2.4; g.path([[Math.cos(a) * 0.05, 0.1, Math.sin(a) * 0.05], [Math.cos(a) * 0.12, 0.42, Math.sin(a) * 0.12], [Math.cos(a) * 0.27, 0.5 - 0.02 * (i % 4), Math.sin(a) * 0.27]], [0.007, 0.006, 0.002], 3, false); } g.pop(); return g.build();
 }
 // haruan dibelah, dijepit bilah bambu
@@ -188,7 +200,7 @@ function geoPanggang() {
 }
 // lamang: dua baris bambu bersandar di palang besi, apinya memanjang di tengah. Asalnya di tempat duduk pembakar
 function geoLamang() {
-  const g = new Geo(), z1 = LMG.z + 0.02, z2 = z1 + 0.66, zt = (z1 + z2) / 2; g.s('white', 0x4a3a30, 0.95).box(0, 0, zt, 2.1, 0.012, 0.5); for (let i = 0; i < 34; i++) { const a = Math.sin(i * 12.99) * 43758.5, u = a - Math.floor(a); g.s('white', i % 3 ? 0xff5a14 : 0x2a2422, 0.6, i % 3 ? 2 : 0).ball(-0.95 + i * 0.0575, 0.03, zt + (u - 0.5) * 0.2, 0.035, 0.022, 0.03, 5, 4); } for (let i = 0; i < 7; i++) api(g, -0.84 + i * 0.28, zt, 1.1 + 0.3 * (i % 2)); for (let i = 0; i < 5; i++) g.s('woodold', 0x5a4232, 0.95).cyl([-0.95 + i * 0.38, 0.05, zt - 0.08], [-0.55 + i * 0.38, 0.06, zt + 0.07], 0.032, 0.028, 6);
+  const g = new Geo(), z1 = LMG.z + 0.02, z2 = z1 + 0.66, zt = (z1 + z2) / 2; g.s('white', 0x4a3a30, 0.95).box(0, 0, zt, 2.1, 0.012, 0.5); for (let i = 0; i < 34; i++) { const a = Math.sin(i * 12.99) * 43758.5, u = a - Math.floor(a); g.s('white', i % 3 ? 0xff5a14 : 0x2a2422, 0.6, i % 3 ? 2 : 0).ball(-0.95 + i * 0.0575, 0.03, zt + (u - 0.5) * 0.2, 0.035, 0.022, 0.03, 5, 4); } for (let i = 0; i < 5; i++) g.s('woodold', 0x5a4232, 0.95).cyl([-0.95 + i * 0.38, 0.05, zt - 0.08], [-0.55 + i * 0.38, 0.06, zt + 0.07], 0.032, 0.028, 6);
   g.s('karat', 0x6a6460, 0.6, 0.5); for (const z of [z1, z2]) { g.cyl([-1.12, 0.47, z], [1.12, 0.47, z], 0.012, 0.012, 6); for (const x of [-1.1, 1.1]) g.cyl([x, 0, z], [x, 0.49, z], 0.014, 0.014, 6); }
   for (let i = 0; i < 24; i++) { const x = -1.0 + i * 0.087; for (const s of [-1, 1]) { if (s < 0 && Math.abs(x - LMG.x) < 0.07) continue; const zb = s < 0 ? z1 : z2, a = [x, LMG.y + 0.05 + 0.012 * ((i * 5) % 3), zb + s * 0.045], d = s < 0 ? 0.235 : -0.235; g.push(a[0], a[1], a[2], 0, -Math.atan2(d, 0.62)); bumbung(g, 0.64); g.pop(); } }
   // yang sudah matang ditumpuk di meja
@@ -243,5 +255,17 @@ export function kerja(K, a, dt, kl) {
   return null;
 }
 const MUNDUR = { kawah: 0.75, lapakk: 0.55, bara: 0.45, lamang: 0.75, palang: 0.7, logo: 0 }; // asal benda = tempat orangnya, di belakang pusat bidangnya
-export function gambar(K, B) { if (K.dr && K.dr !== K.drU) { const p = K.G.p; K.drU = K.dr; K.dr.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)); } /* yang dekat didahulukan kalau tempatnya penuh */ for (const o of K.dr || []) { const g = -MUNDUR[o.k]; B[o.k]?.add(o.x + Math.sin(o.yaw) * g, o.y, o.z + Math.cos(o.yaw) * g, o.yaw); } }
+// api tiap benda, di ruang bendanya: [jenis, x, y, z, lebar, tinggi, kuat]
+const zL = LMG.z + 0.35, API = {
+  kawah: [[3, 0, 0, KAWAH.z + 0.55, 1.5, 1.5, 1], ...[[-0.13, 0.3, 0.3], [0.12, 0.28, 0.34], [0, 0.4, 0.4], [-0.04, 0.47, 0.28], [0.1, 0.5, 0.24]].map(([x, z, h]) => [0, x, 0.03, KAWAH.z + z, h * 0.85, h, 1]), ...Array.from({ length: 9 }, (_, i) => [1, (i % 4 - 1.5) * 0.06, 0.36, KAWAH.z + 0.56, 0.3, 2.3, 0.17]), ...[0, 1, 2].map((i) => [2, (i - 1) * 0.1, 0.1, KAWAH.z + 0.5, 0.016, 0.8, 1])],
+  lamang: [...[-0.55, 0.55].map((x) => [3, x, 0, zL, 1.7, 1.2, 1]), ...Array.from({ length: 15 }, (_, i) => [0, -0.95 + i * 0.136 + 0.02 * Math.sin(i * 5), 0.03, zL + 0.07 * Math.sin(i * 2.4), 0.3 + 0.06 * (i % 3), 0.34 + 0.13 * ((i * 7) % 4) / 3, 1]), ...Array.from({ length: 14 }, (_, i) => [1, -0.9 + i * 0.138, 0.5, zL, 0.36, 2.6, 0.13]), ...Array.from({ length: 6 }, (_, i) => [2, -0.8 + i * 0.32, 0.15, zL, 0.015, 1.1, 1])],
+  bara: [...Array.from({ length: 6 }, (_, i) => [0, -0.45 + i * 0.18, 0.75, 0.72 + 0.06 * Math.sin(i * 2.6), 0.13, 0.13 + 0.04 * (i % 3), 0.55]), ...Array.from({ length: 13 }, (_, i) => [1, -0.48 + i * 0.08, 0.88, 0.72, 0.27, 2.1, 0.18]), ...[0, 1, 2].map((i) => [2, (i - 1) * 0.3, 0.8, 0.72, 0.011, 0.6, 1])],
+}, NYALA = { kawah: [5.8, 17.9], lamang: [6, 18.1], bara: [6.6, 20.9] };
+export function gambar(K, B) {
+  if (K.dr && K.dr !== K.drU) {
+    const p = K.G.p, j = K.jam, A = (K.api ||= new Api(K.G.sc)), hm = K.G.mq === 'hemat'; K.drU = K.dr; K.dr.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)); // yang dekat didahulukan kalau tempatnya penuh
+    A.mulai(); if (!(K.tr.hujan > 0.35)) for (const o of K.dr) { const L = API[o.k], [a, b] = NYALA[o.k] || [1, 0]; if (!L || j < a || j > b) continue; const s = Math.sin(o.yaw), c = Math.cos(o.yaw), d = Math.hypot(o.x - p.x, o.z - p.z); L.forEach(([t, x, y, z, w, h, k], i) => { if ((d > 55 && t > 1) || (hm && t === 1 && i % 2)) return; const Z = z - MUNDUR[o.k]; A.tambah(t, o.x + c * x + s * Z, o.y + y, o.z - s * x + c * Z, w, h, k, ((o.x * 3.7 + o.z * 1.9 + i * 0.618) % 1 + 1) % 1); }); } A.selesai();
+  }
+  for (const o of K.dr || []) { const g = -MUNDUR[o.k]; B[o.k]?.add(o.x + Math.sin(o.yaw) * g, o.y, o.z + Math.cos(o.yaw) * g, o.yaw); }
+}
 export const tali = () => {};

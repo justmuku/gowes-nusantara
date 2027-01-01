@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Api di tungku dodol, pembakaran lamang, dan panggangan haruan sekarang hidup: lidah apinya menjilat dan bergoyang kena angin, ada asap, percikan, dan cahaya di tanah
+- Ketupat dibuat ulang seperti aslinya: bantal tebal dari anyaman janur lebar, tergantung seikat dengan ekor daunnya, dan yang sudah direbus warnanya kecokelatan
+- Pegangan pengaduk dodol dirapikan, tangannya tidak lagi masuk ke badan
 - Babak empat ceritanya terbuka: Pulang ke Banua. Lanjutan sesudah Sumatera Barat, tentang kampung Ibu di Kandangan, Nini Aluh yang mulai lupa, dan bunyi bel yang masih diingatnya
 - Kandangan punya warganya sendiri: bapak-bapak bersarung dan berpeci, ibu-ibu berkain sasirangan, petani dan pendayung memakai tanggui
 - Warga Kandangan mengaduk dodol di kawah, menganyam ketupat, memanggang haruan, membakar lamang, bermain balogo, dan menidurkan bayi di ayunan
@@ -147,6 +150,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The fires under the dodol pan, the lamang and the fish grill now look alive: flames that lick and sway in the wind, smoke, sparks and a glow on the ground
+- Ketupat are remade like the real thing: thick pillows woven from wide palm leaves, hung in bunches by their leaf tails, and brownish once boiled
+- The dodol stirrer's grip is cleaned up, so his hand no longer sinks into his body
 - Act four of the story is here: Home to the Banua. After West Sumatra, it takes you to your mother's home town Kandangan, to Nini Aluh who is starting to forget, and to the bell she still remembers
 - Kandangan now has its own people: men in sarongs and peci caps, women in sasirangan cloth, farmers and rowers in wide tanggui hats
 - People in Kandangan stir dodol in big pans, weave ketupat, grill snakehead fish, roast lamang, play balogo and rock babies to sleep in cloth cradles
