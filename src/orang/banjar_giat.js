@@ -9,6 +9,7 @@ import { nearestRoad, terrainH } from '../world/map.js';
 import { mukaAir } from '../world/wilayah.js';
 import { SUNGAI_KD } from '../world/kandangan.js';
 import { Api } from '../world/api.js';
+import { ketupat, pita } from '../gfx/ketupat.js';
 import { clamp } from '../core/util.js';
 const PI2 = Math.PI * 2, cs = (u) => [Math.cos(u * PI2), Math.sin(u * PI2)];
 
@@ -41,7 +42,7 @@ GIAT.panggang = {
   jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'kipas'); },
   diam(b, f, p) { GIAT.panggang.kerja(b, 0, p); },
   kerja(b, f, p) {
-    const w = Math.sin(f / 4 * PI2), [, s] = cs(f / 8); poseDiam(b, f / 8, { ...p, L: 0.13, lentur: 0.24, kpl: [0.3, 0.05 * s, 0], py: 0.1 }); const g = V(-0.2, 0.98 + 0.02 * w, 0.37), d = V(0.52, -0.42 + 0.34 * w, 0.72).normalize();
+    const w = Math.sin(f / 4 * PI2), [, s] = cs(f / 8); poseDiam(b, f / 8, { ...p, L: 0.13, lentur: 0.24, kpl: [0.3, 0.05 * s, 0], py: 0.1 }); const g = V(-0.23, 1.17 + 0.025 * w, 0.36), d = V(0.42, -0.1 + 0.24 * w, 0.84).normalize();
     b.pegang(0, g, d, V(-0.85, -0.6, -0.35), 0.15, 0.0115); jepitKe(b, 1, [0.27, 0.905, 0.4], [0.9, -0.6, -0.3], [-0.2, 0.9, -0.3]); b.kulitkan(0); pasang(b, 'kipas', g, g.clone().add(d), V(0.8, 0, -0.58));
   },
 };
@@ -83,15 +84,15 @@ GIAT.ayun = {
   },
 };
 // ---- mendayung jukung: duduk di buritan; daun dayung masuk air di depan, ditarik ke belakang, diangkat, lalu maju lagi ----
-const DUDUK_J = { hip: [0, 0.2, 0], L: 0.1, lentur: 0.28, kaki: [[-0.13, 0.11, 0.56], [0.13, 0.11, 0.56]], buka: 0.55, ft: -0.5, siku: 0.5 };
+const DUDUK_J = { hip: [0, 0.37, 0], L: 0.1, lentur: 0.28, kaki: [[-0.1, 0.14, 0.37], [0.1, 0.14, 0.39]], buka: 0.2, ft: 0, siku: 0.5 };
 const DAYUNG = [[0, 0.72, -0.1, -0.62, 0.26, 0.15], [0.12, 0.56, -0.34, -0.5, 0.3, 0.13], [0.3, 0.18, -0.42, -0.46, 0.25, 0.02], [0.46, -0.2, -0.34, -0.5, 0.17, -0.07], [0.56, -0.36, -0.1, -0.72, 0.15, -0.08], [0.7, -0.05, 0.14, -1.0, 0.16, -0.02], [0.86, 0.5, 0.1, -0.86, 0.21, 0.1]]; // daun dayung z y x, tangan atas, condong
 const goyang = (b, u, k = 'jukung') => taruh(b, k, 0, 0.006 * Math.sin(u * PI2), 0, 0, 0);
 NK.jukung = 16;
 GIAT.jukung = {
   jalan(b, f, p) { GIAT.jukung.kerja(b, f, p); }, diam(b, f, p) { GIAT.jukung.kerja(b, 0, p); },
   kerja(b, f) {
-    const u = f / NK.jukung, [ez, ey, ex, az, L] = kunci(DAYUNG, u); b.headQ = 0; duduk(b, 0, { ...DUDUK_J, hip: [0, 0.2, 0], L: 0.08 + L, lentur: 0.24 + L * 0.5, angguk: -0.02, look: 0.05 * Math.sin(u * PI2), tangan: [[-0.34, 0.5, 0.25], [-0.1, 0.8, az]] });
-    const a = V(-0.1, 0.76, az + 0.08), e = a.clone().addScaledVector(V(ex, ey, ez).sub(a).normalize(), 1.34), l1 = 0.035; genggamAlat(b, 1, a, e, l1, V(0.7, -0.6, -0.3), 0.0145, 0.2); genggamAlat(b, 0, a, e, l1 + 0.43, V(-0.9, -0.4, -0.3), 0.0145, 0.2); b.kulitkan(0); pasang(b, 'dayung', a, e, V(1, 0, 0)); goyang(b, u);
+    const u = f / NK.jukung, [ez, ey, ex, az, L] = kunci(DAYUNG, u); b.headQ = 0; duduk(b, 0, { ...DUDUK_J, L: 0.08 + L, lentur: 0.24 + L * 0.5, angguk: -0.02, look: 0.05 * Math.sin(u * PI2), tangan: [[-0.34, 0.67, 0.25], [-0.1, 0.97, az]] });
+    const a = V(-0.1, 0.93, az + 0.08), e = a.clone().addScaledVector(V(ex, ey + 0.05, ez).sub(a).normalize(), 1.34), l1 = 0.035; genggamAlat(b, 1, a, e, l1, V(0.7, -0.6, -0.3), 0.0145, 0.2); genggamAlat(b, 0, a, e, l1 + 0.43, V(-0.9, -0.4, -0.3), 0.0145, 0.2); b.kulitkan(0); pasang(b, 'dayung', a, e, V(1, 0, 0)); goyang(b, u);
   },
 };
 // ---- malunta (menjala): berdiri di jukung, jala digendong, diayun, dilempar sampai terbuka bundar, tenggelam, lalu ditarik pelan-pelan ----
@@ -112,22 +113,6 @@ GIAT.lunta = {
 
 // ==================== alat yang dipegang ====================
 const lingkar = (r, n, y) => Array.from({ length: n }, (_, i) => { const a = -i / n * PI2; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
-// ketupat: bantal tebal bersudut empat dari bilah janur lebar yang saling menimpa (empat bilah tiap sisi), dengan ekor daun di dua sudut. Tegak pada salah satu sudutnya.
-// s = setengah sisi, tua = sudah direbus (kuning kecokelatan), n = kehalusan, ek = panjang ekor daunnya
-const JNR = [0xe8f0b0, 0xfff8d8, 0xffffff], RBS = [0xe8c070, 0xf4d488, 0xd8b064];
-function ketupat(g, s = 0.036, tua = 0, n = 4, ek = 0.05) {
-  const w = (tua ? RBS : JNR)[Math.abs(Math.round(s * 1e4)) % 3], f = (v) => Math.sin(v * Math.PI / 2) * 0.5 + v * 0.5, nb = (c, e) => { const t = Math.cos(c * Math.PI / 2) * Math.cos(e * Math.PI / 2); return Math.max(0, t) ** 0.42; };
-  // (a, c) di muka -1..1, lalu z; sudutnya sedikit meruncing dan sisinya sedikit cekung
-  const ttk = (a, c, z) => { const q = 1 - 0.055 * (1 - a * a) * (Math.abs(c) ** 3) , r = 1 - 0.055 * (1 - c * c) * (Math.abs(a) ** 3), A = a * r * s, C = c * q * s * 0.94; return [(A - C) * 0.707, (A + C) * 0.707, z]; }, muka = (a, c, sg) => ttk(a, c, sg * s * (0.36 + 0.3 * nb(a, c)));
-  const kisi = (P, nu, nv, uv) => { const N = (i, j) => { const e = 1e-3, u = i / nu, v = j / nv, a = P(Math.max(0, u - e), v), b = P(Math.min(1, u + e), v), c = P(u, Math.max(0, v - e)), d = P(u, Math.min(1, v + e)), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [d[0] - c[0], d[1] - c[1], d[2] - c[2]]; return [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; }, I = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) I.push(g.v(...P(i / nu, j / nv), ...N(i, j), uv[0] + (uv[2] - uv[0]) * i / nu, uv[1] + (uv[3] - uv[1]) * j / nv)); for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const o = j * (nu + 1) + i; g.tri(I[o], I[o + 1], I[o + nu + 2]); g.tri(I[o], I[o + nu + 2], I[o + nu + 1]); } };
-  g.s('ketupat', w, 0.5); kisi((u, v) => muka(f(u * 2 - 1), f(v * 2 - 1), 1), n, n, [0, 0, 1, 1]); kisi((u, v) => muka(f(1 - u * 2), f(v * 2 - 1), -1), n, n, [0.25, 0, 1.25, 1]);
-  // keempat sisi: bilahnya melipat dari muka ke belakang, perutnya sedikit menggembung
-  const L = [[1, 0], [0, 1], [-1, 0], [0, -1]]; for (const [x, y] of L) kisi((u, v) => { const t = f(u * 2 - 1), b = 1 + 0.05 * Math.sin(v * Math.PI) * (1 - t * t), a = x ? x * b : -y * t, c = y ? y * b : x * t; return ttk(a, c, s * 0.36 * (v * 2 - 1)); }, n, n > 3 ? 2 : 1, [0, 0, 1, 0.25]);
-  // ekor daun: pita tipis yang melengkung keluar dari dua sudut
-  if (ek) for (const [x, y, q] of [[1, 1, 1], [1, 1, -0.6], [-1, -1, 0.4]].slice(0, n > 3 ? 3 : 1)) pita(g, [0, x > 0 ? s * 1.3 : -s * 1.3, 0], [q * ek * 0.25, (x > 0 ? s * 1.3 + ek * 0.6 : -s * 1.3 - ek * 0.5), ek * 0.12 * q], [q * ek * 0.75, x > 0 ? s * 1.3 + ek * 0.95 : -s * 1.3 - ek * 0.7, ek * 0.3 * q], s * 0.3, tua ? 0xb89a50 : 0xa8bc48); return g;
-}
-// pita daun dua sisi dari a lewat b ke c, makin lancip
-function pita(g, a, b, c, w, warna) { g.s('white', warna, 0.55); const n = 4, P = (t) => [0, 1, 2].map((i) => a[i] * (1 - t) * (1 - t) + 2 * b[i] * t * (1 - t) + c[i] * t * t); for (let i = 0; i < n; i++) { const p = P(i / n), q = P((i + 1) / n), w0 = w / 2 * (1 - 0.75 * i / n), w1 = w / 2 * (1 - 0.75 * (i + 1) / n), A = [p[0] - w0, p[1], p[2]], B = [p[0] + w0, p[1], p[2]], C = [q[0] + w1, q[1], q[2]], D = [q[0] - w1, q[1], q[2]]; g.quad(A, B, C, D); g.quad(B, A, D, C); } return g; }
 // jukung: batang kayu ramping, lancip di dua ujungnya. y = 0 di muka air
 function geoJukung(z0, z1, isi) {
   const g = new Geo(), n = 9, P = []; for (let i = 0; i <= n; i++) { const t = i / n, q = t * 2 - 1, w = 0.37 * Math.sqrt(Math.max(0, 1 - q * q * q * q)) + 0.02, h = 0.2 + 0.17 * q * q * q * q, d = -0.17 + 0.25 * q * q * q * q; P.push([z0 + (z1 - z0) * t, w, h, d]); }
@@ -150,7 +135,7 @@ Object.assign(BENDA2, {
     g.s('wood', 0xc8b080, 0.9); for (const s of [-1, 1]) g.path([[s * 0.05, 0, 0], [s * 0.27, -0.42, 0], [s * 0.44, H + 1.32, 0]], 0.009, 5); g.s('songket2', 0xffffff, 0.85); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], uv = [i / n * 1.2, j / m, (i + 1) / n * 1.2, (j + 1) / m]; g.quad(q[0], q[1], q[2], q[3], uv).quad(q[3], q[2], q[1], q[0], uv); }
     return g.s('kain', 0xf2e6c8, 0.9).push(0.03, H + 0.795, 0, 0, 0, 0.12).ball(0, 0, 0, 0.145, 0.07, 0.08, 9, 6).pop().s('white', 0xc08a64, 0.6).ball(-0.165, H + 0.868, 0, 0.062, 0.062, 0.058, 9, 7).s('kain', 0xf0f0e8, 0.9).ball(-0.187, H + 0.883, 0, 0.058, 0.06, 0.06, 8, 6);
   },
-  jukung: () => geoJukung(-0.85, 3.6, [0.95, 2.1]).push(0, 0.1, 1.55).s('gedek', 0xd0ac74, 0.9).cyl([0, 0, 0], [0, 0.2, 0], 0.16, 0.22, 12, true, 4, 1).s('sayur', 0x8ab04a, 0.8).ball(0.06, 0.2, 0.03, 0.1, 0.07, 0.1, 8, 5).ball(-0.07, 0.2, -0.04, 0.09, 0.07, 0.09, 8, 5).s('white', 0xd8b03c, 0.6).ball(0.0, 0.22, 0.1, 0.06, 0.05, 0.05, 7, 5).pop(),
+  jukung: () => geoJukung(-0.85, 3.6, [0.95, 2.1]).s('wood', 0x7a5638, 0.75).box(0, 0.21, -0.05, 0.66, 0.03, 0.26, 1).push(0, 0.1, 1.55).s('gedek', 0xd0ac74, 0.9).cyl([0, 0, 0], [0, 0.2, 0], 0.16, 0.22, 12, true, 4, 1).s('sayur', 0x8ab04a, 0.8).ball(0.06, 0.2, 0.03, 0.1, 0.07, 0.1, 8, 5).ball(-0.07, 0.2, -0.04, 0.09, 0.07, 0.09, 8, 5).s('white', 0xd8b03c, 0.6).ball(0.0, 0.22, 0.1, 0.06, 0.05, 0.05, 7, 5).pop(),
   jukung2: () => geoJukung(-2.1, 2.3, [-1.1, 1.3]).push(0, 0.1, -0.75).s('gedek', 0xb8945c, 0.9).cyl([0, 0, 0], [0, 0.24, 0], 0.13, 0.17, 10, true, 4, 1).pop(),
   dayung: () => { const g = new Geo().s('wood', 0xa8804e, 0.7).cyl([0, 0.01, 0], [0, -0.92, 0], 0.0145, 0.0145, 7).cyl([-0.055, 0.01, 0], [0.055, 0.01, 0], 0.0135, 0.0135, 7); g.loft([[-0.88, 0.02], [-0.98, 0.065], [-1.2, 0.082], [-1.33, 0.06], [-1.38, 0.015]].map(([y, w]) => [[w, y, 0], [0, y, 0.011], [-w, y, 0], [0, y, -0.011]])); return g; },
   // jala: kerucut tipis dari benang, dengan pemberat di tepinya

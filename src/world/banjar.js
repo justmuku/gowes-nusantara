@@ -8,6 +8,7 @@ import { TUGU_KT, MASJID_IC, LAHAN_KD, diLahanKD, padatKD } from './kandangan.js
 import { ada2, pasang2, buatKetupat2 } from './banjar2.js';
 import { ikutRuas } from './roads.js';
 import { pasangLantai } from './lantai.js';
+import { ketupat as anyaman } from '../gfx/ketupat.js';
 import { rng, hash2, clamp } from '../core/util.js';
 const PI = Math.PI, G = () => new Geo(), W1 = [1, 1, 1], daftar = (n, g, w, d, far) => { if (!RC && P[n]) P[n].jauh = g.rapikan(0.022).build(); else P[n] = { geo: g.rapikan(0.007).build(), w, d, far, near: 0 }; };
 const cincin = (r, y, n, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
@@ -17,11 +18,10 @@ function lengkung(g, x, y, z, w, h, n = RC ? 10 : 5) { const r = w / 2, k = h - 
 function kerawang(g, x, y, z, w, h) { g.s('white', 0xf2f2ec, 0.6); lengkung(g, x, y - 0.12, z, w + 0.34, h + 0.3); g.s('white', 0x8fa0a6, 0.5); lengkung(g, x, y, z + 0.03, w, h); if (!RC) return; g.s('white', 0xeef0ea, 0.6); for (let i = 1; i < Math.round(h / 0.55); i++) { const yy = y + i * 0.55, r = w / 2, u = yy - (y + h - r), q = u > 0 ? Math.sqrt(Math.max(0, r * r - u * u)) : r; g.box(x, yy, z + 0.05, q * 2, 0.09, 0.03, 0, 'ftu'); } for (let i = 1; i < Math.round(w / 0.5); i++) { const xx = x - w / 2 + i * w / Math.round(w / 0.5), q = Math.sqrt(Math.max(0, (w / 2) ** 2 - (xx - x) ** 2)); g.box(xx, y, z + 0.05, 0.09, h - w / 2 + q, 0.03, 0, 'flr'); } }
 const kubah = (g, x, y, z, r, tinggi = 1) => { const n = RC ? 24 : 10, m = RC ? 10 : 5; g.s('white', 0x7a5238, 0.34, 0.45); g.loft(Array.from({ length: m + 1 }, (_, i) => { const a = i / m * PI / 2; return cincin(Math.max(0.02, Math.cos(a) * r * (1 + 0.05 * Math.sin(a * 2))), 0, n).map(([u, , v]) => [x + u, y + Math.sin(a) * r * tinggi, z + v]); }).reverse()); g.s('white', 0xc89a3c, 0.3, 0.8); g.cyl([x, y + r * tinggi - 0.1, z], [x, y + r * tinggi + r * 0.34, z], r * 0.035, r * 0.02, 6).ball(x, y + r * tinggi + r * 0.12, z, r * 0.07, r * 0.07, r * 0.07, 8, 5); };
 // ---- Tugu Ketupat: empat tiang batang kelapa, atap tumpang biru, dua ketupat anyaman ----
-function ketupat(g, x, y, z, s, ry, rz) {
-  g.push(x, y, z, ry, 0, rz); const n = 7, H = [0xc6d05a, 0x86a63a], F = (u, v, k) => [(u - v) * 0.5 * s, (u + v) * 0.5 * s, k * s * 0.17 * (1 - Math.max(Math.abs(u), Math.abs(v)) ** 3) ** 0.6];
-  for (const k of [-1, 1]) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = i / n * 2 - 1, b = (i + 1) / n * 2 - 1, c = j / n * 2 - 1, d = (j + 1) / n * 2 - 1, tl = (i + j) % 2; g.s('white', H[tl], 0.6); const q = [F(a, c, k), F(b, c, k), F(b, d, k), F(a, d, k)], e = tl ? 0.035 * s * k : 0; for (const p of q) p[2] += e; if (k > 0) g.quad(...q, [0, 0, 1, 1]); else g.quad(q[1], q[0], q[3], q[2], [0, 0, 1, 1]); }
-  g.s('white', 0x7fa03a, 0.55); for (const q of [-1, 1]) g.path([[0, s * 0.94, 0], [q * s * 0.20, s * 1.30, 0.05], [q * s * 0.42, s * 1.62, 0.1], [q * s * 0.56, s * 1.50, 0.08], [q * s * 0.50, s * 1.28, 0]], [0.07 * s, 0.06 * s, 0.05 * s, 0.04 * s, 0.02 * s], RC ? 7 : 4); g.pop();
-}
+const ketupat = (g, x, y, z, s, ry, rz) => {
+  g.push(x, y, z, ry, 0, rz); anyaman(g, s / 1.37, 0, RC ? 30 : 10, 0, { ul: 1.5, gb: RC ? 0.05 : 0, warna: 0xdcf0a4 });
+  g.s('white', 0x8fae40, 0.55); for (const q of [-1, 1]) g.path([[0, s * 0.94, 0], [q * s * 0.20, s * 1.30, 0.05], [q * s * 0.42, s * 1.62, 0.1], [q * s * 0.56, s * 1.50, 0.08], [q * s * 0.50, s * 1.28, 0]], [0.07 * s, 0.06 * s, 0.05 * s, 0.04 * s, 0.02 * s], RC ? 7 : 4); g.pop();
+};
 dua(() => {
   const g = G(), n = RC ? 40 : 18, kr = 0xe9dcbe, mr = 0x8a4a34;
   { const m = RC ? 64 : 32, k = 9; g.s('aspal', 0xffffff, 0.95); for (let i = 0; i < m; i++) { const a = i / m * PI * 2, b = (i + 1) / m * PI * 2, V = (t, r) => [Math.sin(t) * r, -0.04, Math.cos(t) * r]; g.quad(V(a, 28.6), V(b, 28.6), V(b, 24.8), V(a, 24.8), [i * k / 4 % 1, 0, i * k / 4 % 1 + 0.7, 0.9]); } } // aspal sampai ke tepi taman
