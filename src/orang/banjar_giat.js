@@ -15,15 +15,16 @@ const PI2 = Math.PI * 2, cs = (u) => [Math.cos(u * PI2), Math.sin(u * PI2)];
 
 // ==================== gerak ====================
 // ---- mengaduk dodol: pengaduk kayu panjang (tusuk) digenggam dua tangan, daunnya berputar menyusuri dasar kawah; badan ikut mengayun ----
-const KAWAH = { z: 1.02, r: 0.54, y: 0.66 }, TSK = 1.2; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
+const KAWAH = { z: 0.94, r: 0.54, y: 0.66 }, TSK = 1.0; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
 NK.dodol = 16;
 GIAT.dodol = {
   jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.26, 0.9, 0.12], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); const a = V(-0.26, 1.3, -0.34), e = V(-0.27, 0.34, 0.58); pegang(b, 0, a, e, 0.58, V(-0.6, -0.5, -0.6), 0.0165); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
   diam(b, f, p) { poseDiam(b, f / 8, p); const e = V(-0.33, 0.01, 0.3), a = V(-0.27, 1.33, 0.2); pegang(b, 0, a, e, 0.3, V(-0.7, -0.7, -0.3), 0.0165); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
   kerja(b, f, p) {
-    const [c, s] = cs(f / NK.dodol), e = V(0.27 * s, 0.47, KAWAH.z + 0.2 * c), q = V(-0.02 + 0.09 * s, 1.09 + 0.015 * c, 0.47 + 0.075 * c), d = q.clone().sub(e).normalize(), a = e.clone().addScaledVector(d, TSK);
-    poseDiam(b, 0.25, { ...p, L: 0.2 + 0.07 * c, lentur: 0.17 + 0.05 * c, gz: 0.03 * c, gx: 0.025 * s, py: 0.13 * s, kpl: [0.24, 0.1 * s, 0], tapak: [[-0.17, 0, -0.16, 0, -0.35, [-0.25, 0.1, 1]], [0.15, 0, 0.16, 0, 0.12, [0.12, 0.1, 1]]] });
-    genggamAlat(b, 1, a, e, 0.09, V(0.9, -0.6, -0.15), 0.0165, 0.25); genggamAlat(b, 0, a, e, 0.4, V(-0.9, -0.65, -0.25), 0.0165, 0.3); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
+    // e = ujung daun di dasar kawah, q = pegangan tangan atas di depan dada; gagang selalu lewat keduanya, jadi ujungnya tidak pernah mendekati muka
+    const [c, s] = cs(f / NK.dodol), e = V(0.24 * s, 0.49, KAWAH.z + 0.17 * c), q = V(0.035 + 0.07 * s, 1.15 - 0.045 * c, 0.37 + 0.085 * c), d = q.clone().sub(e).normalize(), a = q.clone().addScaledVector(d, 0.055);
+    poseDiam(b, 0.25, { ...p, L: 0.17 + 0.06 * c, lentur: 0.22 + 0.05 * c, gz: 0.03 * c, gx: 0.02 * s, py: 0.1 * s, kpl: [0.3, 0.08 * s, 0], tapak: [[-0.15, 0, -0.14, 0, -0.35, [-0.25, 0.1, 1]], [0.15, 0, 0.12, 0, 0.12, [0.12, 0.1, 1]]] });
+    genggamAlat(b, 1, a, e, 0.055, V(0.85, -0.8, -0.3), 0.0165, 0.25); genggamAlat(b, 0, a, e, 0.33, V(-0.9, -0.7, -0.25), 0.0165, 0.3); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
   },
 };
 // ---- menganyam ketupat: duduk, tangan kiri menahan anyaman, tangan kanan menyusupkan lalu menarik helai janur ----
@@ -122,7 +123,7 @@ function geoJukung(z0, z1, isi) {
 }
 Object.assign(BENDA2, {
   // tusuk: gagang bulat, daunnya pipih seperti dayung di ujung bawah
-  tusuk: () => new Geo().s('wood', 0xa87c4e, 0.7).cyl([0, 0, 0], [0, -1.0, 0], 0.0165, 0.0185, 8).cyl([0, -0.98, 0], [0, -1.08, 0], 0.02, 0.026, 8).box(0, -TSK, 0, 0.1, 0.28, 0.018, 0.6).s('white', 0x2a140a, 0.25).box(0, -TSK - 0.002, 0, 0.104, 0.16, 0.022),
+  tusuk: () => new Geo().s('wood', 0xa87c4e, 0.7).cyl([0, 0, 0], [0, 0.24 - TSK, 0], 0.0165, 0.0185, 8).cyl([0, 0.26 - TSK, 0], [0, 0.16 - TSK, 0], 0.02, 0.026, 8).box(0, -TSK, 0, 0.1, 0.28, 0.018, 0.6).s('white', 0x2a140a, 0.25).box(0, -TSK - 0.002, 0, 0.104, 0.16, 0.022),
   ktpt: () => { const g = ketupat(new Geo(), 0.05, 0, 4, 0); for (let i = 0; i < 6; i++) { const a = -1.1 + i * 0.44, x = Math.sin(a), y = Math.cos(a); pita(g, [x * 0.035, 0.035 * y + 0.02, 0.006 * (i - 2.5)], [x * 0.1, 0.1 * y + 0.04, 0.02 * (i - 2.5)], [x * 0.2, 0.1 * y - 0.01 + 0.02 * (i % 2), 0.03 * (i - 2.5)], 0.017, i % 2 ? 0xb8c858 : 0xd0d888); } return g; },
   janur: () => new Geo().s('white', 0xc2cf68, 0.5).box(0, -0.12, 0, 0.018, 0.24, 0.0018),
   kipas: () => { const g = new Geo().s('wood', 0xb08a5a, 0.8).cyl([0, 0.06, 0], [0, -0.13, 0], 0.0115, 0.009, 7); g.s('gedek', 0xe0c68c, 0.85).box(0, -0.32, 0, 0.23, 0.22, 0.006, 3); return g.s('kain', 0x9a2c30, 0.9).box(0, -0.325, 0, 0.24, 0.014, 0.009).box(-0.115, -0.325, 0, 0.012, 0.23, 0.009).box(0.115, -0.325, 0, 0.012, 0.23, 0.009); },
