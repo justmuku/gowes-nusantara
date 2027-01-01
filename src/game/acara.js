@@ -8,7 +8,7 @@ import { edges, nodes, pointAt, region } from '../world/map.js';
 import { V as KEND } from '../vehicles/models.js';
 import { Tokoh } from '../orang/tokoh.js';
 import { TOKOH } from './cerita.js';
-import { SUMBAR } from '../world/daerah.js';
+import { LUAR as SUMBAR } from '../world/daerah.js';
 import { tirai } from '../ui/tirai.js';
 import { hariIni } from '../core/waktu.js';
 import { TahunBaru, tahapTB } from './tahunbaru.js';
@@ -94,5 +94,5 @@ export class Acara {
   }
   beres(n, t, nanti) { const G = this.G; this.s.ok = 1; if (n) G.uang(n); G.xp(200); setTimeout(() => { G.audio.menang(); G.toast(n ? `${t} +${rupiah(n)}` : t, 'ok', 5600); }, nanti ? 1800 : 0); G.S.stat.acara = (G.S.stat.acara || 0) + 1; G.save(); }
   tunjuk() { const G = this.G, p = G.p, T = this.sisa(); if (!T.length || G.balap) return; if (G.misi) return G.toast('Selesaikan ordermu dulu.'); const q = [...T].sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; G.navigasi({ nama: q.nama || (this.j === 'agustus' ? 'tiang bendera terdekat' : 'lapak takjil'), x: q.jx, z: q.jz, ik: 'acara' }); }
-  layar() { const j = this.j; if (!j) return '<p class="ksg">Belum ada acara hari ini. Agustusan, Ramadan, Lebaran, dan Tahun Baru datang sesuai tanggalnya, atau pilih sendiri di Setelan, bagian Dunia.</p>'; if (SUMBAR) return `<div class="hpk"><h4>${NAMA_ACARA[j]}</h4><p>Acaranya diadakan di Pulau Samudra. Di Sumatera Barat jalanan ikut dihias.</p></div>`; const s = this.s; if (j === 'tahunbaru') return this.tb.layar(s); const  n = this.titik.length, a = s.n.length; return `<div class="hpk aktif"><h4>${NAMA_ACARA[j]}<em>${s.ok ? 'Beres' : `${a} dari ${n}`}</em></h4><p>${KET[j]}</p><div class="bar"><i style="width:${s.ok ? 100 : a / n * 100}%"></i></div>${s.ok ? '<small>Sudah selesai untuk hari ini. Besok bisa diulang.</small>' : '<button class="tbl kecil2" data-h="acara:jalan">Tunjukkan jalan</button>'}</div>${j === 'agustus' ? '' : `<div class="crb">${this.titik.map((q, i) => `<div class="${s.n.includes(i) ? 'ok' : ''}"><i>${s.n.includes(i) ? '✓' : i + 1}</i>${q.nama}</div>`).join('')}</div>`}`; }
+  layar() { const j = this.j; if (!j) return '<p class="ksg">Belum ada acara hari ini. Agustusan, Ramadan, Lebaran, dan Tahun Baru datang sesuai tanggalnya, atau pilih sendiri di Setelan, bagian Dunia.</p>'; if (SUMBAR) return `<div class="hpk"><h4>${NAMA_ACARA[j]}</h4><p>Acaranya diadakan di Pulau Samudra. Di sini jalanan ikut dihias.</p></div>`; const s = this.s; if (j === 'tahunbaru') return this.tb.layar(s); const  n = this.titik.length, a = s.n.length; return `<div class="hpk aktif"><h4>${NAMA_ACARA[j]}<em>${s.ok ? 'Beres' : `${a} dari ${n}`}</em></h4><p>${KET[j]}</p><div class="bar"><i style="width:${s.ok ? 100 : a / n * 100}%"></i></div>${s.ok ? '<small>Sudah selesai untuk hari ini. Besok bisa diulang.</small>' : '<button class="tbl kecil2" data-h="acara:jalan">Tunjukkan jalan</button>'}</div>${j === 'agustus' ? '' : `<div class="crb">${this.titik.map((q, i) => `<div class="${s.n.includes(i) ? 'ok' : ''}"><i>${s.n.includes(i) ? '✓' : i + 1}</i>${q.nama}</div>`).join('')}</div>`}`; }
 }

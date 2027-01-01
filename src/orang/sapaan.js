@@ -1,6 +1,8 @@
 // Ucapan warga saat pemain lewat: menyesuaikan pekerjaannya, jam, cuaca, acara, dan keadaan pemain.
 import { V } from '../vehicles/models.js';
 import { PAKET } from './ranah.js';
+import { KDG } from '../world/daerah.js';
+import { SAPA_KD } from '../game/banjar_data.js';
 const S = {
   pagi: ['Pagi, Kak! Semangat gowesnya!', 'Wah, pagi-pagi sudah gowes.', 'Udaranya segar ya, Kak.'],
   siang: ['Panas begini masih gowes? Jangan lupa minum.', 'Mampir dulu, Kak, ngadem.', 'Hati-hati di jalan ya!'],
@@ -29,7 +31,7 @@ const S = {
   pulang: ['Akhirnya pulang juga.', 'Capek, tapi senang.', 'Pulang dulu, Kak.'],
   tahunbaru: ['Selamat Tahun Baru, Kak!', 'Nanti malam lihat kembang api, yuk!'], agustusan: ['Merdeka, Kak!', 'Ikut lomba tujuh belasan, yuk!'], ramadan: ['Selamat berpuasa, Kak.', 'Sudah beli takjil belum, Kak?'], lebaran: ['Mohon maaf lahir dan batin, Kak!', 'Mampir, Kak, ada ketupat.'],
 };
-if (PAKET) Object.assign(S, PAKET.SAPA); // logat setempat
+if (KDG) Object.assign(S, SAPA_KD); if (PAKET) Object.assign(S, PAKET.SAPA); // logat setempat
 let lalu = '';
 export const SEMUA_SAPAAN = Object.values(S).flat();
 export function sapaan(G, p, k) {

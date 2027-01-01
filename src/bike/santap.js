@@ -38,6 +38,7 @@ const BENDA = {
   roti: { t: 0.034, tip: ROTI, b: L3((k) => lempeng(0.036, 0.055, 0.04, 0.62, -0.035, k, 0xf0d9a2, 0xb9722c, 0xf7ecd0)) }, cokelat: { t: 0.015, tip: [0.082, 0.0605, 0.037], b: L3((k) => lempeng(0.0165, 0.045, 0.015, 0.28, -0.037, k, 0x4a2514, 0x5a2d18, 0xd9b27a)) },
   ikanasap: { t: 0.02, tip: [0.112, 0.0835, 0.052], b: L3((k) => lempeng(0.021, 0.06, 0.02, 0.9, -0.052, k, 0x6b4020, 0x8a5526, 0xe2c08c)) }, balado: { t: 0.006, tip: [0.053, 0.0402, 0.026], b: L3((k) => lempeng(0.027, 0.0275, 0.0035, 0.96, -0.0255, k, 0xb8431c, 0xc9581f, 0xe0a050)) }, pinukuik: { t: 0.013, tip: [0.066, 0.049, 0.031], b: L3((k) => lempeng(0.034, 0.0345, 0.013, 1, -0.0315, k, 0xd9a55a, 0xb8752c, 0xf6e8c4)) },
 };
+Object.assign(BENDA, { dodolk: { t: 0.015, tip: [0.066, 0.049, 0.031], b: L3((k) => lempeng(0.017, 0.038, 0.016, 0.42, -0.032, k, 0x3a1c10, 0x4a2414, 0x5e3320)) }, lamangk: { t: 0.02, tip: [0.066, 0.049, 0.031], b: L3((k) => lempeng(0.024, 0.036, 0.022, 0.8, -0.032, k, 0x6f8a3c, 0xf0ead8, 0xf8f4e6)) }, apam: { t: 0.013, tip: [0.066, 0.049, 0.031], b: L3((k) => lempeng(0.034, 0.0345, 0.012, 1, -0.0315, k, 0xc8884a, 0xa86830, 0xe8c090)) }, wadai: { t: 0.022, tip: [0.066, 0.049, 0.031], b: L3((k) => lempeng(0.024, 0.037, 0.026, 0.9, -0.032, k, 0xd8a050, 0xb87430, 0xf0dca8)) } });
 const geo = new Map(), ambilGeo = (f) => geo.get(f) || (geo.set(f, f()), geo.get(f));
 // celah bibir tiap tokoh: tinggi dan kedalamannya (m), dari tools/karakter/kumis.py
 const BIBIR = { pria: [1.5795, 0.1615], wanita: [1.5557, 0.147], bapak: [1.5802, 0.1565] };

@@ -1,6 +1,6 @@
 // Tempat yang ditambahkan setelah dunia tersusun (undiannya sendiri, jadi bangunan lama tidak bergeser):
 // bengkel tambal ban di pinggir jalan dan rumah yang bisa dimasuki. Depan menghadap +z.
-import { SUMBAR } from './daerah.js';
+import { SUMBAR, KDG } from './daerah.js';
 import { RUMAH_SB } from './sumbar_isi.js';
 import { Geo } from '../gfx/geo.js';
 import { P, sign, dua, RC } from './props.js';
@@ -49,8 +49,14 @@ export const RUMAH = [
   { id: 'telaga', nama: 'Vila Telaga Sunyi', dekat: [1220, -3480], harga: 18000000, tint: '#f1efe8', besar: 1, ket: 'Rumah besar di dataran tinggi. Pagi berkabut, malam dingin.' },
   { id: 'samudra', nama: 'Rumah Besar Samudra', dekat: [3950, 250], harga: 28000000, tint: '#e6e8ea', besar: 1, ket: 'Rumah besar di kota pelabuhan, dekat order bayaran tinggi.' },
 ];
-export const RMH = SUMBAR ? RUMAH_SB : RUMAH; // rumah yang ada di wilayah ini
-const NB = SUMBAR ? ['Tambal Ban Da Pen', 'Bengkel Ajo Buyuang', 'Tambal Ban Uda Rizal', 'Bengkel Pak Datuak', 'Tambal Ban Mak Itam', 'Bengkel Da Eri', 'Tambal Ban Pak Sutan', 'Bengkel Ajo Manih', 'Tambal Ban Da Yon'] : ['Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
+const RUMAH_KD = [
+  { id: 'kd-kota', nama: 'Rumah Kandangan Kota', dekat: [330, -420], harga: 4500000, tint: '#cfe0d0', ket: 'Dekat pasar dan Simpang Durian Sumur.' },
+  { id: 'kd-amandit', nama: 'Rumah Tepi Amandit', dekat: [520, 260], harga: 9000000, tint: '#efe2c4', ket: 'Sungai Amandit mengalir tidak jauh dari halaman.' },
+  { id: 'kd-hamalau', nama: 'Rumah Hamalau', dekat: [-700, 1900], harga: 7500000, tint: '#f1e6d0', ket: 'Di antara kota dan Tugu Ketupat.' },
+  { id: 'kd-jambu', nama: 'Rumah Jambu Hilir', dekat: [1150, 800], harga: 14000000, tint: '#d8e4e6', besar: 1, ket: 'Rumah besar di jalan menuju Loksado.' },
+];
+export const RMH = KDG ? RUMAH_KD : SUMBAR ? RUMAH_SB : RUMAH; // rumah yang ada di wilayah ini
+const NB = KDG ? ['Bengkel Amang Ijul', 'Tambal Ban Julak Udin', 'Bengkel Amang Ipin', 'Tambal Ban Paman Anum', 'Bengkel Julak Amat', 'Tambal Ban Amang Sani'] : SUMBAR ? ['Tambal Ban Da Pen', 'Bengkel Ajo Buyuang', 'Tambal Ban Uda Rizal', 'Bengkel Pak Datuak', 'Tambal Ban Mak Itam', 'Bengkel Da Eri', 'Tambal Ban Pak Sutan', 'Bengkel Ajo Manih', 'Tambal Ban Da Yon'] : ['Tambal Ban Bang Ucok', 'Bengkel Cak Mul', 'Tambal Ban Mang Asep', 'Bengkel Pakde Slamet', 'Tambal Ban Bli Wayan', 'Bengkel Daeng Rusli', 'Tambal Ban Pak Haji', 'Bengkel Kang Dadang', 'Tambal Ban Bang Ipul'];
 export const ke = (q, a, b) => { const c = Math.cos(q.yaw), s = Math.sin(q.yaw); return [q.x + c * a + s * b, q.z - s * a + c * b]; };
 export function hapusBenda(w, uji) { const buang = []; for (let i = 0; i < w.cells.length; i++) { const c = w.cells[i]; if (c.length && c.some(uji)) w.cells[i] = c.filter((o) => { if (!uji(o)) return true; buang.push(o); w.count--; return false; }); } return buang; }
 export function hapusPadat(w, uji) { for (const [k, l] of w.col) if (l.some(uji)) w.col.set(k, l.filter((h) => !uji(h))); }
@@ -88,10 +94,10 @@ export function isiSitus(w) {
     }
   }
   // yang terdekat dari Rumah Bapak milik Mbah Karyo, tokoh cerita
-  { const h = w.rumahku.find((q) => q.id === 'bapak') || { x: 780, z: 960 }, b = [...w.bengkel].sort((a, c) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(c.x - h.x, c.z - h.z))[0]; if (b && !SUMBAR) { b.nama = 'Tambal Ban Mbah Karyo'; b.karyo = 1; } }
+  { const h = w.rumahku.find((q) => q.id === 'bapak') || { x: 780, z: 960 }, b = [...w.bengkel].sort((a, c) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(c.x - h.x, c.z - h.z))[0]; if (b && !SUMBAR && !KDG) { b.nama = 'Tambal Ban Mbah Karyo'; b.karyo = 1; } }
   // warung Bu Tini di Kampung Rawa, sejalan antara rumah dan tambal ban
   { const h = w.rumahku.find((q) => q.id === 'bapak'), k = w.bengkel.find((q) => q.karyo), p0 = P.warung0; if (h && k) { let b = null, bs = 1e9; for (const e of edges) { if (e.t.layang || e.t.id > 4) continue; for (let s = 14; s < e.len - 14; s += 7) for (const sd of [1, -1]) { const q = pointAt(e, s, sd * (e.t.hw + 1.4 + p0.d / 2), {}), dk = Math.hypot(q.x - k.x, q.z - k.z), dh = Math.hypot(q.x - h.x, q.z - h.z), nilai = Math.abs(dk - 170) + Math.abs(dh - 110) * 0.7; if (dk < 100 || dk > 330 || dh > 330 || nilai > bs) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); if (Math.abs(terrainH(q.x, q.z) - q.y) > 0.8 || !w.free(q.x, q.z, p0.w, p0.d, yaw, 1, 0.2)) continue; bs = nilai; b = { x: q.x, z: q.z, yaw }; } } if (b && w.build('warung0', b.x, b.z, b.yaw, w.warna('#e9d7b4'), 1, null, 0.2)) w.tini = b; } }
-  for (const R of SUMBAR ? RMH.slice(3) : [...RMH.slice(3), RMH[2]]) taruhRumah(w, R);
+  for (const R of SUMBAR || KDG ? RMH.slice(3) : [...RMH.slice(3), RMH[2]]) taruhRumah(w, R);
   // warung singgah di jalan yang jauh dari permukiman (pegunungan, kawah, telaga): dari satu warung ke warung berikutnya paling jauh sekitar satu kilometer
   { const ADA = []; for (const c of w.cells) for (const o of c) if (/^(warung\d|ruko[12]|tenda)$/.test(o.t)) ADA.push(o); const jauh = (x, z, d) => ADA.every((o) => Math.hypot(o.x - x, o.z - z) > d), U = ['warung1', 'warung0', 'warung1', 'warung2'], K = []; let n = 0;
     for (const e of edges) { if (e.t.layang || e.t.id > 3) continue; for (let s = 16; s < e.len - 16; s += 9) for (const sd of [1, -1]) { const p = P.warung1, o = sd * (e.t.hw + 1.5 + p.d / 2), q = pointAt(e, s, o, {}); if (q.y < 2 || !jauh(q.x, q.z, 700)) continue; const yaw = Math.atan2(q.tz * sd, -q.tx * sd); let lo = 1e9, hi = -1e9; for (const [a, b] of [[-2.7, -2.7], [2.7, -2.7], [-2.7, 2.7], [2.7, 2.7], [0, 0]]) { const h = terrainH(...ke({ x: q.x, z: q.z, yaw }, a, b)); lo = Math.min(lo, h); hi = Math.max(hi, h); } const jl = pointAt(e, s, 0, {}).y; if (hi - lo > 1.25 || hi - jl > 0.75 || jl - hi > 0.5 || Math.abs(q.tx * 0 + (pointAt(e, s + 6, 0, {}).y - pointAt(e, s - 6, 0, {}).y) / 12) > 0.085) continue; K.push({ x: q.x, z: q.z, yaw, m: hi - lo + Math.abs(hi - jl) }); } }

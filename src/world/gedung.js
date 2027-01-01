@@ -3,7 +3,7 @@
 import { Geo } from '../gfx/geo.js';
 import { rng } from '../core/util.js';
 import { P, sign } from './props.js';
-import { SUMBAR } from './daerah.js';
+import { SUMBAR, KDG } from './daerah.js';
 import { dinding, jendela, ac, kursi } from './bagian.js';
 let R = true; const G = () => new Geo(), dua = (n, w, d, far, f) => { R = true; const a = f(); R = false; const b = f(); R = true; P[n] = { geo: a.rapikan(0.007).build(), jauh: b.rapikan(0.022).build(), w, d, far, near: 0 }; };
 const PUT = 0xf5f2e8, HJ = 0x1f7a58, EMAS = 0xdcb450, KRM = 0xe9e2cf, C = Math.cos, S = Math.sin;
@@ -113,7 +113,7 @@ export function isiLahan(w, L) {
       for (const s of [-1, 1]) { for (const b of [f - 3.5, f - 8.5]) pohon(q, b > f - 5 ? 'kelapa' : 'mangga', s * (x1 - 2.2), b); lampu(q, s * 6.2, f - 2); lampu(q, s * 6.2, f - 9); taruh(q, 'bangku', s * 10.5, f - 5.5, s < 0 ? Math.PI / 2 : -Math.PI / 2); hit(q, s * 10.5, f - 5.5, 0.3, 0.85, 0.8, 'pagar'); }
     } else if (q.t === 'alun') { // empat petak rumput, jalan silang, beringin kembar, bangku & lampu taman
       for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { taruh(q, 'taman', a * 17, b * 21); for (const [i, j] of [[-7, -9], [6, -8], [7, 9], [-6, 8]]) pohon(q, r() < 0.5 ? 'perdu' : 'bugenvil', a * 17 + i, b * 21 + j); pohon(q, 'mangga', a * 22, b * 29); lampu(q, a * 5.6, b * 12); lampu(q, a * 5.6, b * 30); for (const k of [16, 24]) { taruh(q, 'bangku', a * 5.9, b * k, a > 0 ? -Math.PI / 2 : Math.PI / 2); hit(q, a * 5.9, b * k, 0.3, 0.85, 0.8, 'pagar'); } }
-      for (let i = 0; i < 4; i++) taruh(q, 'bendera', i % 2 ? 7 : -7, i > 1 ? 7 : -7); for (const a of [-1, 1]) pohon(q, 'beringin', a * 15, 20); taruh(q, 'papanalun', 0, q.hd - 2.2); hit(q, 0, q.hd - 2.2, 3.5, 0.5, 1.6, 'pagar'); for (let i = 0; i < 2; i++) for (const a of [-1, 1]) { taruh(q, 'tenda', a * (q.hw - 5 - i * 6), q.hd - 2.6); hit(q, a * (q.hw - 5 - i * 6), q.hd - 2.6, 2, 1.6, 2, 'bangunan'); }
+      for (let i = 0; i < 4; i++) taruh(q, 'bendera', i % 2 ? 7 : -7, i > 1 ? 7 : -7); for (const a of [-1, 1]) pohon(q, 'beringin', a * 15, 20); if (!KDG) taruh(q, 'papanalun', 0, q.hd - 2.2); hit(q, 0, q.hd - 2.2, 3.5, 0.5, 1.6, 'pagar'); for (let i = 0; i < 2; i++) for (const a of [-1, 1]) { taruh(q, 'tenda', a * (q.hw - 5 - i * 6), q.hd - 2.6); hit(q, a * (q.hw - 5 - i * 6), q.hd - 2.6, 2, 1.6, 2, 'bangunan'); }
     }
   }
 }

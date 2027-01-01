@@ -9,7 +9,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { titipan, Titip } from './titip.js';
 export { Titip };
 
-const MAKS = 25, PETA = { samudra: 'R', sumbar: 'S' }, HURUFNYA = Object.values(PETA).join('');
+const MAKS = 25, PETA = { samudra: 'R', sumbar: 'S', hss: 'K' }, HURUFNYA = Object.values(PETA).join('');
 const RUANG = new RegExp(`^[${HURUFNYA}][A-Z0-9]{7}$`);
 const ASAL = /^(https:\/\/(gowes-nusantara(-[a-z0-9-]+)?\.vercel\.app|appassets\.androidplatform\.net)|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 const HURUF = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', acak = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) => HURUF[v % HURUF.length]).join('');

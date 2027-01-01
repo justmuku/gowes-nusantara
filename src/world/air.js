@@ -1,7 +1,8 @@
 // Air laut & danau: warna mengikuti kedalaman, buih di tepi, riak dari angin, dan pantulan langit (grafis Tinggi: juga pantulan sekitarnya).
 import * as THREE from 'three';
 import { terrainH, laut } from './map.js';
-import { SUMBAR } from './daerah.js';
+import { SUMBAR as SB, KDG } from './daerah.js';
+const SUMBAR = SB || KDG;
 import { DANAU, mukaAir } from './wilayah.js';
 import { sungaiDekat } from './sumbar.js';
 import { U, waterN, MUTU } from '../gfx/material.js';
@@ -29,7 +30,7 @@ export function bahanAir(warna, buih, pantul) {
       .replace('#include <map_fragment>', `vec2 wp=vWp.xz+uAl; float D=length(vWp-cameraPosition), ps=texture2D(uNoise,wp*0.0016+uTime*0.0006).r; vec3 Vw=normalize(cameraPosition-vWp); bh=pow(1.0-clamp(Vw.y,0.0,1.0),3.0);
        vec2 kd=(vWp.xz-uKp.xy)*uKp.z; float tp=min(min(kd.x,kd.y),min(1.0-kd.x,1.0-kd.y)), dp=8.0; if(uKp.w>0.5&&tp>0.0) dp=mix(8.0,max(texture2D(uKd,kd).r,0.0),smoothstep(0.0,0.08,tp));
        // makin dalam makin pekat; di tempat dangkal dasar air terlihat dan warnanya kehijauan
-       float tb=1.0-exp(-dp*0.62); vec3 dg=diffuseColor.rgb*vec3(1.9,2.6,2.1)+vec3(0.02,0.06,0.05); diffuseColor.rgb=mix(dg*0.5,diffuseColor.rgb*0.42*mix(vec3(0.62,0.80,0.92),vec3(1.0,1.08,1.04),ps),tb);
+       float tb=1.0-exp(-dp*0.62); vec3 dg=diffuseColor.rgb*vec3(1.9,2.6,2.1)+vec3(0.02,0.06,0.05); diffuseColor.rgb=mix(dg*0.5,diffuseColor.rgb*0.42*mix(vec3(0.62,0.80,0.92),vec3(1.0,1.08,1.04),ps),tb);${KDG ? ' diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.062,0.058,0.026),0.72*tb);' : ''}
        // buih: garis ombak yang datang ke tepi + sisa buih berlubang-lubang
        vec2 nb=texture2D(uNoise,wp*0.085+vec2(uTime*0.012,-uTime*0.009)).rg; float nb2=texture2D(uNoise,wp*0.31-uTime*0.02).b; float gb=fract(dp*0.62+uTime*0.085+nb.r*0.35), bl=smoothstep(0.80,0.97,gb)*(1.0-smoothstep(0.97,1.0,gb))*smoothstep(1.9,0.25,dp)*uBuih; float tpi=smoothstep(0.42*uBuih+0.02,0.0,dp+(nb.g-0.5)*0.35*uBuih); fo=clamp((bl*0.9+tpi)*smoothstep(0.30,0.62,nb2+0.28*tpi),0.0,1.0)*(0.4+0.6*uBuih); fo*=1.0-smoothstep(90.0,260.0,D);
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.86,0.90,0.90),fo); diffuseColor.a=clamp(mix(mix(0.16,0.94,tb),1.0,clamp(bh*1.3+0.0011*D,0.0,1.0))+fo*0.8,0.0,1.0)*smoothstep(0.0,0.05,dp+0.02);`)

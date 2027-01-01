@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import { V } from '../vehicles/models.js';
 import { PAKET } from './ranah.js';
+import { KDG } from '../world/daerah.js';
+import { TANYA_KD, PESAN_KD } from '../game/banjar_data.js';
 import { pointAt, region, nearestRoad } from '../world/map.js';
 import { rgb } from '../gfx/geo.js';
 import { ground } from '../bike/physics.js';
@@ -18,7 +20,7 @@ const BAJU = ['#e8e0d0', '#c84848', '#4878b0', '#58905c', '#d8a848', '#8a6a9c', 
 
 // titik yang dihampiri penolong: pemain yang jatuh, atau pengendara lain (p.tv). jt = masih tergeletak atau sedang bangun
 export const pusat = (p, pl) => { const v = p.tv, jt = v ? !!v.korban && !v.mati : pl.crash > 0; if (!v) return { x: jt ? pl.rx ?? pl.x : pl.x, z: jt ? pl.rz ?? pl.z : pl.z, jt }; if (jt) { p.tx = v.x; p.tz = v.z; } return { x: p.tx, z: p.tz, jt }; };
-const TANYA = PAKET?.TANYA || ['Tidak apa-apa? Pelan-pelan bangunnya.', 'Waduh! Ada yang luka?', 'Lubangnya memang dalam. Bisa berdiri?', 'Sini, saya bantu.'], PESAN = PAKET?.PESAN || ['Hati-hati di jalan, ya.', 'Pelan-pelan saja, banyak lubang.', 'Syukurlah tidak parah.'];
+const TANYA = KDG ? TANYA_KD : PAKET?.TANYA || ['Tidak apa-apa? Pelan-pelan bangunnya.', 'Waduh! Ada yang luka?', 'Lubangnya memang dalam. Bisa berdiri?', 'Sini, saya bantu.'], PESAN = KDG ? PESAN_KD : PAKET?.PESAN || ['Hati-hati di jalan, ya.', 'Pelan-pelan saja, banyak lubang.', 'Syukurlah tidak parah.'];
 // ucapan singkat penolong; sel = sudah selesai ditolong
 export const kataTolong = (tr, p, L, jt) => { const v = p.tv; if (!v) return; if (jt && L < 1.3 && !v.uc1) { v.uc1 = 1; tr.ev.push(['ucap', p, TANYA[Math.floor(R() * TANYA.length)]]); } else if (!jt && v.uc1 === 1) { v.uc1 = 2; tr.ev.push(['ucap', p, PESAN[Math.floor(R() * PESAN.length)]]); setTimeout(() => { v.uc1 = 0; }, 9000); } };
 export class Pejalan {

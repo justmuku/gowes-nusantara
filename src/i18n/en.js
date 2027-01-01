@@ -4479,4 +4479,173 @@ Bangkit dari kursi…|Getting up…
 Pesananmu sudah datang. Selamat menikmati!|Your order is here. Enjoy!
 Habis. Enak sekali!|All gone. That was good!
 Kedai Kopi Kayuh|Kayuh Coffee House
+Hulu Sungai Selatan|Hulu Sungai Selatan
+Kota Kandangan, Tugu Ketupat, dan Sungai Amandit|Kandangan town, the Ketupat Monument and the Amandit River
+Mau ke mana?|Where to?
+Loket bus dan pesawat|Bus and flight tickets
+Naik bus|Take the bus
+Rute|Route
+Bus ke Banjarmasin, lalu pesawat|Bus to Banjarmasin, then a plane
+Pesawat ke Banjarmasin, lalu bus|Plane to Banjarmasin, then a bus
+Sekitar 5 jam|About 5 hours
+*, sekali saja|$1, one time only
+Sesudah tiket pertama ini, rute ke Kandangan gratis seterusnya. Sepedamu ikut.|After this first ticket the route to Kandangan is free for good. Your bike comes along.
+Bus ke Banjarmasin, lalu terbang ke *|Bus to Banjarmasin, then a flight to {1}
+Tiga jam dari Banjarmasin, akhirnya sampai di Kandangan.|Three hours from Banjarmasin, and Kandangan at last.
+Selamat datang kembali di Kandangan.|Welcome back to Kandangan.
+Selamat datang di Kandangan, Hulu Sungai Selatan! Buka Peta untuk melihat tempat-tempatnya.|Welcome to Kandangan, Hulu Sungai Selatan! Open the Map to see what is around.
+Cerita ini menunggumu di *. Berangkat lewat Terminal Kandangan.|This story is waiting for you in {1}. Leave from Kandangan Terminal.
+Ke terminal|To the terminal
+Hanya ada di Sumatera Barat. Berangkat lewat Terminal Kandangan.|Only in West Sumatra. Leave from Kandangan Terminal.
+Terminal Kandangan|Kandangan Terminal
+Tugu Ketupat|Ketupat Monument
+Tugu Dodol|Dodol Monument
+Tugu Ketupat Gerbang Utara|North Gate Ketupat Monument
+Islamic Center Kandangan|Kandangan Islamic Center
+Masjid Agung Taqwa|Taqwa Grand Mosque
+Pasar Losbatu|Losbatu Market
+Museum Rakyat HSS|HSS People's Museum
+Museum Rakyat|People's Museum
+Stadion Ganda|Ganda Stadium
+GOR dan Kolam Renang|Sports Hall and Swimming Pool
+Kantor DPRD|Regional Council Office
+Lapangan Lambung Mangkurat|Lambung Mangkurat Field
+Lapangan Stadion Ganda|Ganda Stadium Field
+Lapangan GOR|Sports Hall Field
+Sungai Amandit|Amandit River
+Taman Palidangan Sehati|Palidangan Sehati Park
+Toko Sepeda Amandit|Amandit Bike Shop
+Warung Kopi Amandit|Amandit Coffee House
+Tepian Amandit Losbatu|Amandit Bank at Losbatu
+Amandit Tibung|Amandit at Tibung
+Tepian Singakarsa|Singakarsa Bank
+Amandit Jambu Hilir|Amandit at Jambu Hilir
+Tepian Kolonel Sugiono|Kolonel Sugiono Bank
+Amandit Gambah Dalam|Amandit at Gambah Dalam
+Amandit Teluk Pinang|Amandit at Teluk Pinang
+Warung Acil Imah|Acil Imah's Stall
+Warung Kopi Julak|Julak's Coffee Stall
+Soto Banjar Amang Udin|Amang Udin's Soto Banjar
+Katupat kandangan 2 porsi|2 katupat kandangan
+Nasi haruan 3 porsi|3 rice with snakehead fish
+Apam dan untuk 20 biji|20 apam and untuk cakes
+Lamang dan telur asin 4|4 lamang with salted egg
+Soto Banjar 3 porsi|3 soto Banjar
+Soto Banjar + es teh|Soto Banjar + iced tea
+Nasi itik 2 porsi|2 rice with duck
+Nasi haruan baubar|Rice with grilled snakehead
+Titipan sayur Acil Norma|Acil Norma's vegetables
+Kangkung, waluh, cabai 16 kg|Water spinach, pumpkin, chillies 16 kg
+Es kelapa keburu cair|Coconut ice, melting fast
+Es kelapa muda 5 gelas|5 young coconut ices
+Es dawet 4 gelas|4 dawet ices
+Kain sasirangan 3 lembar|3 sasirangan cloths
+Dodol kandangan 4 dus|4 boxes of dodol kandangan
+Oleh-oleh dodol kandangan|Dodol kandangan souvenirs
+Kain sasirangan|Sasirangan cloth
+Dokumen kantor kecamatan|District office documents
+Katupat kandangan|Katupat kandangan
+Nasi itik|Rice with duck
+Dodol kandangan|Dodol kandangan
+Lamang Kandangan|Kandangan lamang
+Wadai untuk|Untuk cake
+Dijual di Kandangan|Sold in Kandangan
+Sungai Amandit, paling sering setelah hujan. Lauk ketupat kandangan|Amandit River, mostly after rain. The fish served with ketupat kandangan
+Tepi Sungai Amandit, sepanjang hari|Banks of the Amandit, all day
+Sungai Amandit, pagi hari|Amandit River, morning
+Penjelajah Banua|Banua Explorer
+Bubuhan Banua|One of the Banua
+Sampai di Kandangan, Hulu Sungai Selatan|Reach Kandangan, Hulu Sungai Selatan
+Kriterium Losbatu|Losbatu Criterium
+Tiga putaran pusat kota: Tugu Dodol, masjid agung, lalu dekat pasar. Tikungannya rapat, jaga ban.|Three laps of the town centre: the Dodol Monument, the grand mosque, then close to the market. Tight corners, mind your tyres.
+Gowes Sepeda Tua Gambah|Gambah Old Bike Ride
+Dari Gambah masuk kota dengan sepeda tua. Yang kalah menraktir apam.|From Gambah into town on old bikes. The loser buys the apam.
+Dari Dodol ke Ketupat|From Dodol to Ketupat
+Tiga kilometer Jl. A. Yani, dari Tugu Dodol sampai Bundaran Tugu Ketupat. Datar dan cepat.|Three kilometres of Jl. A. Yani, from the Dodol Monument to the Ketupat roundabout. Flat and fast.
+Sprint Gerbang Utara|North Gate Sprint
+Dari gerbang utara lurus ke pusat kota. Simpan tenaga untuk lintasan terakhir.|From the north gate straight into town. Save something for the final stretch.
+Susur Kampung Amandit|Amandit Village Loop
+Menyeberangi Sungai Amandit dua kali lewat Amawang, Jl. Raya Marabahan, dan Jl. Bukhari.|Across the Amandit River twice by way of Amawang, Jl. Raya Marabahan and Jl. Bukhari.
+Tour de Hulu Sungai|Tour de Hulu Sungai
+Hampir sembilan kilometer menyisir timur kota: Tabihi, Karang Jawa, Jambu Hilir, Baluti, lalu finis di Losbatu.|Almost nine kilometres around the east of town: Tabihi, Karang Jawa, Jambu Hilir, Baluti, finishing at Losbatu.
+Pagi, Ka! Sehat tarus lah.|Morning! Stay healthy.
+Pagi-pagi sudah basapida, rancak lah kaya ini?|Cycling this early, do you do this often?
+Nyaman banar hawanya pagi ini.|The air is so pleasant this morning.
+Panas banar, Ka. Banaung dulu.|It is so hot. Rest in the shade first.
+Singgah, Ka, minum banyu dulu.|Stop by and have some water.
+Hati-hati di jalan lah!|Take care on the road!
+Handak ka mana, Ka?|Where are you heading?
+Singgah, Ka! Ada wadai.|Stop by! We have cakes.
+Sore-sore nyaman banar basapida.|Afternoons are lovely for cycling.
+Sudah malam, Ka. Hati-hati di jalan.|It is late. Take care on the road.
+Lampunya hidupakan, Ka. Jalannya kadap.|Turn your light on. The road is dark.
+Lambat-lambat haja, Ka.|Just take it slow.
+Hujan labat, Ka! Banaung dulu.|It is pouring! Take shelter first.
+Awas licin, Ka!|Careful, it is slippery!
+Uma ai, kahujanan jua!|Oh my, caught in the rain too!
+Uma ai! Kada papa kah, Ka?|Oh my! Are you all right?
+Lambat-lambat haja bangunnya, Ka.|Get up slowly.
+Mana nang sakit? Duduk dulu.|Where does it hurt? Sit down first.
+Ka, sapidanya bagus banar!|Your bike is so nice!
+Ka, bunyiakan belnya!|Ring your bell!
+Balumba kita, Ka!|Let's race!
+Ulun ada jua sapida di rumah!|I have a bike at home too!
+Bahari Kai kuat basapida sampai Barabai.|Back in the day Grandpa could cycle all the way to Barabai.
+Hati-hati lah, Nak.|Take care, child.
+Sehat-sehat tarus lah, Nak.|Stay healthy, child.
+Hati-hati di jalan lah, Cu.|Take care on the road, dear.
+Sudah makan kah, Cu?|Have you eaten, dear?
+Singgah dulu, Cu, ada wadai.|Stop by, dear, there are cakes.
+Hanyar disapu, sudah gugur pulang daunnya.|Just swept, and the leaves are falling again.
+Awas kana habunya, Ka.|Mind the dust.
+Mumpung panas, bajamur dulu.|The sun is out, so I am drying the laundry.
+Mudahan kada hujan hari ini.|Hopefully no rain today.
+Kambangnya hanyar mamakar, Ka.|The flowers have just bloomed.
+Awas kana banyu lah!|Mind the water!
+Mudahan banihnya bagus, Ka.|Hopefully the rice turns out well.
+Awas licin, banyak licak.|Careful, it is muddy and slippery.
+Mangupi dulu, Ka!|Have a coffee first!
+Duduk dulu, jangan tatarusan.|Sit for a bit, do not rush on.
+Kupi panas, wadai hangat. Nyaman banar.|Hot coffee, warm cakes. So good.
+Satumat lagi tuntung, Ka.|Almost finished.
+Awas kana semen, Ka!|Mind the cement!
+Rumah ini bulan hadap tuntung, Ka.|This house will be done next month.
+Jangan ribut, Ka. Kaina iwaknya bukah.|Shh. The fish will swim away.
+Hanyar dapat haruan saikung.|Only caught one snakehead so far.
+Sabar haja kuncinya.|Patience is the key.
+Ka, umpat main bal!|Come play football with us!
+Ka, lihati kalayangan ulun, tinggi banar!|Look at my kite, it is so high!
+Anginnya bagus banar!|The wind is perfect!
+Umpat senam, Ka!|Join the exercise!
+Satu, dua, talu, ampat!|One, two, three, four!
+Selamat jalan, Ka. Hati-hati manyubarang.|Safe travels. Careful crossing.
+Silakan liwat, Ka.|Go right ahead.
+Aman haja, Ka. Kampung ini kami jaga.|All safe. We watch over this village.
+Bulik malam lah, Ka? Hati-hati.|Heading home late? Take care.
+Katupatnya hanyar masak, Ka!|The katupat is freshly cooked!
+Handak manukar apa, Ka?|What would you like to buy?
+Dodolnya gasan oleh-oleh, Ka?|Some dodol to take home?
+Badahulu lah, Ka!|I will go ahead!
+Uma ai, parak talambat!|Oh my, nearly late!
+Bulik jua akhirnya.|Home at last.
+Uyuh, tapi himung.|Tired, but happy.
+Kada papa kah? Lambat-lambat haja bangunnya.|Are you all right? Get up slowly.
+Uma ai! Ada nang luka kah?|Oh my! Are you hurt?
+Lubangnya memang dalam. Kawa badiri?|That pothole is deep. Can you stand?
+Sini, ulun bantu.|Here, let me help.
+Hati-hati di jalan lah.|Take care on the road.
+Lambat-lambat haja, banyak lubang.|Take it slow, there are many potholes.
+Syukur haja kada parah.|Thank goodness it is not serious.
+Ayu, Ka, balawan kalayangan wan ulun!|Come on, a kite duel with me!
+Kana! Tasangkut!|Got you! Tangled!
+Nah, binangnya basilang!|There, the lines are crossed!
+Yah, pagat! Harat banar Kaka.|Aw, it snapped! You are really good.
+Pagat! Ulangi pulang, Ka.|Snapped! One more time.
+Horee! Ampun Kaka pagat!|Hooray! Yours snapped!
+Pagaaat!|Snaaapped!
+Bahari dipakai Abah ka pahumaan. Lawas sudah di bawah rumah.|My father rode this to the fields. It has been under the house for ages.
+Bahari dipakai Uma ka pasar Losbatu.|My mother used to ride this to Losbatu market.
+Ampun anak ulun, inya sudah madam.|It belongs to my child, who has moved away.
+Ditukar wayah lagi rami, imbah itu didiamakan haja.|Bought when they were all the rage, then left standing.
+Apa habar?|Apa habar?
 `;

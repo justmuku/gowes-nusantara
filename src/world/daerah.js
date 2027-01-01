@@ -3,6 +3,7 @@
 export const WILAYAH = {
   samudra: { no: 0, ket: 'Kota, pantai, sawah, dan gunung Telaga Sunyi', nama: 'Pulau Samudra', kota: 'Kota Samudra', bandara: 'Bandara Samudra', pelabuhan: 'Pelabuhan Samudra', lm: 'l' },
   sumbar: { no: 1, ket: 'Ngarai, Kelok 22, danau, dan rumah gadang', nama: 'Sumatera Barat', kota: 'Kota Muaro Ameh', bandara: 'Bandara Ranah Ameh', pelabuhan: 'Pelabuhan Taluak Ameh', lm: 'b' },
+  hss: { no: 2, ket: 'Kota Kandangan, Tugu Ketupat, dan Sungai Amandit', nama: 'Hulu Sungai Selatan', kota: 'Kandangan', bandara: 'Terminal Kandangan', pelabuhan: 'Terminal Kandangan', lm: 'h' },
 };
 const KSESI = 'gowes-daerah', KOL = 'gowes-ol', baca = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const rumah = (() => { try { const d = JSON.parse(localStorage.getItem('gowes-nusantara-v1'))?.daerah; if (WILAYAH[d]) return d; } catch {} return 'samudra'; })(); // wilayah di simpanan pemain
@@ -10,7 +11,7 @@ const pilih = () => {
   try { const u = import.meta.env?.DEV && new URLSearchParams(location.search).get('daerah'); if (WILAYAH[u]) return u; } catch {}
   if (baca('gowes-tonton')) return 'samudra'; const s = baca(KSESI); return WILAYAH[s] ? s : rumah;
 };
-export const DAERAH = pilih(), SUMBAR = DAERAH === 'sumbar', INI = WILAYAH[DAERAH];
+export const DAERAH = pilih(), SUMBAR = DAERAH === 'sumbar', KDG = DAERAH === 'hss', LUAR = SUMBAR || KDG, INI = WILAYAH[DAERAH];
 // nomor tempat wisata di simpanan: tiap wilayah punya huruf sendiri supaya tidak tertukar
 export const kunciLM = (i) => INI.lm + i;
 // benda, tokoh, atau acara milik wilayah ini? Yang tidak bertanda milik wilayah pertama

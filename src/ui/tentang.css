@@ -49,3 +49,5 @@
 .baca #tutsp{display:none!important}
 /* mode baca di dalam aplikasi: satu tombol saja, jadi tidak perlu tiga kolom */
 @media (max-height:520px){#tentang .pilw:has(button:only-child){grid-template-columns:minmax(0,320px)}#tentang .pilw button:only-child{flex-direction:row;align-items:center;gap:14px}}
+
+#tentang .tosm{font-size:.82em;opacity:.8}#tentang .tosm a{color:inherit}

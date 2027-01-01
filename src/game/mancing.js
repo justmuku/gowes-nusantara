@@ -7,7 +7,7 @@ import { IKAN, UMPAN, JORAN, IkanHidup, pilihIkan, teksBerat, hargaIkan } from '
 import { PanelPancing } from '../ui/pancing.js';
 import { laut, mukaAir, terrainH } from '../world/map.js';
 import { DANAU, KAWAH } from '../world/wilayah.js';
-import { SUMBAR } from '../world/daerah.js';
+import { LUAR as SUMBAR } from '../world/daerah.js';
 import { SPOT } from './spot.js';
 import { Lomba } from './lomba.js';
 import { clamp, damp, lerp, rupiah, smooth, wrapPi } from '../core/util.js';

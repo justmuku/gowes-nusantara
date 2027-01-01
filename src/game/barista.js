@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Aktif } from './aktif.js';
 import { MAKAN } from './kedai.js';
 import { diCafe } from '../world/cafe.js';
-import { SUMBAR } from '../world/daerah.js';
+import { SUMBAR, KDG } from '../world/daerah.js';
 import { tirai } from '../ui/tirai.js';
 import { rupiah, clamp } from '../core/util.js';
 import { T } from '../i18n/bahasa.js';
@@ -29,7 +29,7 @@ const RESEP = {
 };
 // menu terbuka sedikit demi sedikit sesuai jumlah pelanggan yang sudah dilayani
 export const BUKA = SUMBAR ? [['kopi', 0], ['tehtalua', 1], ['latte', 3], ['kopiaren', 6]] : [['kopi', 0], ['latte', 2], ['kopiaren', 5], ['kopiseduh', 9]];
-const TAMU = SUMBAR ? ['Uda Rizal', 'Uni Sari', 'Mak Etek', 'Bundo Ani', 'Ajo Buyuang'] : ['Mas Bima', 'Mbak Sari', 'Pak Darto', 'Bu Ratna', 'Kak Dito'];
+const TAMU = KDG ? ['Amang Udin', 'Galuh Nisa', 'Julak Ahmad', 'Acil Norma', 'Utuh Rahman'] : SUMBAR ? ['Uda Rizal', 'Uni Sari', 'Mak Etek', 'Bundo Ani', 'Ajo Buyuang'] : ['Mas Bima', 'Mbak Sari', 'Pak Darto', 'Bu Ratna', 'Kak Dito'];
 export const diMeja = (a, b) => a > -4.6 && a < -0.4 && b > -1.5 && b < 0.3;
 
 export class Barista extends Aktif {

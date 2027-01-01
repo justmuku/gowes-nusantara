@@ -1,7 +1,7 @@
 // Bang Togar, rival tetap: menyusul di jalan, mengajak adu sprint, dan lama-lama jadi teman latihan. Jaya juga bisa diajak gowes bareng.
 import { setara, TOKOH } from './cerita.js';
 import { OBROL3 } from './babak3.js';
-import { SUMBAR } from '../world/daerah.js';
+import { LUAR as SUMBAR } from '../world/daerah.js';
 import { clamp, lerp, rupiah } from '../core/util.js';
 const R = Math.random, acak = (L) => L[Math.floor(R() * L.length)];
 // tiap larik: [meremehkan, mulai mengakui, sudah jadi teman]

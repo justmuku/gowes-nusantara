@@ -1,7 +1,7 @@
 // Ikan: jenis, tempat dan waktu munculnya, harga, dan bentuk tiga dimensinya.
 import * as THREE from 'three';
 import { Geo, rgb } from '../gfx/geo.js';
-import { SUMBAR } from '../world/daerah.js';
+import { INI } from '../world/daerah.js';
 import { terang } from '../gfx/material.js';
 import { clamp, lerp, smooth } from '../core/util.js';
 // air: laut | telaga (danau) | sungai; peta: 1 = hanya Pulau Samudra, 2 = hanya Sumatera Barat; p = [panjang kecil, besar] cm; a = berat (g) = a * p^3
@@ -27,6 +27,9 @@ export const IKAN = {
   baung: { nama: 'Baung', air: 'sungai', p: [22, 64], a: 0.0085, h: 62000, n: 4, k: 1.1, peta: 2, jam: [18, 29], hj: 1.6, umpan: { udang: 1.6 }, ket: 'Sungai di Sumatera Barat, malam hari' },
   asang: { nama: 'Asang', air: 'telaga sungai', p: [15, 34], a: 0.0135, h: 45000, n: 7, k: 0.9, peta: 2, ket: 'Danau dan sungai di Sumatera Barat' },
   bilih: { nama: 'Bilih', air: 'telaga', p: [6, 12], a: 0.0095, h: 95000, n: 8, k: 0.5, peta: 2, jam: [5, 11], umpan: { besi: 0, udang: 0.3 }, ket: 'Danau Talago, pagi hari. Kecil, tapi mahal' },
+  haruan: { nama: 'Haruan', air: 'sungai', p: [24, 78], a: 0.0092, h: 72000, n: 6, k: 1.3, peta: 3, hj: 1.6, umpan: { besi: 2 }, ket: 'Sungai Amandit, paling sering setelah hujan. Lauk ketupat kandangan' },
+  papuyu: { nama: 'Papuyu', air: 'sungai', p: [9, 22], a: 0.021, h: 68000, n: 8, k: 0.7, peta: 3, umpan: { besi: 0.1, udang: 0.7 }, ket: 'Tepi Sungai Amandit, sepanjang hari' },
+  sanggang: { nama: 'Sanggang', air: 'sungai', p: [14, 31], a: 0.0135, h: 46000, n: 5, k: 0.9, peta: 3, jam: [5, 10], ket: 'Sungai Amandit, pagi hari' },
   kumis: { nama: 'Mbah Kumis', air: 'telaga', p: [128, 146], a: 0.0082, h: 0, n: 0.05, k: 1.25, jam: [19, 28], hj: 4, umpan: { cacing: 1.5 }, ket: 'Lele tua penunggu danau. Konon hanya muncul malam hari, waktu hujan', legenda: 1 },
 };
 for (const [k, v] of Object.entries(IKAN)) v.id = k;
@@ -36,7 +39,7 @@ export const beratIkan = (id, p) => IKAN[id].a * p ** 3;
 export const teksBerat = (g) => (g < 995 ? `${Math.max(10, Math.round(g / 10) * 10)} gram` : `${(g / 1000).toFixed(1).replace('.', ',')} kg`);
 // warung membeli lebih murah daripada harga pasar per kilonya
 export const hargaIkan = (q) => (IKAN[q.j].legenda ? 0 : Math.max(1000, Math.round((IKAN[q.j].h * 0.5 * q.g / 1000 + 900) / 500) * 500));
-export const adaDiSini = (v) => !v.peta || v.peta === (SUMBAR ? 2 : 1);
+export const adaDiSini = (v) => !v.peta || v.peta === INI.no + 1;
 const cocokJam = (v, j) => { if (!v.jam) return 1; const [a, b] = v.jam, d = (t) => { const k = t < a ? t + 24 : t; return k <= b ? 0 : Math.min(k - b, a - t < 0 ? a + 24 - t : a - t); }, q = d(j); return q <= 0 ? 1.7 : lerp(1, 0.16, smooth(0, 3, q)); };
 // ikan yang menyambar: c = { air, jam, umpan, hujan, karang }. r = pengacak
 export function pilihIkan(c, r = Math.random) {

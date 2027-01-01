@@ -1,7 +1,7 @@
 // Kedekatan dengan tokoh: menyapa, memberi bekal, membantu, dan pilihan saat bicara menambah hati (0 sampai 5). Tiap tokoh punya balasannya sendiri.
 import { TOKOH } from './cerita.js';
 import { BALASAN3, HARIAN3, SUKA3 } from './babak3.js';
-import { SUMBAR } from '../world/daerah.js';
+import { DAERAH } from '../world/daerah.js';
 import { MAKAN, BEKAL_MAKS, jumlahBekal } from './kedai.js';
 import { clamp } from '../core/util.js';
 // [hati yang dibutuhkan, keterangan]
@@ -50,7 +50,7 @@ export class Akrab {
   // ---- aplikasi Kenalan ----
   layar() {
     const C = this.G.cerita, L = Object.keys(BALASAN).filter((n) => this.kenal(n)); if (!L.length) return '<p class="ksg">Belum ada kenalan. Ikuti ceritanya, lalu sapa orang-orang yang kamu temui.</p>';
-    return `<p class="ksg kiri">Sapa tiap hari, beri bekal, dan bantu mereka supaya makin akrab.</p>` + L.map((n) => { const h = this.hati(n), v = this.nilai(n); return `<div class="hpk"><h4>${TOKOH[n].nama}<em class="hti" aria-label="${h} dari 5 hati">${[0, 1, 2, 3, 4].map((i) => `<i style="--k:${Math.round(clamp((v - i * 20) / 20) * 100)}%"></i>`).join('')}</em></h4><ul class="bls">${BALASAN[n].map(([k, t]) => `<li class="${h >= k ? 'ok' : ''}">${h >= k ? '' : `<b>${k} hati</b> `}<span>${t}</span></li>`).join('')}</ul>${C.letak(n) ? `<button class="tbl dua kecil2" data-h="kenal:${n}">Tunjukkan jalan</button>` : !!BALASAN3[n] !== SUMBAR ? `<small>Ada di ${BALASAN3[n] ? 'Sumatera Barat' : 'Pulau Samudra'}.</small>` : ''}</div>`; }).join('');
+    return `<p class="ksg kiri">Sapa tiap hari, beri bekal, dan bantu mereka supaya makin akrab.</p>` + L.map((n) => { const h = this.hati(n), v = this.nilai(n); return `<div class="hpk"><h4>${TOKOH[n].nama}<em class="hti" aria-label="${h} dari 5 hati">${[0, 1, 2, 3, 4].map((i) => `<i style="--k:${Math.round(clamp((v - i * 20) / 20) * 100)}%"></i>`).join('')}</em></h4><ul class="bls">${BALASAN[n].map(([k, t]) => `<li class="${h >= k ? 'ok' : ''}">${h >= k ? '' : `<b>${k} hati</b> `}<span>${t}</span></li>`).join('')}</ul>${C.letak(n) ? `<button class="tbl dua kecil2" data-h="kenal:${n}">Tunjukkan jalan</button>` : (BALASAN3[n] ? 'sumbar' : 'samudra') !== DAERAH ? `<small>Ada di ${BALASAN3[n] ? 'Sumatera Barat' : 'Pulau Samudra'}.</small>` : ''}</div>`; }).join('');
   }
   tunjuk(n) { const G = this.G, q = G.cerita.letak(n); if (!q || G.balap) return; if (G.misi) return G.toast('Selesaikan ordermu dulu.'); G.navigasi({ nama: TOKOH[n].nama, x: q.jx, z: q.jz, ik: 'orang' }); }
 }

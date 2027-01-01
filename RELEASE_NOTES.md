@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Peta ketiga: Kandangan, Hulu Sungai Selatan. Lebih dari 200 km jalan, tujuh jembatan, dan Sungai Amandit dibuat seukuran aslinya dari peta sungguhan
+- Bangunan di titik aslinya: Bundaran Tugu Ketupat, Tugu Dodol, Islamic Center, Masjid Agung Taqwa, Pasar Losbatu, Terminal, Museum Rakyat, Stadion Ganda, GOR dan kolam renang, serta kantor DPRD
+- Cara ke sana: beli tiket di bandara, lalu naik bus dari Banjarmasin sampai Terminal Kandangan. Tiket pertama Rp 600.000, sesudah itu gratis. Main online bisa langsung pilih petanya
+- Isi kotanya khas Banjar: katupat kandangan, soto Banjar, dodol, dan lamang, warga yang menyapa dengan bahasa Banjar, plat nomor DA, serta enam balapan baru
+- Mancing haruan, papuyu, dan sanggang di tujuh tepian Sungai Amandit
 - Meracik kopi di kedai sekarang sepenuhnya 3D dan layar penuh: mesin espresso, penggiling, portafilter, tamper, kendi susu, ceret, gelas, dan cangkir dibuat ulang sedetail aslinya, dengan pantulan dan latar dari kedai itu sendiri.
 - Tangan karaktermu sendiri yang bekerja: memegang gagang portafilter, menekan tamper, mengukus susu, menuang air, dan menjepit sendok saat mengaduk. Cara memegangnya dicocokkan dengan foto barista: kendi dirangkul saat dikukus, cangkir ditadah saat menuang latte art, dan gelas ditahan saat diaduk.
 - Latte art mengalir seperti susu sungguhan: tuangan baru mendesak pola yang lama, jadi bentuk daun dan hati bisa dibuat dengan gerakan jari.
@@ -136,6 +141,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- A third map: Kandangan, Hulu Sungai Selatan. More than 200 km of roads, seven bridges and the Amandit River at true size, built from the real map
+- Buildings in their real places: the Ketupat Monument roundabout, Dodol Monument, Islamic Center, Taqwa Grand Mosque, Losbatu Market, the bus terminal, People's Museum, Ganda Stadium, sports hall and pool, and the council office
+- Getting there: buy a ticket at the airport, then ride the bus from Banjarmasin to Kandangan Terminal. The first ticket is Rp 600,000, after that it is free. Online you can simply pick the map
+- Banjar life in town: katupat kandangan, soto Banjar, dodol and lamang, locals greeting you in Banjar, DA number plates and six new races
+- Fish for snakehead, climbing perch and sanggang at seven spots along the Amandit River
 - Making coffee at the shop is now fully 3D and full screen: the espresso machine, grinder, portafilter, tamper, milk pitcher, kettles, glasses and cups were rebuilt in fine detail, with reflections and a background taken from the shop itself.
 - Your own character's hands do the work: holding the portafilter, pressing the tamper, steaming milk, pouring water and pinching the spoon to stir. The grips were matched against photos of real baristas: the pitcher is cradled while steaming, the cup is held from below for latte art, and the glass is steadied while stirring.
 - Latte art flows like real milk: each new pour pushes the older pattern outward, so you can draw leaves and hearts with your finger.

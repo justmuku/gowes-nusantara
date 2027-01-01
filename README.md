@@ -21,6 +21,7 @@ Bisa dimainkan di HP (potret maupun lanskap) dan di komputer. Versi browser juga
 ## Dunia
 - Tiga kota, kampung, sawah, kebun teh, kebun sawit, hutan pinus, kawah, sabana, tebing karst, pantai, sampai pulau yang disambung jembatan, dalam satu peta tanpa jeda.
 - Peta kedua, Sumatera Barat: ngarai, danau kaldera dengan Kelok 22, air terjun, jalan layang berkelok, menara jam, dan kampung rumah gadang. Menyeberangnya naik pesawat dari bandara, atau kapal yang berlayar semalaman.
+- Peta ketiga, Kandangan di Hulu Sungai Selatan: jalan, sungai, jembatan, dan letak bangunan pentingnya mengikuti data peta (© OpenStreetMap contributors).
 - 70 tempat untuk disinggahi: masjid, candi, benteng, mercusuar, menara pandang, pelabuhan, telaga, sampai delapan koperasi desa di pelosok.
 - Siang dan malam berganti sendiri, begitu juga cuaca: cerah, berawan, hujan. Saat hujan jalan jadi basah, genangan muncrat dilindas, dan sebagian warga membuka payung. Saat kering, jalan tanah berdebu.
 - Acara musiman sesuai tanggalnya: bendera dan lomba Agustusan, takjil Ramadan, silaturahmi Lebaran, dan Tahun Baru lengkap dengan hitung mundur dan kembang api di alun-alun. Bisa juga dinyalakan kapan saja lewat Setelan.

@@ -8,6 +8,7 @@ import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang
 import { siapJaga } from '../orang/jaga.js';
 import { W, muatWarga, muatWarga2, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 import { PAKET } from '../orang/ranah.js';
+import { KDG } from '../world/daerah.js';
 import { SPD, daftarSpd } from './pesepeda.js';
 import { clamp } from '../core/util.js';
 export const V = {};
@@ -61,6 +62,7 @@ const D = {
   payung3: { ped: 1, v: 1.12, payung: 1, anak: 1, asal: 'orang4', opsi: [[['sd', ['badan', 'rambut', 'tas', 'topi'], { baju: '#f4f4f4', celana: '#a82020', kepala: '#b02020', aksen: '#2a50a0' }, { am: 0.95, ay: [0, 0.5], lompat: 0.02, kaki: 0.12, pinggul: 1.2, L: 0.04, tg: [{ p: [-0.185, 1.13, 0.235], ke: [-0.1, 2.06, 0.09], el: [-0.5, -1, -0.25], sr: 0.1, r: 0.0135 }, null] }, null, KL]]], benda: 'payung3' },
 };
 const pindah = (r, t) => { if (!t) return r; const c = Math.cos(t.ry), s = Math.sin(t.ry); for (let i = 0; i < r.P.length; i += 3) { const x = r.P[i], z = r.P[i + 2], u = r.N[i], w = r.N[i + 2]; r.P[i] = c * x + s * z + t.x; r.P[i + 1] += t.y; r.P[i + 2] = -s * x + c * z + t.z; r.N[i] = c * u + s * w; r.N[i + 2] = -s * u + c * w; } return r; };
+if (KDG) for (const n of ['delman', 'bajaj', 'bentor']) delete D[n]; // tidak ada di Kandangan
 if (PAKET) { for (const n of Object.keys(D)) if (PAKET.BUANG.test(n)) delete D[n]; for (const [n, r] of Object.entries(PAKET.RUPA)) Object.assign(D[n], r); for (const [n, r] of Object.entries(PAKET.KENDARA)) Object.assign(D[n], r); } // rupa dan kendaraan setempat
 // ---- animasi titik (VAT): posisi & normal tiap titik utk 16 langkah siklus disimpan di tekstur ----
 export const FR = 16; const VAT = { P: [], N: [], n: 0 }, LEBAR = 4096;

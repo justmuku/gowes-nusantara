@@ -87,4 +87,10 @@ export class Batch {
   end() { this.mesh.count = this.n; this.mesh.visible = this.n > 0; if (!this.n) return; this.up(this.mesh.instanceMatrix, 16); this.up(this.tint, 3); this.up(this.ph, 1); if (this.pakaiBl) this.up(this.bl, 1); if (this.lm) this.up(this.lm, 1); }
   up(at, k) { at.clearUpdateRanges(); at.addUpdateRange(0, this.n * k); at.needsUpdate = true; }
 }
+// bentuk paling ringan untuk bangunan jauh: potongan kecil (pot, antena, bubungan, tiang) dibuang, badan dan atap tetap
+export function ringkas(geo, min = 1.5, tipis = 0.34) {
+  const p = geo.attributes.position, I = geo.index.array, n = p.count, id = new Int32Array(n).map((_, i) => i), cari = (a) => { while (id[a] !== a) a = id[a] = id[id[a]]; return a; }, K = new Map(); for (let i = 0; i < n; i++) { const k = `${Math.round(p.getX(i) * 50)},${Math.round(p.getY(i) * 50)},${Math.round(p.getZ(i) * 50)}`; if (K.has(k)) id[cari(i)] = cari(K.get(k)); else K.set(k, i); } for (let i = 0; i < I.length; i += 3) { const a = cari(I[i]); id[cari(I[i + 1])] = a; id[cari(I[i + 2])] = a; }
+  const B = new Map(); for (let i = 0; i < n; i++) { const r = cari(i), v = [p.getX(i), p.getY(i), p.getZ(i)], b = B.get(r) || B.set(r, [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]).get(r); for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], v[k]); b[k + 3] = Math.max(b[k + 3], v[k]); } }
+  const ya = (r) => { const b = B.get(r), d = [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((x, y) => y - x); return d[0] >= min && d[1] >= tipis; }, J = []; for (let i = 0; i < I.length; i += 3) if (ya(cari(I[i]))) J.push(I[i], I[i + 1], I[i + 2]); const g = geo.clone(); g.setIndex(J); g.boundingSphere = geo.boundingSphere; return g;
+}
 export const rgb = (h) => { _c.set(h); return [_c.r, _c.g, _c.b]; };

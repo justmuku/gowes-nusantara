@@ -1,5 +1,5 @@
 // Usaha kurir bareng Sari: kios Gowes Ekspres di alun-alun, kurir yang direkrut dan dijaga semangatnya, cabang, dan kiriman antarkota.
-import { SUMBAR } from '../world/daerah.js';
+import { LUAR as SUMBAR } from '../world/daerah.js';
 import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { sign } from '../world/props.js';

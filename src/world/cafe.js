@@ -1,7 +1,7 @@
 // Kedai kopi yang bisa dimasuki: muka kaca, teras berpayung, bar dengan mesin espresso, meja duduk, dan rak sepeda.
 // Depan menghadap +z. Kaca, papan bertulisan, sepeda parkir, dan uap digambar terpisah di game/cafe.js.
 // Ruang dalam: x -5..5, z -4..2; teras z 2..5,6. Lantai F di atas tanah.
-import { SUMBAR } from './daerah.js';
+import { SUMBAR, KDG } from './daerah.js';
 import { Geo } from '../gfx/geo.js';
 import { P, dua, RC } from './props.js';
 import { pasangLantai } from './lantai.js';
@@ -9,7 +9,7 @@ import { gonjong } from './minang.js';
 import { edges, nearestRoad, pointAt, terrainH } from './map.js';
 
 export const F = 0.18, TINGGI = 3.3, BAR = 0.975, MEJA = 0.72;
-export const NAMA_CAFE = SUMBAR ? 'Lapau Kopi Ranah' : 'Kedai Kopi Kayuh';
+export const NAMA_CAFE = KDG ? 'Warung Kopi Amandit' : SUMBAR ? 'Lapau Kopi Ranah' : 'Kedai Kopi Kayuh';
 export const DALAM = { x: 4.86, zb: -3.86, zf: 2 };
 // meja: [x, z, teras, kursi kiri untuk pemain, kursi kanan untuk pemain]. Kursi yang bukan untuk pemain diduduki warga yang ngopi
 export const MEJAKU = [[-2.6, 0.25, 0, 1, 1], [2.5, -0.15, 0, 1, 0], [2.95, -2.7, 0, 1, 1], [-2.8, 3.85, 1, 1, 1], [3.1, 3.85, 1, 1, 0]];
@@ -127,7 +127,7 @@ const DEPAN = 7.3; // jarak pusat bangunan ke tepi trotoar
 export const diCafe = (q, a, b) => [q.x + C(q.yaw) * a + S(q.yaw) * b, q.z - S(q.yaw) * a + C(q.yaw) * b];
 export const keCafe = (q, x, z) => { const dx = x - q.x, dz = z - q.z, c = C(q.yaw), s = S(q.yaw); return [dx * c - dz * s, dx * s + dz * c]; };
 export function pasangCafe(w, hapusBenda, hapusPadat) {
-  const T = SUMBAR ? [760, -330] : [300, 150]; let best = null, bs = 1e9;
+  const T = KDG ? [120, -420] : SUMBAR ? [760, -330] : [300, 150]; let best = null, bs = 1e9;
   const sesak = (x, z) => w.LM.some((l) => Math.hypot(l[2] - x, l[3] - z) < 30) || w.lahan.some((l) => Math.hypot(l.x - x, l.z - z) < Math.hypot(l.hw, l.hd) + 9) || (w.rumahku || []).some((r) => Math.hypot(r.x - x, r.z - z) < 24) || (w.bengkel || []).some((r) => Math.hypot(r.x - x, r.z - z) < 17) || (w.kopdes || []).some((r) => Math.hypot(r.x - x, r.z - z) < 40);
   // bangunan besar yang tapaknya menimpa lahan cafe (pusatnya boleh di luar lahan)
   const tertimpa = (q) => { const titik = []; for (let a = -6; a <= 6; a += 1.5) for (let b = -5.5; b <= 6.5; b += 1.5) titik.push(diCafe(q, a, b)); return w.cells.some((c) => c.some((o) => { const d = P[o.t]; if (!d || !(d.w > 6) || Math.abs(o.x - q.x) > 45 || Math.abs(o.z - q.z) > 45) return false; const k = C(o.yaw), m = S(o.yaw), hw = d.w * (o.s || 1) / 2 + 0.2, hd = d.d * (o.s || 1) / 2 + 0.2; return titik.some(([X, Z]) => { const dx = X - o.x, dz = Z - o.z; return Math.abs(dx * k - dz * m) < hw && Math.abs(dx * m + dz * k) < hd; }); })); };

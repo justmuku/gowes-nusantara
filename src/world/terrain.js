@@ -2,7 +2,7 @@
 // Tepi tiap lapis melebur perlahan ke bentuk lapis di luarnya (aK = tinggi & arah permukaan yang lebih kasar), jadi bukit tidak meloncat bentuknya dan tidak ada celah.
 import * as THREE from 'three';
 import { terrainH, region, nearestRoad, SEA_Z, laut, isSawah } from './map.js';
-import { SUMBAR } from './daerah.js';
+import { SUMBAR, KDG } from './daerah.js';
 import { DANAU, jarakPulau } from './wilayah.js';
 import { clamp, smooth, lerp, fbm } from '../core/util.js';
 import { U, L, terang, relief, MUTU, HJ } from '../gfx/material.js';
@@ -11,7 +11,7 @@ export const CS = 160, Q = 20, D = CS / Q; // potongan 160 m, petak 8 m
 const key = (a, b) => (a + 100) * 1000 + b + 100;
 function splat(x, z, h, slope, o, i) { // bobot: rumput, tanah, hutan, sawah | pasir, batu, paving, basah
   const r = region(x, z), n = fbm(x / 34, z / 34, 3), rd = nearestRoad(x, z), nr = rd.edge < 1e8 ? 1 - smooth(1, 7, rd.edge) : 0; const sw = isSawah(x, z, r) ? 1 : 0;
-  let pas = SUMBAR ? smooth(-150, -62, laut(x, z) + n * 30) * (1 - smooth(6.2, 10.5, h + n * 5)) : z > 2300 ? smooth(0.80, 0.90, jarakPulau(x, z) + n * 0.05) : smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = (SUMBAR ? smooth(lerp(1.0, 0.62, clamp(r.karst * 3)), lerp(1.5, 0.95, clamp(r.karst * 3)), slope) : smooth(0.62, 0.95, slope)) * (1 - pas), pav = r.kota * (1 - pas), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = Math.max(r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), r.sawit * (0.34 + 0.4 * smooth(-0.1, 0.45, n))), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3 + r.sawit * 0.36);
+  let pas = KDG ? 0 : SUMBAR ? smooth(-150, -62, laut(x, z) + n * 30) * (1 - smooth(6.2, 10.5, h + n * 5)) : z > 2300 ? smooth(0.80, 0.90, jarakPulau(x, z) + n * 0.05) : smooth(SEA_Z - 170, SEA_Z - 70, z + n * 30), bt = (SUMBAR ? smooth(lerp(1.0, 0.62, clamp(r.karst * 3)), lerp(1.5, 0.95, clamp(r.karst * 3)), slope) : smooth(0.62, 0.95, slope)) * (1 - pas), pav = r.kota * (1 - pas) * (KDG ? 1 - smooth(6, 10, rd.edge) : 1), sawah = sw * (1 - pas) * (rd.edge > 5 ? 1 : 0), ht = Math.max(r.hutan * (0.55 + 0.45 * smooth(-0.3, 0.2, n)), r.sawit * (0.34 + 0.4 * smooth(-0.1, 0.45, n))), tn = clamp(smooth(0.16, 0.5, n) * 0.42 + nr * 0.55 + r.kampung * 0.3 + r.sawit * 0.36);
   if (r.teh > 0.3 && !sawah && rd.edge > 3) { o.set([tn * 0.4, 0, -smooth(0.3, 0.6, r.teh), 0], i); return [bt * 0.5, 0, 0, 0]; } o.set([tn * (1 - r.sabana * 0.35), ht, sawah, pas], i); return [Math.max(bt, r.karst * smooth(0.42, 0.8, slope)), pav, r.sabana * (1 - pas), r.abu * (0.75 + 0.25 * smooth(-0.2, 0.3, n))];
 }
 // tinggi untuk jala kasar: titik di dekat jalan diturunkan ke bawah jalannya, supaya lereng yang disederhanakan tidak menelan jalan
@@ -81,7 +81,7 @@ export class Terrain {
     this.tg = new Jala(scene, mk(1), 20, q.tengah, 120, 3); this.jh = new Jala(scene, mk(2), 60, q.farN, 360, 0);
     // laut & danau
     this.dalam = new Kedalaman();
-    const wg = new THREE.PlaneGeometry(12000, 6400, 1, 1).rotateX(-Math.PI / 2); this.sea = new THREE.Mesh(wg, bahanAir(0x0f4a5c, 1, MUTU.pantul)); this.sea.position.set(0, 0.35, SEA_Z - 60 + 3200); if (SUMBAR) { this.sea.rotation.y = Math.PI / 2; this.sea.position.set(-1000 - 3200, 0.35, 0); } scene.add(this.sea);
+    const wg = new THREE.PlaneGeometry(12000, 6400, 1, 1).rotateX(-Math.PI / 2); this.sea = new THREE.Mesh(wg, bahanAir(0x0f4a5c, 1, MUTU.pantul)); this.sea.position.set(0, 0.35, SEA_Z - 60 + 3200); if (SUMBAR) { this.sea.rotation.y = Math.PI / 2; this.sea.position.set(-1000 - 3200, 0.35, 0); } scene.add(this.sea); if (KDG) this.sea.visible = false;
     this.danau();
   }
   // danau di dataran tinggi & kawah

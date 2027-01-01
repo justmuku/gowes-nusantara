@@ -4,8 +4,9 @@ import { V } from '../vehicles/models.js';
 import { MAKAN } from './kedai.js';
 import { U } from '../gfx/material.js';
 import { region } from '../world/map.js';
-import { SUMBAR, kunciLM } from '../world/daerah.js';
+import { SUMBAR, KDG, LUAR, kunciLM } from '../world/daerah.js';
 import { JAJAN_SB } from './sumbar_data.js';
+import { JAJAN_KD } from './banjar_data.js';
 import { IKAN } from './ikan.js';
 import { rupiah } from '../core/util.js';
 export const SATWA = { kerbau: ['Kerbau', 'Sawah'], sapi: ['Sapi bali', 'Sabana dan sawah'], kambing: ['Kambing', 'Kampung dan kebun teh'], kuda: ['Kuda', 'Sabana Timur'], rusa: ['Rusa', 'Sabana dan hutan'], kucing: ['Kucing', 'Kota dan kampung'], anjing: ['Anjing kampung', 'Kampung dan pantai'], monyet: ['Monyet ekor panjang', 'Hutan dan Lembah Karst'], komodo: ['Komodo', 'Pulau Karang'], biawak: ['Biawak', 'Hutan dan Lembah Karst'], jago: ['Ayam jago', 'Kampung'], ayamb: ['Ayam betina', 'Kampung'], pitik: ['Anak ayam', 'Selalu dekat induknya'], bebek: ['Bebek', 'Sawah'], kuntul: ['Kuntul', 'Sawah, sering menumpang kerbau'], merpati: ['Merpati', 'Kota'], merak: ['Merak', 'Sabana, jarang muncul'] };
@@ -13,9 +14,9 @@ export const JALAN = { angkot: ['Angkot', 'Kota dan desa'], bajaj: ['Bajaj', 'Ko
 const SETEMPAT = SUMBAR ? { delman: 'bendi', angkot: 'angkotsb', gerobak: 'sate' } : {}; // kendaraan yang berganti rupa di wilayah ini
 export const MOMEN = { terbit: ['Matahari terbit', 'Hadapkan kamera ke timur sekitar pukul enam pagi'], terbenam: ['Matahari terbenam', 'Hadapkan kamera ke barat sekitar pukul setengah enam sore'], pelangi: ['Pelangi', 'Muncul setelah hujan, di seberang matahari'], hujan: ['Hujan deras', 'Potret jalan saat hujan sedang deras'], kabut: ['Kabut pagi', 'Dataran tinggi atau kebun teh, pagi hari'], malam: ['Lampu kota', 'Potret kota di malam hari'], bintang: ['Langit berbintang', 'Arahkan ke atas, malam cerah, jauh dari kota'], puncak: ['Swafoto di puncak', 'Kamera depan di Menara Pandang Puncak'] };
 // [kunci simpanan, nama bagian, daftar, gelar saat lengkap]
-export const BAGIAN = { tempat: ['Tempat', SUMBAR ? 'Penjelajah Ranah' : 'Penjelajah Nusantara'], satwa: ['Satwa', 'Sahabat Satwa'], jalan: ['Jalanan', 'Pengamat Jalanan'], kuliner: ['Kuliner', 'Raja Kuliner'], ikan: ['Ikan', 'Pemancing Sejati'], momen: ['Momen', 'Pemburu Momen'] };
+export const BAGIAN = { tempat: ['Tempat', KDG ? 'Penjelajah Banua' : SUMBAR ? 'Penjelajah Ranah' : 'Penjelajah Nusantara'], satwa: ['Satwa', 'Sahabat Satwa'], jalan: ['Jalanan', 'Pengamat Jalanan'], kuliner: ['Kuliner', 'Raja Kuliner'], ikan: ['Ikan', 'Pemancing Sejati'], momen: ['Momen', 'Pemburu Momen'] };
 export const TAHAP = [[0.25, 1], [0.5, 1], [0.75, 1], [1, 2]]; // [bagian terisi, poin keahlian]
-export const daftar = (G, b) => (b === 'tempat' ? G.world.LM.map((l, i) => [kunciLM(i), l[1]]) : b === 'satwa' ? Object.entries(SATWA) : b === 'jalan' ? Object.entries(JALAN) : b === 'kuliner' ? Object.entries(MAKAN) : b === 'ikan' ? Object.values(IKAN).map((v) => [v.id, [v.nama, v.ket]]) : Object.entries(MOMEN)).map(([k, v]) => ({ k, nama: Array.isArray(v) ? v[0] : v, ket: b === 'tempat' ? '' : b === 'kuliner' ? (JAJAN_SB[k] ? 'Dijual di Sumatera Barat' : v[1] ? 'Dijual di warung' : 'Pemberian orang yang kamu kenal') : v[1] }));
+export const daftar = (G, b) => (b === 'tempat' ? G.world.LM.map((l, i) => [kunciLM(i), l[1]]) : b === 'satwa' ? Object.entries(SATWA) : b === 'jalan' ? Object.entries(JALAN) : b === 'kuliner' ? Object.entries(MAKAN) : b === 'ikan' ? Object.values(IKAN).map((v) => [v.id, [v.nama, v.ket]]) : Object.entries(MOMEN)).map(([k, v]) => ({ k, nama: Array.isArray(v) ? v[0] : v, ket: b === 'tempat' ? '' : b === 'kuliner' ? (JAJAN_SB[k] ? 'Dijual di Sumatera Barat' : JAJAN_KD[k] ? 'Dijual di Kandangan' : v[1] ? 'Dijual di warung' : 'Pemberian orang yang kamu kenal') : v[1] }));
 export const punya = (S, b, k) => (b === 'tempat' ? !!S.nemu?.[k] : !!S.buku?.[b]?.[k]);
 export const isi = (G, b) => { const L = daftar(G, b), n = L.filter((q) => punya(G.S, b, q.k)).length; return { n, m: L.length, f: n / L.length }; };
 export const gelar = (S) => S.buku?.gelar || '';
@@ -27,7 +28,7 @@ export class Buku {
     const G = this.G, S = G.S; if (b !== 'tempat') { if (S.buku?.[b]?.[k]) return false; S.buku = { ...S.buku, [b]: { ...S.buku?.[b], [k]: 1 } }; } const q = daftar(G, b).find((x) => x.k === k); if (!q) return false;
     if (b !== 'tempat') { const n = (b === 'momen' ? 15000 : b === 'kuliner' ? 3000 : 6000) + 500 * S.lv; G.uang(n); G.xp(b === 'momen' ? 60 : 25); if (!diam) G.toast(`${q.nama} masuk Buku Nusantara. +${rupiah(n)}`, 'ok', 4200); } this.tahap(b); return q.nama;
   }
-  tahap(b) { const G = this.G, S = G.S, { n, m, f } = isi(G, b), T = S.buku?.t || {}; const kt = b === 'tempat' && SUMBAR ? 'tempatb' : b; let i = T[kt] || 0, dpt = 0; while (i < TAHAP.length && f >= TAHAP[i][0] - 1e-6) { dpt += TAHAP[i][1]; i++; } if (!dpt) return; S.buku = { ...S.buku, t: { ...T, [kt]: i } }; S.poin = (S.poin || 0) + dpt; if (i === TAHAP.length) { S.buku.gelar = BAGIAN[b][1]; G.audio.menang(); } setTimeout(() => G.toast(i === TAHAP.length ? `Halaman ${BAGIAN[b][0]} lengkap! Gelar baru: ${BAGIAN[b][1]}` : `Halaman ${BAGIAN[b][0]}: ${n} dari ${m}. +${dpt} poin keahlian`, 'ok', 5000), 700); G.save(); }
+  tahap(b) { const G = this.G, S = G.S, { n, m, f } = isi(G, b), T = S.buku?.t || {}; const kt = b === 'tempat' && LUAR ? (KDG ? 'tempath' : 'tempatb') : b; let i = T[kt] || 0, dpt = 0; while (i < TAHAP.length && f >= TAHAP[i][0] - 1e-6) { dpt += TAHAP[i][1]; i++; } if (!dpt) return; S.buku = { ...S.buku, t: { ...T, [kt]: i } }; S.poin = (S.poin || 0) + dpt; if (i === TAHAP.length) { S.buku.gelar = BAGIAN[b][1]; G.audio.menang(); } setTimeout(() => G.toast(i === TAHAP.length ? `Halaman ${BAGIAN[b][0]} lengkap! Gelar baru: ${BAGIAN[b][1]}` : `Halaman ${BAGIAN[b][0]}: ${n} dari ${m}. +${dpt} poin keahlian`, 'ok', 5000), 700); G.save(); }
   // simpanan lama: tempat yang sudah dikunjungi langsung dihitung
   mulai() { this.tahap('tempat'); }
   makan(id) { if (MAKAN[id]) this.catat('kuliner', id); }

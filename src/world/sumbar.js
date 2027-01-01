@@ -1,6 +1,8 @@
 // Peta Sumatera Barat: pantai barat & Kota Muaro Ameh, lembah air terjun, Kota Bukik Ambun di tepi ngarai, danau kaldera dengan Kelok 22,
 // Nagari Gonjong, Istano, jalan layang Kelok Tujuah, tebing Lembah Ngalau, dan dua gunung. Satuan meter; +x timur, +z selatan, laut di barat.
 import { clamp, smooth, lerp, fbm, hash2 } from '../core/util.js';
+import { KDG } from './daerah.js';
+import { SUNGAI_KD } from './kandangan.js';
 export const BATAS_SB = { x0: -3500, x1: 3300, z0: -3400, z1: 3100 };
 const g1 = (v, c, w) => Math.exp(-(((v - c) / w) ** 2)), spot = (x, z, cx, cz, r) => 1 - smooth(r * 0.75, r * 1.1, Math.hypot(x - cx, z - cz));
 const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
@@ -18,7 +20,7 @@ const elips = (sd, q, off = 0) => { const a = sd * Math.PI / 180; let r = q; for
 
 // ---- sungai: tiap titik [x, z, muka air, setengah lebar, setengah lebar dasar lembah, kecuraman dinding] ----
 const licin = (P, n = 8) => { const o = []; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; for (let k = 0; k < n; k++) { const u = k / n; o.push(b.map((_, j) => (j < 2 ? 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u * u * u) : lerp(b[j], c[j], u)))); } } o.push(P[P.length - 1].slice()); return o; };
-export const SUNGAI = [
+export const SUNGAI = KDG ? SUNGAI_KD : [
   // Batang Ameh: dari ujung ngarai, jatuh jadi air terjun, menyusur lembah, sampai muara
   { nama: 'Batang Ameh', P: licin([[352, -1010, 156, 4, 26, 1.1], [300, -860, 154, 5, 52, 5.5], [196, -690, 151, 6, 60, 7], [238, -500, 148, 6, 58, 7], [212, -300, 145, 6.5, 62, 7], [140, -110, 142, 6.5, 60, 7], [196, 90, 139, 7, 62, 7], [168, 270, 136, 7, 58, 7], [70, 430, 133, 7, 54, 6], [8, 560, 131, 7, 40, 3.4], [-28, 660, 129.5, 6, 24, 2.4], [-52, 716, 129, 5, 15, 2.6], [-58, 730, 88, 6, 20, 2.4], [-84, 800, 85, 7, 36, 1.5], [-170, 900, 78, 6.5, 40, 1.2], [-330, 985, 64, 6.5, 40, 1.05], [-520, 1080, 47, 7, 42, 0.95], [-690, 1225, 31, 7.5, 96, 0.8], [-850, 1390, 17, 8, 96, 0.6], [-1010, 1560, 6, 10, 70, 0.5], [-1180, 1700, 0.4, 17, 90, 0.5], [-1420, 1770, 0.35, 26, 110, 0.5], [-1700, 1755, 0.35, 34, 110, 0.5], [-1960, 1752, 0.35, 40, 100, 0.5], [-2240, 1765, 0.35, 52, 100, 0.5], [-2470, 1775, 0.35, 70, 120, 0.5], [-2700, 1780, 0.35, 90, 140, 0.5]]) },
   // Batang Talago: danau mengalir ke laut
@@ -42,9 +44,11 @@ export function sungaiDekat(x, z) {
   for (const o of HS) { const P = SUNGAI[o.r].P, a = P[o.i], b = P[o.i + 1]; o.y = lerp(a[2], b[2], o.t); o.w = lerp(a[3], b[3], o.t); o.f = lerp(a[4], b[4], o.t); o.k = lerp(a[5], b[5], o.t); o.kr = SUNGAI[o.r].kering; } return HS;
 }
 // tanah yang diratakan jalan tidak boleh membendung sungai: alurnya digali lagi, kecuali di badan jalan
-export function alurSB(x, z, h, tepi) { if (tepi < 0.6) return h; for (const o of sungaiDekat(x, z)) { if (o.kr) continue; const c = 1 - smooth(o.w - 2, o.w + 5, o.d); if (c > 0) h = lerp(h, Math.min(h, o.y - 1.1 - Math.min(5, o.w * 0.07)), c * smooth(0.6, 3, tepi)); } return h; }
+export function alurSB(x, z, h, tepi) { if (KDG) return alurKD(x, z, h, tepi); if (tepi < 0.6) return h; for (const o of sungaiDekat(x, z)) { if (o.kr) continue; const c = 1 - smooth(o.w - 2, o.w + 5, o.d); if (c > 0) h = lerp(h, Math.min(h, o.y - 1.1 - Math.min(5, o.w * 0.07)), c * smooth(0.6, 3, tepi)); } return h; }
+// Sungai Amandit: dasar sungai, lalu tebing tanah yang naik sampai rata dengan kampung di tepinya
+function alurKD(x, z, h, tepi) { for (const o of sungaiDekat(x, z)) { const a = smooth(o.w + 17, o.w + 3, o.d), k = smooth(0.4, 5, tepi); if (a <= 0 || k <= 0) continue; const t = o.d < o.w + 3 ? o.y - 0.5 - 2.4 * smooth(o.w + 3, o.w - 5, o.d) : lerp(h, o.y - 0.5, a); h = lerp(h, Math.min(h, t), k); } return h; }
 // muka air sungai atau danau di titik ini
-export function airSB(x, z) { if (x > -660 - 700 && x < 60 && z > -2420 && z < -1290 && qT(x, z) < 1.03) return TALAGO.y; if (Math.hypot(x - EMBUNG.x, z - EMBUNG.z) < EMBUNG.r + 14) return EMBUNG.y; for (const o of sungaiDekat(x, z)) if (!o.kr && o.d < o.w + 1.5 && o.y > 0.4) return o.y; return -1e9; }
+export function airSB(x, z) { if (KDG) { for (const o of sungaiDekat(x, z)) if (o.d < o.w + 1.5) return o.y; return -1e9; } if (x > -660 - 700 && x < 60 && z > -2420 && z < -1290 && qT(x, z) < 1.03) return TALAGO.y; if (Math.hypot(x - EMBUNG.x, z - EMBUNG.z) < EMBUNG.r + 14) return EMBUNG.y; for (const o of sungaiDekat(x, z)) if (!o.kr && o.d < o.w + 1.5 && o.y > 0.4) return o.y; return -1e9; }
 
 // ---- gunung ----
 export const MARAWA = { x: 1720, z: -2330, r: 1230, t: 420, kw: 95 }, SINGGASANO = { x: 560, z: 2230, r: 1060, t: 330, kw: 0 };

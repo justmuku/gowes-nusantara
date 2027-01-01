@@ -1,22 +1,23 @@
 // Wilayah di luar peta awal: Kota Samudra & pelabuhan, Gunung Candra, Telaga Sunyi & candi, Kota Lawas, perbukitan karst,
 // Pulau Karang di seberang jembatan, sabana, dan Sirkuit Mandala. Satuan meter; +x timur, +z selatan.
 import { clamp, smooth, lerp, fbm, hash2 } from '../core/util.js';
-import { SUMBAR } from './daerah.js';
+import { SUMBAR, KDG } from './daerah.js';
+import { BATAS_KD, SAMBUNG_KD } from './kandangan.js';
 import { BATAS_SB, DANAU_SB, lautSB, SAMBUNG_SB, airSB } from './sumbar.js';
-export const BATAS = SUMBAR ? BATAS_SB : { x0: -5000, x1: 5400, z0: -5000, z1: 4500 };
-export const SEA_Z = SUMBAR ? 1e6 : 1800; // garis pantai kira-kira di wilayah pertama (lautnya di selatan)
+export const BATAS = KDG ? BATAS_KD : SUMBAR ? BATAS_SB : { x0: -5000, x1: 5400, z0: -5000, z1: 4500 };
+export const SEA_Z = SUMBAR || KDG ? 1e6 : 1800; // garis pantai kira-kira di wilayah pertama (lautnya di selatan)
 // meter ke arah laut dari garis pantai kira-kira: positif = di laut. Dipakai suara ombak, pasir, dan air
-export const laut = SUMBAR ? lautSB : (x, z) => z - SEA_Z;
+export const laut = KDG ? () => -1e5 : SUMBAR ? lautSB : (x, z) => z - SEA_Z;
 export const TELAGA = { x: 500, z: -3950, r: 430, y: 168 }, KAWAH = { x: 3800, z: -3300, r: 285, atas: 432, air: 338 }, PULAU = { x: 2150, z: 3560, a: 900, b: 640 };
-export const DANAU = SUMBAR ? DANAU_SB : [{ x: TELAGA.x, z: TELAGA.z, r: TELAGA.r + 60, y: TELAGA.y - 0.6, c: 0x1f6a78 }, { x: KAWAH.x, z: KAWAH.z, r: 205, y: KAWAH.air, c: 0x3fa69a }];
+export const DANAU = KDG ? [] : SUMBAR ? DANAU_SB : [{ x: TELAGA.x, z: TELAGA.z, r: TELAGA.r + 60, y: TELAGA.y - 0.6, c: 0x1f6a78 }, { x: KAWAH.x, z: KAWAH.z, r: 205, y: KAWAH.air, c: 0x3fa69a }];
 const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
 // bandara dan pelabuhan penumpang. +b lokal menghadap jalan; a0..a1 = ujung landasan, muka = jarak ke tepi jalan, b0..b1 = pangkal dan ujung dermaga
 export const LAPANGAN = SUMBAR ? { bandara: { x: -1778, z: -560, yaw: Math.PI / 2, muka: 56.5, a0: -370, a1: 430, lebar: 36 }, pelabuhan: { x: -2135, z: 2335, yaw: Math.PI / 2, muka: 58, b0: -118, b1: -214 } }
   : { bandara: { x: 2960, z: 306, yaw: Math.PI, muka: 42, a0: -300, a1: 455, lebar: 36 }, pelabuhan: { x: 4300, z: 1662, yaw: Math.PI, muka: 97, b0: -112, b1: -196 } };
 // tanah bandara di wilayah pertama diratakan belakangan, setelah kota dan desa selesai disusun
-export const rataBandara = (x, z) => (SUMBAR ? (x > -2010 && x < -1660 && z > -1050 && z < -130 ? boxf(x, z, -1945, -1716, -1000, -180, 30) : 0) : x > 2430 && x < 3330 && z > 220 && z < 520 ? boxf(x, z, 2495, 3268, 268, 462, 48) : 0);
+export const rataBandara = (x, z) => (KDG ? 0 : SUMBAR ? (x > -2010 && x < -1660 && z > -1050 && z < -130 ? boxf(x, z, -1945, -1716, -1000, -180, 30) : 0) : x > 2430 && x < 3330 && z > 220 && z < 520 ? boxf(x, z, 2495, 3268, 268, 462, 48) : 0);
 // permukaan laut atau danau di titik ini, -1e9 kalau tidak ada; dalamnya = angka ini dikurangi tinggi tanah
-export const mukaAir = (x, z) => { if (laut(x, z) > -60) return 0.35; if (SUMBAR) return airSB(x, z); for (const d of DANAU) if (Math.hypot(x - d.x, z - d.z) < d.r) return d.y; return -1e9; };
+export const mukaAir = (x, z) => { if (laut(x, z) > -60) return 0.35; if (SUMBAR || KDG) return airSB(x, z); for (const d of DANAU) if (Math.hypot(x - d.x, z - d.z) < d.r) return d.y; return -1e9; };
 const spot = (x, z, cx, cz, r) => 1 - smooth(r * 0.75, r * 1.1, Math.hypot(x - cx, z - cz));
 export const kota2 = (x, z) => (x > 3100 && x < 4800 && z > -600 && z < 1100 ? boxf(x, z, 3285, 4615, -415, 915, 60) : 0);
 export const kota3 = (x, z) => (x < -3300 && x > -4500 && z > -350 && z < 700 ? boxf(x, z, -4300, -3500, -140, 440, 50) : 0);
@@ -59,7 +60,7 @@ export function jalanBaru(node, edge) {
   edge('mA', 'mB', 'sirkuit', [[2320, -430], [2120, -480], [2060, -620]], 'Sirkuit Mandala'); edge('mB', 'mC', 'sirkuit', [[2420, -900], [2500, -780], [2600, -720], [2700, -800], [2740, -940]], 'Sirkuit Mandala'); edge('mC', 'mA', 'sirkuit', [[3060, -820], [3040, -640], [2900, -560], [2960, -440], [2860, -400], [2700, -430]], 'Sirkuit Mandala');
 }
 // pecah bypass supaya simpang ke sirkuit benar-benar bertemu jalan
-export const SAMBUNG = SUMBAR ? SAMBUNG_SB : [['timur', 's02', 'mandalaS']];
+export const SAMBUNG = KDG ? SAMBUNG_KD : SUMBAR ? SAMBUNG_SB : [['timur', 's02', 'mandalaS']];
 
 // ---- ketinggian ----
 const rata = (x, z) => [[kota2(x, z) || (x > 2900 && x < 5000 && z > -800 && z < 1300 ? boxf(x, z, 3240, 4660, -460, 960, 260) : 0), 12], [x < -3000 && x > -4800 && z > -700 && z < 1000 ? boxf(x, z, -4340, -3460, -180, 480, 260) : 0, 24], [x > 1700 && x < 3400 && z < 60 && z > -1300 ? boxf(x, z, 2040, 3080, -960, -380, 220) : 0, 15]];
