@@ -165,11 +165,11 @@ export const benda = (b) => ({ panta: b(geoPanta, 5), meja: b(geoMeja, 6), kopi:
 
 // ==================== tempat dan penghuninya ====================
 // bidang kosong seluas 2 hw x 2 hd di sekitar rumah: [a, c, putar] dalam ruang rumahnya
-function halaman(K, q, b, L, hw, hd, jln = 1) {
+export function halaman(K, q, b, L, hw, hd, jln = 1) {
   const W = K.G.world; for (const [a, c, yw] of L) { const [x, z] = K.ke(b, a, c), yaw = b.yaw + yw, s = Math.sin(yaw), k = Math.cos(yaw); let ok = K.rata(x, z, Math.max(hw, hd), 0.28) && !q.R.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + Math.max(hw, hd)) && !(b.jm && Math.hypot(b.jm.x - x, b.jm.z - z) < 1.9 + Math.max(hw, hd)) && !(b.tm && Math.hypot(b.tm.x - x, b.tm.z - z) < 1.1 + Math.max(hw, hd)); for (const u of [-1, 0, 1]) for (const v of [-1, 0, 1]) { if (!ok) break; const X = x + k * u * hw + s * v * hd, Z = z - s * u * hw + k * v * hd; if (!K.bebas(X, Z, 0.3) || nearestRoad(X, Z).edge < jln) ok = false; } if (!ok) continue; const [i, j] = W.petakDi(x, z); for (let m = -1; m < 2 && ok; m++) for (let n = -1; n < 2 && ok; n++) for (const o of W.isiPetak(i + m, j + n)) if (Math.abs(o.x - x) < 4 && Math.abs(o.z - z) < 4 && !/^(rumput|bunga|mg|rumah|warung|ruko)/.test(o.t)) { const dx = o.x - x, dz = o.z - z; if (Math.abs(dx * k - dz * s) < hw + 0.45 && Math.abs(dx * s + dz * k) < hd + 0.45) { ok = false; break; } } if (ok) return { x, z, yaw }; } return null;
 }
 // hl: setengah lebar dan dalam bidang yang tidak ditumbuhi rumput
-const pasangTempat = (K, q, k, o, r, hl = null) => { const id = k + Math.round(o.x * 10) + ',' + Math.round(o.z * 10); if (!(K.tmA ||= new Set()).has(id)) { K.tmA.add(id); if (hl) pasangLantai({ x: o.x, z: o.z, yaw: o.yaw, hw: hl[0], hd: hl[1], y: -1e9 }); K.G.world.babat?.(o.x, o.z, r); } const t = { k, x: o.x, z: o.z, y: terrainH(o.x, o.z), yaw: o.yaw, r }; q.R.push(t); return t; };
+export const pasangTempat = (K, q, k, o, r, hl = null) => { const id = k + Math.round(o.x * 10) + ',' + Math.round(o.z * 10); if (!(K.tmA ||= new Set()).has(id)) { K.tmA.add(id); if (hl) pasangLantai({ x: o.x, z: o.z, yaw: o.yaw, hw: hl[0], hd: hl[1], y: -1e9 }); K.G.world.babat?.(o.x, o.z, r); } const t = { k, x: o.x, z: o.z, y: terrainH(o.x, o.z), yaw: o.yaw, r }; q.R.push(t); return t; };
 // warna yang membuat beberapa orang bergerak seirama: fase geraknya dihitung kartu grafis dari warna bajunya (lihat WG di material.js)
 const BJ = new Map(); // semua jalur bajak yang sudah dihitung, supaya petani lain tidak berdiri di jalur kerbaunya
 export const jauhBajak = (o, d = 3.2) => { for (const b of BJ.values()) if (Math.hypot(o.x - b.x, o.z - b.z) < b.R + d) return false; return true; };

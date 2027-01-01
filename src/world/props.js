@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import { Geo } from '../gfx/geo.js';
 import { kain } from '../gfx/bendera.js';
 import { rng } from '../core/util.js';
+import { KDG } from './daerah.js';
+import { PAPAN_KD } from './papan_kd.js';
 import { badanWarung } from './warung.js';
 import { dinding, jendela, pintu, tepi, bubung, kaso, ac, meteran, bohlam, antena, parabola, jemuran, galon, melon, bensin, kursi, pot } from './bagian.js';
 const G = () => new Geo();
@@ -87,6 +89,14 @@ dua(() => { // tenda kaki lima: gerobak kaca di samping, meja panjang, terpal da
   panci(g, [DI.tenda[1] + ALAT.panciSoto[2], ALAT.panciSoto[1], DI.tenda[3] - ALAT.panciSoto[0]], 0.2, 0.3); g.s('ban', 0xffffff, 0.8).torus(X - W / 2 - 0.05, 0.28, Z - 0.35, 0.24, 0.035, 22, 7).torus(X + W / 2 + 0.05, 0.28, Z - 0.35, 0.24, 0.035, 22, 7); g.s('white', 0xb8bcc0, 0.4, 0.6); for (const s of [-1, 1]) { g.cyl([X + s * W / 2, 0.28, Z - 0.35], [X + s * (W / 2 + 0.09), 0.28, Z - 0.35], 0.035, 0.035, 8); if (RC) for (let i = 0; i < 4; i++) g.push(X + s * (W / 2 + 0.05), 0.28, Z - 0.35, 0, i * 0.785).box(0, -0.23, 0, 0.012, 0.46, 0.012).pop(); } g.s('wood', 0xffffff, 0.7).box(X, 0, Z + 0.62, 0.62, 0.36, 0.06, 1);
   if (RC) { galon(g, 1.72, 0, 0.95); melon(g, 1.32, 0, 0.75); } bohlam(g, 0, 2.3, 0); bohlam(g, X, 1.85, 0.3); reg('tenda', g, 4.4, 3.8, 260);
 });
+// muka toko sasirangan dan oleh-oleh di Kandangan: pintunya terbuka, kain bergantung di palang atau dodol bertumpuk di rak dan meja
+function pajangKD(g, kn) {
+  g.s('plaster', 0xe8dcc4, 0.9).box(0, 0.24, 5.49, 4.7, 2.82, 0.02, 3, 'f'); g.s('white', 0xfff0d0, 0.4, 2).box(0, 2.96, 5.56, 1.3, 0.04, 0.06); g.s('woodold', 0xe8ccaa, 0.8).box(0, 0.24, 6.02, 3.9, 0.72, 0.62, 1); const n = RC ? 1 : 0;
+  if (kn) { g.s('white', 0xb0b6ba, 0.3, 0.7).cyl([-2.25, 2.72, 5.62], [2.25, 2.72, 5.62], 0.018, 0.018, 6); for (let i = 0; i < 9; i++) { const x = -2.18 + i * 0.49, y0 = 1.0 + 0.12 * (i % 3), z = 5.6 + 0.04 * (i % 2); g.s(i % 2 ? 'songket' : 'songket2', 0xffffff, 0.8).quad([x, y0, z + 0.03], [x + 0.44, y0, z], [x + 0.44, 2.73, z + 0.02], [x, 2.73, z + 0.02], [0, 0, 0.5, 1]); } for (let i = 0; i < 8; i++) for (let k = 0; k < (n ? 2 + (i * 3) % 3 : 1); k++) g.s(['songket', 'songket2', 'kain'][(i + k) % 3], (i + k) % 3 === 2 ? [0xc83a5a, 0xe8b030, 0x2f8a6a][k % 3] : 0xffffff, 0.8).box(-1.65 + i * 0.47, 0.96 + k * 0.05, 6.02, 0.4, n ? 0.045 : 0.13, 0.46, 1.5); }
+  else { g.s('wood', 0xd8b080, 0.6); for (const y of [1.35, 1.8, 2.25]) g.box(0, y, 5.62, 4.3, 0.03, 0.24, 1); const C = [0xc8302a, 0xe8b030, 0x2f8a4a, 0x5a2414, 0xd86a2a]; for (const y of [1.38, 1.83, 2.28]) for (let i = 0; i < (n ? 14 : 5); i++) g.s('white', C[(i + Math.round(y * 9)) % 5], 0.45).box(n ? -2.0 + i * 0.307 : -1.7 + i * 0.85, y, 5.62, n ? 0.26 : 0.8, 0.2 + 0.05 * (i % 3), 0.17); for (let i = 0; i < (n ? 24 : 6); i++) g.s('white', C[(i * 2) % 5], 0.4).box(n ? -1.7 + (i % 8) * 0.485 : -1.6 + i * 0.64, 0.96 + (n ? 0.075 * Math.floor(i / 8) : 0), 6.02, n ? 0.4 : 0.55, n ? 0.07 : 0.2, 0.42 - 0.05 * Math.floor(i / 8)); }
+}
+// nama toko khas Kandangan: papan yang menutupi papan umumnya, satu jenis per nama
+if (KDG) PAPAN_KD.forEach(([t], i) => dua(() => { const g = G(), [y, z, w, h] = t === 'warung1' ? [2.1, 2.5, 4.4, 0.6] : t[0] === 'w' ? [2.18, 2.78, 4.4, 0.6] : t === 'tenda' ? [2.06, 1.86, 3.6, 0.6] : [3.18, 5.66, 4.5, 0.8], k = i % 8, Z = z + 0.035, H = h + 0.08, W = w + 0.1; g.s('concrete', 0x777777, 0.7).box(0, y - 0.01, z - 0.02, W, H, 0.05, 1, 'lrtu'); g.s('papankd' + ((i >> 3) + 1), 0xffffff, 0.55, 2); g.quad([-W / 2, y - 0.01, Z], [W / 2, y - 0.01, Z], [W / 2, y - 0.01 + H, Z], [-W / 2, y - 0.01 + H, Z], [0, 1 - (k + 1) / 8, 1, 1 - k / 8]); if (/^ruko[04]$/.test(t)) pajangKD(g, [17, 19, 21].includes(i)); reg('kdp' + i, g, 0.1, 0.1, 260); }));
 for (let v = 0; v < 6; v++) dua(() => {
   const g = G(), fl = [2, 3, 2, 4, 3, 2][v], w = 5, d = 11, h = 3.6, open = v % 2 || v === 2, saji = v === 1 || v === 2, zf = d / 2, r = rng(80 + v); g.s('concrete', 0xffffff, 0.9).box(0, -1.4, 0, w, 1.62, d, 3); g.s('plaster', 0xffffff, 0.92, 0, 1).box(0, 0.22, 0, w, h * fl, d, 4, 'blr');
   if (v === 3 || v === 5) { (v === 3 ? apotek : laundry)(g, RC ? zf - 3.2 : zf - 1.6, zf, h, RC); g.s('plaster', 0xffffff, 0.92, 0, 1); for (const a of [-2.43, 2.43]) g.box(a, 0.22, zf - (RC ? 1.6 : 0.8), 0.12, h - 0.8, RC ? 3.2 : 1.6); }

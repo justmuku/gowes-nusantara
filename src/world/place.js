@@ -13,6 +13,7 @@ import { diLantai, pasangLantai } from './lantai.js';
 import { rng, smooth, fbm, clamp, hash2 } from '../core/util.js';
 import { DANAU, mukaAir, laut } from './wilayah.js';
 import { SUMBAR, KDG } from './daerah.js';
+import { pasangPapanKD } from './papan_kd.js';
 import { LM_KD, HAL_KD, pasangKD, isiTapak, bangunBanjar, bersihKD, diLapangKD, tepiKD, isiBelakang, terminalKD } from './banjar.js';
 import { LM_SB, HAL_SB } from './sumbar_isi.js';
 import { pasangAngkutan, gambarAngkutan } from './angkutan.js';
@@ -98,7 +99,7 @@ export class World {
     }
     // lampu merah di simpang utama
     this.signals = []; for (const n of Object.values(nodes)) if (n.edges.length === 4 && n.edges.some((e) => e.t.id === 0)) { const sg = { n, t: r() * 20 }; this.signals.push(sg); n.signal = sg; sg.poles = n.edges.map((e) => { const rev = e.b === n.id, s = rev ? e.len - n.r - 2.2 : n.r + 2.2, d = rev ? 1 : -1, p = pointAt(e, s, -d * (e.t.hw + 0.8), {}), yaw = Math.atan2(-p.tx * d, -p.tz * d); this.put('lampumerah', p.x, p.z, yaw, 1, W1, p.y); this.hit(p.x, p.z, 0.15, 0.15, 0, 6, 'tiang'); return { x: p.x, y: p.y, z: p.z, yaw, axis: Math.abs(p.tx) > 0.5 ? 0 : 1 }; }); }
-    if (KDG) { isiBelakang(this, r, wall); bersihKD(this); return; } if (SUMBAR) { isiRanah(this); return; } isiLandmark(this);
+    if (KDG) { isiBelakang(this, r, wall); bersihKD(this); pasangPapanKD(this); return; } if (SUMBAR) { isiRanah(this); return; } isiLandmark(this);
     for (const [cx, n] of [[545, 9], [-1600, 6], [-330, 5]]) for (let i = 0; i < n; i++) { const x = cx + (i - n / 2) * 11 + r() * 5, z = SEA_Z - 62 + r() * 14; this.put('jukung', x, z, r() * 0.8 - 0.4, 1, r.pick(BRIGHT)); this.hit(x, z, 1, 4, 0, 1, 'kapal'); this.put('payung', x + 5, z - 18 - r() * 8, r() * 6, 1, r.pick(BRIGHT)); }
   }
 

@@ -1,5 +1,5 @@
 import { DAERAH, kunciLM, TAMU, SESI, KDG } from './world/daerah.js';
-const KAOS = { 'Bang Togar': 'togar', Jaya: 'jaya', 'Uda Rajo': 'rajo', Puti: 'puti' }; // warna baju tokoh cerita saat balapan
+const KAOS = { 'Bang Togar': 'togar', Jaya: 'jaya', 'Uda Rajo': 'rajo', Puti: 'puti', Ridha: 'ridha', Utuh: 'utuh' }; // warna baju tokoh cerita saat balapan
 import { titikMulai, Perjalanan } from './game/pindah.js';
 import { Penunjuk } from './world/penunjuk.js';
 import { Bareng } from './game/bareng.js';

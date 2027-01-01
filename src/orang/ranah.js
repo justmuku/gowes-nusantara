@@ -1,9 +1,10 @@
 // Paket warga Sumatera Barat: pakaian, sapaan, dan siapa saja yang ditemui. Nama jenisnya tetap sama (orang3, g_sapu, ...), hanya rupanya yang diganti,
 // jadi semua bagian game yang menyebut jenis itu ikut memakai rupa setempat. Wilayah berikutnya cukup membuat paketnya sendiri.
 // Tubuh dan pakaiannya dibuat oleh tools/karakter/warga3.py.
-import { SUMBAR } from '../world/daerah.js';
+import { SUMBAR, KDG } from '../world/daerah.js';
 import { D2, KL } from './tambahan.js';
 import * as giat from './ranah_giat.js';
+import { BARU_KD, PAKET_KD, RUPA2_KD } from './banjar.js';
 const UNI = ['badan', 'hijab'], UDA = ['badan', 'rambut', 'peci', 'sandang'], PT = '#ffffff';
 // warna yang diundi: baju, kerudung (4), dan kain bawahnya (6). Songket memakai warna teksturnya sendiri
 const WB = { baju: 1, kepala: 4, kulit: 5 }, WU = { baju: 1, kepala: 4, celana: 6, kulit: 5 }, WL = { baju: 1, celana: 3, aksen: 6, kulit: 7 }, WA = { baju: 1, celana: 6, aksen: 6, kulit: 7 };
@@ -43,7 +44,7 @@ const BARU = {
   g_pukek: { v: 1.05, asal: 'orang0', giat: 'pukek', laju: 0.34, opsi: o('bapak', ['badan', 'rambut'], { sepatu: '#3c3024' }, { ...JLN, am: 0.86, kaki: 0.2 }, { baju: 1, celana: 3, kulit: 7 }) },
   g_tumbuak: { v: 0.9, asal: 'orang3', giat: 'tumbuak', laju: 0.55, benda: ['alu'], opsi: o('bundo', UNI, SK, { ...KAIN, am: 0.74, ay: [0, 0.6], pinggul: 1.35, lentur: 0.1 }, WB) },
 };
-export const PAKET = !SUMBAR ? null : {
+export const PAKET = KDG ? PAKET_KD : !SUMBAR ? null : {
   RUPA, giat,
   HEWAN: /^komodo$/, CADANG: { hemat: 620e3, biasa: 620e3, hd: 900e3 }, // tempat gerak yang tidak dipakai di sini, diberikan ke orang yang khas
   // urutan pembuatan: yang sering terlihat dulu. Di mutu Hemat sebagian kegiatan tidak ikut
@@ -113,4 +114,4 @@ export const PAKET = !SUMBAR ? null : {
   },
 };
 export const busana = (T) => { for (const [n, org] of Object.entries(PAKET?.TOKOH || {})) if (T[n]) T[n].org = org; return T; };
-if (PAKET) { for (const [n, r] of Object.entries(RUPA2)) D2[n] = { ...D2[n], ...r }; for (const [n, r] of Object.entries(BARU)) D2[n] = { ...r, ped: 1, n, tambahan: 1 }; }
+if (PAKET) { for (const [n, r] of Object.entries(KDG ? RUPA2_KD : RUPA2)) D2[n] = { ...D2[n], ...r }; for (const [n, r] of Object.entries(KDG ? BARU_KD : BARU)) D2[n] = { ...r, ped: 1, n, tambahan: 1 }; }

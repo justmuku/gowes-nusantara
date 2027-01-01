@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Babak empat ceritanya terbuka: Pulang ke Banua. Lanjutan sesudah Sumatera Barat, tentang kampung Ibu di Kandangan, Nini Aluh yang mulai lupa, dan bunyi bel yang masih diingatnya
+- Kandangan punya warganya sendiri: bapak-bapak bersarung dan berpeci, ibu-ibu berkain sasirangan, petani dan pendayung memakai tanggui
+- Warga Kandangan mengaduk dodol di kawah, menganyam ketupat, memanggang haruan, membakar lamang, bermain balogo, dan menidurkan bayi di ayunan
+- Di Sungai Amandit ada jukung yang didayung, dan orang yang menebar jala
+- Warung dan toko di Kandangan memakai nama khasnya: Ketupat Kandangan, Dodol Kandangan, Haruan Babanam, Lamang, Wadai Banjar, sampai Sasirangan, dengan menunya masing-masing
 - Tugu Ketupat yang kecil di Kandangan sekarang berdiri di tengah bundarannya, di pertemuan Jl. Brigjend H.M. Yusi, Jl. Melati, dan Jl. Al-Falah
 - Peta ketiga: Kandangan, Hulu Sungai Selatan. Lebih dari 200 km jalan, tujuh jembatan, dan Sungai Amandit dibuat seukuran aslinya dari peta sungguhan
 - Bangunan di titik aslinya: Bundaran Tugu Ketupat, Tugu Dodol, Islamic Center, Masjid Agung Taqwa, Pasar Losbatu, Terminal, Museum Rakyat, Stadion Ganda, GOR dan kolam renang, serta kantor DPRD
@@ -142,6 +147,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Act four of the story is here: Home to the Banua. After West Sumatra, it takes you to your mother's home town Kandangan, to Nini Aluh who is starting to forget, and to the bell she still remembers
+- Kandangan now has its own people: men in sarongs and peci caps, women in sasirangan cloth, farmers and rowers in wide tanggui hats
+- People in Kandangan stir dodol in big pans, weave ketupat, grill snakehead fish, roast lamang, play balogo and rock babies to sleep in cloth cradles
+- On the Amandit River you can see jukung boats being rowed and fishermen casting nets
+- Stalls and shops in Kandangan have local names: Kandangan Ketupat, Kandangan Dodol, Grilled Snakehead, Lamang, Banjar Cakes and Sasirangan, each with its own menu
 - The smaller Ketupat Monument in Kandangan now stands in the middle of its roundabout, where Jl. Brigjend H.M. Yusi, Jl. Melati and Jl. Al-Falah meet
 - A third map: Kandangan, Hulu Sungai Selatan. More than 200 km of roads, seven bridges and the Amandit River at true size, built from the real map
 - Buildings in their real places: the Ketupat Monument roundabout, Dodol Monument, Islamic Center, Taqwa Grand Mosque, Losbatu Market, the bus terminal, People's Museum, Ganda Stadium, sports hall and pool, and the council office

@@ -41,8 +41,8 @@ const KEG = { sapu: { t: 'g_sapu', cl: 1 }, jemur: { t: 'g_jemur', cl: 1 }, sira
 const BATAS = { jemur: 0.2, aduk: 0.2, awasi: 0.2, ngobrol: 0.32, ngopi: 0.25, jaga: 0.2, warung: 0.25, sapu: 0.3, senam: 0.5 }; // bagian terbanyak tiap kegiatan, supaya tidak semuanya mengerjakan hal yang sama
 Object.assign(J, PAKET?.JADWAL); Object.assign(KEG, PAKET?.KEG); Object.assign(BATAS, PAKET?.BATAS); // jadwal dan kegiatan khas wilayah
 const GW = PAKET?.giat, RMH = PAKET?.RUMAH || /^x/, HN = PAKET?.HUNI || HUNI, SENAM = PAKET?.SENAM || ['orang3', 'orang1', 'orang1'];
-const hangus = /^(tenun|tanam|bajak|kopi|silek|pukek|tumbuak|domino|sapu|jemur|siram|sawah|aduk|awasi|main|layang|senam|ngobrol|mancing|warung)$/; // bubar kalau hujan
-const TETAP = /^(tenun|domino|silek|pukek|tumbuak|aduk|awasi|ngobrol|ngopi|kopipos|warung|jaga|senam|layang|mancing|ronda)$/; // punya tempat sendiri: kalau tergeser, kembali ke situ
+const hangus = /^(anyam|panggang|lamang|balogo|tonton|ayun|jukung|lunta|tenun|tanam|bajak|kopi|silek|pukek|tumbuak|domino|sapu|jemur|siram|sawah|aduk|awasi|main|layang|senam|ngobrol|mancing|warung)$/; // bubar kalau hujan
+const TETAP = /^(dodol|anyam|panggang|lamang|balogo|tonton|ayun|tenun|domino|silek|pukek|tumbuak|aduk|awasi|ngobrol|ngopi|kopipos|warung|jaga|senam|layang|mancing|ronda)$/; // punya tempat sendiri: kalau tergeser, kembali ke situ
 const jalur = (o) => { const p = pointAt(o.e, o.s, o.o, {}); return { x: p.x, z: p.z, e: o.e, s: o.s, o: o.o }; };
 
 export class Kegiatan {

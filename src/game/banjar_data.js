@@ -1,9 +1,10 @@
 // Order, warung, makanan, lomba, dan ucapan warga di Kandangan, Hulu Sungai Selatan. Hanya dipakai kalau wilayah itu yang sedang dimuat.
 import { KP_KDG } from '../world/kandangan_data.js';
 export const PUSAT_KD = [['Tugu Dodol', 0, 0, 150], ['Pasar Losbatu', 222, 262, 150], ['Terminal Kandangan', 733, -797, 190], ['Tugu Ketupat', -931, 2804, 240], ['Islamic Center', -1180, 2940, 230], ['Stadion Ganda', 60, 1670, 210], ['Museum Rakyat', -535, 1352, 130], ['Kandangan Kota', 60, -60, 520], ...KP_KDG.map(([n, x, z]) => [n, x, z, 620])];
+export { tokoKD } from '../world/papan_kd.js';
 export const WARUNG_KD = { warung0: 'Warung Acil Imah', warung1: 'Warung Kopi Julak', warung2: 'Toko Sembako Berkah', tenda: 'Soto Banjar Amang Udin', ruko1: 'Bakso & Mie Ayam', ruko2: 'RM Padang Salero', ruko3: 'Apotek Sehat', kopdes: 'Koperasi Merah Putih' };
 export const SAJI_KD = { warung0: ['Katupat kandangan 2 porsi', 'Nasi haruan 3 porsi', 'Apam dan untuk 20 biji'], warung1: ['Lamang dan telur asin 4', 'Kopi susu 4 gelas', 'Mi rebus telur 2'], tenda: ['Soto Banjar 3 porsi', 'Soto Banjar + es teh', 'Nasi itik 2 porsi'], ruko1: ['Bakso kuah 2 porsi', 'Mie ayam pangsit 2', 'Bakso urat jumbo'], ruko2: ['Nasi padang komplit', 'Nasi rendang 2', 'Nasi ayam pop 3'] };
-export const ORANG_KD = ['Amang Udin', 'Acil Imah', 'Julak Ahmad', 'Galuh Nisa', 'Utuh Rahman', 'Pak Guru Syamsul', 'Hajah Rusmini', 'Kai Basri', 'Nini Aluh', 'Kaka Ridha', 'Pambakal Hasan', 'Amang Iyan', 'Acil Norma', 'Paman Sarkani', 'Ading Mina'];
+export const ORANG_KD = ['Amang Udin', 'Acil Imah', 'Julak Ahmad', 'Galuh Nisa', 'Utuh Rahman', 'Pak Guru Syamsul', 'Hajah Rusmini', 'Kai Sabran', 'Nini Ijah', 'Kaka Hilda', 'Pambakal Hasan', 'Amang Sani', 'Acil Norma', 'Paman Sarkani', 'Ading Mina'];
 // yang berbeda dari order di wilayah pertama
 export const JENIS_KD = { makan: { isi: ['Katupat kandangan 2 porsi', 'Soto Banjar + es teh', 'Nasi haruan baubar', 'Nasi itik 2 porsi'] }, sayur: { nama: 'Titipan sayur Acil Norma', isi: ['Kangkung, waluh, cabai 16 kg', 'Pisang 2 tandan'] }, es: { nama: 'Es kelapa keburu cair', isi: ['Es kelapa muda 5 gelas', 'Es dawet 4 gelas'] }, paket: { isi: ['Kain sasirangan 3 lembar', 'Dodol kandangan 4 dus', 'Sepatu bola'] }, kurir: { isi: ['Oleh-oleh dodol kandangan', 'Kain sasirangan', 'Dokumen kantor kecamatan'] } };
 export const JAJAN_KD = { // menu tambahan: [nama, harga, perut, tenaga, bisa dibawa]
@@ -46,6 +47,15 @@ export const SAPA_KD = {
   ronda: ['Aman haja, Ka. Kampung ini kami jaga.', 'Bulik malam lah, Ka? Hati-hati.'],
   warung: ['Katupatnya hanyar masak, Ka!', 'Handak manukar apa, Ka?', 'Dodolnya gasan oleh-oleh, Ka?'],
   berangkat: ['Badahulu lah, Ka!', 'Uma ai, parak talambat!'],
+  dodol: ['Kada bulih ampih maaduk, kaina hangit.', 'Ampat jam maaduk hanyar jadi dodol, Ka.', 'Rasai dulu, Ka. Dodolnya masih hangat.'],
+  anyam: ['Janurnya hanyar ditatak samalam, Ka.', 'Maanyam katupat ini pakai parasaan, lain pakai mata.', 'Isuk ada selamatan, katupatnya saratus bigi.'],
+  panggang: ['Haruan babanam, Ka! Hanyar masak.', 'Baranya jangan kaganalan, kaina hangus.', 'Katupat lawan haruan, kadada lawannya.'],
+  lamang: ['Lamang harus diputar tarus, Ka, supaya masaknya rata.', 'Satumat lagi masak. Makan lawan hintalu asin.', 'Buluhnya dari Loksado, Ka.'],
+  balogo: ['Jangan di muka, Ka, kaina kana logo!', 'Nah, rabah logonya!', 'Umpat balogo, Ka?'],
+  tonton: ['Giliran ulun imbah ini!', 'Kurang labih, kurang labih!', 'Siapa kalah manggandong, Ka.'],
+  ayun: ['Sst, hanyar haja guring.', 'Guring-guring anakku guring...', 'Lambat-lambat haja, Ka. Inya baguring.'],
+  jukung: ['Handak ka pasar, Ka, lewat banyu haja.', 'Umpat kah, Ka? Jukungnya masih lapang.'],
+  lunta: ['Jangan ribut, Ka. Kaina iwaknya bukah.', 'Samalam dapat papuyu sabakul.'],
   pulang: ['Bulik jua akhirnya.', 'Uyuh, tapi himung.'],
 };
 export const TANYA_KD = ['Kada papa kah? Lambat-lambat haja bangunnya.', 'Uma ai! Ada nang luka kah?', 'Lubangnya memang dalam. Kawa badiri?', 'Sini, ulun bantu.'], PESAN_KD = ['Hati-hati di jalan lah.', 'Lambat-lambat haja, banyak lubang.', 'Syukur haja kada parah.'];

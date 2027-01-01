@@ -4649,4 +4649,299 @@ Bahari dipakai Uma ka pasar Losbatu.|My mother used to ride this to Losbatu mark
 Ampun anak ulun, inya sudah madam.|It belongs to my child, who has moved away.
 Ditukar wayah lagi rami, imbah itu didiamakan haja.|Bought when they were all the rage, then left standing.
 Apa habar?|Apa habar?
+Kaleng bedak Ibu|Mum's powder tin
+Di kaleng bedak lama ada foto Ibu bersepeda di Kandangan, kampung halamannya. Nini di sana mulai lupa, dan Bapak menitipkan satu tiket lagi.|An old powder tin holds a photo of Mum riding a bike in Kandangan, her home town. Your grandmother there is starting to forget, and Dad hands you one more ticket.
+Nak, Bapak sedang membereskan lemari. Ada barang Ibu yang harus kamu lihat. Pelan-pelan saja, tidak ke mana-mana kok barangnya.|Child, I'm tidying the cupboard. There is something of your mother's you should see. Take your time, it isn't going anywhere.
+Kaleng bedak. Dua puluh tahun lebih Bapak kira isinya jarum.|A powder tin. For more than twenty years I thought it held needles.
+Ini… Ibu? Naik sepeda?|Is this… Mum? On a bike?
+Di Kandangan. Hulu Sungai Selatan, kampungnya. Umurnya seumur kamu sekarang.|In Kandangan, South Hulu Sungai. Her home town. She was the age you are now.
+Ibumu itu kalau menyalip tidak pernah bilang permisi. Cuma membunyikan bel. Kring! Lalu hilang.|Your mother never said excuse me when she overtook. Just the bell. Ring! And gone.
+Bapak jarang cerita soal Ibu.|You hardly ever talk about Mum.
+Karena tiap kali cerita, Bapak harus berhenti di bagian akhirnya.|Because every time I do, I have to stop at the ending.
+Ninimu masih di sana. Nini Aluh, pembuat dodol. Tiap tahun dia mengirim sekotak. Tahun ini kotaknya datang dua, isinya sama, selang sehari.|Your grandmother is still there. Nini Aluh, she makes dodol. Every year she sends a box. This year two came, the same inside, a day apart.
+Lupa sudah mengirim?|She forgot she had sent it?
+Kata Amang Iyan, Nini mulai lupa banyak hal. Kadang lupa kalau Ibumu sudah tidak ada.|Uncle Iyan says Nini is starting to forget many things. Sometimes she forgets your mother is gone.
+Kamu belum pernah ke sana. Itu salah Bapak, bukan salahmu. Ini tiketnya. Bapak menyusul kalau sudah berani.|You have never been there. That is my fault, not yours. Here is the ticket. I'll follow when I'm brave enough.
+Berangkat ke Kandangan lewat Bandara Samudra.|Travel to Kandangan from Samudra Airport.
+Dari bandara nanti disambung bus. Duduk di kiri, supaya kelihatan sawahnya. Di terminal ada sepupumu, namanya Utuh. Artinya bukan lengkap, itu panggilan anak laki-laki di sana.|From the airport you change to a bus. Sit on the left, so you can see the rice fields. Your cousin will be at the terminal. His name is Utuh. It does not mean whole, it is what they call boys there.
+Utuh dan Amang Iyan menyambutmu di Kandangan. Nini Aluh tidak mengenalimu, tapi dia tetap menyuruhmu makan dulu.|Utuh and Uncle Iyan welcome you to Kandangan. Nini Aluh does not know you, but she still tells you to eat first.
+Temui Utuh di Terminal Kandangan.|Meet Utuh at Kandangan Terminal.
+Ka, ulun di depan terminal. Yang pakai baju kuning dan dari tadi melambai ke bus yang salah, itu ulun.|I'm in front of the terminal. The one in yellow who keeps waving at the wrong bus, that's me.
+Kaka! Anaknya Acil Rahmah, kan? Nah, benar. Bus ketiga, akhirnya benar.|There you are! Auntie Rahmah's child, right? Yes! Third bus, finally the right one.
+Kamu Utuh? Sepupuku?|You're Utuh? My cousin?
+Utuh. Lengkap, tidak kurang satu pun. Selamat datang di banua, Ka.|Utuh. All of me, nothing missing. Welcome to the banua.
+Banua?|Banua?
+Kampung halaman. Kampung Ibu Kaka, jadi kampung Kaka juga. Tidak bisa ditolak, sudah dari sananya.|Home town. Your mother's, so yours too. You can't refuse, it comes that way.
+Ke rumah Abah dulu. Lewat Tugu Dodol, supaya Kaka lihat. Kota lain punya tugu pahlawan, kami punya tugu dodol.|My father's place first. Go past the Dodol Monument so you can see it. Other towns have monuments to heroes, we have one to toffee.
+Gowes ke Tugu Dodol di pusat kota.|Ride to the Dodol Monument in the town centre.
+Dari terminal ke arah kota, Ka. Kalau mencium gula habang, berarti sudah dekat. Kalau mencium solar, berarti masih di terminal.|From the terminal head into town. If you smell palm sugar, you are close. If you smell diesel, you are still at the terminal.
+Temui Amang Iyan di Toko Sepeda Amandit.|Meet Uncle Iyan at the Amandit Bike Shop.
+Astaga. Jalanmu itu. Persis Rahmah, miring sedikit ke kiri.|Goodness. The way you walk. Just like Rahmah, leaning a little to the left.
+Amang adik Ibu?|You're Mum's brother?
+Adik yang selalu disuruh mendorong sepedanya kalau bannya bocor. Sekarang aku punya toko sepeda. Dendam, mungkin.|The little brother who had to push her bike whenever the tyre went flat. Now I own a bike shop. Revenge, perhaps.
+Kamu harus tahu dulu. Nini itu hari ini ingat, besok belum tentu. Jangan sedih kalau dia bertanya kamu siapa. Dia bertanya begitu juga ke aku.|You should know something first. Nini may remember today and not tomorrow. Don't be sad if she asks who you are. She asks me too.
+Aku harus bilang apa?|What should I say?
+Tidak usah banyak. Antar gula habang ini. Dodolnya sudah naik ke kawah, kalau gulanya telat, dia marah. Marahnya masih ingat, caranya juga.|Not much. Take her this palm sugar. The dodol is already in the pan, and if the sugar is late she gets angry. That she still remembers, and how.
+Antar gula habang ke Nini Aluh di Telaga Bidadari.|Take the palm sugar to Nini Aluh in Telaga Bidadari.
+Santannya keburu pecah. Ambil gula lagi di Amang Iyan.|The coconut milk has curdled. Get more sugar from Uncle Iyan.
+Nini sudah menelepon tiga kali. Dua kali marah, sekali lupa kenapa menelepon. Ini gulanya.|Nini has called three times. Twice angry, once she forgot why she was calling. Here is the sugar.
+Nah, gulanya datang. Taruh di situ. Jangan di situ. Di situ.|Ah, the sugar. Put it there. Not there. There.
+Nini Aluh? Ini…|Nini Aluh? It's…
+Ikam siapa? Anak siapa?|Who are you? Whose child?
+Anaknya… ulun dari jauh, Ni.|The child of… I come from far away, Nini.
+Dari jauh belum makan. Semua yang dari jauh itu belum makan. Duduk.|From far away means you have not eaten. Nobody from far away has eaten. Sit.
+Dodol ini diaduk empat jam. Tidak boleh berhenti, nanti hangus. Orang juga begitu. Yang berhenti mengaduk, hangus hatinya.|Dodol is stirred for four hours. You must not stop, or it burns. People are the same. Stop stirring, and the heart burns.
+Sebentar. Jam berapa sekarang? Sore? Kenapa belum ada bunyi bel?|Wait. What time is it? Afternoon? Why has the bell not rung?
+Bel apa, Ni?|What bell, Nini?
+Bel Rahmah. Tiap sore. Kring, di ujung jalan. Lalu dodolnya dia curi satu. Dikiranya aku tidak tahu.|Rahmah's bell. Every afternoon. Ring, at the end of the road. Then she steals one dodol. She thinks I don't know.
+Tiga potong kuningan|Three pieces of brass
+Yang masih diingat Nini adalah bunyi bel sepeda Ibu. Belnya sudah terpisah menjadi tiga, tercecer di sekitar Pasar Losbatu.|What Nini still remembers is the sound of Mum's bicycle bell. The bell is in three pieces, scattered around Losbatu Market.
+Tanya Amang Iyan tentang bel Ibu.|Ask Uncle Iyan about Mum's bell.
+Kata Utuh, Nini menyuruhmu makan. Bagus, itu tandanya kamu diterima. Ke toko sebentar, ada yang mau Amang tunjukkan.|Utuh says Nini told you to eat. Good, that means you're accepted. Come by the shop, there is something I want to show you.
+Bel? Dia masih menunggu bel itu?|The bell? She is still waiting for that bell?
+Sepedanya ada. Itu, di belakang, ditutup kain. Tiap bulan aku pompa bannya. Jangan tanya kenapa.|The bike is here. There, in the back, under a cloth. I pump the tyres every month. Don't ask why.
+Belnya tidak ada.|There's no bell.
+Aku jual. Waktu itu anakku sakit, tokonya belum jadi. Ada orang pasar mau beli kuningannya.|I sold it. My child was ill then, and there was no shop yet. A market trader wanted the brass.
+Uangnya jadi obat. Obatnya jadi Utuh. Jadi aku tidak bisa bilang menyesal. Tapi tiap sore aku ikut menunggu bunyinya.|The money became medicine. The medicine became Utuh. So I can't say I regret it. But every afternoon I wait for the sound too.
+Orang pasarnya siapa?|Who was the trader?
+Pasar Losbatu. Kemarin Utuh melihat tutupnya di lapak barang bekas, lalu dia jatuh karena kaget. Isinya ikut tercecer di jalan.|Losbatu Market. Yesterday Utuh saw the cover at a second-hand stall and fell over in surprise. The pieces went all over the road.
+Bagian bel|Bell part
+bagian bel terdekat|nearest bell part
+Cari 3 bagian bel di jalan sekitar Pasar Losbatu.|Find 3 bell parts on the roads around Losbatu Market.
+Ulun tidak jatuh, Ka. Ulun turun mendadak. Tutupnya, tuasnya, sama dudukannya. Warnanya kuning, di pinggir jalan dekat pasar.|I did not fall. I got off suddenly. The cover, the lever and the base. They're yellow, by the roadside near the market.
+Bawa bagian bel ke Amang Iyan.|Take the bell parts to Uncle Iyan.
+Lengkap. Coba, aku pasang. Dengar.|All there. Let me put it together. Listen.
+Bunyinya… "krek".|It goes… "crack".
+Tutupnya penyok. Kalau aku yang meluruskan, jadi panci.|The cover is dented. If I straighten it, it becomes a saucepan.
+Cuma satu orang. Kai Basri, pandai kuningan. Dulu dia yang membuat bel ini, khusus untuk Rahmah. Sekarang tinggal di tepi Sungai Amandit, lebih sering memancing daripada memukul.|There is only one person. Kai Basri, the brass smith. He made this bell, just for Rahmah. Now he lives by the Amandit River and fishes more than he hammers.
+Orangnya susah dibujuk. Tapi ada satu kelemahannya: ketupat Acil Idah, dekat Tugu Ketupat. Bawakan itu dulu, baru bicara.|He's hard to persuade. But he has one weakness: Auntie Idah's ketupat, near the Ketupat Monument. Bring him that first, then talk.
+Dua bunyi|Two sounds
+Kai Basri mau memperbaiki belnya. Ternyata bel itu dibuat punya dua bunyi: yang panjang untuk Nini, yang pendek untuk Bapak.|Kai Basri agrees to fix the bell. It was made with two sounds: a long one for Nini and a short one for Dad.
+Temui Acil Idah di dekat Tugu Ketupat.|Meet Auntie Idah near the Ketupat Monument.
+Ketupat untuk Kai Basri? Berarti urusan besar. Urusan kecil cukup telur.|Ketupat for Kai Basri? Then it's serious. For small matters an egg will do.
+Acil kenal Ibu? Rahmah?|Did you know my mum? Rahmah?
+Kenal? Kami sebangku. Dia yang membunyikan bel, aku yang dimarahi guru.|Know her? We shared a desk. She rang the bell, I got scolded by the teacher.
+Cara makannya sudah tahu? Ketupatnya diremas pakai tangan, kuahnya dituang, haruannya di pinggir. Jangan pakai sendok, nanti Tugu Ketupat menangis.|Do you know how to eat it? Crumble the ketupat by hand, pour the broth, keep the fish on the side. No spoon, or the Ketupat Monument will cry.
+Haruannya masih di atas bara. Lihat-lihat tugunya dulu, nanti bungkusannya aku selipkan di tasmu.|The fish is still on the coals. Have a look at the monument first, I'll slip the parcel into your bag.
+Foto Tugu Ketupat untuk Bapak.|Photograph the Ketupat Monument for Dad.
+Kata Utuh kamu di dekat Tugu Ketupat. Dulu belum ada, Nak. Dulu cuma ada sawah dan Bapak yang tersesat. Fotokan, ya.|Utuh says you're near the Ketupat Monument. It wasn't there in my day, child. There were only rice fields, and me, lost. Take a picture for me.
+Antar ketupat dan haruan ke Kai Basri di tepi Sungai Amandit.|Take the ketupat and fish to Kai Basri by the Amandit River.
+Kuahnya sudah dingin. Minta yang baru ke Acil Idah.|The broth has gone cold. Ask Auntie Idah for a fresh one.
+Dingin? Kai Basri itu giginya tinggal sedikit, tapi lidahnya lengkap. Ini, yang baru.|Cold? Kai Basri has few teeth left, but his tongue is complete. Here, a fresh one.
+Sst. Ikannya lari. Oh, ketupat. Biar ikannya lari.|Shh. You'll scare the fish. Oh, ketupat. Let the fish go.
+Kai, saya mau memperbaiki ini.|Kai, I'd like to get this repaired.
+Dari mana ikam dapat bel Rahmah?|Where did you get Rahmah's bell?
+Saya anaknya.|I'm her child.
+Duduk. Dekat sini, telingaku sudah separuh.|Sit. Closer, I have half my hearing left.
+Bel ini aku buat punya dua bunyi. Ditekan lama, kring panjang. Itu untuk mamanya: aku pulang.|I made this bell with two sounds. Press it slowly, a long ring. That was for her mother: I'm home.
+Ditekan cepat, kring pendek. Itu untuk pemuda kurus yang tiap sore pura-pura menambal ban di jembatan. Ban yang sama. Tiga bulan.|Press it fast, a short ring. That was for a skinny young man who pretended to patch a tyre on the bridge every afternoon. The same tyre. Three months.
+…Bapak.|…Dad.
+Darma! Itu namanya. Bannya tidak pernah bocor, aku periksa sendiri.|Darma! That was him. The tyre was never flat, I checked it myself.
+Selagi belnya dikerjakan, selesaikan 1 order.|While the bell is being fixed, complete 1 order.
+Basri bilang tiga bulan? Dilebih-lebihkan. Dua setengah.|Basri said three months? He exaggerates. Two and a half.
+Kembali ke Kai Basri.|Go back to Kai Basri.
+Tutupnya sudah lurus. Tinggal menyetel lidahnya, dan itu harus ditanya ke orangnya. Orangnya sekarang ikam.|The cover is straight. Now I have to tune the clapper, and that you ask the owner. The owner is you now.
+Dua bunyi, seperti dulu|Two sounds, like before
+Bagus. Barang lama jangan dibuat pintar. Cukup dibuat ingat.|Good. Don't make old things clever. Just make them remember.
+Satu bunyi panjang, untuk Nini|One long sound, for Nini
+Hm. Ya. Yang satu lagi biar Darma sendiri yang mengucapkan. Sudah waktunya dia bicara pakai mulut.|Hm. Yes. The other one Darma can say himself. It's time he used his mouth.
+Dengar. Kring. Nah, itu suaranya. Dua puluh tahun lebih, masih sama. Aku yang berubah.|Listen. Ring. There, that's the voice. More than twenty years and still the same. I'm the one who changed.
+Satu lagi. Jangan dibunyikan sembarangan di depan Aluh. Kalau dia dengar, dia akan lari ke jalan. Pastikan yang datang memang ada.|One more thing. Don't ring it carelessly near Aluh. If she hears it, she will run to the road. Make sure someone is really coming.
+Nama di papan finis|The name on the finish board
+Ibu perempuan pertama yang menyelesaikan Tour de Hulu Sungai. Nini selalu menunggu di garis finis, jadi di sanalah bel itu harus berbunyi.|Mum was the first woman to finish the Tour de Hulu Sungai. Nini waited at the finish line, so that is where the bell must ring.
+Temui Ridha di dekat Stadion Ganda.|Meet Ridha near Ganda Stadium.
+Ka, ada yang mencari Kaka. Ridha, juara Tour de Hulu Sungai dua kali. Dia melihat sepeda nomor tujuh itu di depan toko Abah, lalu lupa berkedip.|Someone is looking for you. Ridha, two-time winner of the Tour de Hulu Sungai. She saw that number seven bike outside my father's shop and forgot to blink.
+Kamu anaknya Siti Rahmah? Yang di papan finis itu?|You're Siti Rahmah's child? The one on the finish board?
+Papan finis apa?|What finish board?
+Tidak ada yang cerita? Ibumu perempuan pertama yang menyelesaikan Tour de Hulu Sungai. Pakai sepeda pasar. Keranjangnya masih ada sayurnya.|Nobody told you? Your mother was the first woman to finish the Tour de Hulu Sungai. On a market bike. With vegetables still in the basket.
+Urutan sebelas dari dua belas. Yang kedua belas mengaku kalah sebelum start.|Eleventh out of twelve. The twelfth gave up before the start.
+Waktu kecil aku membaca namanya di papan itu tiap hari. Makanya aku ikut lomba.|As a child I read her name on that board every day. That's why I race.
+Nini menonton waktu itu?|Was Nini watching?
+Kata orang tua-tua, Nini Aluh berdiri di garis finis sambil membawa pengaduk dodol. Begitu dengar bel, dia teriak sampai suaranya habis tiga hari.|The old folks say Nini Aluh stood at the finish line holding a dodol paddle. When she heard the bell she shouted so hard she lost her voice for three days.
+Lombanya minggu ini. Daftarnya lewat aku. Tapi aku tidak meloloskan orang cuma karena nama ibunya. Latihan dulu, baru kita adu.|The race is this week. You sign up through me. But I don't let people in just for their mother's name. Train first, then we race.
+Latihan di jalan Kandangan: gowes 3 km.|Train on the roads of Kandangan: ride 3 km.
+Adu sprint dengan Ridha|Sprint against Ridha
+Adu sprint dengan Ridha.|Sprint against Ridha.
+Jalannya datar, jadi tidak ada alasan. Siap?|The road is flat, so no excuses. Ready?
+Siap. Kalau aku menang, aku ikut lomba.|Ready. If I win, I'm in the race.
+Kalau aku menang, kamu tetap latihan. Besok, lusa, sampai bisa.|If I win, you keep training. Tomorrow, the day after, until you can.
+Napasmu habis di tengah. Simpan sepertiga untuk akhir. Sekali lagi?|You ran out of breath halfway. Save a third for the end. Again?
+Oke, kamu lolos. Aku tidak mengalah, tolong dicatat. Ke sini, ambil nomormu.|Okay, you're in. I did not let you win, please note that. Come and get your number.
+Ambil nomor lomba dari Ridha.|Get your race number from Ridha.
+Nomor sebelas. Aku minta khusus ke panitia.|Number eleven. I asked the organisers for it.
+Urutan Ibu.|Mum's place.
+Finisnya di dekat Pasar Losbatu, tempat yang sama. Sembilan kilometer, datar, anginnya dari samping.|The finish is near Losbatu Market, the same spot. Nine kilometres, flat, with a side wind.
+Ridha, kalau Nini dibawa ke garis finis, lalu dia mendengar belnya…|Ridha, if we bring Nini to the finish line and she hears the bell…
+…Aku pinjamkan kursi yang paling depan. Kalau ada yang duduk di situ, aku sendiri yang mengangkatnya.|…I'll lend her the seat right at the front. If someone is sitting in it, I'll lift them out myself.
+Yang datang naik bus|The one who came by bus
+Bapak akhirnya berani datang. Setelah dua puluh tahun lebih, dia masuk ke dapur dodol Nini dan mengambil pengaduknya.|Dad finally finds the courage to come. After more than twenty years he walks into Nini's dodol kitchen and picks up the paddle.
+Ajak Nini Aluh melihat lomba.|Invite Nini Aluh to watch the race.
+Ikam lagi. Yang dari jauh. Sudah makan?|You again. The one from far away. Have you eaten?
+Sudah, Ni. Nini ingat ulun?|Yes, Nini. Do you remember me?
+Ingat. Yang membawa gula. Taruhnya salah.|I do. You brought the sugar. You put it in the wrong place.
+Besok ada lomba sepeda, Ni. Nini mau menonton?|There's a bike race tomorrow, Nini. Would you like to watch?
+Lomba? Rahmah ikut. Aku harus di garis finis. Kalau dia tidak melihatku, dia tidak mau berhenti, lurus terus sampai Barabai.|A race? Rahmah is in it. I must be at the finish. If she doesn't see me she won't stop, she'll go straight on to Barabai.
+Iya, Ni. Dia pasti membunyikan belnya|Yes, Nini. She'll ring her bell for sure
+Pasti. Anak itu tidak pernah pulang diam-diam.|Of course. That girl never came home quietly.
+Yang ikut ulun, Ni. Anaknya Rahmah|I'm the one racing, Nini. Rahmah's child
+Anaknya Rahmah…|Rahmah's child…
+Hidungmu. Sini, dekat. Iya. Hidungnya Rahmah. Kenapa tidak bilang dari tadi?|Your nose. Come closer. Yes. Rahmah's nose. Why didn't you say so before?
+Nanti aku lupa lagi. Jangan marah, ya. Bilang lagi saja.|I will forget again. Don't be angry. Just tell me again.
+Bantu Amang Iyan menyiapkan dagangan: selesaikan 2 order.|Help Uncle Iyan with the deliveries: complete 2 orders.
+Dodol pesanan lomba harus diantar semua sore ini, Utuh cuma punya dua kaki. Tolong ambil dua order, ya. Oh, dan bus sore nanti ada penumpang untukmu.|All the race-day dodol has to go out this afternoon, and Utuh only has two legs. Please take two orders. Oh, and the afternoon bus has a passenger for you.
+Jemput Bapak di Terminal Kandangan.|Pick Dad up at Kandangan Terminal.
+Nak, busnya sudah berhenti. Bapak masih duduk. Sopirnya sudah dua kali bertanya. Kalau kamu di luar, Bapak turun.|Child, the bus has stopped. I'm still in my seat. The driver has asked twice. If you're outside, I'll get off.
+Terminalnya pindah. Dulu Bapak menunggu Ibumu di terminal yang lama, sekarang sudah tidak ada.|The terminal has moved. I used to wait for your mother at the old one. It's gone now.
+Bapak bawa apa?|What have you got there?
+Dodol. Beli di bandara. Bapak panik.|Dodol. From the airport. I panicked.
+Pak. Nini membuat dodol.|Dad. Nini makes dodol.
+Iya. Bapak baru sadar di Binuang.|Yes. I realised somewhere around Binuang.
+Dulu Bapak berjanji ke Nini, Rahmah akan pulang tiap tahun. Lalu dia sakit, dan Bapak pulang sendirian membawa kabarnya. Bapak tidak sanggup masuk ke dapur itu lagi.|I promised Nini that Rahmah would come home every year. Then she fell ill, and I came back alone with the news. I could not walk into that kitchen again.
+Belnya sudah jadi, Pak. Dua bunyi. Yang pendek juga.|The bell is ready, Dad. Two sounds. The short one too.
+Belnya sudah jadi, Pak. Tinggal bunyi panjangnya. Yang pendek, kata Kai Basri, Bapak saja yang bilang.|The bell is ready, Dad. Only the long ring. Kai Basri says the short one is yours to say.
+Basri! Orang itu memeriksa ban Bapak tiap hari.|Basri! That man checked my tyre every day.
+Ayo. Sebelum Bapak naik bus yang tadi lagi.|Come on. Before I get back on that bus.
+Antar Bapak ke dapur Nini Aluh.|Take Dad to Nini Aluh's kitchen.
+Siapa itu di belakang? Kurus. Suruh masuk.|Who is that behind you? Skinny. Tell him to come in.
+Ma. Ini Darma.|Ma. It's Darma.
+Darma.|Darma.
+Lama benar menambal bannya.|That tyre took you a long time to patch.
+Iya, Ma. Maaf. Lama benar.|Yes, Ma. I'm sorry. A very long time.
+Dodolnya belum masak. Ambil pengaduknya, tanganku pegal. Jangan berhenti, nanti hangus.|The dodol isn't done. Take the paddle, my arms ache. Don't stop, or it burns.
+Kali ini tidak berhenti, Ma.|This time I won't stop, Ma.
+Kring panjang|The long ring
+Tour de Hulu Sungai finis di Losbatu. Bel Ibu berbunyi sekali lagi di ujung jalan, dan Nini berdiri paling depan.|The Tour de Hulu Sungai finishes at Losbatu. Mum's bell rings once more at the end of the road, and Nini stands right at the front.
+Pulang ke banua|Home to the banua
+Tiap sore ada bunyi bel di ujung jalan Telaga Bidadari, dan selalu ada satu dodol yang hilang.|Every afternoon a bell rings at the end of the road in Telaga Bidadari, and one dodol always goes missing.
+Temui Utuh di garis start, dekat Terminal Kandangan.|Meet Utuh at the start line, near Kandangan Terminal.
+Ka! Nini sudah di garis finis sejak subuh. Bawa pengaduk dodol. Panitia tidak berani melarang. Cepat ke start!|Hey! Nini has been at the finish since dawn. With a dodol paddle. The organisers don't dare stop her. Get to the start, quick!
+Belnya sudah ulun pasang di setang Kaka. Kencang, tiga kali ulun cek. Abah mengecek empat kali.|I've fitted the bell to your handlebars. Nice and tight, I checked three times. Dad checked four times.
+Nini bagaimana?|How's Nini?
+Tadi pagi dia bertanya ulun siapa. Lalu dia bertanya jam berapa Rahmah lewat. Yang satu lupa, yang satu tidak pernah.|This morning she asked who I was. Then she asked what time Rahmah would come by. One she forgets, the other never.
+Ulun juga ikut lomba, Ka. Target ulun: finis, dan kelihatan di foto.|I'm racing too. My goal: finish, and be in the photo.
+Mulai Tour de Hulu Sungai|Start the Tour de Hulu Sungai
+Mulai Tour de Hulu Sungai. Finis tiga besar.|Start the Tour de Hulu Sungai. Finish in the top three.
+Ridha di depan, seperti biasa. Simpan tenaga sampai Baluti. Siap, Ka?|Ridha's in front, as usual. Save your legs until Baluti. Ready?
+Siap. Sampai ketemu di finis.|Ready. See you at the finish.
+Nini masih di tempatnya, Ka. Katanya, yang penting datang, bukan cepat. Tapi panitia minta tiga besar. Sekali lagi?|Nini is still in her place. She says what matters is arriving, not speed. But the organisers want a top three. Once more?
+Finis! Nini ada di dekat garis. Datangi dia, lalu bunyikan belnya.|You finished! Nini is right by the line. Go to her, and ring it.
+Temui Nini Aluh di garis finis.|Meet Nini Aluh at the finish line.
+Bunyikan bel Ibu|Ring Mum's bell
+Itu. Itu dia. Itu Rahmah!|There. That's her. That's Rahmah!
+Ni, pelan-pelan…|Nini, slowly…
+Aku sudah bilang dia pulang. Kalian semua tidak percaya.|I told you she was coming home. None of you believed me.
+Ni. Ini ulun. Anaknya Rahmah.|Nini. It's me. Rahmah's child.
+Juara satu! Rahmah dulu sebelas. Sayurnya berat.|First place! Rahmah was eleventh. The vegetables were heavy.
+Naik podium! Rahmah dulu sebelas. Sayurnya berat.|On the podium! Rahmah was eleventh. The vegetables were heavy.
+Nini tahu ikam siapa. Nini tahu Rahmah di mana. Hari ini semuanya ingat.|I know who you are. I know where Rahmah is. Today I remember everything.
+Nak, boleh Bapak pinjam belnya sebentar?|Child, may I borrow the bell for a moment?
+Kring. Yang pendek.|Ring. The short one.
+…Masih sama.|…Still the same.
+Rahmah. Aku sudah di jembatan. Bannya tidak bocor, sebenarnya.|Rahmah. I'm at the bridge. The tyre isn't flat, actually.
+Semua orang tahu, Darma. Semua orang.|Everyone knew, Darma. Everyone.
+Besok kalau aku lupa lagi, bunyikan lagi. Sini, makan dulu. Semua yang dari jauh itu belum makan.|If I forget again tomorrow, ring it again. Come, eat first. Nobody from far away has eaten.
+Dodolnya ada dua belas. Kenapa tinggal sebelas?|There were twelve dodol. Why are there eleven?
+Tidak tahu, Ni.|No idea, Nini.
+Hah. Anaknya Rahmah.|Ha. Rahmah's child.
+Ulun pernah finis duluan, Ka. Waktu itu ulun salah belok.|I finished first once. I had taken a wrong turn.
+Kalau ada yang memanggil "Tuh!", sepuluh orang menoleh. Itu cara paling cepat mencari teman di sini.|If someone shouts "Tuh!", ten people turn round. It's the fastest way to make friends here.
+Foto finisnya sudah dicetak Abah. Ulun kelihatan, di pojok, separuh.|Dad printed the finish photo. You can see me, in the corner, half of me.
+Ban itu dipompa sampai cukup, bukan sampai puas.|Pump a tyre until it's enough, not until you're satisfied.
+Toko sepeda di kota dodol. Pelanggannya kuat-kuat, rantainya lengket-lengket.|A bike shop in a town of dodol. Strong customers, sticky chains.
+Sepeda Rahmah sekarang tidak ditutup kain lagi. Dia di depan, kena matahari.|Rahmah's bike isn't under a cloth any more. It stands out front, in the sun.
+Sudah makan? Ikam kelihatan seperti orang yang belum makan.|Have you eaten? You look like someone who hasn't.
+Dodol itu sabar. Yang mengaduk saja yang tidak.|Dodol is patient. It's the one stirring who isn't.
+Hidungmu itu… sebentar. Jangan dibilang dulu. Rahmah. Iya, kan?|That nose of yours… wait. Don't tell me. Rahmah. Right?
+Tadi sore ada bunyi kring. Dodolnya hilang satu. Berarti semua baik-baik saja.|I heard a ring this afternoon. One dodol is missing. So everything is fine.
+Ketupat diremas, jangan dipotong. Yang dipotong itu kue.|Crumble ketupat, don't slice it. Slicing is for cake.
+Haruan itu ikannya galak, rasanya baik. Seperti guru kami dulu.|Snakehead is a fierce fish with a kind taste. Like our old teacher.
+Ayahmu makan tiga porsi kemarin. Katanya menebus dua puluh tahun.|Your father ate three portions yesterday. Making up for twenty years, he said.
+Kuningan itu dipukul supaya bersuara. Orang jangan.|You hit brass to give it a voice. Not people.
+Sungai ini makin lebar atau aku makin pendek. Salah satu.|Either this river is getting wider or I'm getting shorter. One of the two.
+Dua bunyi. Tetangga sebelah minta dibuatkan tiga. Aku bilang, ikam mau pulang atau mau konser?|Two sounds. The neighbour asked for three. I said, are you going home or giving a concert?
+Jalan datar itu jujur. Tidak ada turunan untuk bersembunyi.|Flat roads are honest. There's no descent to hide in.
+Aku minum air kelapa sebelum lomba. Sesudahnya juga. Di tengah-tengah kalau ada.|I drink coconut water before a race. After it too. In the middle, if there is any.
+Papan finisnya ditambah satu nama, di bawah nama ibumu. Aku sendiri yang mengecat.|There's a new name on the finish board, under your mother's. I painted it myself.
+Simpan sepertiga untuk akhir.|Save a third for the end.
+Angin samping itu dilawan dengan siku, bukan dengan kesal.|You fight a side wind with your elbows, not with your temper.
+Kalau kamu dengar dodol diaduk, berarti kita sudah sampai Telaga Bidadari.|If you hear dodol being stirred, we've reached Telaga Bidadari.
+Ka, pelan sedikit. Ulun sedang menikmati. Bukan capek.|Slow down a bit. I'm enjoying the view. I'm not tired.
+Lihat, Ka, jukung! Dia lebih cepat dari ulun.|Look, a jukung! It's faster than me.
+Nanti berhenti makan, kan, Ka? Kan?|We're stopping for food later, right? Right?
+Dodol kandangan untuk bekal sekali sehari|Kandangan dodol for the road once a day
+Apam untuk bekal sekali sehari|Apam for the road once a day
+Bawa dodol. Yang ini tidak dihitung mencuri.|Take a dodol. This one doesn't count as stealing.
+Ini oli. Rantai itu seperti adik, harus diurus walaupun berisik.|Here's some oil. A chain is like a little brother, you look after it even when it's noisy.
+Apam, masih hangat. Untuk di jalan, bukan untuk di sini.|Apam, still warm. For the road, not for here.
+Kampas rem. Aku pandai kuningan, tapi aku juga pandai takut.|Brake pads. I'm a master of brass, but I'm also a master of fear.
+Tulisan Ibu|Mum's note
+Amang Iyan|Uncle Iyan
+Acil Idah|Auntie Idah
+Babak empat: Pulang ke Banua|Act four: Home to the Banua
+Babak empat dimulai: Pulang ke Banua. Ada pesan dari Bapak.|Act four begins: Home to the Banua. There is a message from Dad.
+Babak empat dimulai: Pulang ke Banua. Bapak menunggumu di Pulau Samudra.|Act four begins: Home to the Banua. Dad is waiting for you on Samudra Island.
+Bel Ibu sudah berbunyi lagi, dan kamu punya satu kampung lagi untuk pulang.|Mum's bell rings again, and you have one more home town to return to.
+Kada bulih ampih maaduk, kaina hangit.|You can't stop stirring, or it burns.
+Ampat jam maaduk hanyar jadi dodol, Ka.|Four hours of stirring before it becomes dodol.
+Rasai dulu, Ka. Dodolnya masih hangat.|Have a taste. The dodol is still warm.
+Janurnya hanyar ditatak samalam, Ka.|The palm leaves were only cut last night.
+Maanyam katupat ini pakai parasaan, lain pakai mata.|You weave ketupat by feel, not by sight.
+Isuk ada selamatan, katupatnya saratus bigi.|There's a feast tomorrow, a hundred ketupat.
+Haruan babanam, Ka! Hanyar masak.|Grilled snakehead! Just done.
+Baranya jangan kaganalan, kaina hangus.|Not too much heat, or it chars.
+Katupat lawan haruan, kadada lawannya.|Ketupat with snakehead, nothing beats it.
+Lamang harus diputar tarus, Ka, supaya masaknya rata.|Lamang has to be turned all the time to cook evenly.
+Satumat lagi masak. Makan lawan hintalu asin.|Almost done. Eat it with salted egg.
+Buluhnya dari Loksado, Ka.|The bamboo comes from Loksado.
+Jangan di muka, Ka, kaina kana logo!|Don't stand in front, the logo will hit you!
+Nah, rabah logonya!|There, the logo is down!
+Umpat balogo, Ka?|Want to play balogo?
+Giliran ulun imbah ini!|My turn next!
+Kurang labih, kurang labih!|Close, so close!
+Siapa kalah manggandong, Ka.|The loser gives piggyback rides.
+Sst, hanyar haja guring.|Shh, the baby just fell asleep.
+Guring-guring anakku guring...|Sleep, my child, sleep...
+Lambat-lambat haja, Ka. Inya baguring.|Go slowly please. The baby is sleeping.
+Handak ka pasar, Ka, lewat banyu haja.|Off to the market, by water.
+Umpat kah, Ka? Jukungnya masih lapang.|Coming along? There's room in the jukung.
+Samalam dapat papuyu sabakul.|Last night I caught a basketful of climbing perch.
+Ketupat Kandangan Acil Imah|Acil Imah's Kandangan Ketupat
+Ketupat Kandangan 2 porsi|2 portions of Kandangan ketupat
+Haruan Babanam Julak Inah|Julak Inah's Grilled Snakehead
+Haruan babanam 3 ekor|3 grilled snakeheads
+Nasi haruan baubar 2|2 smoked snakehead with rice
+Wadai Banjar Nini Galuh|Nini Galuh's Banjar Cakes
+Wadai untuk 20 biji|20 untuk cakes
+Apam Barabai 10 lembar|10 Barabai apam
+Lamang Kandangan Amang Sani|Amang Sani's Kandangan Lamang
+Lamang 6 batang|6 sticks of lamang
+Apam & Kopi Losbatu|Losbatu Apam & Coffee
+Apam Barabai 12 lembar|12 Barabai apam
+Kopi susu 3 gelas|3 glasses of milk coffee
+Dodol Kandangan Bidadari|Bidadari Kandangan Dodol
+Dodol Kandangan 4 dus|4 boxes of Kandangan dodol
+Dodol Kandangan 2 dus|2 boxes of Kandangan dodol
+Beras Banjar 5 kg|5 kg of Banjar rice
+Gula dan kopi|Sugar and coffee
+Oleh-oleh Banua|Banua Gifts
+Dodol dan sasirangan|Dodol and sasirangan cloth
+Kerupuk haruan 5 bungkus|5 packs of snakehead crackers
+Nasi Itik Hulu Sungai|Hulu Sungai Duck Rice
+Nasi itik 4 porsi|4 portions of duck rice
+Ketupat Kandangan Amandit|Amandit Kandangan Ketupat
+Ketupat Kandangan 4 porsi|4 portions of Kandangan ketupat
+Ketupat dan haruan 2 porsi|2 portions of ketupat with snakehead
+Soto Banjar Hulu Sungai|Hulu Sungai Soto Banjar
+Soto Banjar 2 porsi|2 portions of Soto Banjar
+Sate dan soto Banjar|Satay and Soto Banjar
+Bakso & Mie Ayam Banua|Banua Meatballs & Chicken Noodles
+RM Haruan Baubar Amandit|Amandit Smoked Snakehead House
+Haruan baubar 2 porsi|2 portions of smoked snakehead
+Papuyu babanam 3 porsi|3 portions of grilled perch
+RM Itik Babanam Gambah|Gambah Grilled Duck House
+Itik babanam 2 porsi|2 portions of grilled duck
+Nasi itik 3 porsi|3 portions of duck rice
+RM Ketupat & Haruan Julak|Julak's Ketupat & Snakehead House
+Ketupat Kandangan 3 porsi|3 portions of Kandangan ketupat
+Nasi haruan 2 porsi|2 portions of snakehead with rice
 `;
