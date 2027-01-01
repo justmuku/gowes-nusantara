@@ -2,6 +2,7 @@
 import { Geo } from '../gfx/geo.js';
 import { P, dua, RC } from './props.js';
 import { LAHAN_KD } from './kandangan.js';
+import { nearestRoad } from './map.js';
 const PI = Math.PI, G = () => new Geo(), daftar = (n, g, w, d, far) => { if (!RC && P[n]) P[n].jauh = g.rapikan(0.022).build(); else P[n] = { geo: g.rapikan(0.007).build(), w, d, far, near: 0 }; };
 const PT = 0xf3f1ea, KR = 0xefe2c4, MRH = 0xb4472f, KACA = 0x3e5a66;
 // atap limas: setengah lebar a, setengah dalam b, bubungan ca x cb
@@ -109,13 +110,13 @@ dua(() => {
   daftar('kddprd', g, 60, 52, 900);
 });
 // ---- Tugu Ketupat di gerbang utara: dua ketupat di atas tiang ----
-export const buatKetupat2 = (ketupat) => dua(() => { const g = G(), n = RC ? 24 : 12; g.s('plaster', 0xe9dcbe, 0.8).cyl([0, -0.6, 0], [0, 0.45, 0], 3.2, 3.2, n).cyl([0, 0.45, 0], [0, 0.8, 0], 2.5, 2.5, n); g.s('plaster', 0xf4f2ea, 0.7); g.loft([[1.15, 0.8], [0.8, 1.6], [0.62, 5.2], [0.95, 5.7]].map(([r, y]) => [[-r, y, -r], [r, y, -r], [r, y, r], [-r, y, r]]).reverse()); g.s('white', 0x1e6fb0, 0.5).box(0, 5.7, 0, 2.5, 0.3, 2.5); ketupat(g, -0.55, 7.7, 0, 2.1, 0.2, 0.08); ketupat(g, 0.75, 7.5, -0.3, 1.9, -0.3, -0.12); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; g.s('hutan', 0x86b04a, 0.95).ball(Math.sin(a) * 2.8, 0.6, Math.cos(a) * 2.8, 0.42, 0.35, 0.42, 7, 5); } daftar('kdketupat2', g, 6.4, 6.4, 900); });
+export const buatKetupat2 = (ketupat) => dua(() => { const g = G(), n = RC ? 24 : 12; g.s('rumput', 0xbfd69a, 0.95).cyl([0, -0.6, 0], [0, 0.3, 0], 3.95, 3.95, n, true, 1, 1); { const K = 28; for (let i = 0; i < K; i++) { const t = (i + 0.5) / K * PI * 2; g.push(Math.sin(t) * 4, -0.5, Math.cos(t) * 4, t); g.s('white', i % 2 ? 0xf0f0ea : 0x1c1c1e, 0.7).box(0, 0, 0, 8 * PI / K + 0.02, 0.9, 0.34, 0, 'fbtlr'); g.pop(); } } g.s('plaster', 0xe9dcbe, 0.8).cyl([0, 0.2, 0], [0, 0.55, 0], 2.6, 2.6, n).cyl([0, 0.55, 0], [0, 0.85, 0], 2.0, 2.0, n); g.s('plaster', 0xf4f2ea, 0.7); g.loft([[1.15, 0.8], [0.8, 1.6], [0.62, 5.2], [0.95, 5.7]].map(([r, y]) => [[-r, y, -r], [r, y, -r], [r, y, r], [-r, y, r]]).reverse()); g.s('white', 0x1e6fb0, 0.5).box(0, 5.7, 0, 2.5, 0.3, 2.5); ketupat(g, -0.55, 7.7, 0, 2.1, 0.2, 0.08); ketupat(g, 0.75, 7.5, -0.3, 1.9, -0.3, -0.12); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; g.s('hutan', 0x86b04a, 0.95).ball(Math.sin(a) * 3.2, 0.5, Math.cos(a) * 3.2, 0.42, 0.35, 0.42, 7, 5); } daftar('kdketupat2', g, 8.4, 8.4, 900); });
 // padatan: [a, b, setengah lebar, setengah dalam, tinggi]
 const PADAT = {
   kdtaqwa: [[0, 0, 19.5, 21.5, 16], [0, 0, 22.3, 24.3, 0.9]], kdpasar: [[-20, 6, 18.2, 44.3, 9], [21, -20, 18.7, 21.2, 12], [21, 27, 18.7, 21.2, 12], [8, -46, 4, 4, 9], [0, 51.2, 38, 0.9, 1.4]],
   kdterminal: [[0, -4, 10.2, 11.2, 8], [22, -6, 1.4, 20, 0.3], [-84, -42, 18, 12, 8], [-71, -99, 15, 29, 10], [-17, -106, 10, 19, 8], [20, -60, 5.5, 19, 6], ...Array.from({ length: 9 }, (_, i) => [-63 + i * 5, -38, 1.5, 34.5, 1])],
   kdstadion: [[-53, 0, 9, 32, 12], [-50, -46, 5.5, 12.5, 6], [-50, 46, 5.5, 12.5, 6]], kdolahraga: [[-46, -25, 11.6, 26.6, 0.35], [-46, -63, 8, 6.6, 0.35], [-18, -26, 4.7, 33.2, 6], [-69.4, -28, 0.2, 42, 2.1], [-46, 14.4, 23.4, 0.2, 2.1], [-46, -70.4, 23.4, 0.2, 2.1], [35, 37, 17.2, 27.2, 12], [60, 40, 10.2, 15.2, 9], [91, 50, 13.7, 16.2, 9]],
-  kdmuseum: [[0, -4.5, 15.6, 6.1, 8], [11, 19, 0.5, 0.5, 9], [-10, 17.6, 0.7, 1.6, 1.4], [-11, 25.3, 6.5, 0.7, 1.1], [11, 25.3, 6.5, 0.7, 1.1]], kddprd: [[0, 0, 27.1, 20.1, 11], ...[-7, -3.5, 3.5, 7].map((x) => [x, 25, 0.5, 0.5, 7])], kdketupat2: [[0, 0, 2.6, 2.6, 8]],
+  kdmuseum: [[0, -4.5, 15.6, 6.1, 8], [11, 19, 0.5, 0.5, 9], [-10, 17.6, 0.7, 1.6, 1.4], [-11, 25.3, 6.5, 0.7, 1.1], [11, 25.3, 6.5, 0.7, 1.1]], kddprd: [[0, 0, 27.1, 20.1, 11], ...[-7, -3.5, 3.5, 7].map((x) => [x, 25, 0.5, 0.5, 7])], kdketupat2: [[0, 0, 2.95, 2.95, 8]],
 };
 export const ada2 = (t) => !!PADAT[t];
-export function pasang2(w, l, ke, W1) { const t = l[0], L = LAHAN_KD.find((q) => q.t === t), q = { x: l[2], z: l[3], yaw: l[4] }; w.put(t, q.x, q.z, q.yaw, 1, W1, L.y); for (const [a, b, hw, hd, h] of PADAT[t]) { const [X, Z] = ke(q, a, b); w.hit(X, Z, hw, hd, q.yaw, h, 'bangunan'); } }
+export function pasang2(w, l, ke, W1) { const t = l[0], L = LAHAN_KD.find((q) => q.t === t), q = { x: l[2], z: l[3], yaw: l[4] }; const kt = t === 'kdketupat2'; w.put(t, q.x, q.z, q.yaw, 1, W1, kt ? nearestRoad(q.x + 9, q.z).y + 0.03 : L.y); if (kt) { w.hit(q.x, q.z, 2.95, 2.95, PI / 4, 8, 'bangunan'); w.lamps.push({ x: q.x, z: q.z, y: L.y + 7, k: 1 }); } for (const [a, b, hw, hd, h] of PADAT[t]) { const [X, Z] = ke(q, a, b); w.hit(X, Z, hw, hd, q.yaw, h, 'bangunan'); } }

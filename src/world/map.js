@@ -87,7 +87,7 @@ for (const [a, b, m] of SAMBUNG) { const e = E.find((e) => e.a === a && e.b === 
 // kebun sawit di barat daya kota: tiga jalan tanah bertemu di tengahnya (ditambahkan paling akhir supaya nomor ruas lama tidak bergeser)
 if (!SUMBAR && !KDG) { node('sawit', -640, 850); edge('selatan', 'sawit', 'kebun', [[-140, 942], [-320, 880], [-480, 905]], 'Jalan Kebun Sawit'); edge('sawit', 'barat', 'kebun', [[-745, 700], [-690, 540], [-800, 390], [-960, 260]], 'Jalan Kebun Sawit'); edge('sawit', 'pantaiB', 'kebun', [[-790, 960], [-900, 1130], [-1130, 1210], [-1400, 1370]], 'Jalan Kebun Sawit'); }
 
-if (KDG) for (const e of E) if (e.name === 'Bundaran Hamalau') e.arah = 1; // satu arah, memutar searah jarum jam
+if (KDG) for (const e of E) if (/^Bundaran (Hamalau|Ketupat II)$/.test(e.name)) e.arah = 1; // satu arah, memutar searah jarum jam
 export const nodes = N, edges = E;
 
 // ---- wilayah ----

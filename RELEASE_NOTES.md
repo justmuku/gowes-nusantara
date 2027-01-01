@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Tugu Ketupat yang kecil di Kandangan sekarang berdiri di tengah bundarannya, di pertemuan Jl. Brigjend H.M. Yusi, Jl. Melati, dan Jl. Al-Falah
 - Peta ketiga: Kandangan, Hulu Sungai Selatan. Lebih dari 200 km jalan, tujuh jembatan, dan Sungai Amandit dibuat seukuran aslinya dari peta sungguhan
 - Bangunan di titik aslinya: Bundaran Tugu Ketupat, Tugu Dodol, Islamic Center, Masjid Agung Taqwa, Pasar Losbatu, Terminal, Museum Rakyat, Stadion Ganda, GOR dan kolam renang, serta kantor DPRD
 - Cara ke sana: beli tiket di bandara, lalu naik bus dari Banjarmasin sampai Terminal Kandangan. Tiket pertama Rp 600.000, sesudah itu gratis. Main online bisa langsung pilih petanya
@@ -141,6 +142,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The smaller Ketupat Monument in Kandangan now stands in the middle of its roundabout, where Jl. Brigjend H.M. Yusi, Jl. Melati and Jl. Al-Falah meet
 - A third map: Kandangan, Hulu Sungai Selatan. More than 200 km of roads, seven bridges and the Amandit River at true size, built from the real map
 - Buildings in their real places: the Ketupat Monument roundabout, Dodol Monument, Islamic Center, Taqwa Grand Mosque, Losbatu Market, the bus terminal, People's Museum, Ganda Stadium, sports hall and pool, and the council office
 - Getting there: buy a ticket at the airport, then ride the bus from Banjarmasin to Kandangan Terminal. The first ticket is Rp 600,000, after that it is free. Online you can simply pick the map

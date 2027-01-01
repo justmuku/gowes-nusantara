@@ -3,13 +3,13 @@
 import { clamp, smooth, lerp, fbm } from '../core/util.js';
 import { TP_KDG, NM_KDG, SP_KDG, RS_KDG, SG_KDG, PADAT_KDG, POHON_KDG } from './kandangan_data.js';
 export const BATAS_KD = { x0: -3340, x1: 3360, z0: -3590, z1: 3700 };
-export const TUGU_KT = { x: -932.35, z: 2823.3, r: 25 }, MASJID_IC = { x: -1182.9, z: 2919.4, yaw: 1.1965 }, PINTU_U = { x: 1115, z: -2960 };
+export const TUGU_KT = { x: -932.35, z: 2823.3, r: 25 }, MASJID_IC = { x: -1182.9, z: 2919.4, yaw: 1.1965 };
 // Lahan bangunan besar yang diratakan: a0..a1 = melebar (ke kiri-kanan bangunan), b0..b1 = memanjang (+ = ke muka)
 export const LAHAN_KD = [
   { t: 'kdtaqwa', x: 268, z: 9.5, yaw: 1.16, a: [-24, 24], b: [-25, 31] }, { t: 'kdpasar', x: 222, z: 262, yaw: 0.284, a: [-43, 43], b: [-54, 54] },
   { t: 'kdterminal', x: 733, z: -797, yaw: -Math.PI / 2, a: [-104, 28], b: [-130, 26] }, { t: 'kdstadion', x: 127, z: 1662, yaw: -0.37, a: [-70, 54], b: [-83, 83] },
   { t: 'kdolahraga', x: -85, z: 1680, yaw: 0, a: [-75, 106], b: [-72, 74] }, { t: 'kdmuseum', x: -535, z: 1352, yaw: 1.25, a: [-18, 18], b: [-14, 26] },
-  { t: 'kddprd', x: -1, z: 84, yaw: 2.39, a: [-31, 31], b: [-24, 45] }, { t: 'kdketupat2', x: 1167, z: -3082, yaw: 0.9, a: [-11, 11], b: [-11, 11] },
+  { t: 'kddprd', x: -1, z: 84, yaw: 2.39, a: [-31, 31], b: [-24, 45] }, { t: 'kdketupat2', x: 678, z: -510, yaw: 0, a: [-4.2, 4.2], b: [-4.2, 4.2] },
 ];
 // jarak ke tepi lahan (0 = di dalam)
 const luarLahan = (q, x, z) => { const dx = x - q.x, dz = z - q.z, c = Math.cos(q.yaw), s = Math.sin(q.yaw), a = dx * c - dz * s, b = dx * s + dz * c; return Math.hypot(Math.max(q.a[0] - a, 0, a - q.a[1]), Math.max(q.b[0] - b, 0, b - q.b[1])); };
@@ -41,9 +41,13 @@ function tinggi0(x, z) {
   { const d = Math.hypot(x - TUGU_KT.x, z - TUGU_KT.z); if (d < 120) h = lerp(12.3, h, smooth(60, 120, d)); } { const d = Math.hypot(x - MASJID_IC.x - 60, z - MASJID_IC.z - 22); if (d < 190) h = lerp(12.3, h, smooth(110, 190, d)); }
   return h;
 }
+export const BUNDAR2 = { n: 299, x: 678, z: -510, r: 9 };
 export function jalanKD(node, edge) {
   const jb = new Set(); for (const r of RS_KDG) if (r[2] > 3) { jb.add(r[0]); jb.add(r[1]); }
-  SP_KDG.forEach(([x, z], i) => node('h' + i, x, z, jb.has(i) ? 12.9 : 0));
-  for (const r of RS_KDG) { const p = []; for (let i = 4; i < r.length; i += 2) p.push([r[i], r[i + 1]]); edge('h' + r[0], 'h' + r[1], TP_KDG[r[2]], p, NM_KDG[r[3]]); }
+  SP_KDG.forEach(([x, z], i) => i !== BUNDAR2.n && node('h' + i, x, z, jb.has(i) ? 12.9 : 0));
+  // Bundaran Tugu Ketupat II: simpang Jl. Brigjend H.M. Yusi, Jl. Melati, dan Jl. Al-Falah. Ujung ketiga jalannya dipotong di cincin kecil
+  const B = BUNDAR2, L = []; const ujung = (p, P) => { while (P.length > 1 && Math.hypot(P[0][0] - B.x, P[0][1] - B.z) < B.r + 9) P.shift(); const a = Math.atan2(P[0][1] - B.z, P[0][0] - B.x), id = 'hk' + L.length; L.push([id, a]); node(id, B.x + Math.cos(a) * B.r, B.z + Math.sin(a) * B.r, 0); return id; };
+  for (const r of RS_KDG) { const p = []; for (let i = 4; i < r.length; i += 2) p.push([r[i], r[i + 1]]); let a = 'h' + r[0], b = 'h' + r[1]; if (r[0] === B.n) { const P = [...p, SP_KDG[r[1]]]; a = ujung(p, P); p.splice(0, p.length, ...P.slice(0, -1)); } else if (r[1] === B.n) { const P = [SP_KDG[r[0]], ...p].reverse(); b = ujung(p, P); p.splice(0, p.length, ...P.slice(0, -1).reverse()); } edge(a, b, TP_KDG[r[2]], p, NM_KDG[r[3]]); }
+  L.sort((p, q) => p[1] - q[1]); L.forEach(([id, a], i) => { const [ke, c] = L[(i + 1) % L.length], d = (c - a + Math.PI * 2) % (Math.PI * 2), n = Math.max(3, Math.round(d * 4)), P = []; for (let k = 1; k < n; k++) P.push([B.x + Math.cos(a + d * k / n) * B.r, B.z + Math.sin(a + d * k / n) * B.r]); edge(id, ke, 'kota', P, 'Bundaran Ketupat II'); });
 }
 export const SAMBUNG_KD = [];

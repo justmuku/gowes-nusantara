@@ -4500,7 +4500,8 @@ Hanya ada di Sumatera Barat. Berangkat lewat Terminal Kandangan.|Only in West Su
 Terminal Kandangan|Kandangan Terminal
 Tugu Ketupat|Ketupat Monument
 Tugu Dodol|Dodol Monument
-Tugu Ketupat Gerbang Utara|North Gate Ketupat Monument
+Tugu Ketupat II|Ketupat Monument II
+Bundaran Ketupat II|Ketupat Roundabout II
 Islamic Center Kandangan|Kandangan Islamic Center
 Masjid Agung Taqwa|Taqwa Grand Mosque
 Pasar Losbatu|Losbatu Market
