@@ -71,7 +71,9 @@ export const letak2 = (b, k, M) => M.copy(b.bd?.[k] || NOL);
 // tangan menggenggam batang a-e pada jarak l dari a
 export const pegang = (b, i, a, e, l, pole, r = 0.0125, sr = 0.2) => { const d = V().subVectors(e, a).normalize(), p = a.clone().addScaledVector(d, l); b.pegang(i, p, d.multiplyScalar(-1), pole, sr, r); };
 // menggenggam seperti kapak: jempol ke arah mata alat (ujung e), bukan ke pangkalnya
-export const genggamAlat = (b, i, a, e, l, pole, r = 0.0165, sr = 0.2) => { const d = V().subVectors(e, a).normalize(); b.pegang(i, a.clone().addScaledVector(d, l), d, pole, sr, r); };
+// batang dari pangkal a ke ujung e, digenggam l meter dari a dengan jempol menghadap ke pangkalnya (dayung, pengaduk, sapu). Hasil: kekurangan jangkauan lengan (m)
+export const genggamTegak = (b, i, a, e, l, pole, r = 0.0165) => { const d = V().subVectors(a, e).normalize(); return b.genggamBatang(i, a.clone().addScaledVector(d, -l), d, pole, r); };
+export const genggamAlat = (b, i, a, e, l, pole, r = 0.0165, sr = 0.2) => { const d = V().subVectors(e, a).normalize(); b.pegang(i, a.clone().addScaledVector(d, l), d, pole, sr, r, null, 2); };
 export const S = (f, n = 8) => { const a = f / n * 6.2832; return [Math.cos(a), Math.sin(a)]; };
 // daftar titik berputar yang dilebur halus
 export const urut = (L, f) => { const n = L.length, x = f / 8 * n, i = Math.floor(x) % n, u = x - Math.floor(x), k = u * u * (3 - 2 * u); return L[i].map((v, j) => v + (L[(i + 1) % n][j] - v) * k); };

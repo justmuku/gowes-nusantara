@@ -3,7 +3,7 @@
 import { Geo } from '../gfx/geo.js';
 import { U } from '../gfx/material.js';
 import { poseJalan, poseDiam } from './warga.js';
-import { GIAT, BENDA2, NK, V, EU, pasang, taruh, hilang, pegang, genggamAlat, jepitKe, gantungkan, kunci, duduk } from './tambahan.js';
+import { GIAT, BENDA2, NK, V, EU, pasang, taruh, hilang, pegang, genggamTegak, jepitKe, gantungkan, kunci, duduk } from './tambahan.js';
 import { halaman, pasangTempat, fase } from './ranah_giat.js';
 import { nearestRoad, terrainH } from '../world/map.js';
 import { mukaAir } from '../world/wilayah.js';
@@ -15,16 +15,17 @@ const PI2 = Math.PI * 2, cs = (u) => [Math.cos(u * PI2), Math.sin(u * PI2)];
 
 // ==================== gerak ====================
 // ---- mengaduk dodol: pengaduk kayu panjang (tusuk) digenggam dua tangan, daunnya berputar menyusuri dasar kawah; badan ikut mengayun ----
-const KAWAH = { z: 0.94, r: 0.54, y: 0.66 }, TSK = 1.0; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
+const KAWAH = { z: 0.92, r: 0.54, y: 0.66 }, TSK = 1.39; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
 NK.dodol = 16;
 GIAT.dodol = {
-  jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.26, 0.9, 0.12], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); const a = V(-0.26, 1.3, -0.34), e = V(-0.27, 0.34, 0.58); pegang(b, 0, a, e, 0.58, V(-0.6, -0.5, -0.6), 0.0165); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
-  diam(b, f, p) { poseDiam(b, f / 8, p); const e = V(-0.33, 0.01, 0.3), a = V(-0.27, 1.33, 0.2); pegang(b, 0, a, e, 0.3, V(-0.7, -0.7, -0.3), 0.0165); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
+  jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.26, 0.9, 0.12], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); const a = V(-0.26, 1.3, -0.34), e = V(-0.27, 0.34, 0.58); genggamTegak(b, 0, a, e, 0.58, V(-0.6, -0.5, -0.6)); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
+  diam(b, f, p) { poseDiam(b, f / 8, p); const e = V(-0.33, 0.01, 0.34), a = V(-0.27, 1.37, 0.24); genggamTegak(b, 0, a, e, 0.3, V(-0.7, -0.7, -0.3)); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
   kerja(b, f, p) {
-    // e = ujung daun di dasar kawah, q = pegangan tangan atas di depan dada; gagang selalu lewat keduanya, jadi ujungnya tidak pernah mendekati muka
-    const [c, s] = cs(f / NK.dodol), e = V(0.24 * s, 0.49, KAWAH.z + 0.17 * c), q = V(0.035 + 0.07 * s, 1.15 - 0.045 * c, 0.37 + 0.085 * c), d = q.clone().sub(e).normalize(), a = q.clone().addScaledVector(d, 0.055);
-    poseDiam(b, 0.25, { ...p, L: 0.17 + 0.06 * c, lentur: 0.22 + 0.05 * c, gz: 0.03 * c, gx: 0.02 * s, py: 0.1 * s, kpl: [0.3, 0.08 * s, 0], tapak: [[-0.15, 0, -0.14, 0, -0.35, [-0.25, 0.1, 1]], [0.15, 0, 0.12, 0, 0.12, [0.12, 0.1, 1]]] });
-    genggamAlat(b, 1, a, e, 0.055, V(0.85, -0.8, -0.3), 0.0165, 0.25); genggamAlat(b, 0, a, e, 0.33, V(-0.9, -0.7, -0.25), 0.0165, 0.3); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
+    // Pengaduk panjang lewat di samping kanan badan: tangan kanan di dekat ujung gagang setinggi bahu dengan siku keluar, tangan kiri setengah meter di bawahnya di depan perut.
+    // e = daun di dasar kawah, q = titik yang dilalui gagang di antara kedua tangan. Letak kedua tangan di gagang tetap, jadi tidak ada yang melorot
+    const [c, s] = cs(f / NK.dodol), e = V(0.035 + 0.2 * s, 0.47, KAWAH.z + 0.146 * c), q = V(-0.184 + 0.049 * s, 1.195, 0.3 + 0.052 * c), d = q.clone().sub(e).normalize(), a = e.clone().addScaledVector(d, TSK);
+    poseDiam(b, 0.25, { ...p, L: 0.14 + 0.052 * c, lentur: 0.14 + 0.04 * c, gz: 0.01 + 0.03 * c, gx: 0.018 + 0.02 * s, py: -0.34 + 0.07 * s, kpl: [0.34, 0.2 + 0.06 * s, 0], tapak: [[-0.17, 0, -0.16, 0, -0.45, [-0.3, 0.1, 1]], [0.13, 0, 0.1, 0, 0.05, [0.1, 0.1, 1]]] });
+    genggamTegak(b, 0, a, e, 0.145, V(-1, -0.55, -0.35)); genggamTegak(b, 1, a, e, 0.53, V(0.8, -1, -0.25)); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
   },
 };
 // ---- menganyam ketupat: duduk, tangan kiri menahan anyaman, tangan kanan menyusupkan lalu menarik helai janur ----
@@ -43,8 +44,8 @@ GIAT.panggang = {
   jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'kipas'); },
   diam(b, f, p) { GIAT.panggang.kerja(b, 0, p); },
   kerja(b, f, p) {
-    const w = Math.sin(f / 4 * PI2), [, s] = cs(f / 8); poseDiam(b, f / 8, { ...p, L: 0.13, lentur: 0.24, kpl: [0.3, 0.05 * s, 0], py: 0.1 }); const g = V(-0.23, 1.17 + 0.025 * w, 0.36), d = V(0.42, -0.1 + 0.24 * w, 0.84).normalize();
-    b.pegang(0, g, d, V(-0.85, -0.6, -0.35), 0.15, 0.0115); jepitKe(b, 1, [0.27, 0.905, 0.4], [0.9, -0.6, -0.3], [-0.2, 0.9, -0.3]); b.kulitkan(0); pasang(b, 'kipas', g, g.clone().add(d), V(0.8, 0, -0.58));
+    const w = Math.sin(f / 4 * PI2), [, s] = cs(f / 8); poseDiam(b, f / 8, { ...p, L: 0.13, lentur: 0.24, kpl: [0.3, 0.05 * s, 0], py: 0.1 }); /* lengan bawah ke depan, punggung tangan di atas, kipasnya melintang di atas bara */ const g = V(-0.25, 1.16 + 0.025 * w, 0.42), d = V(0.8, -0.1 + 0.26 * w, 0.52).normalize();
+    b.genggamBatang(0, g, d, V(-0.85, -0.6, -0.35), 0.011); jepitKe(b, 1, [0.27, 0.905, 0.4], [0.9, -0.6, -0.3], [-0.2, 0.9, -0.3]); b.kulitkan(0); pasang(b, 'kipas', g, g.clone().add(d), V(0.54, 0, -0.84));
   },
 };
 // ---- membakar lamang: duduk di dekat api, memutar bambu satu demi satu supaya matangnya rata ----
@@ -68,7 +69,7 @@ GIAT.balogo = {
   diam(b, f, p) { GIAT.balogo.kerja(b, 2 + Math.sin(f / 8 * PI2), p); },
   kerja(b, f, p) {
     const u = f / NK.balogo, k = b.kaki, [m, n, t] = kunci(LOGO, u); poseDiam(b, 0.25, { ...p, jongkok: 0.8, L: 0.42 + t * 0.5, lentur: 0.46, gz: 0.1 * k, kpl: [-0.34 - t * 0.5, -0.05, 0], tapak: [[-0.2 * k, 0, -0.2 * k, 0.25, -0.3, [-0.6, 0.3, 1]], [0.2 * k, 0, 0.16 * k, 0, 0.25, [0.7, 0.4, 1]]], tg: [null, { p: [0.24 * k, 0.5 * k, 0.3 * k], d: 1, el: [0.9, -0.2, -0.4], f: [0.2, 0.2, 0.9] }] });
-    const e = V(-0.1, 0.035 + Math.max(0, m) * 0.25, 0.46 * k + 0.1 - m), d = V(-0.06, 0.62 + n, -0.78).normalize(), a = e.clone().addScaledVector(d, 0.4); genggamAlat(b, 0, a, e, 0.05, V(-0.9, -0.1, -0.5), 0.011, 0.25); b.kulitkan(0); pasang(b, 'campa', a, e, V(1, 0, 0));
+    const e = V(-0.1, 0.035 + Math.max(0, m) * 0.25, 0.46 * k + 0.1 - m), d = V(-0.06, 0.62 + n, -0.78).normalize(), a = e.clone().addScaledVector(d, 0.4); b.genggamBatang(0, a.clone().addScaledVector(d, -0.05), d.clone().negate(), V(-0.9, -0.1, -0.5), 0.011); b.kulitkan(0); pasang(b, 'campa', a, e, V(1, 0, 0));
     // logo meluncur sejak kena sentakan, lalu lawannya roboh
     const z0 = 0.46 * k + 0.16, v = clamp((u - 0.595) / 0.16), z = z0 + (JLG - 0.05 - z0) * (1 - (1 - v) * (1 - v) * 0.55 - 0.45 * (1 - v)), kb = u > 0.93; taruh(b, 'logo', -0.1 + 0.1 * (v > 0 ? v : 0), v > 0 && !kb ? 0.012 : 0.034, kb ? z0 : z, v * 5, v > 0 && !kb ? -1.45 : -0.25); const r = kb ? 0 : clamp((u - 0.75) / 0.05); taruh(b, 'logo2', 0, 0.034 - 0.024 * r, JLG + 0.1 * r, 0.1 + r, -0.08 + 1.5 * r);
   },
@@ -86,14 +87,16 @@ GIAT.ayun = {
 };
 // ---- mendayung jukung: duduk di buritan; daun dayung masuk air di depan, ditarik ke belakang, diangkat, lalu maju lagi ----
 const DUDUK_J = { hip: [0, 0.37, 0], L: 0.1, lentur: 0.28, kaki: [[-0.1, 0.14, 0.37], [0.1, 0.14, 0.39]], buka: 0.2, ft: 0, siku: 0.5 };
-const DAYUNG = [[0, 0.72, -0.1, -0.62, 0.26, 0.15], [0.12, 0.56, -0.34, -0.5, 0.3, 0.13], [0.3, 0.18, -0.42, -0.46, 0.25, 0.02], [0.46, -0.2, -0.34, -0.5, 0.17, -0.07], [0.56, -0.36, -0.1, -0.72, 0.15, -0.08], [0.7, -0.05, 0.14, -1.0, 0.16, -0.02], [0.86, 0.5, 0.1, -0.86, 0.21, 0.1]]; // daun dayung z y x, tangan atas, condong
+const DAYUNG = [[0, 0.496, -0.1, -0.87, 0.382, 0.15], [0.12, 0.359, -0.34, -0.75, 0.403, 0.13], [0.3, 0.034, -0.42, -0.71, 0.377, 0.02], [0.46, -0.291, -0.34, -0.75, 0.335, -0.07], [0.56, -0.428, -0.1, -0.97, 0.324, -0.08], [0.7, -0.163, 0.173, -1.35, 0.329, -0.02], [0.86, 0.308, 0.133, -1.21, 0.356, 0.1]], PGY = 1.412, SRG = 0.8; // daun dayung z y x, tangan atas z, condong; panjang dayung; serong gagang T terhadap daunnya
 const goyang = (b, u, k = 'jukung') => taruh(b, k, 0, 0.006 * Math.sin(u * PI2), 0, 0, 0);
 NK.jukung = 16;
 GIAT.jukung = {
   jalan(b, f, p) { GIAT.jukung.kerja(b, f, p); }, diam(b, f, p) { GIAT.jukung.kerja(b, 0, p); },
   kerja(b, f) {
-    const u = f / NK.jukung, [ez, ey, ex, az, L] = kunci(DAYUNG, u); b.headQ = 0; duduk(b, 0, { ...DUDUK_J, L: 0.08 + L, lentur: 0.24 + L * 0.5, angguk: -0.02, look: 0.05 * Math.sin(u * PI2), tangan: [[-0.34, 0.67, 0.25], [-0.1, 0.97, az]] });
-    const a = V(-0.1, 0.93, az + 0.08), e = a.clone().addScaledVector(V(ex, ey + 0.05, ez).sub(a).normalize(), 1.34), l1 = 0.035; genggamAlat(b, 1, a, e, l1, V(0.7, -0.6, -0.3), 0.0145, 0.2); genggamAlat(b, 0, a, e, l1 + 0.43, V(-0.9, -0.4, -0.3), 0.0145, 0.2); b.kulitkan(0); pasang(b, 'dayung', a, e, V(1, 0, 0)); goyang(b, u);
+    const u = f / NK.jukung, [ez, ey, ex, az, L] = kunci(DAYUNG, u); b.headQ = 0; duduk(b, 0, { ...DUDUK_J, L: 0.02 + L * 0.7, lentur: 0.24 + L * 0.5, angguk: -0.02, look: 0.05 * Math.sin(u * PI2), tangan: [[-0.36, 0.6, 0.35], [-0.16, 0.9, az]] });
+    // tangan kiri menekan gagang T dari atas, di depan dada dan di atas air, lalu tangan kanan menggenggam batangnya di luar lutut dengan jempol ke atas
+    const a = V(-0.159, 0.858, az), e = a.clone().addScaledVector(V(ex, ey, ez).sub(a).normalize(), PGY), d = V().subVectors(a, e).normalize(), X = V(1, 0, 0).addScaledVector(d, -d.x).normalize(), x = X.clone().multiplyScalar(-Math.cos(SRG)).addScaledVector(V().crossVectors(X, d), -Math.sin(SRG));
+    b.genggamBatang(1, a.clone().addScaledVector(d, 0.01), x, V(0.9, -0.5, -0.3), 0.0135); genggamTegak(b, 0, a, e, 0.38, V(-0.9, -0.5, -0.45), 0.0145); b.kulitkan(0); pasang(b, 'dayung', a, e, V(1, 0, 0)); goyang(b, u);
   },
 };
 // ---- malunta (menjala): berdiri di jukung, jala digendong, diayun, dilempar sampai terbuka bundar, tenggelam, lalu ditarik pelan-pelan ----
@@ -117,8 +120,9 @@ const lingkar = (r, n, y) => Array.from({ length: n }, (_, i) => { const a = -i 
 // jukung: batang kayu ramping, lancip di dua ujungnya. y = 0 di muka air
 function geoJukung(z0, z1, isi) {
   const g = new Geo(), n = 9, P = []; for (let i = 0; i <= n; i++) { const t = i / n, q = t * 2 - 1, w = 0.37 * Math.sqrt(Math.max(0, 1 - q * q * q * q)) + 0.02, h = 0.2 + 0.17 * q * q * q * q, d = -0.17 + 0.25 * q * q * q * q; P.push([z0 + (z1 - z0) * t, w, h, d]); }
-  const lr = P.map(([z, w, h, d]) => [[-w, h, z], [-w * 0.9, (h + d) * 0.45, z], [-w * 0.5, d, z], [w * 0.5, d, z], [w * 0.9, (h + d) * 0.45, z], [w, h, z]]), dl = P.map(([z, w, h]) => [[-w + 0.025, h, z], [-w * 0.84, 0.07, z], [w * 0.84, 0.07, z], [w - 0.025, h, z]]);
+  const lr = P.map(([z, w, h, d]) => [[-w, h, z], [-w * 0.9, (h + d) * 0.45, z], [-w * 0.5, d, z], [w * 0.5, d, z], [w * 0.9, (h + d) * 0.45, z], [w, h, z]]), dl = P.map(([z, w, h, d], i) => { const x = Math.max(0.004, w - 0.025), u = i % n ? w * 0.84 : 0.004, y = Math.max(0.07, d + 0.02); return [[-x, h, z], [-u, y, z], [u, y, z], [x, h, z]]; }); // ujung dalamnya bertemu di satu garis
   for (let i = 0; i < n; i++) { g.s('woodold', 0x8a6a4c, 0.75); for (let j = 0; j < 5; j++) g.quad(lr[i][j], lr[i][j + 1], lr[i + 1][j + 1], lr[i + 1][j], [0, 0, 1, 0.3]); g.s('wood', 0xa07a52, 0.8); for (let j = 0; j < 3; j++) g.quad(dl[i][j + 1], dl[i][j], dl[i + 1][j], dl[i + 1][j + 1], [0, 0, 1, 0.3]); g.s('wood', 0x6a4a30, 0.7); g.quad(lr[i][0], lr[i + 1][0], dl[i + 1][0], dl[i][0]).quad(dl[i][3], dl[i + 1][3], lr[i + 1][5], lr[i][5]); }
+  g.s('woodold', 0x8a6a4c, 0.75); for (const i of [0, n]) for (const j of [0, 1]) { const q = lr[i], c = [q[j], q[j + 1], q[4 - j], q[5 - j]]; g.quad(...c).quad(...c.reverse()); } // ujungnya tertutup
   g.s('wood', 0x7a5638, 0.75); for (const z of isi) g.box(0, 0.12, z, 0.62, 0.025, 0.16, 1); return g;
 }
 Object.assign(BENDA2, {
@@ -138,7 +142,7 @@ Object.assign(BENDA2, {
   },
   jukung: () => geoJukung(-0.85, 3.6, [0.95, 2.1]).s('wood', 0x7a5638, 0.75).box(0, 0.21, -0.05, 0.66, 0.03, 0.26, 1).push(0, 0.1, 1.55).s('gedek', 0xd0ac74, 0.9).cyl([0, 0, 0], [0, 0.2, 0], 0.16, 0.22, 12, true, 4, 1).s('sayur', 0x8ab04a, 0.8).ball(0.06, 0.2, 0.03, 0.1, 0.07, 0.1, 8, 5).ball(-0.07, 0.2, -0.04, 0.09, 0.07, 0.09, 8, 5).s('white', 0xd8b03c, 0.6).ball(0.0, 0.22, 0.1, 0.06, 0.05, 0.05, 7, 5).pop(),
   jukung2: () => geoJukung(-2.1, 2.3, [-1.1, 1.3]).push(0, 0.1, -0.75).s('gedek', 0xb8945c, 0.9).cyl([0, 0, 0], [0, 0.24, 0], 0.13, 0.17, 10, true, 4, 1).pop(),
-  dayung: () => { const g = new Geo().s('wood', 0xa8804e, 0.7).cyl([0, 0.01, 0], [0, -0.92, 0], 0.0145, 0.0145, 7).cyl([-0.055, 0.01, 0], [0.055, 0.01, 0], 0.0135, 0.0135, 7); g.loft([[-0.88, 0.02], [-0.98, 0.065], [-1.2, 0.082], [-1.33, 0.06], [-1.38, 0.015]].map(([y, w]) => [[w, y, 0], [0, y, 0.011], [-w, y, 0], [0, y, -0.011]])); return g; },
+  dayung: () => { const g = new Geo().s('wood', 0xa8804e, 0.7).cyl([0, 0.01, 0], [0, -0.92, 0], 0.0145, 0.0145, 7).cyl([-0.06 * Math.cos(SRG), 0.01, -0.06 * Math.sin(SRG)], [0.06 * Math.cos(SRG), 0.01, 0.06 * Math.sin(SRG)], 0.0135, 0.0135, 9); g.loft([[-0.88, 0.02], [-0.98, 0.065], [-1.2, 0.082], [-1.33, 0.06], [-1.38, 0.015]].map(([y, w]) => [[w, y, 0], [0, y, 0.011], [-w, y, 0], [0, y, -0.011]])); return g; },
   // jala: kerucut tipis dari benang, dengan pemberat di tepinya
   jala: () => { const g = new Geo().s('white', 0xe6e8e2, 0.7), R = 1.55, Y = (r) => 0.3 * (1 - r) ** 1.4; for (let i = 0; i < 14; i++) { const a = i / 14 * PI2; g.path([0, 0.5, 1].map((r) => [Math.cos(a) * r * R, Y(r), Math.sin(a) * r * R]), 0.0065, 3, false); } for (const r of [0.3, 0.55, 0.78, 1]) g.path([...Array(15)].map((_, i) => { const a = i / 14 * PI2; return [Math.cos(a) * r * R, Y(r), Math.sin(a) * r * R]; }), r === 1 ? 0.016 : 0.006, 3, false); return g; },
   gulung: () => { const g = new Geo().s('white', 0xd8dcd4, 0.85); for (let i = 0; i < 7; i++) { const a = i * 0.9, x = (i - 3) * 0.035; g.path([[x, 0.02, 0], [x + 0.015 * Math.sin(a), -0.28, 0.035 * Math.cos(a)], [x * 1.25, -0.56 - 0.03 * (i % 3), 0.03 * Math.sin(a * 2)]], [0.02, 0.03, 0.022], 5); } return g; },

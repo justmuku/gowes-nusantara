@@ -26,9 +26,13 @@ kepw=lambda p:(p.W.__setitem__(slice(None),0),p.W.__setitem__((slice(None),IX['h
 T,b=tubuh('pria'); bd=b.badan.cp(); y0=b.neck[1]-.085*b.k; r=np.hypot(bd.P[:,0],(bd.P[:,2]-.01*b.k)*1.1); m=(wl(bd,ARM[1:])<.2)&(bd.P[:,1]>y0)&((bd.P[:,1]>b.neck[1]+.01)|(r<.118*b.k)); I=bd.I[m[bd.I].all(1)]; AMBIL=np.unique(I); urut=np.full(len(bd.P),-1); urut[AMBIL]=np.arange(len(AMBIL)); IK=urut[I]
 def kepala(b): p=b.badan; return Part(p.P[AMBIL].copy(),p.N[AMBIL].copy(),(p.T[AMBIL]-[KUV[0],KUV[1]])/[KUV[2],KUV[3]],p.W[AMBIL].copy(),IK.copy())
 def rambut(b,n): h=kepw(b.prox('hair',n)); w=sm(b.neck[1]+.06*b.k,b.neck[1]-.10*b.k,h.P[:,1])[:,None]; H=np.zeros_like(h.W); H[:,IX['spine01']]=1; h.W=h.W*(1-w*.8)+H*w*.8; return h
+# tangan: dari atas siku sampai ujung jari (bagian di balik lengan baju dibuang di dekat.js), kiri dan kanan. Titiknya dipilih sekali dari 'pria', jadi susunannya sama untuk semua orang
+# ditambah dada bagian atas, untuk kemeja yang kerahnya terbuka
+mt_=((wl(bd,ARM[1:])>.5)&(b.tl(bd.P)>.25))|((wl(bd,ARM[1:])<.2)&(bd.P[:,1]<b.neck[1]-.03*b.k)&(bd.P[:,1]>b.neck[1]-.27*b.k)&(np.abs(bd.P[:,0])<.1*b.k)&(bd.P[:,2]>0)); It=bd.I[mt_[bd.I].all(1)]; AMBILT=np.unique(It); urut=np.full(len(bd.P),-1); urut[AMBILT]=np.arange(len(AMBILT)); IKT=urut[It]
+def tangan(b): p=b.badan; return Part(p.P[AMBILT].copy(),p.N[AMBILT].copy(),p.T[AMBILT].copy(),p.W[AMBILT].copy(),IKT.copy())
 k=kepala(b); Rm={n:rambut(b,n) for n in sorted(set(RB.values()))}; ao([k],[k,Rm['short02']]); k.A=.35+.65*k.A; mt=kepw(b.prox('eyes','low-poly')); bl=kepw(b.prox('eyelashes','eyelashes01')); bl.A[:]=1
 for n,h in Rm.items(): ao([h],[h,k],jarak=.06)
-tetap(k,'kepala'); tetap(mt,'mata'); tetap(bl,'bulu'); [tetap(h,'r_'+n) for n,h in Rm.items()]
+tg=tangan(b); ao([tg],[tg],jarak=.05); tg.A=.45+.55*tg.A; tetap(k,'kepala'); tetap(tg,'tangan'); tetap(mt,'mata'); tetap(bl,'bulu'); [tetap(h,'r_'+n) for n,h in Rm.items()]
 # ---------- tiap varian ----------
 CHW={}; 
 for f in('warga','warga2','ranah'): JJ=json.load(open(CH+f+'.json')); BB=open(CH+f+'.bin','rb').read(); [CHW.__setitem__(n,(v,BB)) for n,v in JJ['v'].items()]
@@ -37,7 +41,7 @@ import trimesh; from trimesh.ray.ray_pyembree import RayMeshIntersector
 def batas(P,I,c,d): # jarak permukaan paling dalam dari pusat kepala ke arah d; nan bila tidak tertutup
     ix=RayMeshIntersector(trimesh.Trimesh(P,I,process=False)); loc,ir,_=ix.intersects_location(np.repeat(c[None],len(d),0),d,multiple_hits=False); q=np.full(len(d),np.nan); q[ir]=np.linalg.norm(loc-c,axis=1); return q
 for n in spek:
-    T,b=tubuh(n); kp=kepala(b); o={'kepala':letak(kp.P),'mata':letak(b.prox('eyes','low-poly').P),'bulu':letak(b.prox('eyelashes','eyelashes01').P),'pusat':(b.head+[0,.075*b.k,0]).round(5).tolist(),'k':round(float(b.k),4)}
+    T,b=tubuh(n); kp=kepala(b); o={'kepala':letak(kp.P),'tangan':letak(tangan(b).P),'mata':letak(b.prox('eyes','low-poly').P),'bulu':letak(b.prox('eyelashes','eyelashes01').P),'pusat':(b.head+[0,.075*b.k,0]).round(5).tolist(),'k':round(float(b.k),4)}
     for q,nm in(('rambut',RB.get(n)),('rambut2',RB.get(n+'2'))):
         if not nm: continue
         h=rambut(b,nm); o[q]={'j':nm,**letak(h.P)}

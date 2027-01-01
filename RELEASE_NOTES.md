@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Tangan warga dibuat ulang: dari dekat jari, telapak, dan pergelangannya halus, dan genggamannya benar-benar melingkari gagang dengan jempol menutup
+- Pengaduk dodol dan pendayung jukung memegang alatnya seperti aslinya: pengaduk panjang lewat di samping badan, tangan atas pendayung menekan gagang dayungnya
+- Lengan baju, kerah kemeja, dan kerudung warga dirapikan, tidak ada lagi bagian yang sobek atau tembus pandang
 - Cara mengaduk dodol dibetulkan: kedua tangan memegang pengaduk di depan badan, satu di ujung gagang dan satu di bawahnya
 - Ketupat di kedua Tugu Ketupat Kandangan sekarang tebal dan berbentuk utuh dengan anyaman yang timbul, tidak lagi pipih
 - Wajah warga lebih rapi: tepi kerudung mengikuti wajah dengan halus, dan di mutu Ultra wajah halusnya sudah terlihat dari jarak lebih jauh
@@ -154,6 +157,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Villagers have new hands: up close the fingers, palms and wrists are smooth, and their grip truly wraps around the handle with the thumb closed
+- Dodol stirrers and jukung rowers now hold their tools the way people really do: the long stirrer passes beside the body, and the rower's upper hand presses on the paddle's handle
+- Villagers' sleeves, shirt collars and headscarves are tidier, with no torn or see-through parts
 - Stirring dodol now looks right: both hands hold the paddle in front of the body, one at the end of the handle and one below it
 - The ketupat on both Ketupat Monuments in Kandangan are now thick, solid shapes with a raised weave instead of flat ones
 - Tidier faces: headscarf edges follow the face smoothly, and on Ultra the detailed faces show from farther away
