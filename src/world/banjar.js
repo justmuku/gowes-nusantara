@@ -5,7 +5,7 @@ import { P, T, dua, RC } from './props.js';
 import { nearestRoad, pointAt, terrainH, pasangTugu } from './map.js';
 import { TAPAK_KDG } from './kandangan_data.js';
 import { TUGU_KT, MASJID_IC, LAHAN_KD, diLahanKD, padatKD } from './kandangan.js';
-import { ada2, pasang2, buatKetupat2 } from './banjar2.js';
+import { ada2, pasang2 } from './banjar2.js';
 import { ikutRuas } from './roads.js';
 import { pasangLantai } from './lantai.js';
 import { ketupat as anyaman } from '../gfx/ketupat.js';
@@ -45,7 +45,6 @@ dua(() => {
   for (let i = 0; i < (RC ? 64 : 24); i++) { const a = i / (RC ? 64 : 24) * PI * 2; if (Math.abs(Math.sin(a * 2)) < 0.28) continue; const r = 14.6; g.s('hutan', [0x86b04a, 0x6a983c, 0xb8a040][i % 3], 0.95).ball(Math.sin(a) * r, 0.62, Math.cos(a) * r, 0.75, 0.5, 0.75, 7, 5); }
   daftar('kdketupat', g, 50, 50, 1900);
 });
-buatKetupat2(ketupat);
 // ---- Tugu Dodol: tiga sirip perak melintir, sela anyaman, mahkota rangka besi ----
 dua(() => {
   const g = G(), K = 20; for (let i = 0; i < K; i++) { const a = (i + 0.5) / K * PI * 2; g.push(Math.sin(a) * 2.7, -0.3, Math.cos(a) * 2.7, a); g.s('white', i % 2 ? 0xf2f2ec : 0xf09a1c, 0.6).box(0, 0, 0, 0.9, 0.72, 0.4, 0, 'fbtlr'); g.pop(); } g.s('rumput', 0xa8c878, 0.95).cyl([0, 0, 0], [0, 0.36, 0], 2.6, 2.6, 24);

@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Tugu Ketupat II di Kandangan dibuat ulang mengikuti aslinya: tiga ketupat mengelilingi batang kelapa, janur panjang yang melengkung sampai ke panggung, lampu hias di puncak, dan empat lampu taman yang menyala malam hari
 - Tangan warga dibuat ulang: dari dekat jari, telapak, dan pergelangannya halus, dan genggamannya benar-benar melingkari gagang dengan jempol menutup
 - Pengaduk dodol dan pendayung jukung memegang alatnya seperti aslinya: pengaduk panjang lewat di samping badan, tangan atas pendayung menekan gagang dayungnya
 - Lengan baju, kerah kemeja, dan kerudung warga dirapikan, tidak ada lagi bagian yang sobek atau tembus pandang
@@ -157,6 +158,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Ketupat Monument II in Kandangan is rebuilt after the real one: three ketupat around a coconut trunk, long palm-leaf ribbons sweeping down to the platform, a burst of ornamental lights on top, and four garden lamps that glow at night
 - Villagers have new hands: up close the fingers, palms and wrists are smooth, and their grip truly wraps around the handle with the thumb closed
 - Dodol stirrers and jukung rowers now hold their tools the way people really do: the long stirrer passes beside the body, and the rower's upper hand presses on the paddle's handle
 - Villagers' sleeves, shirt collars and headscarves are tidier, with no torn or see-through parts
