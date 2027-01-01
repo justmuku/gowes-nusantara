@@ -3,7 +3,8 @@
 // Mereka memakai daftar pejalan kaki yang sama (pj.list), jadi kendaraan mengalah, bisa ditabrak, dan ikut terlihat oleh teman di main bareng.
 import * as THREE from 'three';
 import { V } from '../vehicles/models.js';
-import { D2 } from './tambahan.js';
+import { D2, TOK } from './tambahan.js';
+import { kena } from './ranah_giat.js';
 import { PAKET } from './ranah.js';
 import { Batch, Geo, rgb } from '../gfx/geo.js';
 import { P } from '../world/props.js';
@@ -193,7 +194,7 @@ export class Kegiatan {
       case 'layang': hd = a.ly ? Math.atan2(a.ly.x - p.x, a.ly.z - p.z) : q.yaw; break;
       case 'ronda': { // berkeliling kampung, lalu memukul kentongan di pos
         if ((a.gt = (a.gt ?? 12 + w.u * 40) - dt) <= 0) { a.gt = 46 + w.u * 20; const b = w.b, s1 = clamp(b.s + (Math.random() < 0.5 ? -1 : 1) * (35 + Math.random() * 45), 6, b.e.len - 6), o0 = b.sd * (b.hw + 0.9), R = [jalur({ e: b.e, s: b.s, o: o0 }), ...this.tepi(b.e, b.s, o0, s1, 0)]; a.L = [...R, ...[...R].reverse().slice(1), { x: q.x, z: q.z, akhir: 1 }]; a.i = 0; a.tiba = 0; return [0, null, 0, 0, 0]; }
-        const u = a.T % 24; kl = u < 6 ? 1 : 0; if (kl && p.cl === 1 && p.cw > 0.8 && jr < 60) { const n = Math.floor(this.G.now / 1.25); if (n !== this.ktk) { this.ktk = n; for (const t of [0, 0.42]) this.G.audio.titik('kentongan', { d: jr, pan: this.pan(p) }, { v: 0.3, R: 12, at: t }); } } break; }
+        const u = a.T % 30; kl = u < 11 ? 1 : 0; if (kl && p.cl === 1 && p.cw > 0.8 && jr < 60 && kena(a, p, TOK)) this.G.audio.titik('kentongan', { d: jr, pan: this.pan(p) }, { v: 0.3, R: 12 }); break; }
     } return [0, hd, kl, 0, 0];
   }
   pan(p) { const c = this.G.cam.matrixWorld.elements, dx = p.x - c[12], dz = p.z - c[14], L = Math.hypot(dx, dz) || 1; return (dx * c[0] + dz * c[2]) / L; }

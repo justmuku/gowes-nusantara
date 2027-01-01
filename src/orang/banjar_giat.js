@@ -2,9 +2,9 @@
 // Susunannya sama dengan ranah_giat.js; dipakai kegiatan.js lewat PAKET.giat.
 import { Geo } from '../gfx/geo.js';
 import { U } from '../gfx/material.js';
-import { poseJalan, poseDiam } from './warga.js';
-import { GIAT, BENDA2, NK, V, EU, pasang, taruh, hilang, pegang, genggamTegak, jepitKe, gantungkan, kunci, duduk } from './tambahan.js';
-import { halaman, pasangTempat, fase } from './ranah_giat.js';
+import { poseJalan, poseDiam, raih } from './warga.js';
+import { GIAT, BENDA2, NK, V, EU, pasang, taruh, hilang, pegang, genggamTegak, jepitKe, gantungkan, kunci, duduk, napas, goyang, tatap, naik, ciut, sikap, campurTangan, puntirTangan } from './tambahan.js';
+import { halaman, pasangTempat, kena } from './ranah_giat.js';
 import { nearestRoad, terrainH } from '../world/map.js';
 import { mukaAir } from '../world/wilayah.js';
 import { SUNGAI_KD } from '../world/kandangan.js';
@@ -16,102 +16,143 @@ const PI2 = Math.PI * 2, cs = (u) => [Math.cos(u * PI2), Math.sin(u * PI2)];
 // ==================== gerak ====================
 // ---- mengaduk dodol: pengaduk kayu panjang (tusuk) digenggam dua tangan, daunnya berputar menyusuri dasar kawah; badan ikut mengayun ----
 const KAWAH = { z: 0.92, r: 0.54, y: 0.66 }, TSK = 1.39; // letak kawah dari pengaduknya, jari-jari, dan tinggi bibirnya
-NK.dodol = 16;
+NK.dodol = 32;
 GIAT.dodol = {
-  jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.26, 0.9, 0.12], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); const a = V(-0.26, 1.3, -0.34), e = V(-0.27, 0.34, 0.58); genggamTegak(b, 0, a, e, 0.58, V(-0.6, -0.5, -0.6)); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
-  diam(b, f, p) { poseDiam(b, f / 8, p); const e = V(-0.33, 0.01, 0.34), a = V(-0.27, 1.37, 0.24); genggamTegak(b, 0, a, e, 0.3, V(-0.7, -0.7, -0.3)); b.kulitkan(0); pasang(b, 'tusuk', a, e); },
+  jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.26, 0.9, 0.12], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); const a = V(-0.26, 1.3, -0.34), e = V(-0.27, 0.34, 0.58); genggamTegak(b, 0, a, e, 0.58, V(-0.6, -0.5, -0.6)); b.kulitkan(0); pasang(b, 'pengaduk', a, e); },
+  diam(b, f, p) { poseDiam(b, f / 8, p); const e = V(-0.33, 0.01, 0.34), a = V(-0.27, 1.37, 0.24); genggamTegak(b, 0, a, e, 0.3, V(-0.7, -0.7, -0.3)); b.kulitkan(0); pasang(b, 'pengaduk', a, e); },
   kerja(b, f, p) {
     // Pengaduk panjang lewat di samping kanan badan: tangan kanan di dekat ujung gagang setinggi bahu dengan siku keluar, tangan kiri setengah meter di bawahnya di depan perut.
-    // e = daun di dasar kawah, q = titik yang dilalui gagang di antara kedua tangan. Letak kedua tangan di gagang tetap, jadi tidak ada yang melorot
-    const [c, s] = cs(f / NK.dodol), e = V(0.035 + 0.2 * s, 0.47, KAWAH.z + 0.146 * c), q = V(-0.184 + 0.049 * s, 1.195, 0.3 + 0.052 * c), d = q.clone().sub(e).normalize(), a = e.clone().addScaledVector(d, TSK);
-    poseDiam(b, 0.25, { ...p, L: 0.14 + 0.052 * c, lentur: 0.14 + 0.04 * c, gz: 0.01 + 0.03 * c, gx: 0.018 + 0.02 * s, py: -0.34 + 0.07 * s, kpl: [0.34, 0.2 + 0.06 * s, 0], tapak: [[-0.17, 0, -0.16, 0, -0.45, [-0.3, 0.1, 1]], [0.13, 0, 0.1, 0, 0.05, [0.1, 0.1, 1]]] });
-    genggamTegak(b, 0, a, e, 0.145, V(-1, -0.55, -0.35)); genggamTegak(b, 1, a, e, 0.53, V(0.8, -1, -0.25)); b.kulitkan(0); pasang(b, 'tusuk', a, e, V(1, 0, 0));
+    // e = daun di dasar kawah, q = titik yang dilalui gagang di antara kedua tangan. Letak kedua tangan di gagang tetap, jadi tidak ada yang melorot.
+    // Satu putaran kerja = tiga kali menyusuri kawah. Dodolnya liat: didorong pelan dengan berat badan, lebih ringan saat kembali, dan lingkarannya tidak pernah persis sama
+    const u = ((f / NK.dodol) % 1 + 1) % 1, a0 = PI2 * 3 * u, w = a0 + 0.3 * Math.sin(a0 + 0.9) + 0.22 * Math.sin(PI2 * u), rr = 1 + 0.12 * goyang(u, 2), c = Math.cos(w), s = Math.sin(w), nf = napas(u, 3), tk = Math.max(0, Math.sin(w + 2.2)), e = V(0.035 + 0.2 * s * rr, 0.47, KAWAH.z + 0.146 * c * rr), q = V(-0.184 + 0.049 * s * rr, 1.195, 0.3 + 0.052 * c * rr), d = q.clone().sub(e).normalize(), a = e.clone().addScaledVector(d, TSK);
+    const lk = naik(0.5, 0.56, u) - naik(0.68, 0.75, u); // sekali-sekali menoleh ke samping
+    poseDiam(b, 0.25, { ...p, L: 0.14 + 0.06 * c + 0.02 * tk, lentur: 0.15 + 0.05 * c, gz: 0.01 + 0.035 * c, gx: 0.018 + 0.028 * s, tekuk: 0.25 + 0.3 * tk, py: -0.34 + 0.07 * s, pt: 0.07 * Math.sin(w - 0.5), pz: -0.02 * s, sp: 0.03 * s, nap: nf, kpl: [0.36 - 0.24 * lk + 0.03 * c, 0.2 + 0.07 * s + 0.55 * lk, 0.03 * Math.sin(w - 0.9)], tapak: [[-0.17, 0, -0.16, 0, -0.45, [-0.3, 0.1, 1]], [0.13, 0, 0.1, 0, 0.05, [0.1, 0.1, 1]]] });
+    genggamTegak(b, 0, a, e, 0.145, V(-1, -0.55 + 0.15 * c, -0.35)); genggamTegak(b, 1, a, e, 0.53, V(0.8, -1, -0.25)); b.kulitkan(0); pasang(b, 'pengaduk', a, e, V(1, 0, 0));
   },
 };
-// ---- menganyam ketupat: duduk, tangan kiri menahan anyaman, tangan kanan menyusupkan lalu menarik helai janur ----
-const ANYAM = [[0, 0.02, 0.745, 0.395, 0.1], [0.18, -0.01, 0.735, 0.385, 0.06], [0.4, -0.15, 0.79, 0.36, -0.05], [0.52, -0.17, 0.8, 0.35, -0.06], [0.72, -0.05, 0.78, 0.4, 0.02], [0.88, 0.01, 0.76, 0.405, 0.08]];
-NK.anyam = 16;
+// ---- menganyam ketupat: duduk, tangan kiri menahan anyaman, tangan kanan menyusupkan helai janur, menariknya panjang, menyusupkan lagi dari bawah, lalu anyamannya dibalik,
+// dikencangkan dengan dua tarikan pendek, dan diangkat sebentar untuk dilihat rapatnya ----
+// [saat, jepitan kanan x y z, tangan kiri x y z, putar ketupat (rad), condong, angguk, toleh, miring kepala, putar badan]
+const ANYAM = [[0, 0.03, 0.752, 0.41, 0.07, 0.735, 0.385, 0, 0.13, 0.42, 0.07, 0.02, 0], [0.045, 0.012, 0.74, 0.4, 0.068, 0.738, 0.386, 0.05, 0.135, 0.43, 0.06, 0.03, 0], [0.075, -0.005, 0.75, 0.395, 0.068, 0.737, 0.386, 0.03, 0.13, 0.42, 0.04, 0.02, -0.01], [0.14, -0.13, 0.815, 0.365, 0.075, 0.74, 0.38, -0.05, 0.11, 0.36, -0.04, 0, -0.06], [0.185, -0.185, 0.84, 0.345, 0.078, 0.742, 0.378, -0.07, 0.1, 0.34, -0.06, -0.01, -0.08], [0.215, -0.19, 0.835, 0.345, 0.076, 0.741, 0.379, -0.06, 0.1, 0.36, -0.03, 0, -0.07],
+  [0.3, -0.03, 0.715, 0.405, 0.068, 0.745, 0.385, 0.12, 0.14, 0.44, 0.06, 0.05, -0.01], [0.345, 0.018, 0.712, 0.402, 0.066, 0.748, 0.386, 0.14, 0.145, 0.45, 0.08, 0.06, 0], [0.38, 0.0, 0.72, 0.41, 0.066, 0.746, 0.386, 0.1, 0.14, 0.44, 0.06, 0.05, 0], [0.45, -0.1, 0.765, 0.43, 0.072, 0.742, 0.382, 0.02, 0.12, 0.38, 0, 0.02, -0.04], [0.48, -0.115, 0.772, 0.43, 0.073, 0.742, 0.381, 0.01, 0.12, 0.38, 0, 0.02, -0.04],
+  [0.55, 0.005, 0.765, 0.4, 0.07, 0.745, 0.386, 0.05, 0.12, 0.4, 0.05, 0, 0], [0.61, 0.02, 0.795, 0.395, 0.085, 0.74, 0.385, 0.85, 0.11, 0.4, 0.06, -0.04, 0.02], [0.64, 0.015, 0.79, 0.395, 0.085, 0.738, 0.385, 0.9, 0.115, 0.42, 0.07, -0.04, 0.02], [0.68, -0.045, 0.815, 0.385, 0.088, 0.738, 0.384, 0.95, 0.11, 0.4, 0.05, -0.03, 0], [0.71, -0.01, 0.795, 0.392, 0.085, 0.738, 0.385, 0.9, 0.115, 0.42, 0.06, -0.03, 0.01], [0.75, -0.06, 0.822, 0.382, 0.09, 0.738, 0.383, 0.97, 0.11, 0.4, 0.04, -0.03, 0], [0.775, -0.055, 0.818, 0.383, 0.089, 0.738, 0.384, 0.95, 0.11, 0.4, 0.04, -0.03, 0],
+  [0.84, -0.04, 0.78, 0.37, 0.07, 0.79, 0.375, 0.6, 0.07, 0.28, 0.08, 0.1, 0.02], [0.895, -0.045, 0.775, 0.37, 0.068, 0.795, 0.375, 0.35, 0.07, 0.28, 0.1, 0.02, 0.03], [0.955, 0.0, 0.76, 0.4, 0.07, 0.745, 0.383, 0.08, 0.11, 0.38, 0.08, 0.01, 0.01]];
+NK.anyam = 48;
 GIAT.anyam = {
   jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'dingklik', 'ktpt', 'janur'); },
-  diam(b, f, p) { GIAT.anyam.kerja(b, f * 0.3, p); },
+  diam(b, f, p) { GIAT.anyam.kerja(b, NK.anyam * (0.86 + 0.02 * Math.sin(f / 8 * PI2)), p); },
   kerja(b, f) {
-    const u = f / NK.anyam, [x, y, z, g] = kunci(ANYAM, u), [, s] = cs(u); duduk(b, f / 16, { L: 0.1, lentur: 0.4, angguk: 0.3, look: 0.06 * s, kaki: [[-0.14, 0.082, 0.3], [0.14, 0.082, 0.33]], tangan: [[x - 0.05, y, z - 0.05], [0.13, 0.74, 0.35]] });
-    const K = jepitKe(b, 1, [0.065 + 0.01 * s, 0.735, 0.385], [0.9, -0.7, -0.3], [-0.6, 0.45, -0.3]), T = jepitKe(b, 0, [x, y, z], [-0.9, -0.65, -0.3], [0.5, 0.45, -0.3]); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); gantungkan(b, 'ktpt', K, [0.035, 0, 0], EU(-0.5 + 0.06 * s, 0, 0.25)); pasang(b, 'janur', T, V(K.x - 0.045, K.y - 0.004, K.z + 0.01));
+    const u = ((f / NK.anyam) % 1 + 1) % 1, [x, y, z, kx, ky, kz, rt, L, kp, kyw, kr, py] = kunci(ANYAM, u), nf = napas(u, 3); duduk(b, 0, { L: L + 0.012 * nf, lentur: 0.4, gx: 0.008 * goyang(u, 1), pz: 0.015 * goyang(u, 3), pt: py, nap: nf, kpl: [kp - 0.1, kyw + 0.03 * goyang(u, 6), kr], kaki: [[-0.14, 0.082, 0.3], [0.14, 0.082, 0.33]], tangan: [[x - 0.05, y, z - 0.05], [0.13, 0.74, 0.35]] });
+    const K = jepitKe(b, 1, [kx, ky, kz], [0.9, -0.7 - 0.15 * rt, -0.3], [-0.6, 0.45 + 0.25 * rt, -0.3]), T = jepitKe(b, 0, [x, y, z], [-0.9, -0.65 + 0.5 * (y - 0.75), -0.3], [0.5, 0.45, -0.3]); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); gantungkan(b, 'ktpt', K, [0.035, 0, 0], EU(-0.5, 0.35 * rt, 0.25 + rt)); pasang(b, 'janur', T, V(K.x - 0.045, K.y - 0.004, K.z + 0.01));
   },
 };
-// ---- memanggang haruan: mengipasi bara dengan kipas anyaman, sesekali tangan kiri membetulkan jepitan ikannya ----
+// ---- memanggang haruan: mengipasi bara dengan kipas anyaman beberapa kali, pergelangan yang mengayun dan lengannya menyusul; berhenti sebentar, condong melihat ikannya sambil
+// tangan kiri membetulkan jepitan berikutnya, lalu mengipas lagi dan memalingkan muka dari asap ----
+// [saat, kuat kipasan, jepitan kiri x y z, condong, angguk, toleh, miring kepala, geser pinggul x]
+const PGG = [[0, 0.2, 0.281, 0.905, 0.4, 0.14, 0.32, 0.08, 0, 0.005], [0.06, 1, 0.281, 0.903, 0.4, 0.13, 0.32, 0.06, 0.01, 0.008], [0.2, 0.95, 0.281, 0.905, 0.4, 0.12, 0.3, 0.1, 0, 0.012], [0.28, 1, 0.281, 0.904, 0.4, 0.09, 0.16, -0.42, 0.03, 0.01], [0.4, 0.9, 0.281, 0.905, 0.4, 0.085, 0.14, -0.46, 0.04, 0], [0.48, 0.8, 0.281, 0.905, 0.4, 0.12, 0.28, 0.02, 0.01, -0.008], [0.55, 0.25, 0.281, 0.905, 0.4, 0.15, 0.34, 0.14, 0, -0.012], [0.58, 0, 0.28, 0.91, 0.398, 0.17, 0.36, 0.16, 0.02, -0.014],
+  [0.63, 0, 0.2, 0.965, 0.385, 0.21, 0.4, 0.14, 0.04, -0.014], [0.68, 0, 0.093, 0.907, 0.4, 0.24, 0.44, 0.06, 0.05, -0.012], [0.73, 0, 0.093, 0.94, 0.392, 0.26, 0.46, 0.04, 0.07, -0.01], [0.78, 0, 0.1, 0.935, 0.39, 0.26, 0.46, 0.05, 0.03, -0.01], [0.82, 0, 0.093, 0.905, 0.4, 0.24, 0.44, 0.06, 0.02, -0.006], [0.88, 0, 0.19, 0.965, 0.385, 0.19, 0.38, 0.13, 0.01, 0], [0.935, 0, 0.281, 0.907, 0.4, 0.16, 0.35, 0.12, 0, 0.004]];
+NK.panggang = 32;
 GIAT.panggang = {
-  jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'kipas'); },
-  diam(b, f, p) { GIAT.panggang.kerja(b, 0, p); },
+  jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'kipasb'); },
+  diam(b, f, p) { GIAT.panggang.kerja(b, NK.panggang * 0.6, p); },
   kerja(b, f, p) {
-    const w = Math.sin(f / 4 * PI2), [, s] = cs(f / 8); poseDiam(b, f / 8, { ...p, L: 0.13, lentur: 0.24, kpl: [0.3, 0.05 * s, 0], py: 0.1 }); /* lengan bawah ke depan, punggung tangan di atas, kipasnya melintang di atas bara */ const g = V(-0.25, 1.16 + 0.025 * w, 0.42), d = V(0.8, -0.1 + 0.26 * w, 0.52).normalize();
-    b.genggamBatang(0, g, d, V(-0.85, -0.6, -0.35), 0.011); jepitKe(b, 1, [0.27, 0.905, 0.4], [0.9, -0.6, -0.3], [-0.2, 0.9, -0.3]); b.kulitkan(0); pasang(b, 'kipas', g, g.clone().add(d), V(0.54, 0, -0.84));
+    // enam belas ketukan kipas tiap putaran kerja, sembilan di antaranya benar-benar mengipas; puncaknya jatuh tepat di bingkai yang dipanggang. lengan bawah ke depan, punggung tangan di atas, kipasnya melintang di atas bara
+    const u = ((f / NK.panggang) % 1 + 1) % 1, [kt, lx, ly, lz, L, kp, ky, kr, gx] = kunci(PGG, u), fs = u * 16 * PI2, w = kt * Math.cos(fs), v = kt * Math.cos(fs + 0.75), rh = 1 - Math.min(1, kt * 2), nf = napas(u, 3);
+    poseDiam(b, 0.25, { ...p, L: L + 0.006 * v, lentur: 0.2 + 0.5 * (L - 0.1), gx, pz: 0.25 * gx, sp: -0.4 * gx, tekuk: 0.15, nap: nf, kpl: [kp - 0.03 + 0.012 * v, ky, kr], py: 0.1 + 0.012 * v, pt: 0.02 * v }); const g = V(-0.25 + 0.01 * rh, 1.165 + 0.03 * v - 0.035 * rh, 0.42 - 0.045 * rh), d = V(0.8, -0.08 + 0.29 * w + 0.12 * rh, 0.52).normalize();
+    b.genggamBatang(0, g, d, V(-0.85, -0.6 - 0.08 * v, -0.35), 0.011); jepitKe(b, 1, [lx, ly, lz], [0.9, -0.6, -0.3], [-0.2, 0.9, -0.3]); b.kulitkan(0); pasang(b, 'kipasb', g, g.clone().add(d), V(0.54, 0, -0.84));
   },
 };
-// ---- membakar lamang: duduk di dekat api, memutar bambu satu demi satu supaya matangnya rata ----
+// ---- membakar lamang: duduk di dekat api, memutar bambu sedikit demi sedikit supaya matangnya rata: genggam, putar, longgarkan, pindah genggaman, putar lagi. Sesudah itu
+// bambunya diangkat untuk dilihat gosongnya, disandarkan lagi, lalu orangnya duduk tegak sebentar dan menyeka keringat dengan punggung tangan kiri ----
 const LMG = { x: -0.13, y: 0.61, z: 0.53 };
-NK.lamang = 16;
+// [saat, putar genggaman (rad), jari-jari genggaman, bambu terangkat, tangan kanan di lutut, tangan kiri di dahi, usapan, condong, lengkung, angguk, toleh, miring kepala, putar badan]
+const LMK = [[0, -0.5, 0.031, 0, 0, 0, 0, 0.27, 0.42, 0.36, -0.1, 0, 0.02], [0.062, 0.5, 0.031, 0, 0, 0, 0, 0.25, 0.42, 0.35, -0.12, 0.02, -0.05], [0.08, 0.5, 0.043, 0, 0, 0, 0, 0.25, 0.42, 0.35, -0.12, 0.02, -0.05], [0.105, -0.5, 0.043, 0, 0, 0, 0, 0.26, 0.42, 0.36, -0.08, 0.01, 0.01], [0.122, -0.5, 0.031, 0, 0, 0, 0, 0.27, 0.43, 0.37, -0.08, 0, 0.02],
+  [0.188, 0.5, 0.031, 0, 0, 0, 0, 0.25, 0.42, 0.34, -0.14, 0.03, -0.05], [0.206, 0.5, 0.043, 0, 0, 0, 0, 0.25, 0.42, 0.33, -0.15, 0.03, -0.05], [0.232, -0.5, 0.043, 0, 0, 0, 0, 0.26, 0.42, 0.35, -0.1, 0.01, 0.01], [0.25, -0.5, 0.031, 0, 0, 0, 0, 0.27, 0.43, 0.36, -0.1, 0, 0.02], [0.31, 0.5, 0.031, 0, 0, 0, 0, 0.26, 0.42, 0.36, -0.12, 0, -0.05], [0.33, 0.5, 0.043, 0, 0, 0, 0, 0.26, 0.42, 0.36, -0.12, 0, -0.05], [0.356, -0.5, 0.043, 0, 0, 0, 0, 0.27, 0.42, 0.37, -0.1, 0, 0.0], [0.374, -0.5, 0.031, 0, 0, 0, 0, 0.27, 0.43, 0.38, -0.1, 0, 0.02],
+  [0.43, -0.3, 0.031, 1, 0, 0, 0, 0.33, 0.46, 0.44, -0.08, 0.08, 0.03], [0.465, -0.2, 0.031, 1, 0, 0, 0, 0.35, 0.46, 0.46, -0.06, 0.12, 0.04], [0.515, 0.5, 0.031, 0.9, 0, 0, 0, 0.33, 0.45, 0.45, -0.12, -0.08, -0.03], [0.56, 0.5, 0.031, 0, 0, 0, 0, 0.27, 0.42, 0.38, -0.12, 0, -0.03], [0.585, 0.45, 0.043, 0, 0.03, 0, 0, 0.25, 0.41, 0.33, -0.1, 0, -0.02],
+  [0.64, 0.3, 0.043, 0, 1, 0.12, 0, 0.19, 0.4, 0.12, 0.0, 0, 0], [0.69, 0, 0.043, 0, 1, 1, 0, 0.175, 0.4, 0.12, 0.06, 0.05, 0.03], [0.74, 0, 0.043, 0, 1, 1, 1, 0.175, 0.4, 0.1, -0.06, -0.03, 0.02], [0.8, 0, 0.043, 0, 1, 0.1, 1, 0.18, 0.4, 0.02, 0.16, 0, 0.02], [0.85, 0, 0.043, 0, 1, 0, 0.5, 0.18, 0.4, 0.04, 0.3, 0.03, 0.05], [0.9, -0.3, 0.043, 0, 1, 0, 0, 0.2, 0.41, 0.14, 0.12, 0, 0.03], [0.965, -0.5, 0.043, 0, 0.04, 0, 0, 0.25, 0.41, 0.33, -0.08, 0, 0.02]];
+const putaranLmg = (u) => { const q = (a, b) => naik(a, b, u); return Math.PI / 2 * (q(0, 0.062) + q(0.122, 0.188) + q(0.25, 0.31) + q(0.43, 0.515)); }; // sekali putaran kerja bambunya tepat berputar penuh
+NK.lamang = 48;
 GIAT.lamang = {
   jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'dingklik', 'bumbung'); },
   diam(b, f) { duduk(b, f / 8, { kaki: [[-0.2, 0.082, 0.27], [0.2, 0.082, 0.27]], buka: 0.6 }); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); pasang(b, 'bumbung', V(LMG.x, LMG.y + 0.05, LMG.z - 0.02), V(LMG.x, 0.03, LMG.z + 0.16)); },
   kerja(b, f) {
-    const u = f / NK.lamang, [pt, lp] = kunci([[0, 0, 0], [0.42, 1, 0], [0.52, 1, 1], [0.84, 0, 1], [0.94, 0, 0]], u), [, s] = cs(u), a = V(LMG.x, LMG.y + 0.05, LMG.z - 0.02), e = V(LMG.x, 0.03, LMG.z + 0.16), d = e.clone().sub(a).normalize(), th = 0.9 * (pt - 0.5);
-    duduk(b, f / 16, { L: 0.24, lentur: 0.42, angguk: 0.2, look: -0.12 + 0.05 * s, kaki: [[-0.24, 0.082, 0.25], [0.22, 0.082, 0.27]], buka: 0.75, tangan: [[-0.2, 0.6, 0.45], [0.2, 0.58, 0.2]] });
-    const g = a.clone().addScaledVector(d, 0.1 - 0.02 * lp); g.x -= 0.035 * lp; g.z -= 0.03 * lp; const el = V(-0.95, -0.35 - 0.3 * th, -0.3 - 0.5 * th); b.pegang(0, g, d.clone().negate(), el, 0.15 + 0.12 * lp, 0.031); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); pasang(b, 'bumbung', a, e, V(Math.cos(0.9 * (lp > 0.5 ? 0.5 : pt - 0.5)), 0, Math.sin(0.9 * (lp > 0.5 ? 0.5 : pt - 0.5))));
+    const u = ((f / NK.lamang) % 1 + 1) % 1, [th, r, nk, lp, sk, us, L, len, kp, ky, kz, py] = kunci(LMK, u), nf = napas(u, 4), g1 = goyang(u, 2), w = putaranLmg(u), a = V(LMG.x + 0.012 * nk, LMG.y + 0.05 + 0.085 * nk, LMG.z - 0.02 - 0.035 * nk), e = V(LMG.x, 0.03 + 0.085 * nk, LMG.z + 0.16 - 0.01 * nk), d = e.clone().sub(a).normalize();
+    duduk(b, 0, { L: L + 0.01 * nf, lentur: len, gx: 0.01 * g1, pz: 0.018 * goyang(u, 4), py, pt: py * 0.8, nap: nf, kpl: [kp + 0.01 * nf, ky, kz + 0.02 * goyang(u, 5)], kaki: [[-0.24, 0.082, 0.25], [0.22, 0.082, 0.27]], buka: 0.75 });
+    // kedua tangan istirahat di paha; letaknya ikut lutut
+    const lutut = (i) => b.legs[i][1].position, paha = (i, k) => { const s = i ? 1 : -1, p = lutut(i).clone().lerp(b.legs[i][0].position, k); raih(b, i, { p: [p.x - 0.01 * s, p.y + 0.095, p.z + 0.0], d: 1, el: [s * 0.8, -0.35, -0.6], f: [-s * 0.15, 0.95, 0.25] }); return sikap(b, i); };
+    const P0 = paha(0, 0.28), P1 = paha(1, 0.3);
+    // tangan kanan: menggenggam bambu sedikit di bawah ujungnya, lalu berputar bersama bambunya
+    const g = a.clone().addScaledVector(d, 0.1), el = V(-0.95, -0.55 - 0.25 * th, -0.35 - 0.4 * th); b.genggamBatang(0, g, d.clone().negate(), el, Math.round(r * 500) / 500); puntirTangan(b, 0, g, d, 0.8 * th, el); if (lp > 0) campurTangan(b, 0, sikap(b, 0), P0, lp, V(-0.05, 0.06, -0.02));
+    // tangan kiri: punggung tangan menyeka dahi dari kiri ke kanan
+    if (sk > 0) { raih(b, 1, { kpl: [0.075 - 0.085 * us, 0.052, 0.11 - 0.01 * us], el: [1, 0.1, -0.05], f: [0.1, 0.1, -1] }); campurTangan(b, 1, P1, sikap(b, 1), sk, V(0.05, 0, 0.1)); } else campurTangan(b, 1, P1, P1, 0);
+    b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); pasang(b, 'bumbung', a, e, V(Math.cos(w), 0, Math.sin(w)));
   },
 };
-// ---- balogo: berjongkok rendah, logo berdiri di depan kaki, didorong sentakan ujung campa sampai meluncur dan merobohkan logo lawan ----
+// ---- balogo: jongkok penuh sampai pantat hampir menyentuh tumit, lutut terbuka, kedua lengan di depan. Campa ditegakkan di belakang logo, ditahan jari tangan kiri; membidik sambil
+// menimang-nimang, ditarik mundur, lalu disentakkan seperti menggolfkan keping. Tangan kiri terbuka, campa terangkat, mata mengikuti logo; sesudah itu logo baru dipasang dengan tangan kiri ----
 export const JLG = 3.9; // jarak logo lawan dari pemain
-const LOGO = [[0, 0.0, 0.0, 0], [0.3, 0.05, -0.02, 0], [0.5, 0.2, -0.13, 0.1], [0.56, 0.21, -0.14, 0.1], [0.6, -0.06, 0.07, -0.05], [0.7, -0.02, 0.06, -0.25], [0.86, 0.0, 0.0, -0.3], [0.94, 0, 0, -0.05]]; // mundurnya campa, naiknya, dan tegaknya badan
-NK.balogo = 48;
+// [saat, tangan kanan y, z, ayun campa (rad, + ujungnya ke depan), condong, angguk, toleh, pinggul naik, tangan kiri: memegang campa 1 .. terbuka 0]
+const BLG = [[0, 0.335, 0.4, 0.14, 0.66, 0.5, 0.02, 0, 1], [0.13, 0.335, 0.4, 0.12, 0.66, 0.46, 0.04, 0, 1], [0.22, 0.34, 0.4, 0.13, 0.63, 0.1, -0.02, 0.004, 1], [0.28, 0.342, 0.392, 0.02, 0.63, 0.12, -0.03, 0.006, 1], [0.34, 0.338, 0.4, 0.15, 0.63, 0.13, -0.01, 0.002, 1], [0.4, 0.342, 0.392, 0.03, 0.64, 0.14, -0.02, 0.004, 1], [0.45, 0.338, 0.4, 0.15, 0.65, 0.14, 0, 0, 1],
+  [0.525, 0.372, 0.35, -0.62, 0.6, 0.15, 0, 0.012, 0.9], [0.55, 0.335, 0.43, 0.28, 0.69, 0.15, 0, 0.0, 0.35], [0.575, 0.38, 0.49, 1.02, 0.7, 0.14, 0, 0.012, 0], [0.64, 0.46, 0.47, 0.2, 0.62, 0.15, 0.01, 0.03, 0], [0.71, 0.47, 0.45, -0.16, 0.5, 0.15, 0.01, 0.05, 0], [0.755, 0.52, 0.43, -0.3, 0.46, 0.12, 0.02, 0.06, 0], [0.8, 0.45, 0.42, -0.1, 0.56, 0.3, 0.16, 0.03, 0], [0.88, 0.37, 0.38, 0.05, 0.78, 0.62, 0.06, 0, 0], [0.945, 0.345, 0.395, 0.12, 0.7, 0.56, 0.02, 0, 0.4]];
+// tangan kiri saat lepas dari campa: [saat, x, y, z]
+const BLK = [[0.5, -0.02, 0.2, 0.44], [0.575, 0.05, 0.3, 0.5], [0.66, 0.08, 0.37, 0.45], [0.74, 0.12, 0.34, 0.4], [0.805, 0.17, 0.2, 0.18], [0.84, 0.16, 0.19, 0.2], [0.895, -0.03, 0.085, 0.49], [0.915, -0.035, 0.085, 0.49], [0.97, -0.02, 0.2, 0.44]];
+NK.balogo = 56;
 GIAT.balogo = {
   jalan(b, f, p) { poseJalan(b, f / 16, { ...p, tg: [{ p: [-0.24 * b.kaki - 0.03, 0.72 * b.kaki, 0.08], d: 1, el: [-0.5, -0.6, -0.6], f: [-0.9, 0.2, 0.2] }, null] }); hilang(b, 'logo', 'logo2'); const k = b.kaki, a = V(-0.27 * k, 0.72 * k, -0.02), e = V(-0.27 * k, 0.66 * k, 0.38); pegang(b, 0, a, e, 0.1, V(-0.5, -0.6, -0.6), 0.011); b.kulitkan(0); pasang(b, 'campa', a, e); },
-  diam(b, f, p) { GIAT.balogo.kerja(b, 2 + Math.sin(f / 8 * PI2), p); },
+  diam(b, f, p) { GIAT.balogo.kerja(b, NK.balogo * (0.06 + 0.03 * Math.sin(f / 8 * PI2)), p); },
   kerja(b, f, p) {
-    const u = f / NK.balogo, k = b.kaki, [m, n, t] = kunci(LOGO, u); poseDiam(b, 0.25, { ...p, jongkok: 0.8, L: 0.42 + t * 0.5, lentur: 0.46, gz: 0.1 * k, kpl: [-0.34 - t * 0.5, -0.05, 0], tapak: [[-0.2 * k, 0, -0.2 * k, 0.25, -0.3, [-0.6, 0.3, 1]], [0.2 * k, 0, 0.16 * k, 0, 0.25, [0.7, 0.4, 1]]], tg: [null, { p: [0.24 * k, 0.5 * k, 0.3 * k], d: 1, el: [0.9, -0.2, -0.4], f: [0.2, 0.2, 0.9] }] });
-    const e = V(-0.1, 0.035 + Math.max(0, m) * 0.25, 0.46 * k + 0.1 - m), d = V(-0.06, 0.62 + n, -0.78).normalize(), a = e.clone().addScaledVector(d, 0.4); b.genggamBatang(0, a.clone().addScaledVector(d, -0.05), d.clone().negate(), V(-0.9, -0.1, -0.5), 0.011); b.kulitkan(0); pasang(b, 'campa', a, e, V(1, 0, 0));
-    // logo meluncur sejak kena sentakan, lalu lawannya roboh
-    const z0 = 0.46 * k + 0.16, v = clamp((u - 0.595) / 0.16), z = z0 + (JLG - 0.05 - z0) * (1 - (1 - v) * (1 - v) * 0.55 - 0.45 * (1 - v)), kb = u > 0.93; taruh(b, 'logo', -0.1 + 0.1 * (v > 0 ? v : 0), v > 0 && !kb ? 0.012 : 0.034, kb ? z0 : z, v * 5, v > 0 && !kb ? -1.45 : -0.25); const r = kb ? 0 : clamp((u - 0.75) / 0.05); taruh(b, 'logo2', 0, 0.034 - 0.024 * r, JLG + 0.1 * r, 0.1 + r, -0.08 + 1.5 * r);
+    const u = ((f / NK.balogo) % 1 + 1) % 1, k = b.kaki / 0.701, [hy, hz, ay, L, kp, ky, nk, lp] = kunci(BLG, u), nf = napas(u, 3), g1 = goyang(u, 1), z0 = 0.5 * k;
+    poseDiam(b, 0.25, { ...p, jongkok: 1.06, L: L + 0.012 * nf, lentur: 0.46 + 0.25 * (L - 0.6), gz: 0.17 * k, gy: nk * k, gx: 0.008 * g1, py: -0.06 + 0.03 * g1, pz: 0.02 * goyang(u, 3), nap: nf, kpl: [kp + 0.012 * nf, ky, 0.03 * goyang(u, 5)], tapak: [[-0.125 * k, 0, -0.03 * k, 0.1 + nk * 2, -0.38, [-0.62, 0.3, 1]], [0.125 * k, 0, 0.0, 0.04 + nk * 2, 0.34, [0.62, 0.3, 1]]] });
+    const H = V(-0.07, hy, hz).multiplyScalar(k), d = V(-0.06, Math.cos(ay), -Math.sin(ay)).normalize(), a = H.clone().addScaledVector(d, 0.08 * k), e = a.clone().addScaledVector(d, -0.4); b.genggamBatang(0, H, d, V(-0.9, -0.75, -0.35), 0.0105);
+    const q = kunci(BLK, u), T = V(q[0], q[1], q[2]).multiplyScalar(k).lerp(H.clone().addScaledVector(d, -0.15 * k), lp); jepitKe(b, 1, T.toArray(), [0.95, -0.55, -0.35], [-0.5, 0.5 + 0.35 * (1 - lp), 0.1]); b.kulitkan(0); pasang(b, 'campa', a, e, V(1, 0, 0));
+    // logo meluncur sejak kena sentakan dan makin lambat, menghantam logo lawan, lalu logo baru dipasang tangan kiri
+    const v = clamp((u - 0.55) / 0.13), s = 1 - (1 - v) ** 1.6, z = z0 + (JLG - 0.05 - z0) * s, M = b.titikJepit(1);
+    if (u < 0.775) { taruh(b, 'logo', -0.07 * k + 0.07 * k * s, v > 0 ? 0.012 : 0.034, z, v * 7, v > 0 ? -1.45 * Math.min(1, v * 8) - 0.1 : -0.1); ciut(b, 'logo', 1 - naik(0.74, 0.77, u)); } else if (u < 0.905) { gantungkan(b, 'logo', M, [0, 0.028, 0], EU(-0.1, 0.1, 0)); ciut(b, 'logo', naik(0.8, 0.83, u)); } else taruh(b, 'logo', -0.07 * k, 0.034, z0, 0, -0.1);
+    const r = u > 0.5 && u < 0.9 ? clamp((u - 0.672) / 0.04) : 0; taruh(b, 'logo2', 0.05 * r, 0.034 - 0.024 * r, JLG + 0.16 * r, 0.1 + 1.4 * r, -0.08 + 1.5 * r); if (u > 0.5) ciut(b, 'logo2', u < 0.9 ? 1 - naik(0.84, 0.9, u) : naik(0.9, 0.96, u));
   },
 };
-// ---- maayun anak: duduk di samping ayunan kain, tangan kanan mendorong tepinya pelan-pelan ----
+// ---- maayun anak: duduk di samping ayunan kain. Tangan kanan menyambut tepinya saat mendekat, mendorongnya pelan, melepas, lalu menunggu ayunan kembali; badan dan kepala ikut irama ----
 const AYN = { z: 0.68, y: 1.98 };
-NK.ayun = 16;
+NK.ayun = 32;
 GIAT.ayun = {
   jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'dingklik', 'ayunan'); },
   diam(b, f) { duduk(b, f / 8, { tangan: [[-0.17, 0.62, 0.27], [0.17, 0.62, 0.27]] }); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); taruh(b, 'ayunan', 0, AYN.y, AYN.z); },
   kerja(b, f) {
-    const [c, s] = cs(f / NK.ayun), th = 0.105 * c, yt = 0.98, z = AYN.z + Math.sin(th) * (AYN.y - yt) - 0.2, y = AYN.y - Math.cos(th) * (AYN.y - yt); duduk(b, f / 16, { L: 0.1 + 0.07 * c, lentur: 0.26, angguk: 0.16, look: -0.06 + 0.03 * s, tangan: [[-0.1, y, z], [0.17, 0.62, 0.27]] });
-    jepitKe(b, 0, [-0.1, y, z], [-0.85, -0.7, -0.3], [0.05, 0.75, -0.65]); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); taruh(b, 'ayunan', 0, AYN.y, AYN.z, 0, -th);
+    // tiga ayunan tiap putaran kerja; c = 1 paling jauh, -1 paling dekat. w = tangan menempel di tepi kain
+    const u = ((f / NK.ayun) % 1 + 1) % 1, a = (u * 3) % 1, c = Math.cos(a * PI2), am = 0.105 + 0.008 * Math.sin(u * PI2), th = am * c, yt = 0.98, w = naik(0.27, 0.42, a) - naik(0.7, 0.86, a), zc = AYN.z + Math.sin(th) * (AYN.y - yt) - 0.2, yc = AYN.y - Math.cos(th) * (AYN.y - yt), zh = 0.435, z = zh + (zc - zh) * w, y = yc + (1 - w) * 0.03, nf = napas(u, 2), ir = Math.cos((a - 0.12) * PI2), lk = naik(0.36, 0.44, u) - naik(0.58, 0.68, u);
+    duduk(b, 0, { L: 0.1 + 0.045 * ir, lentur: 0.27 + 0.03 * ir, gx: 0.008 * goyang(u, 2), pz: 0.02 * Math.sin(u * PI2), sp: 0.02 * goyang(u, 4), pt: 0.05 + 0.05 * ir, nap: nf, kpl: [0.2 - 0.12 * lk + 0.025 * ir, -0.12 + 0.5 * lk + 0.03 * goyang(u, 1), 0.07 * Math.sin((a + 0.1) * PI2)], tangan: [[-0.1, y, z], [0.17, 0.62, 0.27]] });
+    jepitKe(b, 0, [-0.1, y, z], [-0.85, -0.7, -0.3], [0.05, 0.75 + 0.12 * (1 - w), -0.65 + 0.2 * (1 - w)]); b.kulitkan(0); taruh(b, 'dingklik', 0, 0, -0.05); taruh(b, 'ayunan', 0, AYN.y, AYN.z, 0, -th);
   },
 };
 // ---- mendayung jukung: duduk di buritan; daun dayung masuk air di depan, ditarik ke belakang, diangkat, lalu maju lagi ----
 const DUDUK_J = { hip: [0, 0.37, 0], L: 0.1, lentur: 0.28, kaki: [[-0.1, 0.14, 0.37], [0.1, 0.14, 0.39]], buka: 0.2, ft: 0, siku: 0.5 };
 const DAYUNG = [[0, 0.496, -0.1, -0.87, 0.382, 0.15], [0.12, 0.359, -0.34, -0.75, 0.403, 0.13], [0.3, 0.034, -0.42, -0.71, 0.377, 0.02], [0.46, -0.291, -0.34, -0.75, 0.335, -0.07], [0.56, -0.428, -0.1, -0.97, 0.324, -0.08], [0.7, -0.163, 0.173, -1.35, 0.329, -0.02], [0.86, 0.308, 0.133, -1.21, 0.356, 0.1]], PGY = 1.412, SRG = 0.8; // daun dayung z y x, tangan atas z, condong; panjang dayung; serong gagang T terhadap daunnya
-const goyang = (b, u, k = 'jukung') => taruh(b, k, 0, 0.006 * Math.sin(u * PI2), 0, 0, 0);
-NK.jukung = 16;
+const oleng = (b, u, k = 'jukung') => taruh(b, k, 0, 0.006 * Math.sin(u * PI2), 0, 0, 0);
+NK.jukung = 32;
 GIAT.jukung = {
   jalan(b, f, p) { GIAT.jukung.kerja(b, f, p); }, diam(b, f, p) { GIAT.jukung.kerja(b, 0, p); },
   kerja(b, f) {
-    const u = f / NK.jukung, [ez, ey, ex, az, L] = kunci(DAYUNG, u); b.headQ = 0; duduk(b, 0, { ...DUDUK_J, L: 0.02 + L * 0.7, lentur: 0.24 + L * 0.5, angguk: -0.02, look: 0.05 * Math.sin(u * PI2), tangan: [[-0.36, 0.6, 0.35], [-0.16, 0.9, az]] });
+    // tiga kayuhan tiap putaran kerja. Bahu kanan maju saat daunnya masuk air lalu badan memutar balik menariknya; di kayuhan ketiga menoleh ke tepian
+    const U = ((f / NK.jukung) % 1 + 1) % 1, u = (U * 3) % 1, [ez, ey, ex, az, L] = kunci(DAYUNG, u), pt = 0.13 * Math.cos((u - 0.06) * PI2), lk = naik(0.62, 0.7, U) - naik(0.88, 0.97, U); b.headQ = 0; duduk(b, 0, { ...DUDUK_J, L: 0.02 + L * 0.8, lentur: 0.24 + L * 0.5, pt, pz: 0.02 * Math.sin((u + 0.1) * PI2), sp: 0.02 * Math.sin(u * PI2), nap: napas(U, 3), kpl: [-0.03 + 0.25 * L + 0.02 * goyang(U, 1), 0.04 * goyang(U, 3) + 0.5 * lk, 0.02 * Math.sin(u * PI2)], tangan: [[-0.36, 0.6, 0.35], [-0.16, 0.9, az]] });
     // tangan kiri menekan gagang T dari atas, di depan dada dan di atas air, lalu tangan kanan menggenggam batangnya di luar lutut dengan jempol ke atas
     const a = V(-0.159, 0.858, az), e = a.clone().addScaledVector(V(ex, ey, ez).sub(a).normalize(), PGY), d = V().subVectors(a, e).normalize(), X = V(1, 0, 0).addScaledVector(d, -d.x).normalize(), x = X.clone().multiplyScalar(-Math.cos(SRG)).addScaledVector(V().crossVectors(X, d), -Math.sin(SRG));
-    b.genggamBatang(1, a.clone().addScaledVector(d, 0.01), x, V(0.9, -0.5, -0.3), 0.0135); genggamTegak(b, 0, a, e, 0.38, V(-0.9, -0.5, -0.45), 0.0145); b.kulitkan(0); pasang(b, 'dayung', a, e, V(1, 0, 0)); goyang(b, u);
+    b.genggamBatang(1, a.clone().addScaledVector(d, 0.01), x, V(0.9, -0.5, -0.3), 0.0135); genggamTegak(b, 0, a, e, 0.38, V(-0.9, -0.5, -0.45), 0.0145); b.kulitkan(0); pasang(b, 'dayung', a, e, V(1, 0, 0)); oleng(b, u);
   },
 };
 // ---- malunta (menjala): berdiri di jukung, jala digendong, diayun, dilempar sampai terbuka bundar, tenggelam, lalu ditarik pelan-pelan ----
 // [saat, tangan kanan x y z, tangan kiri x y z, condong, putar badan, tekuk]
-const LUNTA = [[0, -0.2, 1.05, 0.28, 0.16, 1.1, 0.32, 0.06, 0, 0.05], [0.14, -0.22, 1.05, 0.26, 0.14, 1.12, 0.3, 0.05, -0.1, 0.06], [0.25, -0.36, 0.95, 0.02, -0.04, 1.02, 0.24, 0.1, -0.62, 0.16], [0.29, -0.37, 0.93, 0.0, -0.05, 1.0, 0.23, 0.1, -0.68, 0.18], [0.35, -0.12, 1.3, 0.5, 0.24, 1.28, 0.46, 0.12, 0.35, 0.05], [0.4, -0.16, 1.24, 0.52, 0.34, 1.2, 0.42, 0.1, 0.42, 0.05], [0.5, -0.12, 1.0, 0.4, 0.14, 1.0, 0.36, 0.08, 0.05, 0.08], [0.58, -0.08, 0.86, 0.5, 0.08, 0.98, 0.26, 0.24, 0, 0.1], [0.65, -0.1, 1.0, 0.24, 0.06, 0.84, 0.52, 0.26, 0, 0.12], [0.72, -0.08, 0.84, 0.52, 0.08, 1.0, 0.26, 0.26, 0, 0.1], [0.79, -0.1, 1.0, 0.24, 0.06, 0.84, 0.52, 0.24, 0, 0.12], [0.87, -0.12, 0.9, 0.48, 0.1, 0.96, 0.3, 0.2, 0, 0.08], [0.95, -0.18, 1.04, 0.3, 0.15, 1.06, 0.34, 0.08, 0, 0.06]];
+const LUNTA = [[0, -0.2, 1.05, 0.28, 0.16, 1.1, 0.32, 0.06, 0, 0.05], [0.14, -0.22, 1.05, 0.26, 0.14, 1.12, 0.3, 0.05, -0.1, 0.06], [0.25, -0.36, 0.95, 0.02, -0.04, 1.02, 0.24, 0.1, -0.62, 0.16], [0.29, -0.37, 0.93, 0.0, -0.05, 1.0, 0.23, 0.1, -0.68, 0.18], [0.35, -0.12, 1.3, 0.5, 0.24, 1.28, 0.46, 0.2, 0.35, 0.05], [0.4, -0.16, 1.24, 0.52, 0.34, 1.2, 0.42, 0.17, 0.42, 0.06], [0.5, -0.12, 1.0, 0.4, 0.14, 1.0, 0.36, 0.08, 0.05, 0.08], [0.58, -0.08, 0.86, 0.5, 0.08, 0.98, 0.26, 0.24, 0, 0.1], [0.65, -0.1, 1.0, 0.24, 0.06, 0.84, 0.52, 0.26, 0, 0.12], [0.72, -0.08, 0.84, 0.52, 0.08, 1.0, 0.26, 0.26, 0, 0.1], [0.79, -0.1, 1.0, 0.24, 0.06, 0.84, 0.52, 0.24, 0, 0.12], [0.87, -0.12, 0.9, 0.48, 0.1, 0.96, 0.3, 0.2, 0, 0.08], [0.95, -0.18, 1.04, 0.3, 0.15, 1.06, 0.34, 0.08, 0, 0.06]];
 NK.lunta = 56;
 GIAT.lunta = {
   jalan(b, f, p) { GIAT.lunta.kerja(b, 0, p); }, diam(b, f, p) { GIAT.lunta.kerja(b, 0, p); },
   kerja(b, f, p) {
-    const u = f / NK.lunta, [hx, hy, hz, kx, ky, kz, L, py, jk] = kunci(LUNTA, u); poseDiam(b, 0.25, { ...p, gy: 0.06, L, py, lentur: 0.14 + L * 0.7, jongkok: jk, kpl: [0.16, -py * 0.7, 0], tapak: [[-0.14, 0.0, -0.14, 0, -0.35, [-0.25, 0.1, 1]], [0.14, 0.0, 0.18, 0, 0.15, [0.2, 0.1, 1]]], tg: [{ p: [hx, hy, hz], d: 1, el: [-0.85, -0.65, -0.2], f: [0.25, 0.6, -0.6] }, { p: [kx, ky, kz], d: 1, el: [0.85, -0.65, -0.2], f: [-0.25, 0.6, -0.6] }] });
+    const u = ((f / NK.lunta) % 1 + 1) % 1, [hx, hy, hz, kx, ky, kz, L, py, jk] = kunci(LUNTA, u), nf = napas(u, 3), tr = naik(0.56, 0.62, u) - naik(0.88, 0.95, u), lh = naik(0.28, 0.34, u) - naik(0.46, 0.54, u), yp = Math.sin((u - 0.58) / 0.14 * PI2); // tr: menarik tali; lh: mata mengikuti jala yang terbang; yp: irama tarikan
+    poseDiam(b, 0.25, { ...p, gy: 0.06, L: L + 0.025 * tr * yp, py: py * 0.62, pt: py * 0.3 + 0.07 * tr * yp, gx: 0.02 * Math.sin(py * 2) + 0.015 * goyang(u, 2), gz: 0.03 * lh, pz: 0.02 * goyang(u, 5), nap: nf, lentur: 0.14 + L * 0.7, jongkok: jk, kpl: [0.2 + 0.18 * tr - 0.14 * lh + 0.02 * nf, -py * 0.72 * (1 - lh) - 0.2 * lh + 0.06 * goyang(u, 1), 0.03 * goyang(u, 3)], tapak: [[-0.14, 0.0, -0.14, 0, -0.35, [-0.25, 0.1, 1]], [0.14, 0.0, 0.18, 0, 0.15, [0.2, 0.1, 1]]], tg: [{ p: [hx, hy, hz], d: 1, el: [-0.85, -0.65, -0.2], f: [0.25, 0.6, -0.6] }, { p: [kx, ky, kz], d: 1, el: [0.85, -0.65, -0.2], f: [-0.25, 0.6, -0.6] }] });
     const A = jepitKe(b, 0, [hx, hy, hz], [-0.85, -0.65, -0.2], [0.25, 0.6, -0.6]), B = jepitKe(b, 1, [kx, ky, kz], [0.85, -0.65, -0.2], [-0.25, 0.6, -0.6]); b.kulitkan(0); const t = clamp((u - 0.345) / 0.11), lt = u > 0.345 && u < 0.94, J = V(0.15, 0, 3.35);
     // tergulung di tangan, terbang sambil membuka, lalu menghilang di bawah air
     if (!lt) { const c = A.clone().lerp(B, 0.5), q = u >= 0.94 ? (u - 0.9) / 0.1 : 1; taruh(b, 'gulung', c.x, c.y + 0.02, c.z + 0.02, Math.atan2(B.x - A.x, B.z - A.z) - Math.PI / 2); b.bd.gulung.scale(V(1, q, 1)); } else hilang(b, 'gulung');
     if (lt && u < 0.56) { const k = 0.14 + 0.86 * Math.min(1, t * 1.25), y = t < 1 ? 1.15 + 1.35 * t - 2.46 * t * t : 0.04 - Math.max(0, u - 0.47) * 4, x = A.x + (J.x - A.x) * t, z = A.z + (J.z - A.z) * t; taruh(b, 'jala', x, y, z, t * 1.3, 0.35 * (1 - t)); b.bd.jala.scale(V(k, 1.6 - 0.9 * t, k)); } else hilang(b, 'jala');
-    if (lt) { const q = clamp((u - 0.58) / 0.34), e = t < 1 ? V(A.x + (J.x - A.x) * t, Math.max(0.1, 1.45 + 1.35 * t - 2.46 * t * t), A.z + (J.z - A.z) * t) : V(J.x, -0.05, J.z - q * 2.2), d = e.distanceTo(B); pasang(b, 'talij', B, e); b.bd.talij.scale(V(1, d, 1)); } else hilang(b, 'talij'); goyang(b, u * 2, 'jukung2');
+    if (lt) { const q = clamp((u - 0.58) / 0.34), e = t < 1 ? V(A.x + (J.x - A.x) * t, Math.max(0.1, 1.45 + 1.35 * t - 2.46 * t * t), A.z + (J.z - A.z) * t) : V(J.x, -0.05, J.z - q * 2.2), d = e.distanceTo(B); pasang(b, 'talij', B, e); b.bd.talij.scale(V(1, d, 1)); } else hilang(b, 'talij'); oleng(b, u * 2, 'jukung2');
   },
 };
 
@@ -126,11 +167,11 @@ function geoJukung(z0, z1, isi) {
   g.s('wood', 0x7a5638, 0.75); for (const z of isi) g.box(0, 0.12, z, 0.62, 0.025, 0.16, 1); return g;
 }
 Object.assign(BENDA2, {
-  // tusuk: gagang bulat, daunnya pipih seperti dayung di ujung bawah
-  tusuk: () => new Geo().s('wood', 0xa87c4e, 0.7).cyl([0, 0, 0], [0, 0.24 - TSK, 0], 0.0165, 0.0185, 8).cyl([0, 0.26 - TSK, 0], [0, 0.16 - TSK, 0], 0.02, 0.026, 8).box(0, -TSK, 0, 0.1, 0.28, 0.018, 0.6).s('white', 0x2a140a, 0.25).box(0, -TSK - 0.002, 0, 0.104, 0.16, 0.022),
+  // pengaduk dodol: gagang bulat, daunnya pipih seperti dayung di ujung bawah
+  pengaduk: () => new Geo().s('wood', 0xa87c4e, 0.7).cyl([0, 0, 0], [0, 0.24 - TSK, 0], 0.0165, 0.0185, 8).cyl([0, 0.26 - TSK, 0], [0, 0.16 - TSK, 0], 0.02, 0.026, 8).box(0, -TSK, 0, 0.1, 0.28, 0.018, 0.6).s('white', 0x2a140a, 0.25).box(0, -TSK - 0.002, 0, 0.104, 0.16, 0.022),
   ktpt: () => { const g = ketupat(new Geo(), 0.05, 0, 4, 0); for (let i = 0; i < 6; i++) { const a = -1.1 + i * 0.44, x = Math.sin(a), y = Math.cos(a); pita(g, [x * 0.035, 0.035 * y + 0.02, 0.006 * (i - 2.5)], [x * 0.1, 0.1 * y + 0.04, 0.02 * (i - 2.5)], [x * 0.2, 0.1 * y - 0.01 + 0.02 * (i % 2), 0.03 * (i - 2.5)], 0.017, i % 2 ? 0xb8c858 : 0xd0d888); } return g; },
   janur: () => new Geo().s('white', 0xc2cf68, 0.5).box(0, -0.12, 0, 0.018, 0.24, 0.0018),
-  kipas: () => { const g = new Geo().s('wood', 0xb08a5a, 0.8).cyl([0, 0.06, 0], [0, -0.13, 0], 0.0115, 0.009, 7); g.s('gedek', 0xe0c68c, 0.85).box(0, -0.32, 0, 0.23, 0.22, 0.006, 3); return g.s('kain', 0x9a2c30, 0.9).box(0, -0.325, 0, 0.24, 0.014, 0.009).box(-0.115, -0.325, 0, 0.012, 0.23, 0.009).box(0.115, -0.325, 0, 0.012, 0.23, 0.009); },
+  kipasb: () => { const g = new Geo().s('wood', 0xb08a5a, 0.8).cyl([0, 0.06, 0], [0, -0.13, 0], 0.0115, 0.009, 7); g.s('gedek', 0xe0c68c, 0.85).box(0, -0.32, 0, 0.23, 0.22, 0.006, 3); return g.s('kain', 0x9a2c30, 0.9).box(0, -0.325, 0, 0.24, 0.014, 0.009).box(-0.115, -0.325, 0, 0.012, 0.23, 0.009).box(0.115, -0.325, 0, 0.012, 0.23, 0.009); },
   bumbung: () => bumbung(new Geo(), 0.66, 1),
   campa: () => new Geo().s('wood', 0xc8a464, 0.6).box(0, -0.4, 0, 0.02, 0.4, 0.008, 0.5),
   logo: () => keping(0x4a2e1c), logo2: () => keping(0x6a4426),
@@ -149,7 +190,7 @@ Object.assign(BENDA2, {
   talij: () => new Geo().s('white', 0xe0dcc8, 0.9).cyl([0, 0, 0], [0, -1, 0], 0.006, 0.006, 4, false),
 });
 // seruas bambu berisi ketan; ujungnya ditutup daun pisang, bawahnya hangus. Pangkal di y = 0
-function bumbung(g, L, tg = 0) { return g.s('white', tg ? 0x8a9a4a : 0x94a050, 0.5).cyl([0, 0, 0], [0, -L * 0.55, 0], 0.031, 0.031, 10).s('white', 0x5a4a2a, 0.7).cyl([0, -L * 0.55, 0], [0, -L * 0.8, 0], 0.0312, 0.0312, 10, false).s('white', 0x1e1812, 0.9).cyl([0, -L * 0.8, 0], [0, -L, 0], 0.0314, 0.031, 10).s('white', 0x6f7a36, 0.55).cyl([0, -L * 0.34, 0], [0, -L * 0.36, 0], 0.034, 0.034, 10).s('white', 0x3f6a2c, 0.6).cyl([0, 0.014, 0], [0, -0.002, 0], 0.02, 0.0285, 8); }
+function bumbung(g, L, tg = 0) { return g.s('white', tg ? 0x8a9a4a : 0x94a050, 0.5).cyl([0, 0, 0], [0, -L * 0.55, 0], 0.031, 0.031, 10).s('white', 0x5a4a2a, 0.7).cyl([0, -L * 0.55, 0], [0, -L * 0.8, 0], 0.0312, 0.0312, 10, false).s('white', 0x1e1812, 0.9).cyl([0, -L * 0.8, 0], [0, -L, 0], 0.0314, 0.031, 10).s('white', 0x6f7a36, 0.55).cyl([0, -L * 0.34, 0], [0, -L * 0.36, 0], 0.034, 0.034, 10).s('white', 0x3f6a2c, 0.6).cyl([0, 0.014, 0], [0, -0.002, 0], 0.02, 0.0285, 8).path([[0.012, 0.008, 0], [0.03, 0.03, 0.004], [0.052, 0.022, 0.006], [0.066, 0.0, 0.004]], [0.009, 0.011, 0.008, 0.002], 4, false); }
 // logo: keping tempurung segi lima
 function keping(w) { const g = new Geo().s('wood', w, 0.45), P = [[0, 0.034], [-0.034, 0.008], [-0.021, -0.032], [0.021, -0.032], [0.034, 0.008]]; return g.loft([-0.0065, 0.0065].map((z) => P.map(([x, y]) => [x, y, z]))); }
 
@@ -241,7 +282,7 @@ export function cari(K, w, k, isi) {
 export function kerja(K, a, dt, kl) {
   const p = a.p, w = a.w;
   if (w.jl) { const l = a.k === 'lunta' ? 0.16 : 0.82; a.ju = (a.ju ?? w.u0) + l * dt; const [x, z] = putar(w.jl, a.ju), [X, Z] = putar(w.jl, a.ju + 1.2); p.x = x; p.z = z; a.q.y = mukaAir(x, z); a.yt = Math.atan2(X - x, Z - z); return [0, null, kl, 0, 0]; }
-  if (a.k === 'balogo' && p.cl === 1 && a.jp < 20) { const n = Math.floor(U.uTime.value * 0.17 + fase(p.tint) - 0.6); if (a.bn !== undefined && n > a.bn) K.G.audio.titik('kentongan', { d: a.jp, pan: K.pan(p) }, { v: 0.1, R: 6, r: 1.7 }); a.bn = n; }
+  if (a.k === 'balogo' && p.cl === 1 && a.jp < 20 && kena(a, p, [0.55, 0.675])) K.G.audio.titik('kentongan', { d: a.jp, pan: K.pan(p) }, { v: 0.1, R: 6, r: 1.7 });
   return null;
 }
 const MUNDUR = { kawah: 0.75, lapakk: 0.55, bara: 0.45, lamang: 0.75, palang: 0.7, logo: 0 }; // asal benda = tempat orangnya, di belakang pusat bidangnya

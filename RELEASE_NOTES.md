@@ -1,5 +1,11 @@
 Yang baru di versi ini:
 
+- Gerak semua warga yang bekerja di tiga peta dibuat ulang supaya hidup: mereka bernapas, memindahkan berat badan, menoleh, berhenti sejenak, dan tidak lagi mengulang gerakan pendek yang sama
+- Balogo dimainkan seperti aslinya: jongkok penuh, campa ditahan dengan tangan kiri, membidik, disentakkan, lalu mata mengikuti logonya; bunyinya pas dengan benturannya
+- Pembakar lamang memutar bambunya sedikit demi sedikit, mengangkatnya untuk melihat gosongnya, lalu duduk tegak menyeka keringat
+- Penganyam ketupat, pemanggang haruan, penjaga ayunan, pengaduk dodol, pendayung, dan penjala punya urutan gerak yang lengkap; begitu juga menyapu, menjemur, menyiram, ngopi, memancing, bermain layangan, dan meronda
+- Di Sumatera Barat, penenun, pemain domino, penjemur kopi, penarik pukat, penumbuk padi, dan pembajak bergerak lebih luwes dengan pergelangan tangan yang lurus; para penjual di warung juga tidak lagi kaku
+- Penjual sate kembali memegang tusuk satenya, sebelumnya tertukar dengan pengaduk dodol
 - Tugu Ketupat II di Kandangan dibuat ulang mengikuti aslinya: tiga ketupat mengelilingi batang kelapa, janur panjang yang melengkung sampai ke panggung, lampu hias di puncak, dan empat lampu taman yang menyala malam hari
 - Tangan warga dibuat ulang: dari dekat jari, telapak, dan pergelangannya halus, dan genggamannya benar-benar melingkari gagang dengan jempol menutup
 - Pengaduk dodol dan pendayung jukung memegang alatnya seperti aslinya: pengaduk panjang lewat di samping badan, tangan atas pendayung menekan gagang dayungnya
@@ -158,6 +164,12 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Every working villager on the three maps has been re-animated to feel alive: they breathe, shift their weight, look around, pause, and no longer repeat the same short motion
+- Balogo is played the real way: a full squat, the left hand steadying the stick, aiming, a quick flick, then eyes following the disc; the sound now matches the hit
+- The lamang cook turns the bamboo bit by bit, lifts it to check the char, then sits up and wipes his forehead
+- Ketupat weavers, fish grillers, cradle rockers, dodol stirrers, rowers and net casters now have complete movement sequences; so do sweeping, hanging laundry, watering, drinking coffee, fishing, kite flying and the night watch
+- In West Sumatra, weavers, domino players, coffee dryers, net pullers, rice pounders and the ploughman move more smoothly with straight wrists; shopkeepers are no longer stiff either
+- The satay seller holds her skewers again instead of a dodol stirrer
 - Ketupat Monument II in Kandangan is rebuilt after the real one: three ketupat around a coconut trunk, long palm-leaf ribbons sweeping down to the platform, a burst of ornamental lights on top, and four garden lamps that glow at night
 - Villagers have new hands: up close the fingers, palms and wrists are smooth, and their grip truly wraps around the handle with the thumb closed
 - Dodol stirrers and jukung rowers now hold their tools the way people really do: the long stirrer passes beside the body, and the rower's upper hand presses on the paddle's handle

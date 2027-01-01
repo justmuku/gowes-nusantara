@@ -31,17 +31,17 @@ export const RUPA2_KD = {
   g_kakek: { opsi: o('angku', UDS, { ...HT, rambut: '#c9c6bf' }, { am: 0.6, ay: [0.5, 0.5], tekuk: 0.08, kaki: 0.16, L: 0.06, lentur: 0.28, rok: 0.7 }, WA) },
 };
 export const BARU_KD = {
-  g_dodol: { v: 1.0, asal: 'orang18', giat: 'dodol', laju: 0.3, benda: ['tusuk'], opsi: o('bapak', RMB, { kulit: 'gelap', sepatu: '#3c3024' }, { ...JLN, am: 0.84, kaki: 0.2, lebar: 0.02 }, WP) },
-  g_anyam: { v: 0.95, asal: 'orang3', giat: 'anyam', laju: 0.3, benda: ['dingklik', 'ktpt', 'janur'], opsi: o('bundo', UNI, SK, { ...KAIN, am: 0.74, ay: [0.6, 0.6], pinggul: 1.35, lentur: 0.1 }, WB) },
-  g_panggang: { v: 0.95, asal: 'orang3', giat: 'panggang', laju: 0.75, benda: ['kipas'], opsi: o('uni', UNI, {}, { ...KAIN, am: 0.78, ay: [0.7, 0.7], pinggul: 1.5, lentur: 0.08 }, WU) },
-  g_lamang: { v: 0.95, asal: 'orang2', giat: 'lamang', laju: 0.24, benda: ['dingklik', 'bumbung'], opsi: o('uda', UDA, HT, { ...JLN, am: 0.8, kaki: 0.2, lebar: 0.02, L: -0.02 }, WL) },
-  g_balogo: { v: 1.2, anak: 1, asal: 'orang4', giat: 'balogo', laju: 0.17, benda: ['campa', 'logo', 'logo2'], opsi: o('sd', RMB, { sepatu: '#4a3626' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
-  g_ayun: { v: 0.95, asal: 'orang1', giat: 'ayun', laju: 0.36, benda: ['dingklik', 'ayunan'], opsi: o('uni', [...UNI, 'pangku'], {}, { ...KAIN, am: 0.78, ay: [0.8, 0.8], pinggul: 1.5, lentur: 0.06 }, WU) },
-  g_jukung: { v: 0.8, asal: 'orang7', giat: 'jukung', laju: 0.42, benda: ['jukung', 'dayung', 'tanggui'], opsi: o('bundo', [...UNI, 'pangku'], SK, { ...KAIN }, WB) },
+  g_dodol: { v: 1.0, asal: 'orang18', giat: 'dodol', laju: 0.1, benda: ['pengaduk'], opsi: o('bapak', RMB, { kulit: 'gelap', sepatu: '#3c3024' }, { ...JLN, am: 0.84, kaki: 0.2, lebar: 0.02 }, WP) },
+  g_anyam: { v: 0.95, asal: 'orang3', giat: 'anyam', laju: 0.12, benda: ['dingklik', 'ktpt', 'janur'], opsi: o('bundo', [...UNI, 'pangku', 'duduk'], SK, { ...KAIN, am: 0.74, ay: [0.6, 0.6], pinggul: 1.35, lentur: 0.1 }, WB) },
+  g_panggang: { v: 0.95, asal: 'orang3', giat: 'panggang', laju: 0.15, benda: ['kipasb'], opsi: o('uni', UNI, {}, { ...KAIN, am: 0.78, ay: [0.7, 0.7], pinggul: 1.5, lentur: 0.08 }, WU) },
+  g_lamang: { v: 0.95, asal: 'orang2', giat: 'lamang', laju: 0.085, benda: ['dingklik', 'bumbung'], opsi: o('uda', [...UDA, 'duduk'], HT, { ...JLN, am: 0.8, kaki: 0.2, lebar: 0.02, L: -0.02 }, WL) },
+  g_balogo: { v: 1.2, anak: 1, asal: 'orang4', giat: 'balogo', laju: 0.15, benda: ['campa', 'logo', 'logo2'], opsi: o('sd', RMB, { sepatu: '#4a3626' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
+  g_ayun: { v: 0.95, asal: 'orang1', giat: 'ayun', laju: 0.125, benda: ['dingklik', 'ayunan'], opsi: o('uni', [...UNI, 'pangku', 'duduk'], {}, { ...KAIN, am: 0.78, ay: [0.8, 0.8], pinggul: 1.5, lentur: 0.06 }, WU) },
+  g_jukung: { v: 0.8, asal: 'orang7', giat: 'jukung', laju: 0.14, benda: ['jukung', 'dayung', 'tanggui'], opsi: o('bundo', [...UNI, 'pangku', 'duduk'], SK, { ...KAIN }, WB) },
   g_lunta: { v: 0.8, asal: 'orang0', giat: 'lunta', laju: 0.12, benda: ['jukung2', 'gulung', 'jala', 'talij', 'tanggui'], opsi: o('pria', RMB, { sepatu: '#6a4a34', kulit: 'gelap' }, { ...JLN }, WP) },
 };
 export const PAKET_KD = {
-  RUPA, giat, HEWAN: /^komodo$/, CADANG: { hemat: 760e3, biasa: 1420e3, hd: 60e3 }, RUMAH: null,
+  RUPA, giat, HEWAN: /^komodo$/, CADANG: { hemat: 980e3, biasa: 2620e3, hd: 3420e3 }, RUMAH: null,
   daftar: (hm) => ['orang11', 'orang13', 'orang14', 'orang17', 'orang18', 'orang19', 'orang16', 'g_ngopi', 'g_sapu', 'g_dodol', 'g_anyam', 'g_jukung', 'g_lamang', 'g_ayun', 'g_panggang', 'g_balogo', 'g_lunta', 'g_bocah', 'g_tanam', 'g_macul', 'orang15', 'g_jemur', 'g_ronda', 'g_aduk', 'g_layang', 'g_kakek', 'g_mancing'].filter((n) => !hm || !/^(g_mancing|g_kakek|g_jemur|g_layang|orang16|g_ronda|orang15|g_lunta)$/.test(n)),
   HUNI: [['ibu', ['orang3'], 5, 2], ['ibu2', ['orang1', 'orang11'], 3, 3], ['tani', ['orang5'], 4, 0], ['ibutani', ['orang1'], 2.6, 0], ['tukang', ['orang18'], 1.4, 1.2], ['kerja', ['orang8', 'orang11', 'orang1'], 1.2, 5], ['sd', ['orang17', 'orang4'], 3, 1.8], ['layang', ['orang4'], 1.8, 0.4], ['sma', ['orang19'], 1.6, 1.6], ['muda', ['orang0', 'orang11'], 1.4, 3], ['kakek', ['orang13', 'orang6'], 2.6, 1.4], ['nenek', ['orang14', 'orang7'], 2.2, 1], ['santai', ['orang2'], 2.2, 2.4]],
   JADWAL: {

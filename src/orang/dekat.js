@@ -68,7 +68,8 @@ export function lepasDekat(t) { if (!t.dk) return; t.dk.lepas(); t.dk = null; ak
 // ---- kerumunan: pejalan, penjual, dan warga yang duduk digambar bersama-sama di kartu grafis. Yang paling dekat dengan pemain yang sedang pelan digantikan
 // pemeran: badan, benda, dan gerakannya sama persis, hanya kepalanya yang halus ----
 const wakil = new Map(); let tg = 0;
-class Wakil {
+export const siapkan = async (org) => { await muat(); await Promise.all(teks(org).map(gambar)); };
+export class Wakil {
   constructor(tr, p) {
     const v = V[p.t], org = v.opsi[0].org[0], tf = org[4], { b, m } = buatOrang(org, p.tint || [1, 1, 1], tr.kb.mat); this.p = p; this.t = p.t; this.v = v; this.b = b; this.m = m; this.sc = tr.sc; m.castShadow = true; m.frustumCulled = false; this.g = new THREE.Group(); this.g.rotation.order = 'YXZ'; this.isi = new THREE.Group(); this.tf = tf; if (tf) this.isi.rotation.y = tf.ry || 0; this.isi.add(b.g); this.B = bendaJala(v, p.tint || [1, 1, 1], tr.kb.mat); for (const o of this.B) this.isi.add(o); this.g.add(this.isi); this.dk = pasang(b, m, org); this.sc.add(this.g); p.wk = this;
   }

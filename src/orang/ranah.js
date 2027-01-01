@@ -37,16 +37,16 @@ const RUPA2 = {
 // orang yang sedang mengerjakan kegiatan khas sini (geraknya di ranah_giat.js)
 const BARU = {
   g_tenun: { v: 0.95, asal: 'orang1', giat: 'tenun', laju: 0.2, benda: ['turak', 'suri'], opsi: o('uni', UNI, {}, { ...KAIN, am: 0.8, ay: [0.8, 0.8], pinggul: 1.6, lentur: 0.05 }, WU) },
-  g_domino: { v: 1.0, asal: 'orang2', giat: 'domino', laju: 0.13, benda: ['dingklik', 'batu3', 'batu1'], opsi: o('uda', UDA, HT, { ...JLN, am: 0.8, kaki: 0.24, lebar: 0.02, L: -0.02 }, WL) },
+  g_domino: { v: 1.0, asal: 'orang2', giat: 'domino', laju: 0.095, benda: ['dingklik', 'batu3', 'batu1'], opsi: o('uda', [...UDA, 'duduk'], HT, { ...JLN, am: 0.8, kaki: 0.24, lebar: 0.02, L: -0.02 }, WL) },
   g_bajak: { v: 0.62, asal: 'orang5', giat: 'bajak', laju: 0.16, benda: ['luku'], opsi: o('petani', ['badan', 'rambut', 'caping'], { sepatu: '#1e2723', kaus: '#232d28' }, { am: 0.7, kaki: 0.18, lebar: 0.03 }, { baju: 1, celana: 3, kulit: 7 }) },
-  g_kopi: { v: 0.9, asal: 'orang3', giat: 'kopi', laju: 0.24, benda: ['tulak'], opsi: o('bundo', [...UNI, 'caping'], { ...SK, ...CPG }, { ...KAIN, am: 0.74, ay: [0, 0.6], pinggul: 1.35, lentur: 0.12 }, WB) },
+  g_kopi: { v: 0.9, asal: 'orang3', giat: 'kopi', laju: 0.13, benda: ['tulak'], opsi: o('bundo', [...UNI, 'caping'], { ...SK, ...CPG }, { ...KAIN, am: 0.74, ay: [0, 0.6], pinggul: 1.35, lentur: 0.12 }, WB) },
   g_silek: { v: 1.2, asal: 'orang0', giat: 'silek', laju: 0.13, opsi: o('pandeka', ['badan', 'rambut', 'deta'], { baju: '#191a1f', kepala: '#7c1c20', celana: '#191a1f', aksen: PT }, { ...JLN, kaki: 0.16 }, KL) },
-  g_pukek: { v: 1.05, asal: 'orang0', giat: 'pukek', laju: 0.34, opsi: o('bapak', ['badan', 'rambut'], { sepatu: '#3c3024' }, { ...JLN, am: 0.86, kaki: 0.2 }, { baju: 1, celana: 3, kulit: 7 }) },
-  g_tumbuak: { v: 0.9, asal: 'orang3', giat: 'tumbuak', laju: 0.55, benda: ['alu'], opsi: o('bundo', UNI, SK, { ...KAIN, am: 0.74, ay: [0, 0.6], pinggul: 1.35, lentur: 0.1 }, WB) },
+  g_pukek: { v: 1.05, asal: 'orang0', giat: 'pukek', laju: 0.12, opsi: o('bapak', ['badan', 'rambut'], { sepatu: '#3c3024' }, { ...JLN, am: 0.86, kaki: 0.2 }, { baju: 1, celana: 3, kulit: 7 }) },
+  g_tumbuak: { v: 0.9, asal: 'orang3', giat: 'tumbuak', laju: 0.27, benda: ['alu'], opsi: o('bundo', UNI, SK, { ...KAIN, am: 0.74, ay: [0, 0.6], pinggul: 1.35, lentur: 0.1 }, WB) },
 };
 export const PAKET = KDG ? PAKET_KD : !SUMBAR ? null : {
   RUPA, giat,
-  HEWAN: /^komodo$/, CADANG: { hemat: 620e3, biasa: 620e3, hd: 900e3 }, // tempat gerak yang tidak dipakai di sini, diberikan ke orang yang khas
+  HEWAN: /^komodo$/, CADANG: { hemat: 860e3, biasa: 1640e3, hd: 2600e3 }, // tempat gerak yang tidak dipakai di sini, diberikan ke orang yang khas
   // urutan pembuatan: yang sering terlihat dulu. Di mutu Hemat sebagian kegiatan tidak ikut
   daftar: (hm) => ['orang11', 'orang13', 'orang14', 'orang17', 'orang18', 'orang19', 'orang16', 'g_ngopi', 'g_sapu', 'g_tenun', 'g_domino', 'g_bajak', 'g_tanam', 'g_kopi', 'g_silek', 'g_pukek', 'g_tumbuak', 'g_bocah', 'g_jemur', 'g_macul', 'g_ronda', 'g_aduk', 'g_layang', 'g_kakek', 'g_mancing'].filter((n) => !hm || !/^(g_mancing|g_kakek|g_jemur|g_layang|orang16|g_ronda)$/.test(n)),
   // rumah gadang dan rumah bergonjong juga berpenghuni

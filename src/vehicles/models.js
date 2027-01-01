@@ -4,7 +4,7 @@ import { Geo } from '../gfx/geo.js';
 import { U, MUTU, warnaKode } from '../gfx/material.js';
 import { K, muatKendaraan, geoDari } from './muat.js';
 import { muatHewan, buatHewan, kudaTarik } from '../satwa/model.js';
-import { D2, BENDA2, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang/tambahan.js';
+import { D2, BENDA2, GIAT, letak2, klipGiat, BC, BCG, BH, BHR, KL, NK } from '../orang/tambahan.js';
 import { siapJaga } from '../orang/jaga.js';
 import { W, muatWarga, muatWarga2, susun, kuliti, boneka, poseDuduk, poseJalan, poseDiam, poseKayuh, poseHenti, skala, panjangLangkah, amAlami } from '../orang/warga.js';
 import { PAKET } from '../orang/ranah.js';
@@ -65,7 +65,7 @@ const pindah = (r, t) => { if (!t) return r; const c = Math.cos(t.ry), s = Math.
 if (KDG) for (const n of ['delman', 'bajaj', 'bentor']) delete D[n]; // tidak ada di Kandangan
 if (PAKET) { for (const n of Object.keys(D)) if (PAKET.BUANG.test(n)) delete D[n]; for (const [n, r] of Object.entries(PAKET.RUPA)) Object.assign(D[n], r); for (const [n, r] of Object.entries(PAKET.KENDARA)) Object.assign(D[n], r); } // rupa dan kendaraan setempat
 // ---- animasi titik (VAT): posisi & normal tiap titik utk 16 langkah siklus disimpan di tekstur ----
-export const FR = 16; const VAT = { P: [], N: [], n: 0 }, LEBAR = 4096;
+export const FR = 16; export const pakaiVAT = () => VAT.n; const VAT = { P: [], N: [], n: 0 }, LEBAR = 4096;
 // henti: 1 = tambah 8 bingkai pose berhenti (satu kaki menapak, kaki lain tetap di pedalnya); 2 = hanya dua pose, melaju & berhenti (motor)
 function panggang(o, b, pose, t, siklus, henti = 0) { const nf = henti === 2 ? 2 : henti ? FR + 8 : FR, base = VAT.n, P = new Float32Array(o.n * 3 * nf), N = new Float32Array(o.n * 3 * nf); let r0; for (let f = 0; f < nf; f++) { if (henti === 2) pose(b, 0, f); else if (f < FR) pose(b, f / FR, 0); else pose(b, (f - FR) / 8, 1); const r = pindah(kuliti(o, b), t); P.set(r.P, f * o.n * 3); N.set(r.N, f * o.n * 3); if (!f) r0 = { P: r.P, N: r.N }; } VAT.P.push(P); VAT.N.push(N); VAT.n += o.n * nf; const S = new Float32Array(o.n * 4); for (let i = 0; i < o.n; i++) { S[i * 4] = base + i; S[i * 4 + 1] = siklus; S[i * 4 + 2] = o.n; S[i * 4 + 3] = henti === 2 ? 10.3 : henti ? 10.1 : 10; } return { ...o, P: r0.P, N: r0.N, S }; }
 // tiap titik empat bilangan 16 bit: letak (-8..8 m, ketelitian 0,25 mm) dan arah permukaan (dua kali 8 bit). Tempat untuk orang tambahan disiapkan sejak awal
@@ -74,7 +74,7 @@ function simpanVAT(cadang = 0) { const h = Math.ceil((VAT.n + cadang) / LEBAR), 
 export async function muatModel(maju = async () => {}) {
   await Promise.all([muatKendaraan(), muatWarga(), muatHewan()]); let k = 0; const N = Object.keys(D).length;
   for (const [n, d] of Object.entries(D)) { const v = V[n] = { sp: 1, w: 0, L: 0.5, W: 0.5, H: 1.7, motor: false, eng: null, ...d, n }; v.opsi = (d.opsi || [[]]).map((org) => ({ org, geo: [0, 1, 2].map((l) => rakit(v, org, l)) })); if (v.eng) { const o = kendaraanDari(v, 0); o.zm = v.L / 2; v.lamp = letakLampu(o); } if (++k % 5 === 0) await maju(k / N); }
-  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] || 0) + siapJaga((n) => benda(n).n) + daftarSpd().reduce((s, n) => s + [0, 1].reduce((q, l) => { const [nm, gr, w] = SPD[n].opsi[0][0]; return q + susun(nm, gr, l, w).n * (FR + 8); }, 0), 4096));
+  buatHewan(V, VAT, geoDari, PAKET?.HEWAN); simpanVAT((MUTU.hd ? TITIK.hd : MUTU.hemat ? TITIK.hemat : TITIK.biasa) * 44 + (PAKET?.CADANG || CADANG)[MUTU.hd ? 'hd' : MUTU.hemat ? 'hemat' : 'biasa'] + siapJaga((n) => benda(n).n) + daftarSpd().reduce((s, n) => s + [0, 1].reduce((q, l) => { const [nm, gr, w] = SPD[n].opsi[0][0]; return q + susun(nm, gr, l, w).n * (FR + 8); }, 0), 4096));
 }
 // pose pengendara sesuai jenis kendaraan
 export const DUA = /^(matic2|ojol|sport|sayur|galon|kerupuk|trail)$/, turunKaki = (v) => (v.kayuh && v.n !== 'becak') || DUA.test(v.n);
@@ -145,16 +145,21 @@ function* wargaG(v, o, l, langsung = 0) {
 // ---- pose satu orang kerumunan dihitung di CPU, sama persis dengan vatW di material.js: dipakai pemeran pengganti dari dekat (src/orang/dekat.js) ----
 const bingkai = (v, o, k) => { const M = (v.mf ||= []); if (M[k]) return M[k]; const [n, , , p] = o, b = boneka(n), F = v.F || (v.F = v.dorong ? klipDagang(p) : klip(v, p)), dz = F[k](b) || 0, m = new Float32Array(b.m4.length * 16); b.m4.forEach((x, i) => m.set(x.elements, i * 16)); const B = v.benda ? [v.benda].flat().map((t) => { const j = BENDA[t]?.t || '2' + t; if (j === 'tkt' && k >= 32 && k < 48) { const w = b.uj[0], f = new THREE.Vector3(0, -0.08, 0).applyQuaternion(b.arms[0][1].quaternion).add(w); b.tkt = [f.clone().add(new THREE.Vector3(0, 0.1, 0.3)), f.clone().add(new THREE.Vector3(0, -0.17, -0.5))]; } return letakBenda(b, j, new THREE.Matrix4()).elements.slice(); }) : []; return (M[k] = { m, B, dz }); };
 export const nBingkai = (v) => (v.giat ? 24 + (NK[v.giat] || 8) : v.dorong ? 32 : 56);
+// Dari dekat pekerjaannya dihitung RAPAT kali lebih rapat daripada bingkai yang dipanggang, jadi lengkung ayunan dan genggamannya tepat
+const RAPAT = 4, kerjaRapat = (v, o, f) => { const K = (v.mr ||= []), k = Math.round(f * RAPAT); if (K[k]) return K[k]; if (k % RAPAT === 0) return (K[k] = bingkai(v, o, 24 + k / RAPAT)); const b = boneka(o[0]), M0 = v.mf; v.mf = []; const F0 = v.F; v.F = [(q) => GIAT[v.giat].kerja(q, k / RAPAT, o[3])]; const r = bingkai(v, o, 0); v.mf = M0; v.F = F0; return (K[k] = r); };
+// letak di antara bingkai: lengkung Hermite monoton, sama dengan vatH di material.js
+const lengkungM = (a, b, c, d, t, out, w) => { const s = 1 - t, h = t * t * (3 - 2 * t), h0 = t * s * s, h1 = t * t * s; for (let i = 0; i < b.length; i++) { const B = b[i], e = c[i] - B, p = B - a[i], q = d[i] - c[i], x = p * e, y = e * q; out[i] += (B + e * h + (x > 1e-12 ? 2 * x / (p + e) : 0) * h0 - (y > 1e-12 ? 2 * y / (e + q) : 0) * h1) * w; } };
 // ph, bl, tint: angka yang sama dengan yang dikirim ke kartu grafis. Hasil: matriks tulang (ke m4), letak benda, dan geseran maju
 export function poseSaat(v, ph, bl, tint, waktu, m4) {
-  const o = v.opsi[0].org[0], fr = (x) => x - Math.floor(x), W = [], tb = (f, w) => { if (w > 1e-4) W.push([bingkai(v, o, f), w]); }, c = fr(ph * (v.dorong ? v.sik : 1)) * 16, f0 = Math.floor(c) % 16, k = Math.floor(bl + 0.001); let w = clamp((bl - k) * 1.03, 0, 1); if (w < 0.004 || (v.giat && k === 2)) w = 0;
-  tb(f0, (1 - (c - f0)) * (1 - w)); tb((f0 + 1) % 16, (c - f0) * (1 - w)); if (w) { if (k === 2) { tb(32 + f0, (1 - (c - f0)) * w); tb(32 + (f0 + 1) % 16, (c - f0) * w); } else { const nk = v.giat && k > 0 ? NK[v.giat] || 8 : 8, lj = k < 1 ? 0.16 : v.giat ? v.laju : k < 2 ? 0.3 : 0.8, q = fr(waktu * lj + fr(tint[0] * 13.7 + tint[2] * 7.3)) * nk, g = Math.floor(q) % nk, a = k < 1 ? 16 : k < 2 || v.giat ? 24 : 48; tb(a + g, (1 - (q - Math.floor(q))) * w); tb(a + (g + 1) % nk, (q - Math.floor(q)) * w); } }
-  const B = [], nb = W[0][0].B.length; let dz = 0; for (let i = 0; i < m4.length; i++) { const e = m4[i].elements; for (let j = 0; j < 16; j++) { let s = 0; for (const [f, u] of W) s += f.m[i * 16 + j] * u; e[j] = s; } } for (let i = 0; i < nb; i++) { const e = new Float32Array(16); for (const [f, u] of W) for (let j = 0; j < 16; j++) e[j] += f.B[i][j] * u; B.push(e); } for (const [f, u] of W) dz += f.dz * u; return { B, dz };
+  const o = v.opsi[0].org[0], fr = (x) => x - Math.floor(x), c = fr(ph * (v.dorong ? v.sik : 1)) * 16, f0 = Math.floor(c) % 16, k = Math.floor(bl + 0.001), n0 = bingkai(v, o, 0), nb = n0.B.length, M = (v.mh ||= new Float32Array(n0.m.length)).fill(0), B = Array.from({ length: nb }, () => new Float32Array(16)); let dz = 0, w = clamp((bl - k) * 1.03, 0, 1); if (w < 0.004 || (v.giat && k === 2)) w = 0;
+  const klipnya = (ambil, n, q, u) => { if (u < 1e-4) return; const g = Math.floor(q) % n, t = q - Math.floor(q), F = [ambil((g + n - 1) % n), ambil(g), ambil((g + 1) % n), ambil((g + 2) % n)]; lengkungM(F[0].m, F[1].m, F[2].m, F[3].m, t, M, u); for (let i = 0; i < nb; i++) lengkungM(F[0].B[i], F[1].B[i], F[2].B[i], F[3].B[i], t, B[i], u); dz += (F[1].dz + (F[2].dz - F[1].dz) * t) * u; };
+  klipnya((f) => bingkai(v, o, f), 16, c, 1 - w); if (w) { if (k === 2) klipnya((f) => bingkai(v, o, 32 + f), 16, c, w); else { const kj = v.giat && k > 0, nk = kj ? NK[v.giat] || 8 : 8, lj = k < 1 ? 0.16 : v.giat ? v.laju : k < 2 ? 0.3 : 0.8, q = fr(waktu * lj + fr(tint[0] * 13.7 + tint[2] * 7.3)) * nk; if (kj) klipnya((f) => kerjaRapat(v, o, f / RAPAT), nk * RAPAT, q * RAPAT, w); else klipnya((f) => bingkai(v, o, (k < 1 ? 16 : k < 2 || v.giat ? 24 : 48) + f), nk, q, w); } }
+  for (let i = 0; i < m4.length; i++) { const e = m4[i].elements; for (let j = 0; j < 16; j++) e[j] = M[i * 16 + j]; } return { B, dz };
 }
 // benda di tangan sebagai jala sendiri, warnanya mengikuti orangnya
 export function bendaJala(v, tint, mat) { return [v.benda || []].flat().map((t) => { const q = benda(t), C = q.C.slice(), M = q.M.slice(); for (let i = 0; i < q.n; i++) if (M[i * 4 + 1]) { const w = warnaKode(M[i * 4 + 1], tint); for (let k = 0; k < 3; k++) C[i * 3 + k] *= w[k]; M[i * 4 + 1] = 0; } const m = new THREE.Mesh(geoDari({ ...q, C, M }), mat); m.matrixAutoUpdate = false; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }); }
 // ---- orang tambahan: dipanggang sesudah game berjalan, sedikit tiap bingkai (lama = milidetik per bingkai), lalu satu per satu ikut dipakai ----
-const TITIK = { hemat: 75500, biasa: 96500, hd: 168300 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
+const CADANG = { hemat: 220e3, biasa: 720e3, hd: 1250e3 }, TITIK = { hemat: 75500, biasa: 96500, hd: 168300 }; // jumlah titik semua orang tambahan (dua tingkat detail), diukur lewat __vat, dengan sedikit cadangan
 export const jenisAda = (t) => { while (!V[t]) t = (D2[t] || SPD[t])?.asal || 'orang0'; return t; };
 export async function muatTambahan(siap, lama = () => 4, daftar = Object.keys(D2)) {
   if (!VAT.A) return; await muatWarga2(); const sela = () => new Promise((ok) => { let s = 0; const f = () => { if (!s) { s = 1; ok(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); let t0 = performance.now();
