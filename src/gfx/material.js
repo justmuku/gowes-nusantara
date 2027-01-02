@@ -11,6 +11,7 @@ export const L = Object.fromEntries(TEX.map((n, i) => [n, i]));
 // isian sementara 1 piksel: pohon jauh dipotret sebelum tekstur gerak orang jadi, dan jenis teksturnya harus sudah cocok
 const kosongVP = () => { const x = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAIntegerFormat, THREE.UnsignedShortType); x.internalFormat = 'RGBA16UI'; x.minFilter = x.magFilter = THREE.NearestFilter; x.needsUpdate = true; return x; };
 export const ARAH_ANGIN = 0.95; // ke mana angin bertiup (yaw), sama dengan arah layangan
+export const GESER_VAT = 16777216; // pengurang alamat titik VAT di aSw.x, lihat vatU()
 export const U = { uArr: { value: null }, uNight: { value: 0 }, uTime: { value: 0 }, uAl: { value: new THREE.Vector2() }, uNoise: { value: null }, uWet: { value: 0 }, uHujan: { value: 0 }, uAngin: { value: 0.1 }, uFs: { value: 0 }, uLampu: { value: 0 }, uPl: { value: new THREE.Vector3() }, uVP: { value: kosongVP() }, uLm: { value: null }, uLp: { value: new THREE.Vector4(0, 0, 1 / 240, 0) }, uNrm: { value: null }, uGr: { value: new THREE.Vector3(0, 0, 30) }, uAo: { value: null }, uAp: { value: new THREE.Vector4(0, 0, 1 / 180, 0) }, uAwan: { value: new THREE.Vector4(0, 0, 0.4, 0) }, uRiak: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uKn: { value: 0 }, uKl: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) }, uKc: { value: Array.from({ length: 10 }, () => new THREE.Vector3()) } };
 // Pantulan lampu di permukaan basah: kilau GGX dari lampu terdekat (lampu jalan, lampu kendaraan, lampu merah). Memanjang ke arah mata seperti di aspal basah sungguhan.
 const KILAP = `if(uKn>0&&uWet>0.1){ vec3 kn=inverseTransformDirection(normal,viewMatrix); if(kn.y>0.75){ vec3 kv=normalize(cameraPosition-vCw); float nv=max(dot(kn,kv),0.02), ka=clamp(roughnessFactor*roughnessFactor,0.012,0.4), k2=ka*ka; vec3 ks=vec3(0.0);
@@ -77,16 +78,17 @@ uniform vec3 iTint; uniform float iPh;
 #endif
 varying vec3 vC; varying vec4 vM; varying vec2 vU; flat varying float vSeed; varying float vLp; varying vec2 vLk;
 uniform highp usampler2D uVP;
-ivec2 vatU(float k){ int a=int(k); // selalu bilangan bulat; +0.5 akan membulat salah di atas 8,3 juta
-  return ivec2(a&4095,a>>12); }
+// f = bingkai ke berapa. Alamatnya dihitung dengan bilangan bulat: pecahan 32 bit hanya tepat sampai 16,7 juta, sedangkan titik di mutu Ultra lebih dari 22 juta (orangnya jadi robek).
+// aSw.x disimpan dikurangi ${GESER_VAT} supaya yang muat dua kali lipat
+ivec2 vatU(float f){ int a=int(aSw.x)+${GESER_VAT}+int(f+0.5)*int(aSw.z+0.5); return ivec2(a&4095,a>>12); }
 // satu titik pada satu bingkai: xyz = letak (-8..8 m), w = arah permukaan (segi delapan, 8+8 bit). Kolom 0 = letak, kolom 1 = normal
-mat2x3 vatT(float k){ uvec4 q=texelFetch(uVP,vatU(k),0); vec2 o=vec2(float(q.w&255u),float(q.w>>8))/127.5-1.0; vec3 n=vec3(o,1.0-abs(o.x)-abs(o.y)); float t=max(-n.z,0.0); n.x+=n.x>=0.0?-t:t; n.y+=n.y>=0.0?-t:t; return mat2x3(vec3(q.xyz)/4095.9375-8.0,normalize(n)); }
+mat2x3 vatT(float f){ uvec4 q=texelFetch(uVP,vatU(f),0); vec2 o=vec2(float(q.w&255u),float(q.w>>8))/127.5-1.0; vec3 n=vec3(o,1.0-abs(o.x)-abs(o.y)); float t=max(-n.z,0.0); n.x+=n.x>=0.0?-t:t; n.y+=n.y>=0.0?-t:t; return mat2x3(vec3(q.xyz)/4095.9375-8.0,normalize(n)); }
 uniform float uTime,uAngin,uFs;
 // warga: aSw.w = 11; iPh = putaran langkah, iBl = klip (0 diam, 1 ngobrol, 2 lari, 3 melambai) + bobot. aSw.w = 11 + n + laju: orang yang bekerja (klip 1 = pekerjaannya, 8n bingkai, laju < 1 putaran per detik; tanpa klip lari dan lambai)
-mat2x3 vatA(float f0,float f1,float w){ return vatT(aSw.x+f0*aSw.z)*(1.0-w)+vatT(aSw.x+f1*aSw.z)*w; }
+mat2x3 vatA(float f0,float f1,float w){ return vatT(f0)*(1.0-w)+vatT(f1)*w; }
 // antarbingkai dilengkungkan (Hermite monoton), bukan garis lurus: gerak warga mengalir dan tidak patah-patah walaupun bingkainya sedikit. o = bingkai pertama klip, n = banyaknya
 vec3 vatM(vec3 p,vec3 q){ vec3 s=p*q; return mix(vec3(0.0),2.0*s/(p+q),greaterThan(s,vec3(1e-12))); }
-mat2x3 vatH(float o,float n,float g,float t){ mat2x3 b=vatT(aSw.x+(o+g)*aSw.z),c=vatT(aSw.x+(o+mod(g+1.0,n))*aSw.z); vec3 a=vatT(aSw.x+(o+mod(g+n-1.0,n))*aSw.z)[0],d=vatT(aSw.x+(o+mod(g+2.0,n))*aSw.z)[0],e=c[0]-b[0],m0=vatM(b[0]-a,e),m1=vatM(e,d-c[0]); float s=1.0-t;
+mat2x3 vatH(float o,float n,float g,float t){ mat2x3 b=vatT(o+g),c=vatT(o+mod(g+1.0,n)); vec3 a=vatT(o+mod(g+n-1.0,n))[0],d=vatT(o+mod(g+2.0,n))[0],e=c[0]-b[0],m0=vatM(b[0]-a,e),m1=vatM(e,d-c[0]); float s=1.0-t;
   return mat2x3(b[0]+e*(t*t*(3.0-2.0*t))+m0*(t*s*s)-m1*(t*t*s),b[1]*s+c[1]*t); }
 mat2x3 vatW(){ float fr=fract(iPh*aSw.y)*16.0,f0=floor(fr); mat2x3 a=vatH(0.0,16.0,f0,fr-f0); float k=floor(iBl+0.001),w=clamp((iBl-k)*1.03,0.0,1.0); if(w<0.004) return a;
   bool kj=aSw.w>11.95; if(k>1.5&&k<2.5){ if(kj) return a; return a*(1.0-w)+vatH(32.0,16.0,f0,fr-f0)*w; } float nk=kj&&k>0.5?floor(aSw.w-11.0+0.001)*8.0:8.0,q=fract(uTime*(k<0.5?0.16:kj?fract(aSw.w):k<2.0?0.30:0.80)+fract(iTint.r*13.7+iTint.b*7.3))*nk,g=floor(q),o=k<0.5?16.0:(k<2.0||kj)?24.0:48.0; return a*(1.0-w)+vatH(o,nk,g,q-g)*w; }

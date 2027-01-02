@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Warga yang badannya robek atau jukungnya hilang saat dilihat dari jarak menengah di mutu Ultra sudah utuh kembali, di ketiga peta
+- Kanopi biru Masjid Agung Taqwa, pasar, dan terminal di Kandangan sekarang atap baja yang bersih, tidak lagi berbercak gelap
 - Kerb Bundaran Ketupat kecil yang tampak patah sudah rata: aspal tiga simpangnya sekarang menyatu di bawah kerb
 - Semua masjid dirapikan: tiang kanopi Masjid Agung Taqwa tidak lagi berdiri di badan jalan, atap masjid di Sumatera Barat tidak lagi tembus pandang, dan tiang ujung serambi Masjid Agung di kota Samudra utuh sampai ke alasnya
 - Papan tempat di Kandangan sekarang benar: Lapangan Lambung Mangkurat, Sungai Amandit, Taman Palidangan Sehati, dan Toko Sepeda Amandit
@@ -174,6 +176,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Residents whose bodies looked torn, or whose boat went missing, at medium distance in Ultra quality are whole again on all three maps
+- The blue canopies of Masjid Agung Taqwa, the market and the terminal in Kandangan are now clean steel roofing without dark patches
 - The broken-looking kerb at the small Ketupat roundabout is now even: the asphalt of its three junctions joins smoothly under the kerb
 - Every mosque has been tidied up: the canopy posts of Masjid Agung Taqwa no longer stand on the road, the mosque roof in West Sumatra is no longer see-through, and the end pillars of the grand mosque in Samudra reach their bases
 - Place signs in Kandangan are now correct: Lapangan Lambung Mangkurat, Sungai Amandit, Taman Palidangan Sehati, and Toko Sepeda Amandit

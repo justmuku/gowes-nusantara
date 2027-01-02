@@ -1,7 +1,7 @@
 // Hewan: muat model bertulang (tools/hewan), hitung gerak jalan / diam / makan-duduk / lari, lalu panggang ke tekstur animasi yang sama dengan warga.
 import { bin } from '../core/unduh.js';
 import * as THREE from 'three';
-import { L as LAPIS } from '../gfx/material.js';
+import { L as LAPIS, GESER_VAT } from '../gfx/material.js';
 import { Geo } from '../gfx/geo.js';
 import { clamp, lerp, smooth } from '../core/util.js';
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = () => new THREE.Quaternion(), E = new THREE.Euler(), PI2 = Math.PI * 2, sin = Math.sin, cos = Math.cos, X1 = V3(1, 0, 0);
@@ -56,7 +56,7 @@ const baca = (m) => { const n = m.n, q = new Uint16Array(BUF, m.p, n * 3), no = 
 export function buatHewan(V, VAT, geoDari, buang = null) { // buang: hewan yang tidak ada di wilayah ini
   for (const [nama, o] of Object.entries(JENIS)) { const D = DATA[nama]; if (!D || buang?.test(nama)) continue; const R = new Rig(D, o), pose = []; for (let f = 0; f < 16; f++) pose.push(() => R.pose(R.langkah(f / 16, false))); for (let f = 0; f < 8; f++) pose.push(() => R.pose(R.diam(f / 8))); for (let f = 0; f < 8; f++) pose.push(() => R.pose(R.laku(f / 8))); for (let f = 0; f < 16; f++) pose.push(() => R.pose(R.langkah(f / 16, true)));
     const Ls = D.l.map(baca), B = Ls.map((l) => ({ P: new Float32Array(l.n * 3 * 48), N: new Float32Array(l.n * 3 * 48) })); pose.forEach((f, k) => { f(); Ls.forEach((l, i) => R.kulit(l, B[i].P, B[i].N, k * l.n)); });
-    const geo = Ls.map((l, i) => { const base = VAT.n; VAT.n += l.n * 48; VAT.P.push(B[i].P); VAT.N.push(B[i].N); const S = new Float32Array(l.n * 4), lp = LAPIS[D.tex]; for (let j = 0; j < l.n; j++) { S.set([base + j, 1, l.n, 11], j * 4); l.M[j * 4] = l.M[j * 4 + 1] ? lp : LAPIS.white; } return geoDari({ n: l.n, P: B[i].P.slice(0, l.n * 3), N: B[i].N.slice(0, l.n * 3), T: l.T, C: l.C, M: l.M, S, I: l.I }); });
+    const geo = Ls.map((l, i) => { const base = VAT.n; VAT.n += l.n * 48; VAT.P.push(B[i].P); VAT.N.push(B[i].N); const S = new Float32Array(l.n * 4), lp = LAPIS[D.tex]; for (let j = 0; j < l.n; j++) { S.set([base + j - GESER_VAT, 1, l.n, 11], j * 4); l.M[j * 4] = l.M[j * 4 + 1] ? lp : LAPIS.white; } return geoDari({ n: l.n, P: B[i].P.slice(0, l.n * 3), N: B[i].N.slice(0, l.n * 3), T: l.T, C: l.C, M: l.M, S, I: l.I }); });
     V[nama] = { n: nama, sp: 1, w: 0, L: o.L, W: o.W, H: o.H, motor: false, eng: null, ped: 1, animal: 1, v: o.v, r: o.r, lk: [o.A / (o.melata ? 0.64 : R.burung ? 0.60 : 0.64), o.A2 / 0.40], opsi: [{ org: [], geo }] };
   }
   DATA = BUF = null;
@@ -71,6 +71,6 @@ const TARIK = {}; export function hewanTarik(VAT, l, { n = 'kuda', z = 0, lari =
   const D = DATA[n], o = { ...JENIS[n], A2, h2 }, R = TARIK[n] ||= new Rig(D, o), m = baca(D.l[l = Math.min(l, D.l.length - 1)]), lp = LAPIS[D.tex]; for (let j = 0; j < m.n; j++) { m.M[j * 4] = m.M[j * 4 + 1] ? lp : LAPIS.white; m.M[j * 4 + 1] = 0; } if (hias && l < 2) tempel(m, R, D, hias);
   const P = new Float32Array(m.n * 96), N = new Float32Array(m.n * 96), S = new Float32Array(m.n * 4), base = VAT.n;
   for (let f = 0; f < 32; f++) { R.pose(f < 16 ? R.langkah(f / 16, !!lari) : R.diam((f % 8) / 8)); R.kulit(m, P, N, f * m.n); } for (let i = 2; i < P.length; i += 3) P[i] += z; VAT.n += m.n * 32; VAT.P.push(P); VAT.N.push(N);
-  for (let j = 0; j < m.n; j++) S.set([base + j, siklus / (lari ? o.A2 : o.A), m.n, 11], j * 4); return { n: m.n, P: P.slice(0, m.n * 3), N: N.slice(0, m.n * 3), T: m.T, C: m.C, M: m.M, S, I: m.I };
+  for (let j = 0; j < m.n; j++) S.set([base + j - GESER_VAT, siklus / (lari ? o.A2 : o.A), m.n, 11], j * 4); return { n: m.n, P: P.slice(0, m.n * 3), N: N.slice(0, m.n * 3), T: m.T, C: m.C, M: m.M, S, I: m.I };
 }
 export const kudaTarik = (VAT, l, z, hias) => hewanTarik(VAT, l, { z, hias: hias ? JAMBUL() : null });
