@@ -78,11 +78,11 @@ export function bahanRambut(map, o = {}) {
       #if NUM_DIR_LIGHTS > 0
       { vec3 L=directionalLights[0].direction, Vw=normalize(vViewPosition), Hf=normalize(L+Vw), Lc=directionalLights[0].color; float nl=clamp(dot(normal,L),0.0,1.0); vec3 lj=BRDF_Lambert(material.diffuseColor)*Lc*max(nl,0.02); float by=clamp(dot(reflectedLight.directDiffuse,vec3(1.0))/max(dot(lj,vec3(1.0)),1e-5),0.0,1.0)*smoothstep(0.0,0.25,nl);
         float g=(hL-0.5); vec3 t1=normalize(hD+normal*g*0.44), t2=normalize(hD+normal*g*0.70); float d1=dot(t1,Hf), d2=dot(t2,Hf), s1=pow(max(1.0-d1*d1,0.0),70.0), s2=pow(max(1.0-d2*d2,0.0),22.0);
-        reflectedLight.directSpecular*=0.0; reflectedLight.directSpecular+=Lc*by*vAo*(${o.kartu ? (o.kl ?? 0.45).toFixed(2) + '*' : ''}vec3(0.030,0.028,0.026)*s1*(0.25+1.4*hL)+(diffuse*0.22+vec3(0.0028,0.0024,0.0021))*s2*(0.2+1.5*hL)); }
+        reflectedLight.directSpecular*=0.0; reflectedLight.directSpecular+=Lc*by*vAo*${(o.kilap ?? 1).toFixed(2)}*(${o.kartu ? (o.kl ?? 0.45).toFixed(2) + '*' : ''}vec3(0.030,0.028,0.026)*s1*(0.25+1.4*hL)+(diffuse*0.22+vec3(0.0028,0.0024,0.0021))*s2*(0.2+1.5*hL)); }
       #endif
       reflectedLight.indirectSpecular*=0.25+0.9*hL;`);
     if (o.kartu) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal);'); /* arah permukaan kartu helai sudah dihitung menghadap keluar, tidak dibalik di sisi belakang */
-  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' + (o.kl ?? 0.45) : 'rambut') + (o.gerak ? 'g' : ''); return m;
+  }; m.customProgramCacheKey = () => (o.kartu ? 'rambutk' + (o.kl ?? 0.45) : 'rambut') + (o.gerak ? 'g' : '') + (o.kilap ? 'i' + o.kilap : ''); return m;
 }
 // rangka: tiap tulang = matriks (sekarang x kebalikan istirahat), ditulis langsung
 export class Rangka {

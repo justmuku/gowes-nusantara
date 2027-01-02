@@ -44,7 +44,7 @@ export const BARU_KD = {
   g_lunta: { v: 0.8, asal: 'orang0', giat: 'lunta', laju: 0.12, benda: ['jukung2', 'gulung', 'jala', 'talij', 'tanggui'], opsi: o('pria', RMB, { sepatu: '#6a4a34', kulit: 'gelap' }, { ...JLN }, WP) },
 };
 export const PAKET_KD = {
-  RUPA, giat, HEWAN: /^komodo$/, CADANG: { hemat: 980e3, biasa: 2860e3, hd: 3790e3 }, RUMAH: null,
+  RUPA, giat, HEWAN: /^komodo$/, CADANG: { hemat: 980e3, biasa: 2860e3, hd: 4700e3 }, RUMAH: null,
   daftar: (hm) => ['orang11', 'orang13', 'orang14', 'orang17', 'orang18', 'orang19', 'orang16', 'g_ngopi', 'g_sapu', 'g_dodol', 'g_anyam', 'g_jukung', 'g_lamang', 'g_ayun', 'g_berayun', 'g_santai', 'g_panggang', 'g_balogo', 'g_lunta', 'g_bocah', 'g_tanam', 'g_macul', 'orang15', 'g_jemur', 'g_ronda', 'g_aduk', 'g_layang', 'g_kakek', 'g_mancing'].filter((n) => !hm || !/^(g_berayun|g_santai|g_mancing|g_kakek|g_jemur|g_layang|orang16|g_ronda|orang15|g_lunta)$/.test(n)),
   HUNI: [['ibu', ['orang3'], 5, 2], ['ibu2', ['orang1', 'orang11'], 3, 3], ['tani', ['orang5'], 4, 0], ['ibutani', ['orang1'], 2.6, 0], ['tukang', ['orang18'], 1.4, 1.2], ['kerja', ['orang8', 'orang11', 'orang1'], 1.2, 5], ['sd', ['orang17', 'orang4'], 3, 1.8], ['layang', ['orang4'], 1.8, 0.4], ['sma', ['orang19'], 1.6, 1.6], ['muda', ['orang0', 'orang11'], 1.4, 3], ['kakek', ['orang13', 'orang6'], 2.6, 1.4], ['nenek', ['orang14', 'orang7'], 2.2, 1], ['santai', ['orang2'], 2.2, 2.4]],
   JADWAL: {

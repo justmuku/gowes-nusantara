@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Model semua warga dirapikan dari dekat, di semua peta: warna wajah, tangan, dan kaki satu orang sekarang sama, rambut tidak lagi belang di bawah matahari, celana dan sarung tidak menembus baju, kerah dan ujung lengan tidak tembus pandang, serta bercak kusam di kaus putih hilang
+- Anak SD sekarang benar-benar memegang tali tasnya saat berjalan, dan tali tas rebah di bahu
+- Pergantian ke kepala halus saat warga didekati terjadi lebih jauh dan tidak berkedip lagi saat kamera berpindah
 - Gerakan anak di ayunan Taman Palidangan diperbaiki: jari melingkar di rantai, siku menggantung ke bawah, badan rebah dan kaki lurus saat melaju ke depan, lalu duduk tegak dengan kaki terlipat saat kembali. Kerudung beberapa ibu yang bolong di bahu juga sudah rapat, di peta Kandangan dan Sumatera Barat
 - Taman Palidangan Sehati di Jl. Pemuda, Kandangan, dibangun mengikuti aslinya: gapura lengkung dengan menara kecil beratap biru, plaza bermotif anyaman, lingkaran mozaik dengan pergola, pelataran bergambar, musala, gazebo, dan taman bermain. Malam harinya lampu bohlam dan huruf di gapura menyala
 - Taman Palidangan ramai pengunjung: anak-anak bermain ayunan, para ibu duduk di bangku taman, dan warga mengobrol atau berfoto di muka gapura. Sepeda bisa masuk lewat tanjakan di tengah gapura
@@ -196,6 +199,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- All residents look cleaner up close, on every map: one person's face, hands and legs now share the same skin tone, hair no longer shows pale patches in the sun, trousers and sarongs no longer poke through shirts, collars and sleeve ends are no longer see-through, and the dull spots on white shirts are gone
+- School children now really hold the straps of their backpacks while walking, and the straps lie flat on the shoulders
+- The switch to the detailed head when you get close to someone now happens further away and no longer flickers when the camera moves
 - Children on the swings in Palidangan Park now move naturally: fingers wrap the chains, elbows hang down, they lean back with straight legs on the way forward, then sit up with legs tucked on the way back. The gap at the shoulder of some headscarves is also closed, on the Kandangan and West Sumatra maps
 - Palidangan Sehati Park on Jalan Pemuda, Kandangan, is built after the real one: a curved gateway with a small blue-roofed tower, a woven-pattern plaza, a mosaic circle with a pergola, a painted court, a prayer room, a gazebo and a playground. At night the string bulbs and gateway letters light up
 - Palidangan Park is full of visitors: children on the swings, mothers on the benches, and people chatting or taking photos at the gateway. You can ride in over the ramp in the middle of the gateway

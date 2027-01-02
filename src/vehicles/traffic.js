@@ -223,7 +223,7 @@ export class Traffic {
   // orang yang sedang digambar pemerannya cukup diberi bayangan di kakinya
   ganti(p) { if (!p.wk) return false; this.nd.add(p.x, p.y, p.z, p.yaw, 0.62, 0.62, 0.5, 0); return true; }
   warga(cam) {
-    const L = (this.wgL ||= []), c = cam.position, pl = this.pl || c; L.length = 0; const jd = this.q.rinci ? 10 : 6, dkt = (p) => (Math.abs(p.x - c.x) < jd && Math.abs(p.z - c.z) < jd) || (Math.abs(p.x - pl.x) < jd && Math.abs(p.z - pl.z) < jd), isi = (p, s, sy, bl) => { if (dkt(p)) L.push({ p, x: p.x, y: p.y, z: p.z, yaw: p.yaw, rol: p.oleng || 0, s, sy, ph: p.ph, bl }); };
+    const L = (this.wgL ||= []), c = cam.position, pl = this.pl || c; L.length = 0; const jd = this.q.rinci ? 10 : this.q.murah ? 6 : 8, dkt = (p) => (Math.abs(p.x - c.x) < jd && Math.abs(p.z - c.z) < jd) || (Math.abs(p.x - pl.x) < jd && Math.abs(p.z - pl.z) < jd), isi = (p, s, sy, bl) => { if (dkt(p)) L.push({ p, x: p.x, y: p.y, z: p.z, yaw: p.yaw, rol: p.oleng || 0, s, sy, ph: p.ph, bl }); };
     for (const p of this.pj.list) if (!V[p.t]?.animal) isi(p, lebar(p.tw || 0), tinggi(p.tw || 0), (p.cl || 0) + Math.min(0.97, p.cw || 0)); for (const p of this.tetap || []) isi(p, p.jaga || lebar(p.tw), p.jaga || tinggi(p.tw), p.cl + (p.jaga ? 0.99 : 0.97)); for (const p of this.tarik || []) isi(p, p.s, p.s, p.cl + p.cw);
     aturWarga(this, L, c, pl, this.q.wajah ?? (this.q.murah ? 2 : 3), this.dtG || 0);
   }
