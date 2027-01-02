@@ -7,6 +7,7 @@ import { daftar, jendela, lengkungP, pelana } from './banjar2.js';
 import { LOT_KD, tindih } from './kota_data.js';
 import { KT, TN, GANTI, KERAS } from './kota_isi.js';
 import './kotakd2.js';
+import './kotakd3.js';
 import { edges, nearestRoad, pointAt } from './map.js';
 import { LEBAR } from './trotoar.js';
 import { ratakanKota } from './rata.js';
@@ -231,7 +232,7 @@ export function pasangKota(w, hapusBenda, hapusPadat) {
     const q = { x, z, yaw }, c = Math.cos(yaw), s = Math.sin(yaw), di = (o, m) => { const dx = o.x - x, dz = o.z - z; return Math.abs(dx * c - dz * s) < a + m && Math.abs(dx * s + dz * c) < b + m; };
     const kena = (o) => { if (Math.abs(o.x - x) > 90 || Math.abs(o.z - z) > 90 || (/^kd(?!p\d)/.test(o.t) && o.t !== t)) return false; if (tetap.test(o.t)) return di(o, -0.4); const p = P[o.t]; return p && p.w * p.d > 3 ? tindih(x, z, a, b, yaw, o.x, o.z, p.w / 2 * (o.s || 1), p.d / 2 * (o.s || 1), o.yaw) : di(o, T[o.t]?.h > 5 ? 1.2 : 0.3); };
     const B = hapusBenda(w, kena), ada = (h) => B.some((o) => Math.abs(o.x - h.x) < 0.06 && Math.abs(o.z - h.z) < 0.06); hapusPadat(w, (h) => ada(h) || (h.kind !== 'bangunan' && di(h, -0.2))); w.lamps = w.lamps.filter((l) => !di(l, 1));
-    w.put(t, x, z, yaw, 1, W1, y); for (const [A, D, hw, hd, h] of KT[t] || []) if (h) { const [X, Z] = KE(q, A, D); w.hit(X, Z, hw, hd, yaw, h, 'bangunan'); } for (const [n, A, D, k] of TN[t] || []) { const [X, Z] = KE(q, A, D); tanam(w, r, n, X, Z, k); } w.LM.push([t, nama, x, z, yaw, null, rj]);
+    w.put(t, x, z, yaw, 1, W1, y); for (const [A, D, hw, hd, h] of KT[t] || []) if (h) { const [X, Z] = KE(q, A, D); w.hit(X, Z, hw, hd, yaw, h, 'bangunan'); } for (const [n, A, D, k] of TN[t] || []) { const [X, Z] = KE(q, A, D); tanam(w, r, n, X, Z, k); } if (nama) w.LM.push([t, nama, x, z, yaw, null, rj]);
   }
   perabot(w, r, hapusBenda, hapusPadat);
 }

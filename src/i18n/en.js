@@ -4521,6 +4521,12 @@ Kejaksaan Negeri|District Prosecutor's Office
 Pengadilan Agama Kandangan|Kandangan Religious Court
 RSUD Hasan Basry|Hasan Basry Regional Hospital
 RS Ceria|Ceria Hospital
+Kodim 1003|Military District 1003
+Bank Banua|Banua Bank
+Puskesmas Kandangan|Kandangan Health Centre
+Kantor Kecamatan|District Office
+Perpustakaan Daerah|Regional Library
+SMA Negeri 1 Kandangan|Kandangan State High School 1
 Lapangan Lambung Mangkurat|Lambung Mangkurat Field
 Lapangan Stadion Ganda|Ganda Stadium Field
 Lapangan GOR|Sports Hall Field

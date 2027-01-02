@@ -50,3 +50,8 @@ Pengadilan Agama (sisi timur): 2 lantai krem-merah muda, pilaster putih, atap li
 RSUD (sisi barat): pagar besi hitam berujung emas, tiang ungu muda bertopi putih dgn panel kuning anyam; tugu papan: putih 'RSUD', merah 'IGD 24 jam', daftar layanan putih, badan ungu; pohon rindang besar di halaman; tanaman hias merah & hijau.
 SPBU di selatan museum (sisi barat Jl Sudirman): kanopi putih lis jingga-merah dua bidang, tiang putih, pompa merah; kantor 2 lantai kelabu lis jingga; tugu harga merah-putih; pagar tanaman.
 RS Ceria: gedung putih-kelabu 3 lantai dgn hiasan hitam segi, huruf besar di atap.
+Tenda acara lapangan (Apr 2024): tenda kerucut (sarnafil) KUNING bertepi HIJAU TUA berlambang biru di tiap sisi, tirai kuning di tiang sudut, deret di tepi Jl A. Yani.
+Median A. Yani juga bertiang batu putih pendek, pagar tanaman rendah, pot; di ujungnya dua tugu kecil kuning-hitam.
+Kodim 1003: dinding papan hitam-cokelat huruf emas di taman muka, gedung beratap HIJAU, pohon rindang.
+Sudut barat laut lapangan (simpang Jl Syahrani): TAMAN berpagar hitam-putih, pilar/jam hitam bertulisan emas, pohon pangkas, glodokan; di belakangnya bangunan atap merah curam.
+Puskesmas Kandangan (Jl Aluh Idut): 2 lantai putih berpilaster & balok MERAH BATA, atap genteng cokelat-merah, pagar tembok merah bata + besi hitam, halaman paving.

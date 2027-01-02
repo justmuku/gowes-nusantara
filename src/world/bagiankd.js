@@ -42,3 +42,5 @@ export function polaKetupat(g, x, y, z, prof, n, m, c1, c2, r = 0.35, lg = 0.1) 
   const V = (a, j) => { const [R, h] = prof(Math.min(1, j / m)), t = (a + (j % 2) * 0.5) / n * PI * 2; return [x + Math.cos(t) * R, y + h, z + Math.sin(t) * R]; };
   for (let j = -1; j < m; j++) { g.s('white', j % 2 ? c1 : c2, r, lg); for (let i = 0; i < n; i++) { const o = j % 2 ? 1 : 0, L = V(o ? i : i - 1, j + 1), K = V(o ? i + 1 : i, j + 1); const A = j >= 0 ? V(i, j) : null, T = j + 2 <= m ? V(i, j + 2) : null; if (A) g.tri3(K, A, L); if (T) g.tri3(L, T, K); } }
 }
+// tepi jalan di muka tapak: paving dengan kanstin hitam-putih rata tanah, B = batas tapak, l = jaraknya ke aspal
+export const tepiJalan = (g, A, B, l) => { g.s('paving', 0xcfcbc2, 0.9).box(0, -0.6, B + l / 2, A * 2, 0.65, l, 2.4, 'tflr'); const n = Math.round(A * 2 / 1.1), w = A * 2 / n; for (let i = 0; i < n; i++) g.s('concrete', i % 2 ? 0x35332f : 0xe8e6dc, 0.8).box(-A + (i + 0.5) * w, -0.5, B + l - 0.13, w, 0.62, 0.26, 0, 'fbtlr'); };
