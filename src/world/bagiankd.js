@@ -1,6 +1,7 @@
 // Bagian bangunan kantor Kandangan: papan nama, pagar tiang putih bertopi kuning, dinding berjendela, atap, tiang bendera, menara, dan pola ketupat. Rupanya mengikuti bangunan aslinya.
 import { RC, hip } from './props.js';
 import { jendela } from './banjar2.js';
+import { kain } from '../gfx/bendera.js';
 const PI = Math.PI;
 export const KREM = 0xeadfc6, PUTIH = 0xf3f1ea, BATA = 0xb8704c, HITAM = 0x23272a, EMAS = 0xd9ab48, TOSCA = 0x2f9488, BIRU = 0x5a8ccc, MERAHT = 0xc96a52;
 // papan nama baris ke-i (tools/papan_kd3.py), menghadap +z, tepi bawah di y
@@ -16,7 +17,7 @@ export function pagarKD(g, a, b, o = {}) {
   for (let i = awal ? 0 : 1; i <= (akhir ? n : n - 1); i++) { const x = i / n * l; g.s('plaster', ti, 0.78).box(x, -0.4, 0, lt, h + 0.55, lt, 2, 'fblr'); g.s('plaster', tp, 0.7).box(x, h + 0.15, 0, lt + 0.14, 0.1, lt + 0.14, 0); if (RC) { g.push(x, h + 0.25, 0); const r = lt / 2 + 0.02; for (let k = 0; k < 4; k++) { g.push(0, 0, 0, k * PI / 2); g.tri3([-r, 0, r], [r, 0, r], [0, 0.13, 0]); g.pop(); } g.pop(); } }
   g.pop();
 }
-export const bendera = (g, x, z, h = 9) => { g.s('concrete', 0xd8d4ca, 0.8).box(x, -0.1, z, 1.3, 0.45, 1.3, 1).box(x, 0.35, z, 0.8, 0.25, 0.8, 1); g.s('white', 0xe4e6e6, 0.35, 0.5).cyl([x, 0.2, z], [x, h, z], 0.07, 0.04, 8); g.s('white', 0xd01f2a, 0.7).box(x + 0.95, h - 0.7, z, 1.8, 0.6, 0.03); g.s('white', 0xffffff, 0.7).box(x + 0.95, h - 1.3, z, 1.8, 0.6, 0.03); };
+export const bendera = (g, x, z, h = 9) => { g.s('concrete', 0xd8d4ca, 0.8).box(x, -0.1, z, 1.3, 0.45, 1.3, 1).box(x, 0.35, z, 0.8, 0.25, 0.8, 1); g.s('white', 0xe4e6e6, 0.35, 0.5).cyl([x, 0.2, z], [x, h, z], 0.07, 0.04, 8); g.s('white', 0xe0b040, 0.3, 0.7).ball(x, h + 0.04, z, 0.085, 0.085, 0.085, 8, 6); const t = Math.min(0.7, h * 0.066); [0xd01818, 0xfafafa].forEach((c, k) => { g.s('kain', c, 0.8); kain(g, RC ? 14 : 7, RC ? 4 : 2, t * 3, 1, (q, v) => [x + 0.05, h - 0.1 - (k + v) * t, z, q * t * 3]); }); };
 // atap limas yang bubungannya mengikuti sisi panjang; w sejajar x, d sejajar z
 export const atap = (g, x, y, z, w, d, naik, tex = 'genteng', col = 0xffffff, ov = 0.9) => { if (w >= d) hip(g, x, y, z, w, d, naik, tex, col, ov); else { g.push(x, y, z, PI / 2); hip(g, 0, 0, 0, d, w, naik, tex, col, ov); g.pop(); } };
 // muka sisi-sisi sebuah kotak berpusat (x, z): f(setengah lebar, jarak muka, nomor sisi) dengan sumbu menghadap keluar
@@ -44,3 +45,5 @@ export function polaKetupat(g, x, y, z, prof, n, m, c1, c2, r = 0.35, lg = 0.1) 
 }
 // tepi jalan di muka tapak: paving dengan kanstin hitam-putih rata tanah, B = batas tapak, l = jaraknya ke aspal
 export const tepiJalan = (g, A, B, l) => { g.s('paving', 0xcfcbc2, 0.9).box(0, -0.6, B + l / 2, A * 2, 0.65, l, 2.4, 'tflr'); const n = Math.round(A * 2 / 1.1), w = A * 2 / n; for (let i = 0; i < n; i++) g.s('concrete', i % 2 ? 0x35332f : 0xe8e6dc, 0.8).box(-A + (i + 0.5) * w, -0.5, B + l - 0.13, w, 0.62, 0.26, 0, 'fbtlr'); };
+// bidang datar bersegi banyak menghadap ke atas
+export const datar = (g, P, y) => { const c = [0, 1].map((k) => P.reduce((a, p) => a + p[k], 0) / P.length), m = [c[0], y, c[1]]; P.forEach((a, i) => { const b = P[(i + 1) % P.length], A = [a[0], y, a[1]], B = [b[0], y, b[1]], k = (B[2] - m[2]) * (A[0] - m[0]) - (B[0] - m[0]) * (A[2] - m[2]), uv = (p) => [p[0], p[2]]; k > 0 ? g.tri3(m, B, A, [...uv(m), ...uv(B), ...uv(A)]) : g.tri3(m, A, B, [...uv(m), ...uv(A), ...uv(B)]); }); };

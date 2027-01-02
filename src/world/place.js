@@ -19,9 +19,10 @@ import { LM_SB, HAL_SB } from './sumbar_isi.js';
 import { pasangAngkutan, gambarAngkutan } from './angkutan.js';
 import { tinggiTapak, TERTIMBUN } from './rata.js';
 import { geserTaqwa } from './banjar2.js';
-import { pasangKota, diKerasKota } from './kotakd.js';
+import { pasangKota, diKerasKota, titikMancur } from './kotakd.js';
 import { diKota, diTepiKota } from './kota_data.js';
 import { rapikanTanaman } from './tanaman.js';
+import { pasangMancur } from './mancur.js';
 import { isiRanah, tepiRanah, bangunRanah, airRanah } from './ranah.js';
 const CELL = 80, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), HC = 24;
 const WALL = ['#eee7d7', '#dfcfae', '#c6d1c4', '#b8cacd', '#e2c0a9', '#d9aea1', '#f1eee7', '#d0d6b6', '#dacbd3', '#a8bfae', '#e4d199', '#bfc9d7'].map(rgb), BRIGHT = ['#e03a2c', '#f2b41c', '#1c8a58', '#2560b8', '#f4f4ee', '#e8742a', '#7a3ca0'].map(rgb), W1 = [1, 1, 1];
@@ -37,6 +38,7 @@ export class World {
     if (KDG) { geserTaqwa(this, hapusBenda, hapusPadat); pasangKota(this, hapusBenda, hapusPadat); this.bersihDi.push((o) => diKota(o.x, o.z, 0.2, true) || diKerasKota(o.x, o.z) || diTepiKota(o.x, o.z)); this.kerasDi.push((x, z) => diKota(x, z, 0, true) || diKerasKota(x, z) || diTepiKota(x, z)); }
     // batu yang menutupi papan nama tempat, dan tiang lampu tepat di muka pintu toko sepeda
     { const dekat = (o, l, r) => Math.hypot(o.x - l[2], o.z - l[3]) < r, di = (o) => this.LM.some((l) => l[0] === 'papanwisata' && dekat(o, l, 6.5)), muka = (o) => this.LM.some((l) => { if (l[0] !== 'tokosepeda') return false; const dx = o.x - l[2], dz = o.z - l[3], c = Math.cos(l[4]), s = Math.sin(l[4]); return Math.abs(dx * c - dz * s) < 6.5 && dx * s + dz * c > 5 && dx * s + dz * c < 13; }); hapusBenda(this, (o) => o.t === 'batu' && di(o)); hapusPadat(this, (h) => h.kind === 'batu' && di(h)); for (const o of hapusBenda(this, (o) => o.t === 'lampu' && muka(o))) { hapusPadat(this, (h) => h.kind === 'tiang' && dekat(h, [0, 0, o.x, o.z], 0.05)); this.lamps = this.lamps.filter((q) => !dekat(q, [0, 0, o.x, o.z], 2)); } }
+    if (KDG) { const K = new Set(), k = (o) => o.x.toFixed(1) + ',' + o.z.toFixed(1); for (const c of this.cells) for (const o of c) if (/^(ruko|warung)\d/.test(o.t)) K.add(k(o)); hapusBenda(this, (o) => /^kdp\d/.test(o.t) && !K.has(k(o))); } // muka toko yang bangunannya sudah dicabut
     { const t0 = performance.now(); this.rapiT = [...rapikanTanaman(this), performance.now() - t0]; }
     this.batches(renderer);
   }
@@ -180,7 +182,7 @@ export class World {
     for (const [t, p] of Object.entries(P)) { if (!cnt[t] && !/^(gubuk|orangsawah|batu)$/.test(t)) continue; const nr = this.q.castR, bk = this.q.banyak || 1, bebas = /^(gubuk|orangsawah|batu)$/.test(t) ? 999 : cnt[t]; const M = p.tempel ? (this.matT ||= uber({ polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 })) : this.mat; const lr = (this.q.shadowR || 0) > 60; this.B[t] = { near: new Batch(p.geo, M, cap(bebas, 160 * bk), !p.tempel, lr ? p.jauh : null, true), far: p.far * this.q.dist > nr ? new Batch(p.jauh || p.geo, M, cap(bebas, 420 * bk), lr && !p.tempel) : null }; if (KDG && /^(rumah|ruko)\d$/.test(t) && p.jauh) this.B[t].mini = new Batch(p.mini ||= ringkas(p.jauh), M, cap(bebas, 420 * bk)); }
     this.pl = Object.keys(T).filter((k) => T[k].h); for (const t of this.pl) { const p = T[t], N = 260 * (this.q.banyak || 1), br = p.barkJ || null; this.B[t] = { plant: true, rapat: this.q.rapat && p.rapat ? new Batch(p.rapat, this.leafM, 90 * (this.q.banyak || 1) ** 1.5, true, p.leaf) : null, leaf: new Batch(p.leaf, this.leafM, N, true), bark: p.bark ? new Batch(p.bark, this.mat, N, true, br) : null, barkJ: br ? new Batch(br, this.mat, N, true) : null }; }
     this.jarak();
-    for (const b of Object.values(this.B)) for (const k of ['near', 'far', 'mini', 'leaf', 'rapat', 'bark', 'barkJ']) if (b[k]) { if (k === 'leaf' || k === 'rapat') b[k].mesh.renderOrder = 1; this.scene.add(b[k].mesh); } if (KDG) { bangunRanah(this.scene, this.mat); this.airRanah = airRanah(this.scene); bangunBanjar(this.scene, this); } else if (SUMBAR) { bangunRanah(this.scene, this.mat); this.airRanah = airRanah(this.scene); } else bangunKhusus(this.scene, this.mat); if (!KDG) gambarAngkutan(this, this.scene, this.mat);
+    for (const b of Object.values(this.B)) for (const k of ['near', 'far', 'mini', 'leaf', 'rapat', 'bark', 'barkJ']) if (b[k]) { if (k === 'leaf' || k === 'rapat') b[k].mesh.renderOrder = 1; this.scene.add(b[k].mesh); } if (KDG) { bangunRanah(this.scene, this.mat); this.airRanah = pasangMancur(this.scene, titikMancur()); bangunBanjar(this.scene, this); airRanah(this.scene); } else if (SUMBAR) { bangunRanah(this.scene, this.mat); this.airRanah = airRanah(this.scene); } else bangunKhusus(this.scene, this.mat); if (!KDG) gambarAngkutan(this, this.scene, this.mat);
     this.impostor(renderer); this.wire();
     for (const [k, n] of [['rumput', this.q.grass], ['padi', this.q.grass], ['pakis', this.q.grass && 420 * (this.q.banyak || 1)], ['semak', this.q.grass && 300 * (this.q.banyak || 1)]]) { const b = this.B['g' + k] = { leaf: new Batch(T[k].leaf, this.leafM, Math.max(1, n)) }; b.leaf.mesh.receiveShadow = this.q.shadow > 0; b.leaf.mesh.renderOrder = 1; this.scene.add(b.leaf.mesh); } this.gpos = { x: 1e9, z: 1e9 }; this.leafM.shadowSide = THREE.DoubleSide;
     const nz = U.uNoise.value.image, cv = document.createElement('canvas'); cv.width = nz.width; cv.height = nz.height; const cx = cv.getContext('2d'); cx.drawImage(nz, 0, 0); this.nz = cx.getImageData(0, 0, nz.width, nz.height).data; this.nw = nz.width;

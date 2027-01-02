@@ -1,5 +1,10 @@
 Yang baru di versi ini:
 
+- Angkot, mobil, taksi, travel, ambulans, bus, pikap, dan truk sekarang ada sopirnya, duduk di kursi kanan dengan kedua tangan menggenggam kemudi. Kaca kendaraan tembus pandang dari dekat, jadi jok, dasbor, dan orang di dalamnya kelihatan, di semua peta
+- Air mancur di depan Pendopo Kabupaten di Kandangan sudah mengalir: semburan di tengah, delapan lengkung air dari tepi kolam, tirai air dari mangkuknya, lengkap dengan percikan dan suaranya. Kolamnya tertutup rapat dan airnya beriak
+- Bendera merah putih di semua kantor dan sekolah di Kandangan sekarang berkibar mengikuti angin
+- Papan nama toko yang melayang tanpa bangunan, termasuk di tepi Lapangan Lambung Mangkurat, sudah dicabut
+- Celah tipis di sudut beberapa bangunan dan bidang bersegi banyak sudah rapat, di semua peta
 - Sekitar kedua Tugu Ketupat mengikuti aslinya. Di Tugu Ketupat kecil ada taman I Love Kandangan yang lebar, taman tengah hijau-putih sepanjang Jl. H.M. Yusi, papan arah ke Loksado, serta warung kopi dan kios pulsa yang bisa disinggahi. Di Bundaran Hamalau sekarang terhampar padang rumput berpagar batu kali, trotoar keliling, dan jalan masuk berpohon rindang
 - Tanaman di taman tengah dan tepi jalan dirapikan di semua peta: daun, dahan, dan akar yang rendah tidak lagi menjorok ke aspal
 - Muka toko yang tertinggal di halaman beberapa kantor di Kandangan sudah dicabut
@@ -185,6 +190,11 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Minibuses, cars, taxis, shuttles, ambulances, buses, pickups and trucks now have a driver in the right-hand seat with both hands on the wheel. Vehicle glass is see-through up close, so you can see the seats, dashboard and people inside, on every map
+- The fountain in front of the Regent's Residence in Kandangan now runs: a tall centre jet, eight arcs of water from the edge, a curtain falling from the bowl, with spray and sound. The pool is fully closed and its water ripples
+- The red and white flags at every office and school in Kandangan now wave in the wind
+- Shop signs left floating without a building, including beside Lambung Mangkurat Field, have been removed
+- Thin gaps at the corners of some buildings and many-sided shapes are now closed, on every map
 - The surroundings of both Ketupat Monuments now follow the real place. The small one has the wide I Love Kandangan garden, a green and white median along H.M. Yusi street, road signs to Loksado, and a coffee stall and phone kiosk you can stop at. Hamalau Roundabout is now ringed by open grassland behind a low river-stone wall, a full sidewalk and a tree-lined entry road
 - Plants in medians and along roads have been tidied on every map: low leaves, branches and roots no longer stick out over the asphalt
 - Stray shop fronts left standing in the yards of some Kandangan offices have been removed

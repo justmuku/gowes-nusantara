@@ -131,6 +131,9 @@ const DALAM = `
 #endif
 `;
 export const uberKend = () => uber({ side: THREE.DoubleSide, shadowSide: THREE.BackSide });
+// kaca kendaraan dari dekat: bening agak gelap, menggelap penuh sebelum modelnya berganti ke yang ringan. uKj = [mulai menggelap, gelap penuh]
+export const KACA_J = { value: new THREE.Vector2(14, 22) };
+export const uberKaca = () => { const m = uber({ side: THREE.DoubleSide, transparent: true, depthWrite: false }); m.defines = { ...m.defines, KACA: 1 }; return m; };
 export function uber(opts = {}) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, envMapIntensity: 1, ...opts });
   const own = { iTint: { value: new THREE.Color(1, 1, 1) }, iPh: { value: 0 } }; m.userData.u = own;
@@ -147,6 +150,7 @@ export function uber(opts = {}) {
         #else
         vSeed = 0.3;
         #endif`);
+    if (m.defines?.KACA) { s.uniforms.uKj = KACA_J; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uKj;').replace('#include <opaque_fragment>', `{ float cv=clamp(dot(normal,normalize(vViewPosition)),0.0,1.0), a=max(0.34+0.5*pow(1.0-cv,4.0),smoothstep(uKj.x,uKj.y,length(vViewPosition))); diffuseColor.a=a; outgoingLight/=mix(1.0,max(a,0.3),0.6); }\n#include <opaque_fragment>`); }
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       uniform sampler2DArray uArr; uniform sampler2D uNoise; uniform float uNight,uWet; varying vec3 vC; varying vec4 vM; varying vec2 vU; flat varying float vSeed; varying float vLp; varying vec2 vLk;`)
       .replace('#include <map_fragment>', 'vec4 tx = texture(uArr, vec3(vU, floor(vM.x+0.5))); diffuseColor.rgb *= tx.rgb*vC; float dlm=0.0;\n' + KOTOR + DALAM)
