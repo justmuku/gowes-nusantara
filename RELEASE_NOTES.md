@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Rumah Adat Banjar di Tibung Raya, Kandangan, dibangun mengikuti aslinya: rumah panggung Bubungan Tinggi beratap sirap, dinding papan jingga yang catnya mulai mengelupas, pilis dan papilis berukir, pagar pelataran kuning, lawang berukir, serta layang-layang di puncak atap. Tangga muka dan kedua tangga sampingnya bisa dinaiki
+- Halamannya ikut dibuat seperti keadaan aslinya di kompleks Satpol PP dan Damkar: gapura selamat datang, hall dengan dua truk pemadam, menara sirene, pos jaga, selasar beratap sirap, kantor, pondok beratap palimasan, barisan glodokan, dan jalan setapak segi enam. Sepeda bisa masuk lewat gerbang di Jl. A. Yani
 - Taman Darmansyah Zauhidhie di Jl. A. Yani, Kandangan, dibangun mengikuti aslinya: huruf besar warna-warni di tepi jalan, jalan setapak di bawah lengkung pipa putih, Monumen Darmansyah Zauhidie di taman bundar, dinding batu hitam dengan dua lubang lengkung, taman bermain beralas karet, dan panggung terbuka
 - Tugu Adipura di ujung taman itu juga sudah ada: tugu hitam bertepi emas di atas cawan putih bersusun, daun besi hijau, pot putih besar berisi tanaman pangkas, tiang bendera, dan pagar baja. Malam harinya diterangi lampu
 - Jl. Rahmah Bahran sekarang ada di peta Kandangan, lengkap dengan kendaraan, rumah bergevel merah, dan ruko kuning di seberang tugu. Sepeda bisa masuk ke taman dan pelataran tugu lewat gerbangnya
@@ -203,6 +205,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The Banjar Traditional House in Tibung Raya, Kandangan, is built after the real one: a stilted Bubungan Tinggi house with an ironwood shingle roof, weathered orange plank walls, carved trim, a yellow porch railing, a carved front door and crossed finials on the ridge. You can climb the front stairs and both side stairs
+- Its grounds follow the real Satpol PP and fire station compound: a welcome gate, a hall with two fire engines, a siren tower, a guard hut, shingled walkways, offices, cottages with steep palimasan roofs, a row of mast trees and a hexagon-paved path. Ride in through the gate on Jalan A. Yani
 - Darmansyah Zauhidhie Park on Jalan A. Yani, Kandangan, is built after the real one: big colourful letters by the road, a path under white pipe arches, the Darmansyah Zauhidie Monument in a round garden, a black rock wall with two archways, a rubber-floored playground and an open stage
 - The Adipura Monument at the tip of the park is there too: a black, gold-edged column on stacked white bowls, green iron leaves, large white pots with clipped plants, flagpoles and a steel fence. It is lit up at night
 - Jalan Rahmah Bahran is now on the Kandangan map, with traffic, the red-gabled house and the yellow shophouse across from the monument. You can ride into the park and the monument plaza through their gates
