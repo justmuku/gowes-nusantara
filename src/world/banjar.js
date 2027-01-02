@@ -8,7 +8,7 @@ import { TUGU_KT, MASJID_IC, LAHAN_KD, diLahanKD, padatKD } from './kandangan.js
 import { ada2, pasang2 } from './banjar2.js';
 import { ikutRuas } from './roads.js';
 import { pasangLantai } from './lantai.js';
-import { ketupat as anyaman } from '../gfx/ketupat.js';
+import { YAW_KT, tulisanTugu, lampuTugu, tamanKT2 } from './tuguketupat.js';
 import { rng, hash2, clamp } from '../core/util.js';
 const PI = Math.PI, G = () => new Geo(), W1 = [1, 1, 1], daftar = (n, g, w, d, far) => { if (!RC && P[n]) P[n].jauh = g.rapikan(0.022).build(); else P[n] = { geo: g.rapikan(0.007).build(), w, d, far, near: 0 }; };
 const cincin = (r, y, n, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
@@ -17,34 +17,6 @@ function lengkung(g, x, y, z, w, h, n = RC ? 10 : 5) { const r = w / 2, k = h - 
 // jendela kerawang: bingkai putih, kisi-kisi di atas bidang gelap
 function kerawang(g, x, y, z, w, h) { g.s('white', 0xf2f2ec, 0.6); lengkung(g, x, y - 0.12, z, w + 0.34, h + 0.3); g.s('white', 0x8fa0a6, 0.5); lengkung(g, x, y, z + 0.03, w, h); if (!RC) return; g.s('white', 0xeef0ea, 0.6); for (let i = 1; i < Math.round(h / 0.55); i++) { const yy = y + i * 0.55, r = w / 2, u = yy - (y + h - r), q = u > 0 ? Math.sqrt(Math.max(0, r * r - u * u)) : r; g.box(x, yy, z + 0.05, q * 2, 0.09, 0.03, 0, 'ftu'); } for (let i = 1; i < Math.round(w / 0.5); i++) { const xx = x - w / 2 + i * w / Math.round(w / 0.5), q = Math.sqrt(Math.max(0, (w / 2) ** 2 - (xx - x) ** 2)); g.box(xx, y, z + 0.05, 0.09, h - w / 2 + q, 0.03, 0, 'flr'); } }
 const kubah = (g, x, y, z, r, tinggi = 1) => { const n = RC ? 24 : 10, m = RC ? 10 : 5; g.s('white', 0x7a5238, 0.34, 0.45); g.loft(Array.from({ length: m + 1 }, (_, i) => { const a = i / m * PI / 2; return cincin(Math.max(0.02, Math.cos(a) * r * (1 + 0.05 * Math.sin(a * 2))), 0, n).map(([u, , v]) => [x + u, y + Math.sin(a) * r * tinggi, z + v]); }).reverse()); g.s('white', 0xc89a3c, 0.3, 0.8); g.cyl([x, y + r * tinggi - 0.1, z], [x, y + r * tinggi + r * 0.34, z], r * 0.035, r * 0.02, 6).ball(x, y + r * tinggi + r * 0.12, z, r * 0.07, r * 0.07, r * 0.07, 8, 5); };
-// ---- Tugu Ketupat: empat tiang batang kelapa, atap tumpang biru, dua ketupat anyaman ----
-const ketupat = (g, x, y, z, s, ry, rz) => {
-  g.push(x, y, z, ry, 0, rz); anyaman(g, s / 1.37, 0, RC ? 30 : 10, 0, { ul: 1.5, gb: RC ? 0.05 : 0, warna: 0xdcf0a4 });
-  g.s('white', 0x8fae40, 0.55); for (const q of [-1, 1]) g.path([[0, s * 0.94, 0], [q * s * 0.20, s * 1.30, 0.05], [q * s * 0.42, s * 1.62, 0.1], [q * s * 0.56, s * 1.50, 0.08], [q * s * 0.50, s * 1.28, 0]], [0.07 * s, 0.06 * s, 0.05 * s, 0.04 * s, 0.02 * s], RC ? 7 : 4); g.pop();
-};
-dua(() => {
-  const g = G(), n = RC ? 40 : 18, kr = 0xe9dcbe, mr = 0x8a4a34;
-  { const m = RC ? 64 : 32, k = 9; g.s('aspal', 0xffffff, 0.95); for (let i = 0; i < m; i++) { const a = i / m * PI * 2, b = (i + 1) / m * PI * 2, V = (t, r) => [Math.sin(t) * r, -0.04, Math.cos(t) * r]; g.quad(V(a, 28.6), V(b, 28.6), V(b, 24.8), V(a, 24.8), [i * k / 4 % 1, 0, i * k / 4 % 1 + 0.7, 0.9]); } } // aspal sampai ke tepi taman
-  // taman bundar: rumput, jalan melingkar, kerb hitam-putih
-  g.s('rumput', 0xbfd69a, 0.95); g.cyl([0, -0.6, 0], [0, 0.34, 0], 25, 25, n, true, 1, 1); g.s('paving', 0xffffff, 0.9); g.cyl([0, 0.2, 0], [0, 0.40, 0], 12.4, 12.4, n, true, 1, 1);
-  const K = RC ? 72 : 36; for (let i = 0; i < K; i++) { const a = (i + 0.5) / K * PI * 2; g.push(Math.sin(a) * 25.1, -0.5, Math.cos(a) * 25.1, a); g.s('white', i % 2 ? 0xf0f0ea : 0x1c1c1e, 0.7).box(0, 0, 0, 25.1 * 2 * PI / K + 0.02, 0.98, 0.5, 0, 'fbtlr'); g.pop(); }
-  g.s('paving', 0xf2e6cf, 0.9); for (const a of [0, PI / 2, PI, -PI / 2]) { g.push(0, 0, 0, a); g.box(0, 0.1, 17.9, 4.4, 0.32, 13.6, 1.5, 't'); g.pop(); }
-  // panggung bertingkat
-  for (const [r, y0, y1, c] of [[9.2, 0.4, 0.75, kr], [8.2, 0.75, 1.1, 0xd9c8a4], [7.2, 1.1, 1.45, kr], [5.9, 1.45, 3.1, 0xefe5cc]]) { g.s('plaster', c, 0.8); g.cyl([0, y0, 0], [0, y1, 0], r, r, n, true, 6, 1); } g.s('white', mr, 0.7); g.cyl([0, 3.1, 0], [0, 3.26, 0], 6.05, 6.05, n).cyl([0, 1.45, 0], [0, 1.62, 0], 6.0, 6.0, n);
-  for (const s of [-1, 1]) { g.push(0, 0, 0, s * PI / 2); g.s('plaster', 0xb89a78, 0.8); for (let i = 0; i < 9; i++) { const a = -0.8 + i * 0.2; g.push(Math.sin(a) * 7.6, 1.1, Math.cos(a) * 7.6, a); g.box(0, 0, 0, 1.58, 1.5 + Math.abs(i - 4) * 0.16, 0.34, 2); g.pop(); } g.pop(); }
-  // empat tiang menyerupai batang kelapa
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const m = RC ? 30 : 8; g.s('concrete', 0xa89c88, 0.95); for (let i = 0; i < m; i++) { const y = 3.1 + i * 12 / m; g.cyl([sx * 2.35, y, sz * 2.35], [sx * 2.35, y + 12 / m, sz * 2.35], 0.50, 0.42, RC ? 12 : 7, false, 2, 1); } }
-  // rangka dan atap tumpang tiga
-  g.s('white', 0xd8c088, 0.6); g.box(0, 14.2, 0, 5.9, 0.3, 5.9).box(0, 13.5, 0, 5.3, 0.12, 5.3); if (RC) { g.s('white', 0xb0b4b0, 0.4, 0.5); for (let i = 0; i < 6; i++) { const y = 11.2 + i * 0.42; for (const a of [0, PI / 2]) { g.push(0, y, 0, a); for (const s of [-1, 1]) g.box(0, 0, s * 2.35, 4.6, 0.05, 0.05); g.pop(); } } }
-  const tk = (y, a, h, c) => { g.s('seng', 0x2a7fb4, 0.45, 0.25); g.loft([[a, y], [a * 0.985, y + 0.12], [c, y + h]].map(([r, v]) => [[-r, v, -r], [r, v, -r], [r, v, r], [-r, v, r]]).reverse()); g.s('white', 0x1f5f8c, 0.5); g.box(0, y - 0.16, 0, a * 2, 0.18, a * 2); };
-  tk(14.66, 3.9, 0.95, 2.5); g.s('white', 0xe8e0c8, 0.6).box(0, 15.6, 0, 3.9, 0.55, 3.9); tk(16.3, 2.75, 0.8, 1.6); g.s('white', 0xe8e0c8, 0.6).box(0, 17.1, 0, 2.5, 0.4, 2.5); tk(17.65, 1.9, 1.9, 0.05); g.s('white', 0xe0b848, 0.3, 0.8).cyl([0, 19.5, 0], [0, 20.3, 0], 0.07, 0.03, 6).ball(0, 19.7, 0, 0.14);
-  for (const a of [0, PI / 2, PI, -PI / 2]) { g.push(0, 0, 0, a); g.s('white', 0x1e6fb0, 0.45); g.loft([[0.0, 11.0], [0.75, 11.6], [0.95, 12.5], [0.95, 13.3], [0, 13.45]].map(([w, y]) => [[-w, y, 2.72], [w, y, 2.72], [w, y, 2.84], [-w, y, 2.84]])); g.s('white', 0xf0d060, 0.4, 0.3).ball(0, 12.5, 2.85, 0.36, 0.36, 0.05, 12, 6); g.pop(); }
-  ketupat(g, -0.75, 6.35, 0.5, 2.9, 0.12, 0.05); ketupat(g, 1.15, 5.95, -0.55, 2.7, -0.2, -0.1); g.s('white', 0x8a7a5a, 0.7).cyl([-0.6, 3.2, 0.3], [-0.7, 4.0, 0.4], 0.5, 0.25, 8).cyl([1.0, 3.2, -0.4], [1.1, 3.8, -0.5], 0.5, 0.25, 8);
-  // lampu taman bertiang jingga dan semak
-  for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * PI * 2, x = Math.sin(a) * 21.5, z = Math.cos(a) * 21.5; g.s('white', 0xe07a24, 0.5, 0.2).cyl([x, 0.3, z], [x, 3.3, z], 0.1, 0.07, 7); g.s('white', 0x2460a8, 0.5).cyl([x, 0.3, z], [x, 0.8, z], 0.17, 0.15, 7); g.s('white', 0xfff4d8, 0.3, 1.4).ball(x, 3.5, z, 0.24, 0.24, 0.24, 8, 6); }
-  for (let i = 0; i < (RC ? 64 : 24); i++) { const a = i / (RC ? 64 : 24) * PI * 2; if (Math.abs(Math.sin(a * 2)) < 0.28) continue; const r = 14.6; g.s('hutan', [0x86b04a, 0x6a983c, 0xb8a040][i % 3], 0.95).ball(Math.sin(a) * r, 0.62, Math.cos(a) * r, 0.75, 0.5, 0.75, 7, 5); }
-  daftar('kdketupat', g, 50, 50, 1900);
-});
 // ---- Tugu Dodol: tiga sirip perak melintir, sela anyaman, mahkota rangka besi ----
 dua(() => {
   const g = G(), K = 20; for (let i = 0; i < K; i++) { const a = (i + 0.5) / K * PI * 2; g.push(Math.sin(a) * 2.7, -0.3, Math.cos(a) * 2.7, a); g.s('white', i % 2 ? 0xf2f2ec : 0xf09a1c, 0.6).box(0, 0, 0, 0.9, 0.72, 0.4, 0, 'fbtlr'); g.pop(); } g.s('rumput', 0xa8c878, 0.95).cyl([0, 0, 0], [0, 0.36, 0], 2.6, 2.6, 24);
@@ -93,12 +65,12 @@ dua(() => {
 });
 // ---- letak ----
 const ke = (q, a, b) => { const c = Math.cos(q.yaw), s = Math.sin(q.yaw); return [q.x + c * a + s * b, q.z - s * a + c * b]; };
-export const LM_KD = [['kdketupat', 'Tugu Ketupat', TUGU_KT.x, TUGU_KT.z, 0], ['kddodol', 'Tugu Dodol', 0, 0, 0], ['kdislamic', 'Islamic Center Kandangan', MASJID_IC.x, MASJID_IC.z, MASJID_IC.yaw, null, 80], ...[['kdtaqwa', 'Masjid Agung Taqwa', 45], ['kdpasar', 'Pasar Losbatu', 78], ['kdterminal', 'Terminal Kandangan', 52], ['kdmuseum', 'Museum Rakyat HSS', 42], ['kdstadion', 'Stadion Ganda', 95], ['kdolahraga', 'GOR dan Kolam Renang', 85], ['kddprd', 'Kantor DPRD', 46], ['kdketupat2', 'Tugu Ketupat II', 26]].map(([t, n, r]) => { const q = LAHAN_KD.find((k) => k.t === t); return [t, n, q.x, q.z, q.yaw, null, r]; }), ['tokosepeda', 'Toko Sepeda Amandit', 330, -480, 0], ['papanwisata', 'Lapangan Lambung Mangkurat', -85, -32, 0], ['papanwisata', 'Sungai Amandit', -60, 95, 0], ['papanwisata', 'Taman Palidangan Sehati', -27, -298, 0]];
+export const LM_KD = [['kdketupat', 'Tugu Ketupat', TUGU_KT.x, TUGU_KT.z, YAW_KT], ['kddodol', 'Tugu Dodol', 0, 0, 0], ['kdislamic', 'Islamic Center Kandangan', MASJID_IC.x, MASJID_IC.z, MASJID_IC.yaw, null, 80], ...[['kdtaqwa', 'Masjid Agung Taqwa', 45], ['kdpasar', 'Pasar Losbatu', 78], ['kdterminal', 'Terminal Kandangan', 52], ['kdmuseum', 'Museum Rakyat HSS', 42], ['kdstadion', 'Stadion Ganda', 95], ['kdolahraga', 'GOR dan Kolam Renang', 85], ['kddprd', 'Kantor DPRD', 46], ['kdketupat2', 'Tugu Ketupat II', 26]].map(([t, n, r]) => { const q = LAHAN_KD.find((k) => k.t === t); return [t, n, q.x, q.z, q.yaw, null, r]; }), ['tokosepeda', 'Toko Sepeda Amandit', 330, -480, 0], ['papanwisata', 'Lapangan Lambung Mangkurat', -85, -32, 0], ['papanwisata', 'Sungai Amandit', -60, 95, 0], ['papanwisata', 'Taman Palidangan Sehati', -27, -298, 0]];
 export const HAL_KD = { 'Toko Sepeda Amandit': 3.2 };
 export function pasangKD(w, l) {
   const q = { x: l[2], z: l[3], yaw: l[4] }, hit = (a, b, hw, hd, h, k = 'bangunan') => { const [X, Z] = ke(q, a, b); return w.hit(X, Z, hw, hd, q.yaw, h, k); };
   if (ada2(l[0])) return pasang2(w, l, ke, W1);
-  if (l[0] === 'kdketupat') { w.put(l[0], q.x, q.z, q.yaw, 1, W1, nearestRoad(q.x, q.z + 31.5).y + 0.03); hit(0, 0, 9, 9, 20); hit(0, 0, 17.4, 17.4, 0.9); w.hit(q.x, q.z, 17.4, 17.4, PI / 4, 0.9, 'bangunan'); w.lamps.push({ x: q.x, z: q.z, y: 15, k: 1 }); return; }
+  if (l[0] === 'kdketupat') { w.put(l[0], q.x, q.z, q.yaw, 1, W1, nearestRoad(q.x, q.z + 31.5).y + 0.03); hit(0, 0, 9, 9, 20); for (let k = 0; k < 8; k++) w.hit(q.x, q.z, 24.2, 4.82, k * PI / 8, 1, 'bangunan'); lampuTugu(w, nearestRoad(q.x, q.z + 31.5).y + 0.03); return; }
   if (l[0] === 'kddodol') { let n = null, d = 1e9; for (const r of [nearestRoad(0, 0)]) { const e = r.e; for (const s of [0, e.len]) { const p = pointAt(e, s, 0, {}), u = Math.hypot(p.x, p.z); if (u < d) { d = u; n = p; } } } l[2] = q.x = n.x; l[3] = q.z = n.z; pasangTugu(n.x, n.z); w.put(l[0], q.x, q.z, 0, 1, W1, n.y + 0.02); w.hit(q.x, q.z, 2.0, 2.0, 0, 9, 'bangunan'); w.hit(q.x, q.z, 2.0, 2.0, PI / 4, 9, 'bangunan'); return; }
   w.put(l[0], q.x, q.z, q.yaw, 1, W1, 12.3); hit(0, 0, 27, 25, 20); for (const s of [-1, 1]) { hit(s * 29, 52, 3.4, 16, 6); hit(s * 15.2, 34, 0.5, 6, 4); hit(s * 8.5, 67, 1.4, 1.4, 6); } hit(-44, -14, 9, 7, 9); w.lahanKD = q; for (const [a, b] of [[-14, 42], [14, 42], [-14, 60], [14, 60], [-20, 34], [20, 34], [0, 88], [0, 112]]) { const [x, z] = ke(q, a, b); w.lamps.push({ x, z, y: 17.5, k: 1 }); }
 }
@@ -122,11 +94,11 @@ const kanvas = (w, h, f) => { const c = document.createElement('canvas'); c.widt
 export function bangunBanjar(scene, w) {
   const huruf = (W, H, f) => new THREE.MeshStandardMaterial({ map: kanvas(W, H, f), transparent: true, alphaTest: 0.4, roughness: 0.5 }), tulis = (c, t, x, y, px, col, max) => { c.font = `800 ${px}px Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y, max); };
   const lengkungT = (m, R, y, h, sudut, yaw, X, Y, Z) => { const g = new THREE.CylinderGeometry(R, R, h, 24, 1, true, -sudut / 2, sudut), o = new THREE.Mesh(g, m); o.position.set(X, Y + y, Z); o.rotation.y = yaw; o.updateMatrix(); o.matrixAutoUpdate = false; scene.add(o); ikutRuas(o); };
-  const mK = huruf(1024, 256, (c, W) => { tulis(c, 'HARI JADI', W / 2, 54, 78, '#23408c'); tulis(c, 'KABUPATEN HULU SUNGAI SELATAN', W / 2, 138, 62, '#23408c', W - 30); tulis(c, '2 DESEMBER 1960', W / 2, 212, 62, '#23408c'); }); for (const a of [0, PI / 2, PI, -PI / 2]) lengkungT(mK, 5.94, 2.34, 1.35, 0.92, a, TUGU_KT.x, nearestRoad(TUGU_KT.x, TUGU_KT.z + 31.5).y + 0.03, TUGU_KT.z);
+  tulisanTugu(scene, w);
   const d = w.LM.find((l) => l[0] === 'kddodol'), y = nearestRoad(d[2] + 0.1, d[3]).y, mD = huruf(512, 256, (c, W) => { c.strokeStyle = '#f4fff0'; c.lineWidth = 10; c.font = 'italic 900 112px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (const [t, v] of [['Tugu', 66], ['Dodol', 182]]) { c.strokeText(t, W / 2, v); c.fillStyle = '#1f9a4a'; c.fillText(t, W / 2, v); } }); for (const a of [0.5, 2.6, 4.7]) lengkungT(mD, 1.75, 0.95, 1.05, 1.25, a, d[2], y, d[3]);
 }
 // taman bundaran dan pelataran Islamic Center bebas dari pohon, tiang, dan lampu jalan
-export function diLapangKD(x, z) { if (Math.hypot(x - TUGU_KT.x, z - TUGU_KT.z) < 28.4 || diLahanKD(x, z, 2.5)) return true; const dx = x - MASJID_IC.x, dz = z - MASJID_IC.z, c = Math.cos(MASJID_IC.yaw), s = Math.sin(MASJID_IC.yaw), a = dx * c - dz * s, b = dx * s + dz * c; return Math.abs(a) < 40 && b > -30 && b < 131 || a > -56 && a < -30 && b > -24 && b < 0; }
+export function diLapangKD(x, z) { const T2 = tamanKT2(); if (Math.hypot(x - T2[0], z - T2[1]) < 5.2 || Math.hypot(x - TUGU_KT.x, z - TUGU_KT.z) < 28.4 || diLahanKD(x, z, 2.5)) return true; const dx = x - MASJID_IC.x, dz = z - MASJID_IC.z, c = Math.cos(MASJID_IC.yaw), s = Math.sin(MASJID_IC.yaw), a = dx * c - dz * s, b = dx * s + dz * c; return Math.abs(a) < 40 && b > -30 && b < 131 || a > -56 && a < -30 && b > -24 && b < 0; }
 export function bersihKD(w) { for (let i = 0; i < w.cells.length; i++) { const c = w.cells[i]; if (c.length && c.some((o) => diLapangKD(o.x, o.z))) w.cells[i] = c.filter((o) => { if (/^kd/.test(o.t) || !diLapangKD(o.x, o.z)) return true; if (o.hit) w.lepasHit(o.hit); else { const h = w.near(o.x, o.z).find((b) => b.kind === 'tiang' && Math.hypot(b.x - o.x, b.z - o.z) < 0.05); if (h) w.lepasHit(h); } w.count--; return false; }); } w.lamps = w.lamps.filter((l) => l.k || !diLapangKD(l.x, l.z)); }
 // rumah berdinding anyaman bambu hanya di kampung yang jarang
 const rumahKD = (r, d) => 'rumah' + (d > 0.16 ? r.pick([0, 1, 3, 4, 1]) : r.int(0, 4));

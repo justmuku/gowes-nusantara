@@ -9,7 +9,7 @@ export const LAHAN_KD = [
   { t: 'kdtaqwa', x: 268, z: 9.5, yaw: 1.16, a: [-24, 24], b: [-25, 31] }, { t: 'kdpasar', x: 222, z: 262, yaw: 0.284, a: [-43, 43], b: [-54, 54] },
   { t: 'kdterminal', x: 733, z: -797, yaw: -Math.PI / 2, a: [-104, 28], b: [-130, 26] }, { t: 'kdstadion', x: 127, z: 1662, yaw: -0.37, a: [-70, 54], b: [-83, 83] },
   { t: 'kdolahraga', x: -85, z: 1680, yaw: 0, a: [-75, 106], b: [-72, 74] }, { t: 'kdmuseum', x: -535, z: 1352, yaw: 1.25, a: [-18, 18], b: [-14, 26] },
-  { t: 'kddprd', x: -1, z: 84, yaw: 2.39, a: [-31, 31], b: [-24, 45] }, { t: 'kdketupat2', x: 678, z: -510, yaw: 0, a: [-4.2, 4.2], b: [-4.2, 4.2] },
+  { t: 'kddprd', x: -1, z: 84, yaw: 2.39, a: [-31, 31], b: [-24, 45] }, { t: 'kdketupat2', x: 678, z: -510, yaw: 2.97, a: [-4.2, 4.2], b: [-4.2, 4.2] },
 ];
 // jarak ke tepi lahan (0 = di dalam)
 const luarLahan = (q, x, z) => { const dx = x - q.x, dz = z - q.z, c = Math.cos(q.yaw), s = Math.sin(q.yaw), a = dx * c - dz * s, b = dx * s + dz * c; return Math.hypot(Math.max(q.a[0] - a, 0, a - q.a[1]), Math.max(q.b[0] - b, 0, b - q.b[1])); };

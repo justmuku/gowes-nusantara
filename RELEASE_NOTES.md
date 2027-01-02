@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Tugu Ketupat di Bundaran Hamalau dibangun ulang mengikuti keadaannya sekarang: dua ketupat raksasa bermotif liku hijau, empat batang kelapa beratap biru bersusun, tombak dan parang di tiap penjuru, relief perunggu, papan HARI JADI, dan huruf besar HULU SUNGAI SELATAN
+- Bundaran Ketupat di Jl. H.M. Yusi juga disamakan dengan aslinya: tiga ketupat berekor janur panjang, lambang di puncak batang kelapa, tiang lampu putih-emas, kolam, tanaman merah, kerb hijau-putih, dan tulisan BUMI RAKAT MUFAKAT
+- Kedua bundaran terang malam hari, dan tulisannya sekarang tetap terlihat di semua mutu grafis
 - Gerak semua warga yang bekerja di tiga peta dibuat ulang supaya hidup: mereka bernapas, memindahkan berat badan, menoleh, berhenti sejenak, dan tidak lagi mengulang gerakan pendek yang sama
 - Balogo dimainkan seperti aslinya: jongkok penuh, campa ditahan dengan tangan kiri, membidik, disentakkan, lalu mata mengikuti logonya; bunyinya pas dengan benturannya
 - Pembakar lamang memutar bambunya sedikit demi sedikit, mengangkatnya untuk melihat gosongnya, lalu duduk tegak menyeka keringat
@@ -164,6 +167,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The Ketupat Monument at the Hamalau roundabout is rebuilt to match how it looks today: two giant ketupat with green zigzag weave, four coconut trunks under a tiered blue roof, spears and machetes at each corner, bronze reliefs, the HARI JADI panel and the big HULU SUNGAI SELATAN letters
+- The Ketupat roundabout on Jl. H.M. Yusi matches the real one too: three ketupat with long trailing palm leaves, an emblem on top of the coconut trunk, white and gold lamp posts, a pond, red plants, green and white kerbs and the BUMI RAKAT MUFAKAT letters
+- Both roundabouts are lit at night, and their lettering now stays visible at every graphics quality
 - Every working villager on the three maps has been re-animated to feel alive: they breathe, shift their weight, look around, pause, and no longer repeat the same short motion
 - Balogo is played the real way: a full squat, the left hand steadying the stick, aiming, a quick flick, then eyes following the disc; the sound now matches the hit
 - The lamang cook turns the bamboo bit by bit, lifts it to check the char, then sits up and wipes his forehead

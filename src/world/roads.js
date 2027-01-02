@@ -100,4 +100,4 @@ export function airLubang(scene, holes) {
 // trotoar kota memakai material uber, potongannya ikut disembunyikan saat jauh
 export function buildCurbs(Geo, mat, scene, kasar = 0) { gambarTrotoar(Geo, (g) => { if (!g.P.length) return; const gg = g.build(), b = gg.boundingSphere, m = new THREE.Mesh(gg, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; ruas.push({ m, x: b.center.x, z: b.center.z, r: b.radius }); scene.add(m); }, kasar); }
 // benda besar yang berdiri sendiri (jembatan, sirkuit) ikut disembunyikan kalau sudah hilang ditelan kabut
-export const ikutRuas = (m) => { m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere; ruas.push({ m, x: b.center.x, z: b.center.z, r: b.radius, k: 1.6 }); };
+export const ikutRuas = (m, k = 1.6) => { m.geometry.computeBoundingSphere(); if (m.matrixAutoUpdate) m.updateMatrix(); const b = m.geometry.boundingSphere, c = b.center.clone().applyMatrix4(m.matrix); ruas.push({ m, x: c.x, z: c.z, r: b.radius, k }); };
