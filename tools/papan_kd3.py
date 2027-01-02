@@ -1,4 +1,4 @@
-# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 48 baris di tekstur papankd4..9 (biasa dan HD).
+# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 56 baris di tekstur papankd4..10 (biasa dan HD).
 # Baris: (baris besar, baris kecil, latar, huruf, bingkai). Jalankan: python3 tools/papan_kd3.py
 import os, glob, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -16,7 +16,22 @@ L=[('MASJID AGUNG TAQWA','KANDANGAN 1906','#17644a','#ffffff',1),('KANTOR BUPATI
  ('SPBU JALAN SUDIRMAN','BUKA 24 JAM','#d8342c','#ffffff',0),('BANK BANUA KANDANGAN','','#0f6a5a','#ffe27a',0),('SMA NEGERI 1 KANDANGAN','','#3a4a8c','#ffffff',1),('SMK NEGERI 1 KANDANGAN','','#2a6a4a','#ffffff',1),
  ('SMA NEGERI 2 KANDANGAN','','#3a4a8c','#ffffff',1),('PERPUSTAKAAN DAERAH','HULU SUNGAI SELATAN','#f0ead8','#5a3a1c',1),('DINAS KESEHATAN','HULU SUNGAI SELATAN','#f4f6f2','#1f7a5a',1),('KELURAHAN KANDANGAN KOTA','','#f2f2ec','#2a2a2a',1),
  ('PDAM HULU SUNGAI SELATAN','','#1f6ab0','#ffffff',1),('POLSEK KANDANGAN','','#2a2a2c','#f0c84a',1),('MAL PELAYANAN PUBLIK','HULU SUNGAI SELATAN','#1f8a52','#ffffff',0),('DINAS PENDIDIKAN','DAN KEBUDAYAAN','#f4f2e8','#1f4f90',1),
- ('KANTOR PERTANAHAN','HULU SUNGAI SELATAN','#7a5a1c','#fff4d0',1),('SMA NEGERI 3 KANDANGAN','','#3a4a8c','#ffffff',1),('SMK NEGERI 2 KANDANGAN','','#2a6a4a','#ffffff',1),('DINAS PEKERJAAN UMUM','DAN TATA RUANG','#f0c02c','#1c2a5a',1)]
+ ('KANTOR PERTANAHAN','HULU SUNGAI SELATAN','#7a5a1c','#fff4d0',1),('SMA NEGERI 3 KANDANGAN','','#3a4a8c','#ffffff',1),('SMK NEGERI 2 KANDANGAN','','#2a6a4a','#ffffff',1),('DINAS PEKERJAAN UMUM','DAN TATA RUANG','#f0c02c','#1c2a5a',1),
+ ('LOKSADO  →','←  TERMINAL BUS KANDANGAN','#17644a','#ffffff',1),('BANJARMASIN  ↑','LOKSADO  ↑','#17644a','#ffffff',1),('DODOL KANDANGAN','OLEH-OLEH KHAS HULU SUNGAI SELATAN','#f0c02c','#8a1a1a',0),('AYO BERSEPEDA','SETIAP MINGGU PAGI KELILING KANDANGAN','#1f6fc0','#ffffff',0),
+ ('WARUNG KOPI AL FALAH','','#5a2c1a','#ffe2a0',0),('KIOS PULSA MELATI','ISI ULANG DAN AKSESORI','#3a2a8a','#ffffff',0),('JAGA KEBERSIHAN KOTA','BUANG SAMPAH PADA TEMPATNYA','#1f8a52','#ffffff',1),('SELAMAT DATANG DI KANDANGAN','KOTA KETUPAT DAN DODOL','#c8302a','#ffe27a',1)]
+# huruf panah tidak ada di Poppins: digambar sebagai bentuk
+def teks(d,x,y,s,q,fg):
+    if not any(c in s for c in '→←↑'): d.text((x,y),s,font=q,fill=fg,anchor='mm'); return
+    z=q.size; B2=[]; kata=''
+    for c in s:
+        if c in '→←↑': B2+=[kata,c]; kata=''
+        else: kata+=c
+    B2=[b for b in B2+[kata] if b]; L2=[z*.9 if b in '→←↑' else d.textlength(b,font=q) for b in B2]; X=x-sum(L2)/2
+    for b,l in zip(B2,L2):
+        if b in '→←↑':
+            r=z*.38; cx=X+l/2; P=[(-r,-r*.28),(r*.1,-r*.28),(r*.1,-r*.8),(r,0),(r*.1,r*.8),(r*.1,r*.28),(-r,r*.28)]; P=[(u,v) if b=='→' else (-u,v) if b=='←' else (v,-u) for u,v in P]; d.polygon([(cx+u,y+v) for u,v in P],fill=fg)
+        else: d.text((X,y),b,font=q,fill=fg,anchor='lm')
+        X+=l
 R=np.random.default_rng(5)
 for hd in (0,1):
     K=1024 if hd else 512; h=K//8; k=K/512
@@ -31,8 +46,8 @@ for hd in (0,1):
             if bk: d.rectangle((4*k,y+4*k,K-4*k-1,y+h-4*k-1),outline=fg,width=int(2*k))
             x=K/2; w=474
             if 'TAQWA' in a: x=K*.37; w=340; d.text((K*.84,y+h*.47),'تقوى',font=ImageFont.truetype(AR,int(46*k)),fill=fg,anchor='mm')
-            d.text((x,y+h*(.36 if b else .5)),a,font=pas(a,36 if b else 42,w),fill=fg,anchor='mm')
-            if b: d.text((x,y+h*.75),b,font=pas(b,18,w*.9),fill=fg,anchor='mm')
+            pn=any(c in a for c in '→←↑'); teks(d,x,y+h*(.31 if pn else .36 if b else .5),a,pas(a,25 if pn else 36 if b else 42,w),fg)
+            if b: teks(d,x,y+h*(.69 if pn else .75),b,pas(b,25 if pn else 18,w*.9),fg)
         m=np.asarray(im).astype(float); n=G(R.standard_normal((K,K)),(18*k,3*k),mode='wrap'); m*=(1+.04*n/n.std())[...,None]
         o=D+f'{"hd/" if hd else ""}tex/papankd{t+4}.webp'; Image.fromarray(np.clip(m,0,255).astype('uint8')).save(o,quality=88,method=6); print(o[-22:],os.path.getsize(o))
         if hd: im.save(f'/tmp/pk{t}.png')

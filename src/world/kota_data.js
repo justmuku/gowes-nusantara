@@ -25,7 +25,12 @@ export const LOT_KD = [
   ['kdsma2', '', 34.1, -2446.2, -0.977, 27, 24, 12.1, 1, 37, 1.7],
   ['kdsma1', 'SMA Negeri 1 Kandangan', -484.9, 1042.7, 2.859, 27, 24, 12.27, 1, 37, 1.7],
   ['kdsmk1', '', -669.9, 952.2, 2.454, 27, 24, 11.99, 1, 37, 1.7],
+  // sekitar Tugu Ketupat kecil dan besar
+  ['kdtaman2', '', 655.7, -519, 1.186, 16.5, 9.5, 11.99, 1, 20], ['kdsudut', '', 707, -521.5, 0, 15.5, 17.5, 11.86, 0, 24], ['kdwarkop', '', 712.6, -491.3, -0.67, 8.5, 6, 11.9, 1, 14], ['kdkios', '', 661, -475.7, -2.5, 9.5, 5, 12.11, 1, 14],
+  ['kdrumahpink', '', 644.8, -499.3, 0.62, 8.5, 6.2, 12.11, 1, 14], ['kdrumahkrem', '', 664.8, -545.6, 1.52, 8.5, 7, 11.96, 1, 14], ['kdrumahputih', '', -927.5, 2742, 1.263, 8, 7, 12.24, 1, 14], ['kdpagarjg', '', -914, 2874, -2.8, 12, 8, 12.26, 0, 20],
 ];
+// letak rangka huruf di taman "I love Kandangan": [a, b]
+export const HURUF = [0, 1.15];
 const Q = LOT_KD.map((l) => ({ t: l[0], x: l[2], z: l[3], c: Math.cos(l[4]), s: Math.sin(l[4]), a: l[5], b: l[6], keras: l[8], R: Math.hypot(l[5], l[6]) + 3 }));
 // titik di dalam tapak (m = kelonggaran)? keras: hanya halaman berlantai
 export const diKota = (x, z, m = 0, keras = false) => Q.some((q) => { if ((keras && !q.keras) || Math.abs(x - q.x) > q.R || Math.abs(z - q.z) > q.R) return false; const dx = x - q.x, dz = z - q.z; return Math.abs(dx * q.c - dz * q.s) < q.a + m && Math.abs(dx * q.s + dz * q.c) < q.b + m; });

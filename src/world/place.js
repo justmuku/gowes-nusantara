@@ -21,6 +21,7 @@ import { tinggiTapak, TERTIMBUN } from './rata.js';
 import { geserTaqwa } from './banjar2.js';
 import { pasangKota, diKerasKota } from './kotakd.js';
 import { diKota, diTepiKota } from './kota_data.js';
+import { rapikanTanaman } from './tanaman.js';
 import { isiRanah, tepiRanah, bangunRanah, airRanah } from './ranah.js';
 const CELL = 80, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), HC = 24;
 const WALL = ['#eee7d7', '#dfcfae', '#c6d1c4', '#b8cacd', '#e2c0a9', '#d9aea1', '#f1eee7', '#d0d6b6', '#dacbd3', '#a8bfae', '#e4d199', '#bfc9d7'].map(rgb), BRIGHT = ['#e03a2c', '#f2b41c', '#1c8a58', '#2560b8', '#f4f4ee', '#e8742a', '#7a3ca0'].map(rgb), W1 = [1, 1, 1];
@@ -36,6 +37,7 @@ export class World {
     if (KDG) { geserTaqwa(this, hapusBenda, hapusPadat); pasangKota(this, hapusBenda, hapusPadat); this.bersihDi.push((o) => diKota(o.x, o.z, 0.2, true) || diKerasKota(o.x, o.z) || diTepiKota(o.x, o.z)); this.kerasDi.push((x, z) => diKota(x, z, 0, true) || diKerasKota(x, z) || diTepiKota(x, z)); }
     // batu yang menutupi papan nama tempat, dan tiang lampu tepat di muka pintu toko sepeda
     { const dekat = (o, l, r) => Math.hypot(o.x - l[2], o.z - l[3]) < r, di = (o) => this.LM.some((l) => l[0] === 'papanwisata' && dekat(o, l, 6.5)), muka = (o) => this.LM.some((l) => { if (l[0] !== 'tokosepeda') return false; const dx = o.x - l[2], dz = o.z - l[3], c = Math.cos(l[4]), s = Math.sin(l[4]); return Math.abs(dx * c - dz * s) < 6.5 && dx * s + dz * c > 5 && dx * s + dz * c < 13; }); hapusBenda(this, (o) => o.t === 'batu' && di(o)); hapusPadat(this, (h) => h.kind === 'batu' && di(h)); for (const o of hapusBenda(this, (o) => o.t === 'lampu' && muka(o))) { hapusPadat(this, (h) => h.kind === 'tiang' && dekat(h, [0, 0, o.x, o.z], 0.05)); this.lamps = this.lamps.filter((q) => !dekat(q, [0, 0, o.x, o.z], 2)); } }
+    { const t0 = performance.now(); this.rapiT = [...rapikanTanaman(this), performance.now() - t0]; }
     this.batches(renderer);
   }
   // pos ronda di tiap kampung. Dipasang paling akhir dengan undian sendiri, jadi letak bangunan lain tidak bergeser
@@ -170,7 +172,7 @@ export class World {
   sawit(x0, z0, r) { if (x0 > -240 || x0 + CELL < -1040 || z0 > 1240 || z0 + CELL < 540) return; const dz = 7.8, dx = 9; for (let b = Math.ceil(z0 / dz); b * dz < z0 + CELL; b++) for (let a = Math.ceil((x0 - (b & 1) * dx / 2) / dx); a * dx + (b & 1) * dx / 2 < x0 + CELL; a++) { const x = a * dx + (b & 1) * dx / 2 + (hash2(a, b) - 0.5) * 0.7, z = b * dz + (hash2(b, a + 9) - 0.5) * 0.7; if (hash2(a + 41, b) < 0.035 || region(x, z).sawit < 0.5) continue; this.tree('sawit', x, z, r, 1.5); } }
   air(x, z) { if (SUMBAR || KDG) return terrainH(x, z) < mukaAir(x, z) + 0.6; for (const d of DANAU) if (Math.abs(x - d.x) < d.r && Math.abs(z - d.z) < d.r && terrainH(x, z) < d.y + 0.5) return true; return false; }
   // isi sel dalam jangkauan pandang, yang terdekat lebih dulu; budget sel per panggilan
-  siapkan(x, z, budget) { const ci = Math.floor((x + OX) / CELL), cj = Math.floor((z + OZ) / CELL), n = Math.ceil(this.q.view / CELL); if (!this.urut || this.urutN !== n) { this.urutN = n; this.urut = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (i * i + j * j <= n * n) this.urut.push([i, j]); this.urut.sort((a, b) => a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2); } let k = 0; if (this.uK !== ci * 1000 + cj) { this.uK = ci * 1000 + cj; this.uI = 0; } for (; this.uI < this.urut.length && k < budget; this.uI++) { const i = ci + this.urut[this.uI][0], j = cj + this.urut[this.uI][1]; if (i < 0 || j < 0 || i >= GNX || j >= GN || this.isi[i * GN + j]) continue; this.alam(i, j); k++; } return k; }
+  siapkan(x, z, budget) { const ci = Math.floor((x + OX) / CELL), cj = Math.floor((z + OZ) / CELL), n = Math.ceil(this.q.view / CELL); if (!this.urut || this.urutN !== n) { this.urutN = n; this.urut = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (i * i + j * j <= n * n) this.urut.push([i, j]); this.urut.sort((a, b) => a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2); } let k = 0; if (this.uK !== ci * 1000 + cj) { this.uK = ci * 1000 + cj; this.uI = 0; } for (; this.uI < this.urut.length && k < budget; this.uI++) { const i = ci + this.urut[this.uI][0], j = cj + this.urut[this.uI][1]; if (i < 0 || j < 0 || i >= GNX || j >= GN || this.isi[i * GN + j]) continue; this.alam(i, j); rapikanTanaman(this, [this.cells[i * GN + j]]); k++; } return k; }
 
     rock(x, z, r) { if (nearestRoad(x, z).edge < 1.5) return; const s = 0.5 + r() * 1.3; this.put('batu', x, z, r() * 6, s); if (s > 0.7) this.hit(x, z, s * 0.7, s * 0.7, 0, 1, 'batu'); }
   batches(renderer) {

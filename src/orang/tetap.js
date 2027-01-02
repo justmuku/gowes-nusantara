@@ -22,6 +22,8 @@ export class Tetap {
     jm = [7, 21]; for (const q of world.kopdes || []) { const y = q.y + 0.16; let p = ke(q, 3.72, 6.62); jaga('j_sembako', p[0], p[1], q.yaw, y + 0.036, [0.72, 0.1, 0.1]); p = ke(q, -7.6, 8.3); add('orang2', p[0], p[1], q.yaw + 2.6, 1, y); p = ke(q, -0.6, 8.4); add('orang0', p[0], p[1], q.yaw + 3.3, 1, y); p = ke(q, 12.9, 6.2); add('orang3', p[0], p[1], q.yaw + 0.5, 0, y); p = ke(q, -3.5, 13.6); atap = 0; obrol(p[0], p[1], 2); atap = 1; }
     // cafe: tamu yang duduk ngopi, satu yang memesan di bar, dan pesepeda di dekat rak
     { const q = world.cafe; if (q) { jm = [6.5, 23]; const y = q.y + F; for (const t of TAMU) { const p = ke(q, t.x, t.z); add('g_ngopi', p[0], p[1], q.yaw + t.arah, 1, y); } let p = ke(q, -0.75, -1.12); add('orang1', p[0], p[1], q.yaw + Math.PI + 0.15, 0, y); atap = 0; p = ke(q, -1.55, 6.6); add('orang8', p[0], p[1], q.yaw - 1.9, 0); atap = 1; } }
+    // yang duduk ngopi di warung Jl. Al Falah Kandangan
+    jm = [6, 22.5]; atap = 1; for (const [t, x, z, y, yaw] of world.duduk || []) add(t, x, z, yaw, 1, y); atap = 0;
     // loket kedua di pelabuhan
     { const q = world.angkutan?.pelabuhan; if (q) { const [x, z] = ke(q, 12.6, 5.74); jaga('j_apotek', x, z, q.yaw, q.y + 0.31, [0.9, 0.9, 0.9]); } }
     for (const q of world.lahan) {

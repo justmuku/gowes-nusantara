@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Sekitar kedua Tugu Ketupat mengikuti aslinya. Di Tugu Ketupat kecil ada taman I Love Kandangan yang lebar, taman tengah hijau-putih sepanjang Jl. H.M. Yusi, papan arah ke Loksado, serta warung kopi dan kios pulsa yang bisa disinggahi. Di Bundaran Hamalau sekarang terhampar padang rumput berpagar batu kali, trotoar keliling, dan jalan masuk berpohon rindang
+- Tanaman di taman tengah dan tepi jalan dirapikan di semua peta: daun, dahan, dan akar yang rendah tidak lagi menjorok ke aspal
+- Muka toko yang tertinggal di halaman beberapa kantor di Kandangan sudah dicabut
 - Lapangan Lambung Mangkurat punya acara: Kampung Kuliner tiap malam Minggu, Expo, dan Hari Jadi 2 Desember. Dua puluh tendanya dijaga penjual, ramai pembeli, dan jualannya bisa dibeli: ketupat, soto Banjar, wadai, pentol, dodol, sampai jagung bakar. Di luar acara lapangannya kosong; acaranya juga bisa dipilih sendiri di Setelan, bagian Dunia
 - Kantor, sekolah, dan layanan umum di seluruh Kandangan sekarang berdiri di tempat aslinya dengan papan namanya masing-masing: Kodim, Puskesmas, Kecamatan, Perpustakaan, Polsek, PDAM, bank, dinas-dinas, serta enam SMP, SMA, dan SMK
 - Jl. Jenderal Sudirman di Kandangan juga mengikuti aslinya: Gedung Juang beratap bubungan tinggi dengan jangkar dan ranjau lautnya, SPBU, Kejaksaan Negeri, Pengadilan Agama, RSUD Hasan Basry dengan tamannya, dan RS Ceria
@@ -182,6 +185,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The surroundings of both Ketupat Monuments now follow the real place. The small one has the wide I Love Kandangan garden, a green and white median along H.M. Yusi street, road signs to Loksado, and a coffee stall and phone kiosk you can stop at. Hamalau Roundabout is now ringed by open grassland behind a low river-stone wall, a full sidewalk and a tree-lined entry road
+- Plants in medians and along roads have been tidied on every map: low leaves, branches and roots no longer stick out over the asphalt
+- Stray shop fronts left standing in the yards of some Kandangan offices have been removed
 - Lambung Mangkurat Field now hosts events: Culinary Village every Saturday night, the Expo, and the 2 December anniversary. All twenty tents have a seller and a crowd of customers, and you can buy their food: ketupat, Banjar soto, cakes, meatballs, dodol and grilled corn. Outside the events the field is empty; you can also pick an event yourself in Settings, under World
 - Offices, schools and public services across Kandangan now stand in their real places, each with its own name board: the military district office, health centre, district office, library, police post, water company, bank, government departments and six schools
 - Jl. Jenderal Sudirman in Kandangan now follows the real street too: Gedung Juang with its soaring Banjar roof, anchor and sea mines, the petrol station, the prosecutor's office, the religious court, Hasan Basry hospital with its garden, and Ceria hospital
