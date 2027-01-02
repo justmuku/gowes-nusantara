@@ -1,0 +1,34 @@
+# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 32 baris di tekstur papankd4..7 (biasa dan HD).
+# Baris: (baris besar, baris kecil, latar, huruf, bingkai). Jalankan: python3 tools/papan_kd3.py
+import os, glob, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import gaussian_filter as G
+D=os.path.dirname(os.path.abspath(__file__))+'/../public/'
+B=glob.glob('/usr/share/fonts/**/Poppins-Bold.ttf',recursive=True)[0]; AR=glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf',recursive=True)[0]
+L=[('MASJID AGUNG TAQWA','KANDANGAN 1906','#17644a','#ffffff',1),('KANTOR BUPATI','HULU SUNGAI SELATAN','#f2f2ec','#1f3f8c',0),('SEKRETARIAT DPRD','KABUPATEN HULU SUNGAI SELATAN','#e6efd8','#1b4a2a',1),('PENGADILAN NEGERI KANDANGAN','KELAS IB','#e9e1cd','#8a5a1c',0),
+ ('KANTOR POS KANDANGAN','','#17181a','#ffffff',0),('PASAR LOS BATU KANDANGAN','','#2aa3bd','#ffe27a',0),('TERMINAL KOTA KANDANGAN','','#f0c92c','#1f4fa0',1),('RUTAN KELAS IIB KANDANGAN','','#5a3a22','#f4e6c4',1),
+ ('GEDUNG JUANG','DIVISI IV PERTAHANAN KALIMANTAN','#b9b6ae','#3a3834',0),('MUSEUM RAKYAT','HULU SUNGAI SELATAN','#1f4fb0','#ffffff',1),('KEJAKSAAN NEGERI HULU SUNGAI SELATAN','JALAN JENDERAL SUDIRMAN KANDANGAN','#1c1f1e','#f0c84a',0),('PENGADILAN AGAMA KANDANGAN','JALAN JENDERAL SUDIRMAN','#1a1a1c','#e8c460',0),
+ ('RSUD BRIGJEND H. HASAN BASRY','KANDANGAN','#6a55b0','#ffffff',0),('IGD 24 JAM','','#d0282c','#ffffff',0),('RUMAH SAKIT CERIA KANDANGAN','','#efe2dc','#5a4a52',1),('MARKAS KODIM 1003','HULU SUNGAI SELATAN','#2b4a2c','#f2d24a',1),
+ ('PUSKESMAS KANDANGAN','','#f4f6f0','#1f7a44',1),('KANTOR KECAMATAN KANDANGAN','','#f2f2ec','#2a2a2a',1),('SMP NEGERI 1 KANDANGAN','','#1f4fa0','#ffffff',1),('SMP NEGERI 2 KANDANGAN','','#1f4fa0','#ffffff',1),
+ ('BADAN PENGELOLAAN KEUANGAN','DAN PENDAPATAN DAERAH','#f2f4f0','#1a2f5a',1),('KAMPUNG KULINER','SETIAP MALAM MINGGU','#c8302a','#ffe27a',1),('EXPO HULU SUNGAI SELATAN','','#1f5fb8','#ffffff',1),('DIRGAHAYU HULU SUNGAI SELATAN','2 DESEMBER','#f0c02c','#8a1a1a',1),
+ ('KETUPAT KANDANGAN','','#1f6a34','#ffe27a',0),('DODOL KANDANGAN','','#5a2414','#ffd97a',0),('SATE DAN SOTO BANJAR','','#c8441a','#fff2c8',0),('ES KELAPA DAN ES TEH','','#1f8a8a','#ffffff',0),
+ ('PENTOL DAN BAKSO','','#b8282c','#ffffff',0),('NASI KUNING HARUAN','','#e8b020','#5a1c10',0),('WADAI BANJAR','','#8a2c5a','#ffe6b0',0),('JAGUNG BAKAR','','#3a6a24','#fff0a0',0)]
+R=np.random.default_rng(5)
+for hd in (0,1):
+    K=1024 if hd else 512; h=K//8; k=K/512
+    for t in range(4):
+        im=Image.new('RGB',(K,K)); d=ImageDraw.Draw(im)
+        def pas(s,z,w):
+            q=ImageFont.truetype(B,int(z*k))
+            while d.textlength(s,font=q)>w*k: z-=1; q=ImageFont.truetype(B,int(z*k))
+            return q
+        for i in range(8):
+            a,b,bg,fg,bk=L[t*8+i]; y=i*h; d.rectangle((0,y,K,y+h-1),fill=bg)
+            if bk: d.rectangle((4*k,y+4*k,K-4*k-1,y+h-4*k-1),outline=fg,width=int(2*k))
+            x=K/2; w=474
+            if 'TAQWA' in a: x=K*.37; w=340; d.text((K*.84,y+h*.47),'تقوى',font=ImageFont.truetype(AR,int(46*k)),fill=fg,anchor='mm')
+            d.text((x,y+h*(.36 if b else .5)),a,font=pas(a,36 if b else 42,w),fill=fg,anchor='mm')
+            if b: d.text((x,y+h*.75),b,font=pas(b,18,w*.9),fill=fg,anchor='mm')
+        m=np.asarray(im).astype(float); n=G(R.standard_normal((K,K)),(18*k,3*k),mode='wrap'); m*=(1+.04*n/n.std())[...,None]
+        o=D+f'{"hd/" if hd else ""}tex/papankd{t+4}.webp'; Image.fromarray(np.clip(m,0,255).astype('uint8')).save(o,quality=88,method=6); print(o[-22:],os.path.getsize(o))
+        if hd: im.save(f'/tmp/pk{t}.png')

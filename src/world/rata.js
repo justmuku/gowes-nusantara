@@ -2,13 +2,16 @@
 // [x, z, yaw, setengah lebar, setengah dalam, tinggi, lebar lereng ke tanah sekitarnya]. Jalan dan trotoarnya tidak ikut berubah.
 import { SUMBAR, KDG } from './daerah.js';
 import { smooth, lerp } from '../core/util.js';
+import { LOT_KD } from './kota_data.js';
 const DAFTAR = KDG ? [
   [339, -469.2, -2.45, 11, 9.5, 12.13, 6], [175.4, -417.5, 2.23, 8, 8, 12, 5]] // toko sepeda, warung kopi
   : SUMBAR ? [
     [-2360, 2010, 0, 11, 11, 67.45, 18], [1969, 745, 0, 36, 37, 233.2, 22], [-2038, 1159.3, 0, 27, 25, 6.08, 8], [540, -162.5, 0, 21, 19, 237.44, 8], [1690.5, 267.9, -3.05, 10, 8, 231.76, 8], [-1800, 1100.5, 0, 11, 9, 6.35, 5], // mercusuar, istano dan kedua tamannya, masjid, bengkel, toko sepeda
     [765, -180.5, 0, 31, 37, 237.74, 7]] // jam besar dan keempat tamannya
   : [[-470, -3356, 0, 26, 21, 181, 30], [-70, 160.3, 0, 19, 18, 13.02, 6], [1389.8, -1301.8, -0.42, 8, 8, 70.86, 8]]; // candi, Masjid Agung, rumah di kebun teh
-const RATA = DAFTAR.map(([x, z, yaw, a, b, y, m]) => ({ x, z, c: Math.cos(yaw), s: Math.sin(yaw), a, b, y, m, R: Math.hypot(a, b) + m }));
+const jadi = ([x, z, yaw, a, b, y, m]) => ({ x, z, c: Math.cos(yaw), s: Math.sin(yaw), a, b, y, m, R: Math.hypot(a, b) + m }), RATA = DAFTAR.map(jadi);
+// tapak kantor Kandangan baru diratakan setelah kota tersusun, supaya letak rumah dan toko di peta tidak bergeser
+export const ratakanKota = () => { if (RATA.kota) return; RATA.kota = 1; RATA.push(...LOT_KD.map((l) => jadi([l[2], l[3], l[4], l[5], l[6], l[7], 3]))); };
 const luar = (q, x, z) => { const dx = x - q.x, dz = z - q.z; return Math.hypot(Math.max(0, Math.abs(dx * q.c - dz * q.s) - q.a), Math.max(0, Math.abs(dx * q.s + dz * q.c) - q.b)); };
 // tepi = jarak ke tepi jalan terdekat
 export function ratakan(x, z, h, tepi) {

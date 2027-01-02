@@ -4510,6 +4510,12 @@ Museum Rakyat|People's Museum
 Stadion Ganda|Ganda Stadium
 GOR dan Kolam Renang|Sports Hall and Swimming Pool
 Kantor DPRD|Regional Council Office
+Kantor Bupati|Regent's Office
+Rutan Kandangan|Kandangan Detention House
+Pengadilan Negeri Kandangan|Kandangan District Court
+Kantor Pos Kandangan|Kandangan Post Office
+Pendopo Kabupaten|Regency Hall
+Terminal Kota|City Terminal
 Lapangan Lambung Mangkurat|Lambung Mangkurat Field
 Lapangan Stadion Ganda|Ganda Stadium Field
 Lapangan GOR|Sports Hall Field

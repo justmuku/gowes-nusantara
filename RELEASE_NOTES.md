@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Pusat kota Kandangan dibangun ulang mengikuti keadaan aslinya: Masjid Agung Taqwa dengan dua menara segi delapan dan kubah belah ketupat, Pasar Los Batu berwarna tosca dan jingga, serta Kantor Bupati dengan gapuranya
+- Kantor-kantor yang tadinya belum ada sekarang berdiri di tempatnya: DPRD, Pengadilan Negeri, Kantor Pos, Rutan, Pendopo dengan taman rindangnya, dan Terminal Kota. Semuanya bisa dituju dari peta
+- Jalan di pusat kota ikut dipercantik: kerb dan trotoar jingga-putih, taman tengah Jl. A. Yani dengan pohon glodokan dan lampu hias, panji hijau, pot bunga, bangku, dan tong sampah
 - Warga yang badannya robek atau jukungnya hilang saat dilihat dari jarak menengah di mutu Ultra sudah utuh kembali, di ketiga peta
 - Kanopi biru Masjid Agung Taqwa, pasar, dan terminal di Kandangan sekarang atap baja yang bersih, tidak lagi berbercak gelap
 - Kerb Bundaran Ketupat kecil yang tampak patah sudah rata: aspal tiga simpangnya sekarang menyatu di bawah kerb
@@ -176,6 +179,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Central Kandangan has been rebuilt to look like the real town: Masjid Agung Taqwa with its two octagonal minarets and diamond-patterned dome, Los Batu market in turquoise and orange, and the Regent's Office with its gateway
+- Offices that were missing now stand where they should: the regional council, district court, post office, detention house, the Regency Hall with its shady garden, and the City Terminal. You can navigate to all of them from the map
+- The town centre streets look better too: orange and white kerbs and pavements, a planted median on Jl. A. Yani with mast trees and ornamental lamps, green banners, flower pots, benches and bins
 - Residents whose bodies looked torn, or whose boat went missing, at medium distance in Ultra quality are whole again on all three maps
 - The blue canopies of Masjid Agung Taqwa, the market and the terminal in Kandangan are now clean steel roofing without dark patches
 - The broken-looking kerb at the small Ketupat roundabout is now even: the asphalt of its three junctions joins smoothly under the kerb

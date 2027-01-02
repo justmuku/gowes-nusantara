@@ -19,6 +19,8 @@ import { LM_SB, HAL_SB } from './sumbar_isi.js';
 import { pasangAngkutan, gambarAngkutan } from './angkutan.js';
 import { tinggiTapak, TERTIMBUN } from './rata.js';
 import { geserTaqwa } from './banjar2.js';
+import { pasangKota } from './kotakd.js';
+import { diKota } from './kota_data.js';
 import { isiRanah, tepiRanah, bangunRanah, airRanah } from './ranah.js';
 const CELL = 80, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), HC = 24;
 const WALL = ['#eee7d7', '#dfcfae', '#c6d1c4', '#b8cacd', '#e2c0a9', '#d9aea1', '#f1eee7', '#d0d6b6', '#dacbd3', '#a8bfae', '#e4d199', '#bfc9d7'].map(rgb), BRIGHT = ['#e03a2c', '#f2b41c', '#1c8a58', '#2560b8', '#f4f4ee', '#e8742a', '#7a3ca0'].map(rgb), W1 = [1, 1, 1];
@@ -31,7 +33,7 @@ export class World {
     for (const [q, hw, hd, dp] of [...(this.singgah || []).map((o) => [o, 3.3, 4.4, 1.5]), ...this.bengkel.filter((b) => !b.toko).map((b) => [b, 3, 3.6, 1.7])]) { const s = Math.sin(q.yaw), c = Math.cos(q.yaw); this.sapu(q.x + s * dp, q.z + c * dp, hw, hd, q.yaw); this.cabut(/^guard$/, q.x + s * 3.4, q.z + c * 3.4, hw + 1.6, 3.6, q.yaw); }
     this.posKampung(); pasangProyek(this, hapusBenda, hapusPadat); if (KDG) { this.angkutan = terminalKD(); this.bersihDi = [(o) => diLapangKD(o.x, o.z)]; this.kerasDi = []; } else pasangAngkutan(this, hapusBenda, hapusPadat); isiLahan(this, this.lahan);
     for (const o of hapusBenda(this, (o) => /^(rumah|warung|mgadang|mgrumah)\d/.test(o.t) && TERTIMBUN.some((q) => Math.abs(q[0] - o.x) < 0.2 && Math.abs(q[1] - o.z) < 0.2))) hapusPadat(this, (h) => h.kind === 'bangunan' && Math.hypot(h.x - o.x, h.z - o.z) < 0.05);
-    if (KDG) geserTaqwa(this, hapusBenda, hapusPadat);
+    if (KDG) { geserTaqwa(this, hapusBenda, hapusPadat); pasangKota(this, hapusBenda, hapusPadat); this.bersihDi.push((o) => diKota(o.x, o.z, 0.2, true)); this.kerasDi.push((x, z) => diKota(x, z, 0, true)); }
     // batu yang menutupi papan nama tempat, dan tiang lampu tepat di muka pintu toko sepeda
     { const dekat = (o, l, r) => Math.hypot(o.x - l[2], o.z - l[3]) < r, di = (o) => this.LM.some((l) => l[0] === 'papanwisata' && dekat(o, l, 6.5)), muka = (o) => this.LM.some((l) => { if (l[0] !== 'tokosepeda') return false; const dx = o.x - l[2], dz = o.z - l[3], c = Math.cos(l[4]), s = Math.sin(l[4]); return Math.abs(dx * c - dz * s) < 6.5 && dx * s + dz * c > 5 && dx * s + dz * c < 13; }); hapusBenda(this, (o) => o.t === 'batu' && di(o)); hapusPadat(this, (h) => h.kind === 'batu' && di(h)); for (const o of hapusBenda(this, (o) => o.t === 'lampu' && muka(o))) { hapusPadat(this, (h) => h.kind === 'tiang' && dekat(h, [0, 0, o.x, o.z], 0.05)); this.lamps = this.lamps.filter((q) => !dekat(q, [0, 0, o.x, o.z], 2)); } }
     this.batches(renderer);
