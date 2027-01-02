@@ -28,10 +28,13 @@ export const LOT_KD = [
   // kiri-kanan Jembatan Antaludin
   ['kdbnn', 'BNN Kabupaten', -150.8, 122.2, -2.356, 11, 9.8, 12.72, 1, 20, 1.7], ['kdpmi', 'Palang Merah', -166.3, 145.2, -1.95, 11, 10.5, 12.3, 1, 20, 1.7], ['kdzibang', 'Subdenzibang', -177.7, 89.3, 0.785, 15, 17, 12.45, 0, 28],
   ['kdsejiwa', 'Taman Sejiwa', -124, 104, -2.58, 8.5, 6.5, 12.35, 0, 14], ['kdtamanlap', '', -45.6, 10.2, 0.571, 22, 6.8, 12.3, 0, 26], ['kdmukabup', '', -9.2, 18.6, 2.7, 7.6, 4.2, 12.15, 0, 12],
+  // Taman Palidangan Sehati di Jl. Pemuda; kebunnya NAIK_PL meter lebih tinggi daripada plaza di tepi jalan
+  ['kdpalid', 'Taman Palidangan Sehati', -19, -301.1, 0.93, 42, 52.5, 12.02, 1, 62, 4.4],
   // sekitar Tugu Ketupat kecil dan besar
   ['kdtaman2', '', 655.7, -519, 1.186, 16.5, 9.5, 11.99, 1, 20], ['kdsudut', '', 707, -521.5, 0, 15.5, 17.5, 11.86, 0, 24], ['kdwarkop', '', 712.6, -491.3, -0.67, 8.5, 6, 11.9, 1, 14], ['kdkios', '', 661, -475.7, -2.5, 9.5, 5, 12.11, 1, 14],
   ['kdrumahpink', '', 644.8, -499.3, 0.62, 8.5, 6.2, 12.11, 1, 14], ['kdrumahkrem', '', 664.8, -545.6, 1.52, 8.5, 7, 11.96, 1, 14], ['kdrumahputih', '', -927.5, 2742, 1.263, 8, 7, 12.24, 1, 14], ['kdpagarjg', '', -914, 2874, -2.8, 12, 8, 12.26, 0, 20],
 ];
+export const NAIK_PL = 0.39;
 // letak rangka huruf di taman "I love Kandangan": [a, b]
 export const HURUF = [0, 1.15];
 const Q = LOT_KD.map((l) => ({ t: l[0], x: l[2], z: l[3], c: Math.cos(l[4]), s: Math.sin(l[4]), a: l[5], b: l[6], keras: l[8], R: Math.hypot(l[5], l[6]) + 3 }));

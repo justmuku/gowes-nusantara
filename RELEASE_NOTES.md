@@ -1,5 +1,7 @@
 Yang baru di versi ini:
 
+- Taman Palidangan Sehati di Jl. Pemuda, Kandangan, dibangun mengikuti aslinya: gapura lengkung dengan menara kecil beratap biru, plaza bermotif anyaman, lingkaran mozaik dengan pergola, pelataran bergambar, musala, gazebo, dan taman bermain. Malam harinya lampu bohlam dan huruf di gapura menyala
+- Taman Palidangan ramai pengunjung: anak-anak bermain ayunan, para ibu duduk di bangku taman, dan warga mengobrol atau berfoto di muka gapura. Sepeda bisa masuk lewat tanjakan di tengah gapura
 - Jembatan Antaludin di dekat Tugu Dodol, Kandangan, dibangun ulang mengikuti aslinya: gapura bertuliskan Arab-Melayu di kedua ujung, deret tiang lengkung keemasan yang menyala di malam hari, pagar hitam-emas, dan garis tengah kuning. Jalannya kini menanjak dari kedua sisi
 - Bangunan di kiri-kanan Jembatan Antaludin sudah ada: BNN Kabupaten, Palang Merah dengan Unit Donor Darahnya, Subdenzibang, Taman Sejiwa, taman bunga di tepi Lapangan Lambung Mangkurat, dan dinding nama Kantor Bupati di sudut Tugu Dodol
 - Enam jembatan lain di atas Sungai Amandit juga mengikuti aslinya: rangka baja rendah di Jl. 3 Desember, Loklua, dan Jl. Hasan Basri, serta rangka baja tinggi di Jl. Lingkar, Jl. Getek, dan Jl. Nomura. Airnya sekarang cokelat keruh seperti sungai aslinya
@@ -193,6 +195,8 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Palidangan Sehati Park on Jalan Pemuda, Kandangan, is built after the real one: a curved gateway with a small blue-roofed tower, a woven-pattern plaza, a mosaic circle with a pergola, a painted court, a prayer room, a gazebo and a playground. At night the string bulbs and gateway letters light up
+- Palidangan Park is full of visitors: children on the swings, mothers on the benches, and people chatting or taking photos at the gateway. You can ride in over the ramp in the middle of the gateway
 - Antaludin Bridge near the Dodol Monument in Kandangan is rebuilt after the real one: an arch with Arabic-Malay lettering at each end, rows of curved golden posts that glow at night, black and gold railings, and a yellow centre line. The road now climbs to it from both sides
 - The buildings beside Antaludin Bridge are in place: the district narcotics agency, the Red Cross with its blood donor unit, the army engineers' post, Sejiwa Park, the flower garden along Lambung Mangkurat Field, and the Regent's Office name wall at the Dodol Monument corner
 - Six other bridges over the Amandit River also follow the real ones: low steel trusses on 3 Desember, Loklua and Hasan Basri, and tall steel trusses on the Ring Road, Getek and Nomura. The water is now muddy brown like the real river

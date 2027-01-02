@@ -1,4 +1,4 @@
-# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 64 baris di tekstur papankd4..11 (biasa dan HD).
+# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 72 baris di tekstur papankd4..12 (biasa dan HD).
 # Baris: (baris besar, baris kecil, latar, huruf, bingkai). Jalankan: python3 tools/papan_kd3.py
 import os, glob, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -20,7 +20,9 @@ L=[('MASJID AGUNG TAQWA','KANDANGAN 1906','#17644a','#ffffff',1),('KANTOR BUPATI
  ('LOKSADO  →','←  TERMINAL BUS KANDANGAN','#17644a','#ffffff',1),('BANJARMASIN  ↑','LOKSADO  ↑','#17644a','#ffffff',1),('DODOL KANDANGAN','OLEH-OLEH KHAS HULU SUNGAI SELATAN','#f0c02c','#8a1a1a',0),('AYO BERSEPEDA','SETIAP MINGGU PAGI KELILING KANDANGAN','#1f6fc0','#ffffff',0),
  ('WARUNG KOPI AL FALAH','','#5a2c1a','#ffe2a0',0),('KIOS PULSA MELATI','ISI ULANG DAN AKSESORI','#3a2a8a','#ffffff',0),('JAGA KEBERSIHAN KOTA','BUANG SAMPAH PADA TEMPATNYA','#1f8a52','#ffffff',1),('SELAMAT DATANG DI KANDANGAN','KOTA KETUPAT DAN DODOL','#c8302a','#ffe27a',1),
  ('BADAN NARKOTIKA NASIONAL','KABUPATEN HULU SUNGAI SELATAN','#f4f4f0','#16181c',1),('PALANG MERAH INDONESIA','KABUPATEN HULU SUNGAI SELATAN','#f4f4f0','#b01c20',1),('UDD 24 JAM','UNIT DONOR DARAH','#f6f6f2','#c0242a',0),('SUBDENZIBANG KANDANGAN','','#35382f','#d8b048',1),
- ('BNN KABUPATEN HULU SUNGAI SELATAN','','#7cc4e0','#14306a',0),('STOP NARKOBA','HIDUP SEHAT TANPA NARKOBA','#141a48','#ffd24a',0),('KANTOR BUPATI HULU SUNGAI SELATAN','JALAN PANGERAN ANTASARI KANDANGAN','#efe9da','#2c2c2c',0),('TAMAN SEJIWA KANDANGAN','','#17644a','#ffffff',1)]
+ ('BNN KABUPATEN HULU SUNGAI SELATAN','','#7cc4e0','#14306a',0),('STOP NARKOBA','HIDUP SEHAT TANPA NARKOBA','#141a48','#ffd24a',0),('KANTOR BUPATI HULU SUNGAI SELATAN','JALAN PANGERAN ANTASARI KANDANGAN','#efe9da','#2c2c2c',0),('TAMAN SEJIWA KANDANGAN','','#17644a','#ffffff',1),
+ ('@palidangan','','#a3a7ab','#f0b020',0),('TAMAN PALIDANGAN SEHATI','JAGA KEBERSIHAN DAN KEINDAHAN TAMAN','#f6f6f2','#1f3f8c',1),('RUANG BERMAIN RAMAH ANAK','TAMAN PALIDANGAN SEHATI','#f0c02c','#1f4f90',1),('KAWASAN TANPA ROKOK','','#f6f6f2','#c0242a',1),
+ ('MUSALA','','#17644a','#ffffff',0),('TOILET','','#1f5fb8','#ffffff',0),('RUANG LAKTASI DAN P3K','','#c84a7a','#ffffff',0),('@sampah','','#2f9a52','#ffffff',0)]
 # huruf panah tidak ada di Poppins: digambar sebagai bentuk
 def teks(d,x,y,s,q,fg):
     if not any(c in s for c in '→←↑'): d.text((x,y),s,font=q,fill=fg,anchor='mm'); return
@@ -34,6 +36,19 @@ def teks(d,x,y,s,q,fg):
             r=z*.38; cx=X+l/2; P=[(-r,-r*.28),(r*.1,-r*.28),(r*.1,-r*.8),(r,0),(r*.1,r*.8),(r*.1,r*.28),(-r,r*.28)]; P=[(u,v) if b=='→' else (-u,v) if b=='←' else (v,-u) for u,v in P]; d.polygon([(cx+u,y+v) for u,v in P],fill=fg)
         else: d.text((X,y),b,font=q,fill=fg,anchor='lm')
         X+=l
+# baris yang digambar sendiri: huruf sambung di gapura Taman Palidangan (menyala di malam hari) dan kotak sampah pilah
+def khusus(im,d,a,y,h,K):
+    if a=='@sampah':
+        d.rectangle((K//2,y,K,y+h-1),fill='#e07a24')
+        for x,s in ((K*.25,'ORGANIK'),(K*.75,'ANORGANIK')): d.text((x,y+h*.5),s,font=ImageFont.truetype(B,int(h*.3)),fill='#ffffff',anchor='mm')
+        return
+    S=3; Y=os.path.dirname(os.path.abspath(__file__))+'/lib/yesteryear.ttf'; g=Image.new('RGB',(K*S,h*S),'#8f9397'); e=ImageDraw.Draw(g); H=h*S
+    def tulis(s,x,z,by,w,tb):
+        q=ImageFont.truetype(Y,int(z)); W=e.textlength(s,font=q)
+        for k in range(int(H*.035),0,-1): e.text((x+k*.5,by+k),s,font=q,fill='#5a3410' if s[0]!='T' else '#5a1210',anchor='ls',stroke_width=int(tb),stroke_fill='#5a3410' if s[0]!='T' else '#5a1210')
+        e.text((x,by),s,font=q,fill=w,anchor='ls',stroke_width=int(tb),stroke_fill=w); return x+W
+    x=tulis('Taman',K*S*.03,H*.66,H*.64,'#e03030',H*.008); tulis('Palidangan Sehati',x+H*.12,H*.85,H*.72,'#f6b81c',H*.012)
+    im.paste(g.resize((K,h),Image.LANCZOS),(0,y))
 R=np.random.default_rng(5)
 for hd in (0,1):
     K=1024 if hd else 512; h=K//8; k=K/512
@@ -45,11 +60,12 @@ for hd in (0,1):
             return q
         for i in range(8):
             a,b,bg,fg,bk=L[t*8+i]; y=i*h; d.rectangle((0,y,K,y+h-1),fill=bg)
+            if a[0]=='@': khusus(im,d,a,y,h,K); continue
             if bk: d.rectangle((4*k,y+4*k,K-4*k-1,y+h-4*k-1),outline=fg,width=int(2*k))
             x=K/2; w=474
             if 'TAQWA' in a: x=K*.37; w=340; d.text((K*.84,y+h*.47),'تقوى',font=ImageFont.truetype(AR,int(46*k)),fill=fg,anchor='mm')
             pn=any(c in a for c in '→←↑'); teks(d,x,y+h*(.31 if pn else .36 if b else .5),a,pas(a,25 if pn else 36 if b else 42,w),fg)
             if b: teks(d,x,y+h*(.69 if pn else .75),b,pas(b,25 if pn else 18,w*.9),fg)
-        m=np.asarray(im).astype(float); n=G(R.standard_normal((K,K)),(18*k,3*k),mode='wrap'); m*=(1+.04*n/n.std())[...,None]
+        m=np.asarray(im).astype(float); n=G(R.standard_normal((K,K)),(18*k,3*k),mode='wrap'); n=n/n.std(); n[[y for i in range(8) if L[t*8+i][0]=='@palidangan' for y in range(i*h,i*h+h)]]=0; m*=(1+.04*n)[...,None]
         o=D+f'{"hd/" if hd else ""}tex/papankd{t+4}.webp'; Image.fromarray(np.clip(m,0,255).astype('uint8')).save(o,quality=88,method=6); print(o[-22:],os.path.getsize(o))
         if hd: im.save(f'/tmp/pk{t}.png')

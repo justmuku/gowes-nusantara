@@ -1,6 +1,7 @@
 // Paket warga Kandangan (Banjar Hulu): sarung dan peci, kerudung dengan kain sasirangan, tanggui di kepala petani dan pendayung, serta kegiatan setempat (banjar_giat.js).
 // Susunannya sama dengan paket di ranah.js. Ucapannya ada di game/banjar_data.js.
 import * as giat from './banjar_giat.js';
+import './taman_giat.js';
 const UNI = ['badan', 'hijab'], UDA = ['badan', 'rambut', 'peci'], UDS = [...UDA, 'sandang'], RMB = ['badan', 'rambut'], PT = '#ffffff';
 const WB = { baju: 1, kepala: 4, kulit: 5 }, WU = { baju: 1, kepala: 4, celana: 6, kulit: 5 }, WL = { baju: 1, celana: 3, aksen: 6, kulit: 7 }, WA = { baju: 1, celana: 6, aksen: 6, kulit: 7 }, WP = { baju: 1, celana: 3, kulit: 7 }, WK = { kulit: 5 };
 const SK = { celana: PT, aksen: PT }, HT = { kepala: '#15161a' }, JLN = { am: 0.94, ay: [0.9, 0.85], kaki: 0.12, lentur: 0.1, pinggul: 0.9 }, KAIN = { rok: 0.75, kaki: 0.05, lebar: -0.02 }, TANI = { sepatu: '#1e2723', kaus: '#232d28' };
@@ -37,12 +38,14 @@ export const BARU_KD = {
   g_lamang: { v: 0.95, asal: 'orang2', giat: 'lamang', laju: 0.085, benda: ['dingklik', 'bumbung'], opsi: o('uda', [...UDA, 'duduk'], HT, { ...JLN, am: 0.8, kaki: 0.2, lebar: 0.02, L: -0.02 }, WL) },
   g_balogo: { v: 1.2, anak: 1, asal: 'orang4', giat: 'balogo', laju: 0.15, benda: ['campa', 'logo', 'logo2'], opsi: o('sd', RMB, { sepatu: '#4a3626' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
   g_ayun: { v: 0.95, asal: 'orang1', giat: 'ayun', laju: 0.125, benda: ['dingklik', 'ayunan'], opsi: o('uni', [...UNI, 'pangku', 'duduk'], {}, { ...KAIN, am: 0.78, ay: [0.8, 0.8], pinggul: 1.5, lentur: 0.06 }, WU) },
+  g_berayun: { v: 1.25, anak: 1, asal: 'orang4', giat: 'berayun', laju: 0.19, benda: ['kursiayun'], opsi: o('sd', RMB, { sepatu: '#3a3a44' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
+  g_santai: { v: 0.95, asal: 'orang3', giat: 'santai', laju: 0.075, benda: [], opsi: o('bundo', [...UNI, 'pangku', 'duduk'], SK, { ...KAIN, am: 0.76, ay: [0.7, 0.7], pinggul: 1.4, lentur: 0.08 }, WB) },
   g_jukung: { v: 0.8, asal: 'orang7', giat: 'jukung', laju: 0.14, benda: ['jukung', 'dayung', 'tanggui'], opsi: o('bundo', [...UNI, 'pangku', 'duduk'], SK, { ...KAIN }, WB) },
   g_lunta: { v: 0.8, asal: 'orang0', giat: 'lunta', laju: 0.12, benda: ['jukung2', 'gulung', 'jala', 'talij', 'tanggui'], opsi: o('pria', RMB, { sepatu: '#6a4a34', kulit: 'gelap' }, { ...JLN }, WP) },
 };
 export const PAKET_KD = {
-  RUPA, giat, HEWAN: /^komodo$/, CADANG: { hemat: 980e3, biasa: 2620e3, hd: 3420e3 }, RUMAH: null,
-  daftar: (hm) => ['orang11', 'orang13', 'orang14', 'orang17', 'orang18', 'orang19', 'orang16', 'g_ngopi', 'g_sapu', 'g_dodol', 'g_anyam', 'g_jukung', 'g_lamang', 'g_ayun', 'g_panggang', 'g_balogo', 'g_lunta', 'g_bocah', 'g_tanam', 'g_macul', 'orang15', 'g_jemur', 'g_ronda', 'g_aduk', 'g_layang', 'g_kakek', 'g_mancing'].filter((n) => !hm || !/^(g_mancing|g_kakek|g_jemur|g_layang|orang16|g_ronda|orang15|g_lunta)$/.test(n)),
+  RUPA, giat, HEWAN: /^komodo$/, CADANG: { hemat: 980e3, biasa: 2860e3, hd: 3790e3 }, RUMAH: null,
+  daftar: (hm) => ['orang11', 'orang13', 'orang14', 'orang17', 'orang18', 'orang19', 'orang16', 'g_ngopi', 'g_sapu', 'g_dodol', 'g_anyam', 'g_jukung', 'g_lamang', 'g_ayun', 'g_berayun', 'g_santai', 'g_panggang', 'g_balogo', 'g_lunta', 'g_bocah', 'g_tanam', 'g_macul', 'orang15', 'g_jemur', 'g_ronda', 'g_aduk', 'g_layang', 'g_kakek', 'g_mancing'].filter((n) => !hm || !/^(g_berayun|g_santai|g_mancing|g_kakek|g_jemur|g_layang|orang16|g_ronda|orang15|g_lunta)$/.test(n)),
   HUNI: [['ibu', ['orang3'], 5, 2], ['ibu2', ['orang1', 'orang11'], 3, 3], ['tani', ['orang5'], 4, 0], ['ibutani', ['orang1'], 2.6, 0], ['tukang', ['orang18'], 1.4, 1.2], ['kerja', ['orang8', 'orang11', 'orang1'], 1.2, 5], ['sd', ['orang17', 'orang4'], 3, 1.8], ['layang', ['orang4'], 1.8, 0.4], ['sma', ['orang19'], 1.6, 1.6], ['muda', ['orang0', 'orang11'], 1.4, 3], ['kakek', ['orang13', 'orang6'], 2.6, 1.4], ['nenek', ['orang14', 'orang7'], 2.2, 1], ['santai', ['orang2'], 2.2, 2.4]],
   JADWAL: {
     ibutani: [[6.2, 11.2, 'tanam'], [11.5, 13.1, 'warung'], [13.3, 16.4, 'tanam'], [16.7, 18.1, 'ngobrol']],

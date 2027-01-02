@@ -12,11 +12,11 @@ export function medanKD() {
   return siap;
 }
 // warna kanstin dan ubin menurut kawasannya: pusat kota jingga-putih, sekitar Kantor Pos dan kantor keuangan hijau-putih, selebihnya hitam-putih
-export const warnaKanstin = (x, z) => (!KDG ? null : Math.hypot(x - 112, z + 307) < 60 || (Math.hypot(x - 95, z + 88) < 34) ? [0x1f5a3c, 0xe8e6dc, 0] : Math.hypot(x - BB[0], z - BB[1]) < 120 ? [0x5a5850, 0xdad7cc, 2] : Math.hypot(x, z) < 345 ? [0xe0722c, 0xf0ede2, 1] : null);
+export const warnaKanstin = (x, z) => (!KDG ? null : Math.hypot(x - 112, z + 307) < 60 || (Math.hypot(x - 95, z + 88) < 34) ? [0x1f5a3c, 0xe8e6dc, 0] : Math.hypot(x - BB[0], z - BB[1]) < 120 ? [0x5a5850, 0xdad7cc, 2] : Math.hypot(x - 24, z + 262) < 61 ? [0x2c6a48, 0xe8e6dc, 3] : Math.hypot(x, z) < 345 ? [0xe0722c, 0xf0ede2, 1] : null);
 export const WM = 0.55;
 // trotoar di tepi luar kedua bundaran Tugu Ketupat dan pangkal jalan yang keluar darinya: [awal, akhir, sisi (0 = keduanya)]
 export function tepiKD(e) {
-  if (!KDG) return null; const p = (s, o = 0) => pointAt(e, s, o, {}), luar = ([x, z]) => { const a = p(e.len / 2, 2), b = p(e.len / 2, -2); return Math.hypot(a.x - x, a.z - z) > Math.hypot(b.x - x, b.z - z) ? 1 : -1; }, m = p(e.len / 2);
+  if (!KDG) return null; const p = (s, o = 0) => pointAt(e, s, o, {}), luar = ([x, z]) => { const a = p(e.len / 2, 2), b = p(e.len / 2, -2); return Math.hypot(a.x - x, a.z - z) > Math.hypot(b.x - x, b.z - z) ? 1 : -1; }, m = p(e.len / 2); if (e.t.id === 2 && (Math.hypot(m.x - 17, m.z + 250) < 9 || Math.hypot(m.x - 57, m.z + 303) < 9)) return [0, e.len, 0]; // Jl. Pemuda di muka Taman Palidangan
   if (e.name === 'Bundaran Hamalau') return [0, e.len, luar(BB)]; if (e.name === 'Bundaran Ketupat II') return m.x > 684 ? [0, e.len, 1 * luar(BK)] : null;
   const A = p(0), B = p(e.len), pangkal = (q, [x, z], r) => Math.hypot(q.x - x, q.z - z) < r; for (const [q, aw] of [[A, 1], [B, 0]]) { const l = pangkal(q, BB, 38) ? (e.t.id === 2 ? 74 : 28) : pangkal(q, BK, 12) && e.t.id === 0 ? 46 : 0; if (!l) continue; const sd = pangkal(q, BK, 12) ? (p(e.len / 2, 2).x > m.x ? 1 : -1) : 0; return aw ? [0, Math.min(e.len, l), sd] : [Math.max(0, e.len - l), e.len, sd]; }
   return null;
