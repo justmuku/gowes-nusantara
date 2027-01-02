@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Lapangan Lambung Mangkurat punya acara: Kampung Kuliner tiap malam Minggu, Expo, dan Hari Jadi 2 Desember. Dua puluh tendanya dijaga penjual, ramai pembeli, dan jualannya bisa dibeli: ketupat, soto Banjar, wadai, pentol, dodol, sampai jagung bakar. Di luar acara lapangannya kosong; acaranya juga bisa dipilih sendiri di Setelan, bagian Dunia
 - Kantor, sekolah, dan layanan umum di seluruh Kandangan sekarang berdiri di tempat aslinya dengan papan namanya masing-masing: Kodim, Puskesmas, Kecamatan, Perpustakaan, Polsek, PDAM, bank, dinas-dinas, serta enam SMP, SMA, dan SMK
 - Jl. Jenderal Sudirman di Kandangan juga mengikuti aslinya: Gedung Juang beratap bubungan tinggi dengan jangkar dan ranjau lautnya, SPBU, Kejaksaan Negeri, Pengadilan Agama, RSUD Hasan Basry dengan tamannya, dan RS Ceria
 - Pusat kota Kandangan dibangun ulang mengikuti keadaan aslinya: Masjid Agung Taqwa dengan dua menara segi delapan dan kubah belah ketupat, Pasar Los Batu berwarna tosca dan jingga, serta Kantor Bupati dengan gapuranya
@@ -181,6 +182,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Lambung Mangkurat Field now hosts events: Culinary Village every Saturday night, the Expo, and the 2 December anniversary. All twenty tents have a seller and a crowd of customers, and you can buy their food: ketupat, Banjar soto, cakes, meatballs, dodol and grilled corn. Outside the events the field is empty; you can also pick an event yourself in Settings, under World
 - Offices, schools and public services across Kandangan now stand in their real places, each with its own name board: the military district office, health centre, district office, library, police post, water company, bank, government departments and six schools
 - Jl. Jenderal Sudirman in Kandangan now follows the real street too: Gedung Juang with its soaring Banjar roof, anchor and sea mines, the petrol station, the prosecutor's office, the religious court, Hasan Basry hospital with its garden, and Ceria hospital
 - Central Kandangan has been rebuilt to look like the real town: Masjid Agung Taqwa with its two octagonal minarets and diamond-patterned dome, Los Batu market in turquoise and orange, and the Regent's Office with its gateway

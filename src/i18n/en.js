@@ -4961,4 +4961,21 @@ Nasi itik 3 porsi|3 portions of duck rice
 RM Ketupat & Haruan Julak|Julak's Ketupat & Snakehead House
 Ketupat Kandangan 3 porsi|3 portions of Kandangan ketupat
 Nasi haruan 2 porsi|2 portions of snakehead with rice
+* sedang ramai di Lapangan Lambung Mangkurat|{1} is in full swing at Lambung Mangkurat Field
+Kampung Kuliner|Culinary Village
+Kampung Kuliner tiap malam Minggu, expo, dan hari jadi kabupaten datang sesuai jadwalnya|Culinary Village every Saturday night, the expo and the regency anniversary follow their schedule
+Lapangannya dibiarkan kosong|The field stays empty
+Acaranya berlangsung terus sampai pilihan ini diganti|The event keeps running until you change this
+Ikut jadwal|Follow the schedule
+Hari Jadi|Anniversary
+Expo Hulu Sungai Selatan|Hulu Sungai Selatan Expo
+Hari Jadi Hulu Sungai Selatan|Hulu Sungai Selatan Anniversary
+Ketupat Kandangan|Kandangan Ketupat
+Sate dan Soto Banjar|Satay and Banjar Soto
+Wadai Banjar|Banjar Cakes
+Es Kelapa dan Es Teh|Iced Coconut and Iced Tea
+Pentol dan Bakso|Meatballs
+Nasi Kuning Haruan|Yellow Rice with Snakehead
+Dodol Kandangan|Kandangan Dodol
+Jagung Bakar|Grilled Corn
 `;

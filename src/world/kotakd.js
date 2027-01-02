@@ -8,7 +8,7 @@ import { LOT_KD, tindih } from './kota_data.js';
 import { KT, TN, GANTI, KERAS } from './kota_isi.js';
 import './kotakd2.js';
 import './kotakd3.js';
-import { edges, nearestRoad, pointAt } from './map.js';
+import { edges, nearestRoad, pointAt, terrainH } from './map.js';
 import { LEBAR } from './trotoar.js';
 import { ratakanKota } from './rata.js';
 import { medanKD } from './median.js';
@@ -200,6 +200,9 @@ kecil('kdtong', 140, (g) => { for (const [x, c] of [[-0.32, 0xc8742c], [0.32, 0x
 // bangku kayu berkaki bata lengkung
 kecil('kdbangku', 160, (g) => { for (const s of [-1, 1]) { g.s('concrete', 0x8a6a58, 0.9).box(s * 0.85, -0.05, 0, 0.2, 0.5, 0.6, 1.2); g.cyl([s * 0.95, 0.5, 0], [s * 0.75, 0.5, 0], 0.27, 0.27, 12); } g.s('woodold', 0xd8c0a0, 0.8); for (let i = 0; i < 4; i++) g.box(0, 0.42, -0.2 + i * 0.13, 1.5, 0.05, 0.1, 1); g.box(0, 0.62, -0.27, 1.5, 0.28, 0.05, 1); });
 
+// pagar Lapangan Lambung Mangkurat di sisi Jl. A. Yani dengan bukaan di tengahnya, dan pilar hitam berhuruf emas di taman sudutnya
+dua(() => { const g = G(), o = { uj: EMAS, h: 1.2, tb: 0.38, jr: 3.4, ti: 0xf4f2ea, lt: 0.44 }; pagarKD(g, [0, 38], [0, 5.6], o); pagarKD(g, [0, -5.6], [0, -38], o); for (const s of [-1, 1]) { g.s('plaster', 0xf4f2ea, 0.75).box(0, -0.3, s * 5.6, 0.8, 2.7, 0.8, 2, 'fblr'); g.s('plaster', 0xe2b24c, 0.7).box(0, 2.4, s * 5.6, 1.04, 0.14, 1.04); } daftar('kdpagarlap', g, 1, 1, 420); });
+dua(() => { const g = G(), q = segi8(0, 0, 2.1), p = segi8(0, 0, 1.8); g.s('ubin', 0xe8e4da, 0.45); cincin(g, q, -0.3, q, 0.5, 1); cincin(g, q, 0.5, p, 0.52, 1); g.s('rumput', 0xbfd69a, 0.95).cyl([0, 0.3, 0], [0, 0.48, 0], 1.78, 1.78, 8); g.s('hutan', 0x7aa84a, 0.95); for (let i = 0; i < 8; i++) g.ball(Math.cos(i * 0.785) * 1.35, 0.6, Math.sin(i * 0.785) * 1.35, 0.32, 0.26, 0.32, 7, 5); g.s('ubin', 0xd8d4ca, 0.5).box(0, 0.3, 0, 1.5, 0.5, 1.1, 1); g.s('white', 0x1c1d1f, 0.35, 0.2).box(0, 0.8, 0, 1.15, 4.0, 0.7); g.s('white', EMAS, 0.35, 0.6).box(0, 4.8, 0, 1.3, 0.12, 0.85).box(0, 0.8, 0, 1.3, 0.1, 0.85); for (const a of [0, PI]) { g.push(0, 0, 0, a); g.s('white', EMAS, 0.35, 0.6).cyl([0, 3.9, 0.35], [0, 3.9, 0.39], 0.44, 0.44, RC ? 22 : 10); g.s('white', 0x1c1d1f, 0.4, 0.2).cyl([0, 3.9, 0.39], [0, 3.9, 0.4], 0.36, 0.36, RC ? 22 : 10); g.s('white', EMAS, 0.35, 0.6).box(0, 3.88, 0.4, 0.03, 0.28, 0.012, 0, 'f').box(0.09, 3.885, 0.4, 0.2, 0.03, 0.012, 0, 'f'); for (let k = 0; k < 4; k++) for (let i = 0; i < 2; i++) g.box(-0.2 + i * 0.4, 1.35 + k * 0.5, 0.352, 0.3, 0.32, 0.01, 0, 'f'); g.pop(); } daftar('kdpilar', g, 1.2, 1.2, 420); });
 // padatan tiap tapak: [a, b, setengah lebar, setengah dalam, tinggi]
 Object.assign(KT, { // pagar dan bangunan
   kddprd: [[0, -6, 19, 9.3, 12], [4, 15.7, 16.4, 0.25, 1.5]], kdrutan: [[0, 0, 18, 22.5, 6]], kdpn: [[0, -6.6, 16.2, 7.8, 9], [-11.6, 14.7, 5.3, 0.25, 1.5], [3.4, 14.7, 3.7, 0.25, 1.5], [11.6, 13.9, 4.5, 0.45, 2.8], ...[-4.8, -1.7, 1.7, 4.8].map((x) => [x, 5.6, 0.3, 0.3, 8]), ...[-15.6, -8.8].map((x) => [x, 7.8, 0.15, 3.1, 2.5])],
@@ -234,6 +237,8 @@ export function pasangKota(w, hapusBenda, hapusPadat) {
     const B = hapusBenda(w, kena), ada = (h) => B.some((o) => Math.abs(o.x - h.x) < 0.06 && Math.abs(o.z - h.z) < 0.06); hapusPadat(w, (h) => ada(h) || (h.kind !== 'bangunan' && di(h, -0.2))); w.lamps = w.lamps.filter((l) => !di(l, 1));
     w.put(t, x, z, yaw, 1, W1, y); for (const [A, D, hw, hd, h] of KT[t] || []) if (h) { const [X, Z] = KE(q, A, D); w.hit(X, Z, hw, hd, yaw, h, 'bangunan'); } for (const [n, A, D, k] of TN[t] || []) { const [X, Z] = KE(q, A, D); tanam(w, r, n, X, Z, k); } if (nama) w.LM.push([t, nama, x, z, yaw, null, rj]);
   }
+  // muka lapangan di sepanjang Jl. A. Yani dibiarkan terbuka, tanpa rumah dan toko
+  { const q = w.lahan.find((l) => l.t === 'alun'); if (q) { const c = Math.cos(q.yaw), s = Math.sin(q.yaw), B = hapusBenda(w, (o) => { const dx = o.x - q.x, dz = o.z - q.z, a = dx * c - dz * s, b = dx * s + dz * c; return a > 27 && a < 46 && Math.abs(b) < 43 && (P[o.t]?.w > 2 && P[o.t].d > 2 && !/^(kd(?!p\d)|papan)/.test(o.t) || /^(rtikung|pagar|tembok|tong)$/.test(o.t)); }); hapusPadat(w, (h) => h.kind === 'bangunan' && B.some((o) => Math.hypot(o.x - h.x, o.z - h.z) < 0.06)); const [x, z] = KE(q, q.hw - 0.4, 0); w.put('kdpagarlap', x, z, q.yaw, 1, W1, q.y ?? terrainH(x, z)); /* papan nama lapangan digeser supaya tidak menutup pintu masuknya */ const l = w.LM.find((k) => k[1] === 'Lapangan Lambung Mangkurat'), dekat = (o) => Math.hypot(o.x - l[2], o.z - l[3]) < 3.6, [ox, oz] = [l[2], l[3]], pn = hapusBenda(w, (o) => /^papanwisata/.test(o.t) && dekat(o)), hp = []; hapusPadat(w, (h) => { if (h.kind === 'tiang' || !dekat(h)) return false; if (!hp.includes(h)) hp.push(h); return true; }); const gx = s * 12.5, gz = c * 12.5; for (const o of pn) w.put(o.t, o.x + gx, o.z + gz, o.yaw, o.s, o.tint, o.y); for (const h of hp) w.hit(h.x + gx, h.z + gz, h.hw, h.hd, Math.atan2(h.s, h.c), h.h, h.kind); hapusBenda(w, (o) => /^kd(pot|panji|tong|bangku)$/.test(o.t) && Math.hypot(o.x - ox - gx, o.z - oz - gz) < 3.4); l[2] += gx; l[3] += gz; for (const s of [-1, 1]) { const [X, Z] = KE(q, q.hw - 0.4, s * 21.8); w.hit(X, Z, 0.25, 16.4, q.yaw, 1.4, 'bangunan'); } const [X, Z] = KE(q, q.hw - 4.2, -q.hd + 3.4); w.put('kdpilar', X, Z, q.yaw + PI / 2, 1, W1); w.hit(X, Z, 1.9, 1.9, q.yaw, 1, 'bangunan'); } }
   perabot(w, r, hapusBenda, hapusPadat);
 }
 // perabot di trotoar jalan-jalan pusat kota dan di taman tengah Jl. A. Yani

@@ -4,7 +4,7 @@ import { jendela } from './banjar2.js';
 const PI = Math.PI;
 export const KREM = 0xeadfc6, PUTIH = 0xf3f1ea, BATA = 0xb8704c, HITAM = 0x23272a, EMAS = 0xd9ab48, TOSCA = 0x2f9488, BIRU = 0x5a8ccc, MERAHT = 0xc96a52;
 // papan nama baris ke-i (tools/papan_kd3.py), menghadap +z, tepi bawah di y
-export const papanN = (g, i, x, y, z, w, h, t = 0.08) => { const k = i % 8; g.s('concrete', 0x6a6a6a, 0.7).box(x, y - 0.04, z - t / 2 - 0.004, w + 0.1, h + 0.08, t, 1, 'lrtub'); g.s('papankd' + (4 + (i >> 3)), 0xffffff, 0.55, 2); g.quad([x - w / 2, y, z], [x + w / 2, y, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z], [0, 1 - (k + 1) / 8, 1, 1 - k / 8]); };
+export const papanN = (g, i, x, y, z, w, h, t = 0.08, col = 0xffffff) => { const k = i % 8; g.s('concrete', 0x6a6a6a, 0.7).box(x, y - 0.04, z - t / 2 - 0.004, w + 0.1, h + 0.08, t, 1, 'lrtub'); g.s('papankd' + (4 + (i >> 3)), col, 0.55, 2); g.quad([x - w / 2, y, z], [x + w / 2, y, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z], [0, 1 - (k + 1) / 8, 1, 1 - k / 8]); };
 // pagar lurus dari a ke b [x, z]: dinding rendah, jeruji besi, tiang bertopi
 export function pagarKD(g, a, b, o = {}) {
   const { h = 1.3, tb = 0.42, td = 0xe9e4d4, ti = 0xf3f1ea, tp = 0xe2b24c, bs = HITAM, uj = 0, jr = 3, wajik = 0, segi = 0, awal = 1, akhir = 1, lt = 0.4 } = o, dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), n = Math.max(1, Math.round(l / jr)); g.push(a[0], 0, a[1], Math.atan2(-dz, dx));
