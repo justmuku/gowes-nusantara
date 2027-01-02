@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Gerakan anak di ayunan Taman Palidangan diperbaiki: jari melingkar di rantai, siku menggantung ke bawah, badan rebah dan kaki lurus saat melaju ke depan, lalu duduk tegak dengan kaki terlipat saat kembali. Kerudung beberapa ibu yang bolong di bahu juga sudah rapat, di peta Kandangan dan Sumatera Barat
 - Taman Palidangan Sehati di Jl. Pemuda, Kandangan, dibangun mengikuti aslinya: gapura lengkung dengan menara kecil beratap biru, plaza bermotif anyaman, lingkaran mozaik dengan pergola, pelataran bergambar, musala, gazebo, dan taman bermain. Malam harinya lampu bohlam dan huruf di gapura menyala
 - Taman Palidangan ramai pengunjung: anak-anak bermain ayunan, para ibu duduk di bangku taman, dan warga mengobrol atau berfoto di muka gapura. Sepeda bisa masuk lewat tanjakan di tengah gapura
 - Jembatan Antaludin di dekat Tugu Dodol, Kandangan, dibangun ulang mengikuti aslinya: gapura bertuliskan Arab-Melayu di kedua ujung, deret tiang lengkung keemasan yang menyala di malam hari, pagar hitam-emas, dan garis tengah kuning. Jalannya kini menanjak dari kedua sisi
@@ -195,6 +196,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Children on the swings in Palidangan Park now move naturally: fingers wrap the chains, elbows hang down, they lean back with straight legs on the way forward, then sit up with legs tucked on the way back. The gap at the shoulder of some headscarves is also closed, on the Kandangan and West Sumatra maps
 - Palidangan Sehati Park on Jalan Pemuda, Kandangan, is built after the real one: a curved gateway with a small blue-roofed tower, a woven-pattern plaza, a mosaic circle with a pergola, a painted court, a prayer room, a gazebo and a playground. At night the string bulbs and gateway letters light up
 - Palidangan Park is full of visitors: children on the swings, mothers on the benches, and people chatting or taking photos at the gateway. You can ride in over the ramp in the middle of the gateway
 - Antaludin Bridge near the Dodol Monument in Kandangan is rebuilt after the real one: an arch with Arabic-Malay lettering at each end, rows of curved golden posts that glow at night, black and gold railings, and a yellow centre line. The road now climbs to it from both sides

@@ -38,7 +38,7 @@ export const BARU_KD = {
   g_lamang: { v: 0.95, asal: 'orang2', giat: 'lamang', laju: 0.085, benda: ['dingklik', 'bumbung'], opsi: o('uda', [...UDA, 'duduk'], HT, { ...JLN, am: 0.8, kaki: 0.2, lebar: 0.02, L: -0.02 }, WL) },
   g_balogo: { v: 1.2, anak: 1, asal: 'orang4', giat: 'balogo', laju: 0.15, benda: ['campa', 'logo', 'logo2'], opsi: o('sd', RMB, { sepatu: '#4a3626' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
   g_ayun: { v: 0.95, asal: 'orang1', giat: 'ayun', laju: 0.125, benda: ['dingklik', 'ayunan'], opsi: o('uni', [...UNI, 'pangku', 'duduk'], {}, { ...KAIN, am: 0.78, ay: [0.8, 0.8], pinggul: 1.5, lentur: 0.06 }, WU) },
-  g_berayun: { v: 1.25, anak: 1, asal: 'orang4', giat: 'berayun', laju: 0.19, benda: ['kursiayun'], opsi: o('sd', RMB, { sepatu: '#3a3a44' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
+  g_berayun: { v: 1.25, anak: 1, asal: 'orang4', giat: 'berayun', laju: 0.19, benda: ['kursiayun', 'rantaiatas', 'rantaibawah'], opsi: o('sd', RMB, { sepatu: '#3a3a44' }, { ...JLN, am: 1.0, kaki: 0.1, pinggul: 1.2 }, WP) },
   g_santai: { v: 0.95, asal: 'orang3', giat: 'santai', laju: 0.075, benda: [], opsi: o('bundo', [...UNI, 'pangku', 'duduk'], SK, { ...KAIN, am: 0.76, ay: [0.7, 0.7], pinggul: 1.4, lentur: 0.08 }, WB) },
   g_jukung: { v: 0.8, asal: 'orang7', giat: 'jukung', laju: 0.14, benda: ['jukung', 'dayung', 'tanggui'], opsi: o('bundo', [...UNI, 'pangku', 'duduk'], SK, { ...KAIN }, WB) },
   g_lunta: { v: 0.8, asal: 'orang0', giat: 'lunta', laju: 0.12, benda: ['jukung2', 'gulung', 'jala', 'talij', 'tanggui'], opsi: o('pria', RMB, { sepatu: '#6a4a34', kulit: 'gelap' }, { ...JLN }, WP) },

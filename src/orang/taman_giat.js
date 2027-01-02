@@ -1,29 +1,36 @@
 // Kegiatan pengunjung Taman Palidangan: anak bermain ayunan dan ibu yang duduk santai di bangku taman.
 import { Geo } from '../gfx/geo.js';
 import { poseJalan, raih } from './warga.js';
-import { GIAT, BENDA2, NK, V, taruh, hilang, genggamTegak, duduk, napas, goyang, naik } from './tambahan.js';
+import { GIAT, BENDA2, NK, V, pasang, taruh, hilang, duduk, napas, goyang, naik } from './tambahan.js';
 import * as THREE from 'three';
 const PI2 = Math.PI * 2;
 
-// ---- bermain ayunan: gerak bandul yang sebenarnya. Saat melaju ke depan badan rebah ke belakang dan kaki diluruskan; saat kembali badan tegak dan kaki dilipat ke bawah kursi ----
-const TG = 2.25, KR = 0.48, AYU = 0.5; // tinggi palang, tinggi kursi saat diam, simpangan (rad)
+// ---- bermain ayunan: gerak bandul yang sebenarnya. Badan paling rebah saat kursi melaju ke depan melewati titik terendah, lengannya lurus menahan rantai dan kakinya diluruskan.
+// Di ujung depan badan ditarik tegak lagi sampai tangan di samping dada dengan siku menekuk ke bawah, lalu kaki dilipat ke bawah kursi sepanjang ayunan mundur ----
+const TG = 2.25, KR = 0.48, AYU = 0.5, XR = 0.205; // tinggi palang, tinggi kursi saat diam, simpangan (rad), jarak rantai dari tengah
 NK.berayun = 32;
-const _R = new THREE.Matrix4(), _T = new THREE.Matrix4();
-// putar seluruh badan mengelilingi palang, sesudah posenya selesai dihitung
-const putarBadan = (b, a) => { _R.makeTranslation(0, TG, 0).multiply(_T.makeRotationX(a)).multiply(_T.clone().makeTranslation(0, -TG, 0)); for (const m of b.m4) m.premultiply(_R); b.kep.matrix.premultiply(_R); b.kep.matrixWorldNeedsUpdate = true; };
-function diAyunan(b, th, e, u, o = {}) { // th = simpangan (+ ke depan), e = 0 kaki terlipat .. 1 kaki lurus dan badan rebah
-  const k = b.kaki, L = 0.1 - 0.42 * e, ir = (a, c) => a + (c - a) * e; duduk(b, 0, { hip: [0, KR + 0.07 * k, -0.01 + 0.03 * e], L, lentur: 0.26 - 0.14 * e, buka: 0.1, ft: ir(0.5, 0.2), kaki: [-1, 1].map((s) => [s * ir(0.085, 0.07), KR + ir(-0.31, -0.035) * k, ir(0.1, 0.62) * k]), siku: 0.55, nap: napas(u, 2), kpl: [ir(0.1, 0.3) + (o.kx || 0), o.ky || 0, 0], tangan: [[-0.19, 0.9, 0.05], [0.19, 0.9, 0.05]] });
-  for (const i of [0, 1]) { const s = i ? 1 : -1; genggamTegak(b, i, V(s * 0.2, TG - 0.05, 0), V(s * 0.2, KR, 0), TG - 0.05 - KR - 0.56 * k, V(s * 0.9, -0.75, -0.35 - 0.2 * e), 0.012); } b.kulitkan(0); putarBadan(b, -th); taruh(b, 'kursiayun', 0, TG, 0, 0, -th);
+const _R = new THREE.Matrix4(), _T = new THREE.Matrix4(), RT = ['kursiayun', 'rantaiatas', 'rantaibawah'];
+// putar seluruh badan beserta kursi dan rantainya mengelilingi palang, sesudah posenya selesai dihitung
+const putarBadan = (b, a) => { _R.makeTranslation(0, TG, 0).multiply(_T.makeRotationX(a)).multiply(_T.clone().makeTranslation(0, -TG, 0)); for (const m of b.m4) m.premultiply(_R); b.kep.matrix.premultiply(_R); b.kep.matrixWorldNeedsUpdate = true; for (const k of RT) b.bd[k].premultiply(_R); };
+const PG = KR + 0.465; // tinggi genggaman di rantai: sedikit di atas bahu anak yang duduk tegak, jadi sikunya menggantung ke bawah
+function diAyunan(b, th, rb, kk, u, o = {}) { // th = simpangan (+ ke depan), rb = badan rebah 0..1, kk = kaki lurus 0..1
+  const k = b.kaki, ir = (a, c, t) => a + (c - a) * t, hy = KR + 0.078 + 0.014 * k, hz = -0.015 + 0.06 * rb, jk = (b.TH + b.SH) * 0.975;
+  const lurus = [hz + jk * Math.cos(0.16), hy - jk * Math.sin(0.16)], lipat = [hz + b.TH * 0.96 - b.SH * 0.5, hy - 0.05 - b.SH * 0.84], A = ir(Math.atan2(hy - 0.02 - lipat[1], lipat[0] - hz), 0.16, kk), D = ir(Math.hypot(hy - lipat[1], lipat[0] - hz), jk, kk);
+  duduk(b, 0, { hip: [0, hy, hz], L: ir(0.1, -0.76, rb), lentur: ir(0.28, 0.06, rb), buka: 0.08, ft: ir(0.55, -0.7, kk), kaki: [-1, 1].map((s) => [s * ir(0.085, 0.062, kk), hy - D * Math.sin(A), hz + D * Math.cos(A)]), nap: napas(u, 2), kpl: [0.06 + 0.62 * th + (o.kx || 0), o.ky || 0, 0.03 * (o.ky || 0)], tangan: [[-XR, PG, 0], [XR, PG, 0]] });
+  // rantai tertarik ke belakang di tempat tangan saat badan rebah, terdorong sedikit ke depan saat badan ditarik tegak
+  const gz = ir(0.035, -0.012, rb), g = [0, 1].map((i) => V((i ? 1 : -1) * XR, PG, gz)); for (const i of [0, 1]) { const s = i ? 1 : -1; b.pegang(i, g[i], V(0, 1, -0.03), V(s * ir(0.12, 0.05, rb), -1, ir(-0.5, -0.1, rb)), 0.12, 0.0125, null, 2); } b.kulitkan(0);
+  pasang(b, 'rantaiatas', V(0, TG, 0), V(0, PG, gz)); pasang(b, 'rantaibawah', V(0, PG, gz), V(0, KR, 0)); taruh(b, 'kursiayun', 0, KR, 0); putarBadan(b, -th);
 }
 GIAT.berayun = {
-  jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, 'kursiayun'); },
-  diam(b, f) { const a = f / 8 * PI2; diAyunan(b, 0.05 * Math.sin(a), 0.05, f / 8, { ky: 0.3 * Math.sin(a) }); },
+  jalan(b, f, p) { poseJalan(b, f / 16, p); hilang(b, ...RT); },
+  diam(b, f) { const a = f / 8 * PI2; diAyunan(b, 0.04 * Math.sin(a), 0.12, 0.08, f / 8, { ky: 0.3 * Math.sin(a) }); },
   kerja(b, f) { // dua ayunan tiap putaran kerja; yang kedua sedikit lebih tinggi
-    const u = ((f / NK.berayun) % 1 + 1) % 1, a = u * 2 * PI2, am = AYU * (1 + 0.07 * Math.sin(u * PI2)), th = am * Math.sin(a), x = Math.min(1, Math.max(0, 0.5 + 0.66 * Math.cos(a - 0.55))), e = x * x * (3 - 2 * x), lk = naik(0.62, 0.7, u) - naik(0.86, 0.95, u); diAyunan(b, th, e, u, { kx: 0.1 * Math.cos(a), ky: 0.45 * lk });
+    const u = ((f / NK.berayun) % 1 + 1) % 1, a = u * 2 * PI2, am = AYU * (1 + 0.07 * Math.sin(u * PI2)), th = am * Math.sin(a), hl = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, rb = hl(0.5 + 0.56 * Math.cos(a + 0.1)), kk = hl(0.5 + 0.68 * Math.cos(a - 0.5)), lk = naik(0.62, 0.7, u) - naik(0.86, 0.95, u); diAyunan(b, th, rb, kk, u, { ky: 0.4 * lk });
   },
 };
-// kursi kayu dan dua rantai; asalnya di palang
-BENDA2.kursiayun = () => { const g = new Geo(); for (const s of [-1, 1]) g.s('white', 0x8a8e92, 0.4, 0.6).cyl([s * 0.2, 0, 0], [s * 0.2, KR - TG + 0.02, 0], 0.0085, 0.0085, 5, false); return g.s('white', 0x2a6ea4, 0.5).box(0, KR - TG - 0.035, 0, 0.48, 0.035, 0.22).s('white', 0xd8dadc, 0.4, 0.5).cyl([-0.2, KR - TG - 0.02, 0], [0.2, KR - TG - 0.02, 0], 0.014, 0.014, 6); };
+// kursi papan (asalnya di tengah kursi) dan dua pasang potongan rantai: atas (asal di palang) dan bawah (asal di genggaman)
+const rantai = (l) => { const g = new Geo().s('white', 0x8a8e92, 0.4, 0.6); for (const s of [-1, 1]) g.cyl([s * XR, 0, 0], [s * XR, -l, 0], 0.0085, 0.0085, 5, false); return g; };
+BENDA2.kursiayun = () => new Geo().s('white', 0x2a6ea4, 0.5).box(0, -0.035, 0, 0.5, 0.035, 0.22); BENDA2.rantaiatas = () => rantai(TG - PG + 0.002); BENDA2.rantaibawah = () => rantai(PG - KR + 0.01);
 
 // ---- duduk santai di bangku: kaki menapak, tangan di pangkuan, sesekali menoleh ke tempat anak bermain dan membetulkan letak tangan ----
 NK.santai = 24;
