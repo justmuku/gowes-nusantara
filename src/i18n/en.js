@@ -4516,6 +4516,11 @@ Pengadilan Negeri Kandangan|Kandangan District Court
 Kantor Pos Kandangan|Kandangan Post Office
 Pendopo Kabupaten|Regency Hall
 Terminal Kota|City Terminal
+SPBU Sudirman|Sudirman Petrol Station
+Kejaksaan Negeri|District Prosecutor's Office
+Pengadilan Agama Kandangan|Kandangan Religious Court
+RSUD Hasan Basry|Hasan Basry Regional Hospital
+RS Ceria|Ceria Hospital
 Lapangan Lambung Mangkurat|Lambung Mangkurat Field
 Lapangan Stadion Ganda|Ganda Stadium Field
 Lapangan GOR|Sports Hall Field

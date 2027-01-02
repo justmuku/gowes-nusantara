@@ -2,7 +2,7 @@
 // [x, z, yaw, setengah lebar, setengah dalam, tinggi, lebar lereng ke tanah sekitarnya]. Jalan dan trotoarnya tidak ikut berubah.
 import { SUMBAR, KDG } from './daerah.js';
 import { smooth, lerp } from '../core/util.js';
-import { LOT_KD } from './kota_data.js';
+import { LOT_KD, TEPI_KD } from './kota_data.js';
 const DAFTAR = KDG ? [
   [339, -469.2, -2.45, 11, 9.5, 12.13, 6], [175.4, -417.5, 2.23, 8, 8, 12, 5]] // toko sepeda, warung kopi
   : SUMBAR ? [
@@ -11,11 +11,11 @@ const DAFTAR = KDG ? [
   : [[-470, -3356, 0, 26, 21, 181, 30], [-70, 160.3, 0, 19, 18, 13.02, 6], [1389.8, -1301.8, -0.42, 8, 8, 70.86, 8]]; // candi, Masjid Agung, rumah di kebun teh
 const jadi = ([x, z, yaw, a, b, y, m]) => ({ x, z, c: Math.cos(yaw), s: Math.sin(yaw), a, b, y, m, R: Math.hypot(a, b) + m }), RATA = DAFTAR.map(jadi);
 // tapak kantor Kandangan baru diratakan setelah kota tersusun, supaya letak rumah dan toko di peta tidak bergeser
-export const ratakanKota = () => { if (RATA.kota) return; RATA.kota = 1; RATA.push(...LOT_KD.map((l) => jadi([l[2], l[3], l[4], l[5], l[6], l[7], 3]))); };
+export const ratakanKota = () => { if (RATA.kota) return; RATA.kota = 1; RATA.push(...LOT_KD.map((l) => jadi([l[2], l[3], l[4], l[5], l[6], l[7], 3])), ...TEPI_KD.map((l) => ({ ...jadi([...l, 0.3]), rapat: 1 }))); };
 const luar = (q, x, z) => { const dx = x - q.x, dz = z - q.z; return Math.hypot(Math.max(0, Math.abs(dx * q.c - dz * q.s) - q.a), Math.max(0, Math.abs(dx * q.s + dz * q.c) - q.b)); };
 // tepi = jarak ke tepi jalan terdekat
 export function ratakan(x, z, h, tepi) {
-  for (const q of RATA) { if (Math.abs(x - q.x) > q.R || Math.abs(z - q.z) > q.R) continue; const d = luar(q, x, z); if (d < q.m) h = lerp(h, q.y, (1 - smooth(0, q.m, d)) * smooth(0.6, 3, tepi)); } return h;
+  for (const q of RATA) { if (Math.abs(x - q.x) > q.R || Math.abs(z - q.z) > q.R) continue; const d = luar(q, x, z); if (d < q.m) h = lerp(h, q.y, (1 - smooth(0, q.m, d)) * (q.rapat ? smooth(0, 0.3, tepi) : smooth(0.6, 3, tepi))); } return h;
 }
 export const tinggiTapak = (x, z) => RATA.find((q) => luar(q, x, z) <= 0)?.y;
 // rumah dan warung acak yang separuhnya tertimbun tebing, menggantung di lereng, berdiri di badan jalan, atau menembus pagar bangunan penting: dicabut

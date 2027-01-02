@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+- Jl. Jenderal Sudirman di Kandangan juga mengikuti aslinya: Gedung Juang beratap bubungan tinggi dengan jangkar dan ranjau lautnya, SPBU, Kejaksaan Negeri, Pengadilan Agama, RSUD Hasan Basry dengan tamannya, dan RS Ceria
 - Pusat kota Kandangan dibangun ulang mengikuti keadaan aslinya: Masjid Agung Taqwa dengan dua menara segi delapan dan kubah belah ketupat, Pasar Los Batu berwarna tosca dan jingga, serta Kantor Bupati dengan gapuranya
 - Kantor-kantor yang tadinya belum ada sekarang berdiri di tempatnya: DPRD, Pengadilan Negeri, Kantor Pos, Rutan, Pendopo dengan taman rindangnya, dan Terminal Kota. Semuanya bisa dituju dari peta
 - Jalan di pusat kota ikut dipercantik: kerb dan trotoar jingga-putih, taman tengah Jl. A. Yani dengan pohon glodokan dan lampu hias, panji hijau, pot bunga, bangku, dan tong sampah
@@ -179,6 +180,7 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Jl. Jenderal Sudirman in Kandangan now follows the real street too: Gedung Juang with its soaring Banjar roof, anchor and sea mines, the petrol station, the prosecutor's office, the religious court, Hasan Basry hospital with its garden, and Ceria hospital
 - Central Kandangan has been rebuilt to look like the real town: Masjid Agung Taqwa with its two octagonal minarets and diamond-patterned dome, Los Batu market in turquoise and orange, and the Regent's Office with its gateway
 - Offices that were missing now stand where they should: the regional council, district court, post office, detention house, the Regency Hall with its shady garden, and the City Terminal. You can navigate to all of them from the map
 - The town centre streets look better too: orange and white kerbs and pavements, a planted median on Jl. A. Yani with mast trees and ornamental lamps, green banners, flower pots, benches and bins

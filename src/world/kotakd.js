@@ -4,7 +4,9 @@ import { Geo } from '../gfx/geo.js';
 import { P, T, dua as dua2, RC } from './props.js';
 import { KDG } from './daerah.js';
 import { daftar, jendela, lengkungP, pelana } from './banjar2.js';
-import { LOT_KD, diKota, tindih } from './kota_data.js';
+import { LOT_KD, tindih } from './kota_data.js';
+import { KT, TN, GANTI, KERAS } from './kota_isi.js';
+import './kotakd2.js';
 import { edges, nearestRoad, pointAt } from './map.js';
 import { LEBAR } from './trotoar.js';
 import { ratakanKota } from './rata.js';
@@ -143,7 +145,7 @@ dua(() => {
 
 // ---- Kantor Bupati: empat sayap putih dua lantai mengelilingi halaman, lantai bawah biru, atap marun, serambi limas berlis biru, gapura di Jl. Pangeran Antasari ----
 dua(() => {
-  const g = G(), A = 27, B = 20, d = 9.5, H = 7.6, V = (a, b, y) => [[-a, y, -b], [a, y, -b], [a, y, b], [-a, y, b]]; g.s('paving', 0xd0ccc2, 0.9).box(0, -1, 9, A * 2 + 8, 1.15, B * 2 + 26, 2, 'tfblr');
+  const g = G(), A = 27, B = 20, d = 9.5, H = 7.6, V = (a, b, y) => [[-a, y, -b], [a, y, -b], [a, y, b], [-a, y, b]]; g.s('paving', 0xd0ccc2, 0.9).box(0, -1, 10.7, A * 2 + 8, 1.15, B * 2 + 29.6, 2, 'tfblr');
   for (const s of [-1, 1]) { g.s('rumput', 0xbfd69a, 0.95).box(s * 19, 0.1, B + 13, 20, 0.2, 13, 2, 'tfblr'); g.s('hutan', 0x7aa84a, 0.95); for (let i = 0; i < 7; i++) g.ball(s * (10 + i * 3), 0.55, B + 7.2, 0.9, 0.6, 0.6, 7, 5); }
   g.s('plaster', 0x5b93cc, 0.75).box(0, 0.1, 0, A * 2, 3.75, B * 2, 3, 'fblr'); g.s('plaster', PUTIH, 0.78).box(0, 3.85, 0, A * 2, H - 3.75, B * 2, 3, 'fblr'); g.s('genteng', 0xa06a62, 0.7);
   { const L = [[A + 1.2, B + 1.2, H], [A + 1.2 - (d + 2.4) / 2, B + 1.2 - (d + 2.4) / 2, H + 3.6], [A - d - 1.2, B - d - 1.2, H]].map(([a, b, y]) => V(a, b, y)); for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, a = L[k][i], b = L[k][j], c = L[k + 1][j], e = L[k + 1][i], m = Math.hypot(b[0] - a[0], b[2] - a[2]) / 2.2; g.quad(b, a, e, c, [0, 0, m, 3.2]); } } g.s('white', 0x3f78b8, 0.55).box(0, H - 0.25, 0, A * 2 + 2.4, 0.34, B * 2 + 2.4, 0, 'fblr'); g.s('white', PUTIH, 0.6).box(0, H - 0.3, 0, A * 2 + 2.3, 0.05, B * 2 + 2.3, 0, 'u');
@@ -198,31 +200,33 @@ kecil('kdtong', 140, (g) => { for (const [x, c] of [[-0.32, 0xc8742c], [0.32, 0x
 kecil('kdbangku', 160, (g) => { for (const s of [-1, 1]) { g.s('concrete', 0x8a6a58, 0.9).box(s * 0.85, -0.05, 0, 0.2, 0.5, 0.6, 1.2); g.cyl([s * 0.95, 0.5, 0], [s * 0.75, 0.5, 0], 0.27, 0.27, 12); } g.s('woodold', 0xd8c0a0, 0.8); for (let i = 0; i < 4; i++) g.box(0, 0.42, -0.2 + i * 0.13, 1.5, 0.05, 0.1, 1); g.box(0, 0.62, -0.27, 1.5, 0.28, 0.05, 1); });
 
 // padatan tiap tapak: [a, b, setengah lebar, setengah dalam, tinggi]
-const KT = { // pagar dan bangunan
+Object.assign(KT, { // pagar dan bangunan
   kddprd: [[0, -6, 19, 9.3, 12], [4, 15.7, 16.4, 0.25, 1.5]], kdrutan: [[0, 0, 18, 22.5, 6]], kdpn: [[0, -6.6, 16.2, 7.8, 9], [-11.6, 14.7, 5.3, 0.25, 1.5], [3.4, 14.7, 3.7, 0.25, 1.5], [11.6, 13.9, 4.5, 0.45, 2.8], ...[-4.8, -1.7, 1.7, 4.8].map((x) => [x, 5.6, 0.3, 0.3, 8]), ...[-15.6, -8.8].map((x) => [x, 7.8, 0.15, 3.1, 2.5])],
   kdpos: [[0, -8.6, 9.5, 7.8, 6], [-3.6, 16.6, 6.9, 0.45, 1.5], [10, 16.6, 0.5, 0.5, 2], [-7, 12.5, 0.35, 0.3, 1.5]],
   kdpendopo: [[0, -24, 15, 12, 9], [23, -12, 10.1, 7.6, 6], [-24, -14, 7.6, 11.1, 6], [-20, -36, 10.1, 5.6, 6], [20, -36, 12.1, 5.6, 6], [0, 27, 3.6, 3.6, 1.6], [-19.9, 45.2, 16.4, 0.25, 1.5], [19.9, 45.2, 16.4, 0.25, 1.5], [36.2, 24.6, 0.25, 20.6, 1.5], [36.2, -24, 0.25, 21, 1.5], [-36.2, 0, 0.25, 45.2, 1.5], [0, -45.2, 36.2, 0.25, 1.5], [0, 36, 0.7, 0.7, 10]],
   kdtermkota: [[-8, -6, 19.5, 1.3, 4], [-7.7, 14.5, 22.3, 0.25, 1.4], [28.5, 14.5, 1.3, 0.25, 1.4], [15.6, 13.4, 0.9, 0.9, 6], [26.4, 13.4, 0.9, 0.9, 6], ...Array.from({ length: 8 }, (_, i) => [-27 + i * 38 / 7, 2.8, 0.25, 0.25, 4])],
-};
-// bangunan yang sudah ada sejak kota disusun tetapi bentuknya diperbarui: padatannya diganti di sini
-const GANTI = {
+});
+Object.assign(GANTI, {
   kdpasar: [[-20, 6, 18, 44, 9], [21, -20, 18.6, 21.1, 12], [21, 27, 18.6, 21.1, 12], [-38.4, -38.5, 3.5, 3.5, 13], [-38.4, 50.5, 3.5, 3.5, 13], [3, 51.8, 35, 0.9, 1.4]],
   kdbupati: [[0, 0, 27.1, 20.1, 11], ...[-7.5, -2.9, 2.9, 7.5].flatMap((x) => [[x, 27.2, 0.45, 0.45, 7], [x, 23.4, 0.45, 0.45, 7]]), ...[-1, 1].flatMap((s) => [[s * 5.4, 44, 0.8, 0.6, 6], [s * 18.5, 44, 12.2, 0.25, 1.5], [s * 30.6, 27, 0.25, 17, 1.5]]), [11, 42, 1.4, 1.1, 3], [0, 35, 0.6, 0.6, 10]],
-};
+});
 // pohon di tiap tapak: [jenis, a, b, besar]
-const TN = {
+Object.assign(TN, {
   kddprd: [['glodokan', -2.5, 13.4, 1], ['glodokan', -9.6, 13.4, 0.9], ['mangga', 12, 13.2, 0.75]], kdpn: [['bugenvil', 5.5, 13.6, 0.7]],
   kdpos: [['mangga', -8, 13, 0.7]],
   kdpendopo: [...[-31, -24, -17, -10, 10, 17, 24, 31].flatMap((x, i) => [[i % 3 === 1 ? 'mangga' : 'glodokan', x, 41.2, 0.95], [i % 2 ? 'mangga' : 'beringin', x * 0.96, 30 - (i % 2) * 6, i % 2 ? 0.95 : 0.62]]), ...[-30, -18, 18, 30].map((x, i) => [i % 2 ? 'kelapa' : 'mangga', x, 12, 0.9]), ...[-33, 33].flatMap((x) => [0, 1, 2].map((k) => ['glodokan', x, 6 - k * 14, 0.9])), ...[-27, -13, 13, 27].map((x) => ['bugenvil', x, 36.5, 0.9]), ['perdu', -6, 22, 0.9], ['perdu', 6, 22, 0.9], ['perdu', -6, 32, 0.9], ['perdu', 6, 32, 0.9]],
   kdtermkota: [['glodokan', -20, 12.6, 0.95], ['glodokan', -14, 12.6, 0.9], ['glodokan', -2, 12.6, 1], ['mangga', 7, 11.6, 0.8]],
-};
+});
+KERAS.kdpendopo = [[0, 20, 7, 50], [0, -5, 44, 8], [-20, -20, 7, 30], [20, -20, 7, 30], [0, 2, 24, 8]];
+// titik di jalan atau pelataran berlantai di dalam tapak yang bertaman?
+export const diKerasKota = (x, z) => LOT_KD.some(([t, , X, Z, yaw, a, b]) => { const L = KERAS[t]; if (!L || Math.abs(x - X) > 75 || Math.abs(z - Z) > 75) return false; const dx = x - X, dz = z - Z, c = Math.cos(yaw), s = Math.sin(yaw), A = dx * c - dz * s, B = dx * s + dz * c; return L.some((q) => Math.abs(A - q[0]) < q[2] / 2 && Math.abs(B - q[1]) < q[3] / 2); });
 const W1 = [1, 1, 1], KE = (q, a, b) => [q.x + Math.cos(q.yaw) * a + Math.sin(q.yaw) * b, q.z - Math.sin(q.yaw) * a + Math.cos(q.yaw) * b];
 const tanam = (w, r, t, x, z, s, y = null) => { const g = 0.82 + r() * 0.3; w.put(t, x, z, r() * 6.28, s * (0.94 + r() * 0.12), [g * (0.95 + r() * 0.12), g, g * 0.95], y); if (T[t]?.h > 5) w.hit(x, z, 0.25, 0.25, 0, 5, 'pohon'); };
 // dipanggil setelah kota tersusun
 export function pasangKota(w, hapusBenda, hapusPadat) {
   const r = rng(4417), tetap = /^(tiang|tiang2|lampu|lampumerah|lubang\d|polisitidur|rtikung|rhati|rarah)$/;
   ratakanKota();
-  for (const [t, L] of Object.entries(GANTI)) { const l = w.LM.find((q) => q[0] === t), q = { x: l[2], z: l[3], yaw: l[4] }; hapusPadat(w, (h) => { const dx = h.x - q.x, dz = h.z - q.z, c = Math.cos(q.yaw), s = Math.sin(q.yaw); return h.kind === 'bangunan' && Math.abs(h.c - c) < 1e-6 && Math.abs(dx * c - dz * s) < 43 && Math.abs(dx * s + dz * c) < 54 && Math.hypot(dx, dz) < 60; }); for (const [A, D, hw, hd, h] of L) { const [X, Z] = KE(q, A, D); w.hit(X, Z, hw, hd, q.yaw, h, 'bangunan'); } }
+  for (const [t, L] of Object.entries(GANTI)) { const l = w.LM.find((q) => q[0] === t), q = { x: l[2], z: l[3], yaw: l[4] }; hapusPadat(w, (h) => { const dx = h.x - q.x, dz = h.z - q.z, c = Math.cos(q.yaw), s = Math.sin(q.yaw); return h.kind === 'bangunan' && Math.abs(h.c - c) < 1e-6 && Math.abs(dx * c - dz * s) < 43 && Math.abs(dx * s + dz * c) < 54 && Math.hypot(dx, dz) < 60; }); for (const [A, D, hw, hd, h] of L) { const [X, Z] = KE(q, A, D); w.hit(X, Z, hw, hd, q.yaw, h, 'bangunan'); } for (const [n, A, D, k] of TN[t] || []) tanam(w, r, n, ...KE(q, A, D), k); }
   for (const [t, nama, x, z, yaw, a, b, y, , rj] of LOT_KD) {
     const q = { x, z, yaw }, c = Math.cos(yaw), s = Math.sin(yaw), di = (o, m) => { const dx = o.x - x, dz = o.z - z; return Math.abs(dx * c - dz * s) < a + m && Math.abs(dx * s + dz * c) < b + m; };
     const kena = (o) => { if (Math.abs(o.x - x) > 90 || Math.abs(o.z - z) > 90 || (/^kd(?!p\d)/.test(o.t) && o.t !== t)) return false; if (tetap.test(o.t)) return di(o, -0.4); const p = P[o.t]; return p && p.w * p.d > 3 ? tindih(x, z, a, b, yaw, o.x, o.z, p.w / 2 * (o.s || 1), p.d / 2 * (o.s || 1), o.yaw) : di(o, T[o.t]?.h > 5 ? 1.2 : 0.3); };

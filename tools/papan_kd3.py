@@ -1,4 +1,4 @@
-# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 32 baris di tekstur papankd4..7 (biasa dan HD).
+# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 48 baris di tekstur papankd4..9 (biasa dan HD).
 # Baris: (baris besar, baris kecil, latar, huruf, bingkai). Jalankan: python3 tools/papan_kd3.py
 import os, glob, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -12,11 +12,15 @@ L=[('MASJID AGUNG TAQWA','KANDANGAN 1906','#17644a','#ffffff',1),('KANTOR BUPATI
  ('PUSKESMAS KANDANGAN','','#f4f6f0','#1f7a44',1),('KANTOR KECAMATAN KANDANGAN','','#f2f2ec','#2a2a2a',1),('SMP NEGERI 1 KANDANGAN','','#1f4fa0','#ffffff',1),('SMP NEGERI 2 KANDANGAN','','#1f4fa0','#ffffff',1),
  ('BADAN PENGELOLAAN KEUANGAN','DAN PENDAPATAN DAERAH','#f2f4f0','#1a2f5a',1),('KAMPUNG KULINER','SETIAP MALAM MINGGU','#c8302a','#ffe27a',1),('EXPO HULU SUNGAI SELATAN','','#1f5fb8','#ffffff',1),('DIRGAHAYU HULU SUNGAI SELATAN','2 DESEMBER','#f0c02c','#8a1a1a',1),
  ('KETUPAT KANDANGAN','','#1f6a34','#ffe27a',0),('DODOL KANDANGAN','','#5a2414','#ffd97a',0),('SATE DAN SOTO BANJAR','','#c8441a','#fff2c8',0),('ES KELAPA DAN ES TEH','','#1f8a8a','#ffffff',0),
- ('PENTOL DAN BAKSO','','#b8282c','#ffffff',0),('NASI KUNING HARUAN','','#e8b020','#5a1c10',0),('WADAI BANJAR','','#8a2c5a','#ffe6b0',0),('JAGUNG BAKAR','','#3a6a24','#fff0a0',0)]
+ ('PENTOL DAN BAKSO','','#b8282c','#ffffff',0),('NASI KUNING HARUAN','','#e8b020','#5a1c10',0),('WADAI BANJAR','','#8a2c5a','#ffe6b0',0),('JAGUNG BAKAR','','#3a6a24','#fff0a0',0),
+ ('SPBU JALAN SUDIRMAN','BUKA 24 JAM','#d8342c','#ffffff',0),('BANK BANUA KANDANGAN','','#0f6a5a','#ffe27a',0),('SMA NEGERI 1 KANDANGAN','','#3a4a8c','#ffffff',1),('SMK NEGERI 1 KANDANGAN','','#2a6a4a','#ffffff',1),
+ ('SMA NEGERI 2 KANDANGAN','','#3a4a8c','#ffffff',1),('PERPUSTAKAAN DAERAH','HULU SUNGAI SELATAN','#f0ead8','#5a3a1c',1),('DINAS KESEHATAN','HULU SUNGAI SELATAN','#f4f6f2','#1f7a5a',1),('KELURAHAN KANDANGAN KOTA','','#f2f2ec','#2a2a2a',1),
+ ('PDAM HULU SUNGAI SELATAN','','#1f6ab0','#ffffff',1),('POLSEK KANDANGAN','','#2a2a2c','#f0c84a',1),('MAL PELAYANAN PUBLIK','HULU SUNGAI SELATAN','#1f8a52','#ffffff',0),('DINAS PENDIDIKAN','DAN KEBUDAYAAN','#f4f2e8','#1f4f90',1),
+ ('KANTOR PERTANAHAN','HULU SUNGAI SELATAN','#7a5a1c','#fff4d0',1),('SMA NEGERI 3 KANDANGAN','','#3a4a8c','#ffffff',1),('SMK NEGERI 2 KANDANGAN','','#2a6a4a','#ffffff',1),('DINAS PEKERJAAN UMUM','DAN TATA RUANG','#f0c02c','#1c2a5a',1)]
 R=np.random.default_rng(5)
 for hd in (0,1):
     K=1024 if hd else 512; h=K//8; k=K/512
-    for t in range(4):
+    for t in range(len(L)//8):
         im=Image.new('RGB',(K,K)); d=ImageDraw.Draw(im)
         def pas(s,z,w):
             q=ImageFont.truetype(B,int(z*k))

@@ -59,16 +59,6 @@ dua(() => {
   for (const [x, z, a, b, h, r] of [[35, 37, 17, 27, 6.5, 7], [60, 40, 10, 15, 5.5, 4], [91, 50, 13.5, 16, 5.5, 5]]) { if (x > 70) { g.s('concrete', 0xc4c2ba, 0.92).box(x - 8, -0.9, z - 2, 46, 0.95, 42, 4, 'tfblr'); } g.s('plaster', 0xeef0ee, 0.75).box(x, 0, z, a * 2, h, b * 2, 3, 'fblr'); g.s('white', 0x2f66b0, 0.5).box(x, h - 0.9, z, a * 2 + 0.15, 0.7, b * 2 + 0.15); lungkup(g, x, h, z, a + 0.8, b + 0.6, r, 'plaster', 0xffffff); for (const y of [0, PI]) { g.push(x, 0, z, y); jendela(g, -a + 1, a - 1, Math.round(a / 2.6), h - 3.2, 2, 1.5, b + 0.03); g.s('white', 0x35454e, 0.3, 0.3).box(0, 0.05, b + 0.03, 5, 3, 0.1, 0, 'f'); g.s('white', 0xd8dcda, 0.6).box(0, 3.3, b + 1.3, 7, 0.25, 2.8); g.pop(); } }
   daftar('kdolahraga', g, 146, 116, 1200);
 });
-// ---- Museum Rakyat HSS: bekas gedung juang, atap seng kelabu, teras bertiang, halaman dengan tiang bendera dan meriam ----
-dua(() => {
-  const g = G(); g.s('paving', 0xe2dcd0, 0.9).box(0, -0.8, 6, 36, 0.92, 40, 2, 'tfblr'); g.s('ubin', 0xd8b8a0, 0.5).box(0, 0, -3, 33, 0.55, 17, 1.2, 'tfblr'); g.s('plaster', 0xf6f3e8, 0.78).box(0, 0.5, -4.5, 31, 4.3, 12, 3, 'fblr'); g.s('concrete', 0x9aa2a4, 0.6); limas(g, 0, 4.8, -3, 17.6, 9.8, 4.4, 9, 0.1); g.s('white', 0x3a7a54, 0.55).box(0, 4.45, -3, 34.6, 0.4, 19);
-  // serambi muka menjorok beratap pelana
-  g.s('ubin', 0xd8b8a0, 0.5).box(0, 0, 7.6, 11, 0.55, 5, 1.2, 'tfblr'); g.s('white', 0xf8f6ee, 0.6); for (const x of [-15.6, -10.5, -4.9, 4.9, 10.5, 15.6]) g.cyl([x, 0.5, 4.9], [x, 4.5, 4.9], 0.24, 0.2, 10); for (const x of [-4.9, 4.9]) g.cyl([x, 0.5, 9.6], [x, 4.5, 9.6], 0.26, 0.22, 10); pelana(g, 0, 4.7, 5.8, 6.4, 5, 2.9, 'concrete', 0x9aa2a4, 0xf6f3e8); g.s('white', 0x3a7a54, 0.55).box(0, 4.35, 10.5, 12.2, 0.5, 0.25).box(0, 5.3, 10.56, 6.6, 1.0, 0.1);
-  for (let i = 0; i < 3; i++) g.s('concrete', 0xd8d4ca, 0.8).box(0, 0, 10.4 + (2 - i) * 0.4, 7, 0.17 * (i + 1), 0.5, 1, 'ftlr'); g.s('wood', 0x3f6a4c, 0.65).box(0, 0.55, 1.52, 2.6, 3, 0.1, 1, 'f'); jendela(g, -14.6, -3, 4, 1.3, 1.5, 2.1, 1.53, 0x3a7a54); jendela(g, 3, 14.6, 4, 1.3, 1.5, 2.1, 1.53, 0x3a7a54); for (const a of [PI / 2, -PI / 2]) { g.push(0, 0, -4.5, a); jendela(g, -5, 5, 3, 1.3, 1.4, 2.1, 15.52, 0x3a7a54); g.pop(); }
-  g.s('white', 0xe4e6e6, 0.35, 0.5).cyl([11, 0, 19], [11, 9, 19], 0.07, 0.04, 8); g.s('white', 0xd01f2a, 0.7).box(11.95, 8.1, 19, 1.8, 0.6, 0.03); g.s('white', 0xffffff, 0.7).box(11.95, 7.5, 19, 1.8, 0.6, 0.03); g.s('concrete', 0xd8d4ca, 0.8).box(11, 0.1, 19, 1.6, 0.5, 1.6, 1);
-  g.s('white', 0x24292c, 0.5, 0.6).cyl([-10, 1.0, 17], [-10, 1.5, 19.6], 0.2, 0.13, 10); g.s('wood', 0x5a3a26, 0.8).box(-10, 0.5, 17.4, 0.5, 0.5, 1.8); for (const s of [-1, 1]) g.s('wood', 0x6a4630, 0.8).cyl([-10 + s * 0.38, 0.62, 17.6], [-10 + s * 0.5, 0.62, 17.6], 0.52, 0.52, 14); for (const s of [-1, 1]) { g.s('plaster', 0xf6f3e8, 0.75).box(s * 11, 0, 25.6, 13, 1.1, 0.3, 2); g.box(s * 4.2, 0, 25.6, 0.7, 2.4, 0.7, 2); g.s('hutan', 0x7aa84a, 0.95).box(s * 11, 0.1, 24.6, 12, 0.7, 0.9, 1); }
-  daftar('kdmuseum', g, 36, 40, 900);
-});
 // padatan: [a, b, setengah lebar, setengah dalam, tinggi]
 const PADAT = {
   kdtaqwa: [[0, 0, 19.5, 21.5, 16], [0, 0, 22.3, 24.3, 0.9]], kdpasar: [[-20, 6, 18.2, 44.3, 9], [21, -20, 18.7, 21.2, 12], [21, 27, 18.7, 21.2, 12], [8, -46, 4, 4, 9], [0, 51.2, 38, 0.9, 1.4]],
