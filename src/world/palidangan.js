@@ -18,7 +18,7 @@ const OX = 2, OZ = -10.5, A = 42, B = 52.5; // letak lingkaran mozaik di dalam t
 const BALOK = 0x8f9397, TIANG = 0xb2c4cb, KELABU = 0x565b60, JGG = 0xffffff, HIJAU = [0x6f9a44, 0x86b454, 0x5a8438], MERAH = [0xb8582c, 0xd07a34, 0x9a4424], KUNING = [0xc8d048, 0xdcd860, 0xa8b83c];
 const pt = (c, r, a) => [c[0] + sin(a) * r, c[1] + cos(a) * r]; // sudut 0 = ke arah jalan, bertambah ke timur laut
 // potongan cincin: lantai, balok lengkung, atau undakan. muka: a atas, b bawah, l sisi luar, d sisi dalam, u kedua ujung
-function pita(g, c, r0, r1, y0, y1, a0, a1, n, muka = 'abldu', k = 0) {
+export function pita(g, c, r0, r1, y0, y1, a0, a1, n, muka = 'abldu', k = 0) {
   const uv = (p, q) => (k ? [p[0] / k, p[1] / k, q[0] / k, q[1] / k] : [0, 0, 1, 1]), Q = (p, y) => [p[0], y, p[1]];
   for (let i = 0; i < n; i++) {
     const p = a0 + (a1 - a0) * i / n, q = a0 + (a1 - a0) * (i + 1) / n, E = pt(c, r1, p), F = pt(c, r1, q), C = pt(c, r0, p), D = pt(c, r0, q), w = (r1 * (q - p)) / (k || 1), h = (y1 - y0) / (k || 1);
@@ -30,16 +30,16 @@ function pita(g, c, r0, r1, y0, y1, a0, a1, n, muka = 'abldu', k = 0) {
   if (muka.includes('u')) { const C = pt(c, r0, a0), E = pt(c, r1, a0), D = pt(c, r0, a1), F = pt(c, r1, a1); g.quad(Q(C, y0), Q(E, y0), Q(E, y1), Q(C, y1)); g.quad(Q(F, y0), Q(D, y0), Q(D, y1), Q(F, y1)); }
 }
 // bidang datar yang coraknya berukuran k meter
-const bidang = (g, P, y, k) => { const c = [0, 1].map((j) => P.reduce((a, p) => a + p[j], 0) / P.length), o = g.P.length / 3; g.v(c[0], y, c[1], 0, 1, 0, c[0] / k, c[1] / k); for (const p of P) g.v(p[0], y, p[1], 0, 1, 0, p[0] / k, p[1] / k); for (let i = 0; i < P.length; i++) g.tri(o, o + 1 + i, o + 1 + (i + 1) % P.length); };
+export const bidang = (g, P, y, k) => { const c = [0, 1].map((j) => P.reduce((a, p) => a + p[j], 0) / P.length), o = g.P.length / 3; g.v(c[0], y, c[1], 0, 1, 0, c[0] / k, c[1] / k); for (const p of P) g.v(p[0], y, p[1], 0, 1, 0, p[0] / k, p[1] / k); for (let i = 0; i < P.length; i++) g.tri(o, o + 1 + i, o + 1 + (i + 1) % P.length); };
 const kotak = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 // jalan setapak paving jingga bertepi gelap
 function jalur(g, x0, z0, x1, z1, w, y = 0.05, tex = 'pvjingga', k = 1.6) {
   const dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz), nx = -dz / l * w / 2, nz = dx / l * w / 2; g.s(tex, JGG, 0.88); bidang(g, [[x0 + nx, z0 + nz], [x1 + nx, z1 + nz], [x1 - nx, z1 - nz], [x0 - nx, z0 - nz]], y, k);
   g.push((x0 + x1) / 2, 0, (z0 + z1) / 2, Math.atan2(-dz, dx)); g.s('concrete', KELABU, 0.85); for (const s of [-1, 1]) g.box(0, -0.2, s * (w / 2 + 0.05), l, 0.2 + y + 0.03, 0.12, 1.5, 'tfb'); g.pop();
 }
-const perdu = (g, x, z, s, W, y = 0, n = 70) => rimbun(g, x, y + s * 0.62, z, s, s * 0.76, RC ? (MUTU.hemat ? n >> 1 : n) : 0, 0.062, W, s * 0.92, 0.75);
-const pipa = (g, c, r, ...P) => { g.s('white', c, 0.42, 0.15).path(P, r, RC ? 8 : 5); };
-const batang = (g, c, a, b, r = 0.035) => g.s('white', c, 0.45, 0.15).cyl(a, b, r, r, RC ? 7 : 4, false);
+export const perdu = (g, x, z, s, W, y = 0, n = 70) => rimbun(g, x, y + s * 0.62, z, s, s * 0.76, RC ? (MUTU.hemat ? n >> 1 : n) : 0, 0.062, W, s * 0.92, 0.75);
+export const pipa = (g, c, r, ...P) => { g.s('white', c, 0.42, 0.15).path(P, r, RC ? 8 : 5); };
+export const batang = (g, c, a, b, r = 0.035) => g.s('white', c, 0.45, 0.15).cyl(a, b, r, r, RC ? 7 : 4, false);
 
 // ---- gapura lengkung ----
 const GP = [0, 42.5], RL = 14.3, RD = 11.9, PL = [17, 34.5, 52, 69.5].map((d) => d * PI / 180), Y0 = 0.05, YB = 4.2, YA = 5.02; // pusat, cincin luar dan dalam, sudut tiang
@@ -136,7 +136,7 @@ function palangBundar(g, x, z, ry) { // palang bergelantungan berbentuk roda
   g.push(x, 0, z, ry); const H = 2.1, R = 1.25; for (const s of [-1, 1]) { for (const b of [-0.42, 0.42]) batang(g, HM, [s * 1.5, -0.1, b], [s * 1.5, H + 0.12, b], 0.055); batang(g, HM, [s * 1.5, H + 0.06, -0.42], [s * 1.5, H + 0.06, 0.42], 0.045); for (const b of [-0.3, 0.3]) batang(g, KN, [s * 1.5, 0.08, b], [s * 1.5, 1.35, b], 0.028); for (const y of [0.1, 0.5, 0.9, 1.3]) batang(g, KN, [s * 1.5, y, -0.42], [s * 1.5, y, 0.42], 0.025); batang(g, MR, [s * 1.5, H, -0.3], [s * 1.0, H, -0.6], 0.03); batang(g, MR, [s * 1.5, H, 0.3], [s * 1.0, H, 0.6], 0.03); }
   g.s('white', MR, 0.45, 0.15).torus(0, H, 0, R, 0.035, RC ? 28 : 12, 6, 'y'); g.torus(0, H, 0, 0.45, 0.03, RC ? 18 : 8, 6, 'y'); for (let k = 0; k < 12; k++) { const a = k * PI / 6; batang(g, MR, [cos(a) * 0.45, H, sin(a) * 0.45], [cos(a) * R, H, sin(a) * R], 0.02); } g.pop();
 }
-function jungkit(g, x, z, ry, k) { g.push(x, 0, z, ry); batang(g, 0x4a4e52, [0, -0.1, -0.16], [0, 0.55, -0.16], 0.05); batang(g, 0x4a4e52, [0, -0.1, 0.16], [0, 0.55, 0.16], 0.05); batang(g, 0x4a4e52, [0, 0.52, -0.2], [0, 0.52, 0.2], 0.04); g.push(0, 0.55, 0, 0, 0, k); g.s('white', KN, 0.5).box(0, -0.03, 0, 3.1, 0.07, 0.2); for (const s of [-1, 1]) { g.s('white', s > 0 ? MR : BR, 0.5).box(s * 1.4, 0.04, 0, 0.36, 0.05, 0.28); batang(g, 0xd4d8da, [s * 1.1, 0.04, 0], [s * 1.1, 0.34, 0], 0.02); batang(g, 0xd4d8da, [s * 1.1, 0.34, -0.16], [s * 1.1, 0.34, 0.16], 0.02); } g.pop(); g.pop(); }
+export function jungkit(g, x, z, ry, k, [c0, c1, c2] = [KN, MR, BR]) { g.push(x, 0, z, ry); batang(g, 0x4a4e52, [0, -0.1, -0.16], [0, 0.55, -0.16], 0.05); batang(g, 0x4a4e52, [0, -0.1, 0.16], [0, 0.55, 0.16], 0.05); batang(g, 0x4a4e52, [0, 0.52, -0.2], [0, 0.52, 0.2], 0.04); g.push(0, 0.55, 0, 0, 0, k); g.s('white', c0, 0.5).box(0, -0.03, 0, 3.1, 0.07, 0.2); for (const s of [-1, 1]) { g.s('white', s > 0 ? c1 : c2, 0.5).box(s * 1.4, 0.04, 0, 0.36, 0.05, 0.28); batang(g, 0xd4d8da, [s * 1.1, 0.04, 0], [s * 1.1, 0.34, 0], 0.02); batang(g, 0xd4d8da, [s * 1.1, 0.34, -0.16], [s * 1.1, 0.34, 0.16], 0.02); } g.pop(); g.pop(); }
 function komidi(g, x, z) { const H = 0.34; g.s('white', 0x8a8e92, 0.5, 0.4).cyl([x, -0.1, z], [x, H, z], 0.1, 0.1, 8); g.s('white', 0x2a6ea4, 0.5).cyl([x, H, z], [x, H + 0.06, z], 1.15, 1.15, RC ? 24 : 12); g.s('white', KN, 0.5).cyl([x, H + 0.061, z], [x, H + 0.066, z], 0.62, 0.62, 18); for (let k = 0; k < 6; k++) { const a = k * PI / 3, X = x + cos(a) * 1.05, Z = z + sin(a) * 1.05; batang(g, k % 2 ? MR : HM, [X, H, Z], [X, H + 0.78, Z], 0.025); batang(g, k % 2 ? MR : HM, [X, H + 0.78, Z], [x, H + 0.78, z], 0.022); } batang(g, 0xd4d8da, [x, H, z], [x, H + 0.8, z], 0.05); }
 function gazebo(g, x, z) { // gazebo besar beratap payung cokelat dengan pagar tembok rendah
   const O = [x, z], n = 8, R = 3.0; g.s('ubin', 0xcfc6b4, 0.8); pita(g, O, 0, R + 0.3, -0.2, 0.2, 0, PI * 2, 16, 'al', 1.8); for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * PI * 2, [X, Z] = pt(O, R, a); g.s('wood', 0x8a5c38, 0.8).cyl([X, 0.1, Z], [X, 2.75, Z], 0.09, 0.08, 8); } g.s('concrete', 0x9a968c, 0.85); for (let i = 1; i < n; i++) { const a = i / n * PI * 2, [X, Z] = pt(O, R * 0.96, a); g.push(X, 0.2, Z, a); g.box(0, 0, 0, 2.1, 0.44, 0.14, 1.5, 'fblr').box(0, 0.42, -0.14, 2.1, 0.07, 0.46, 1.5); g.pop(); }
@@ -179,7 +179,7 @@ dua(() => {
   g.pop(); daftar('kdpalid', g, A * 2, B * 2, 900);
 });
 // perabot kecil yang dipasang berulang
-const kecil = (n, w, far, f) => dua(() => { const g = G(); f(g); daftar(n, g, w, 0.5, far); });
+export const kecil = (n, w, far, f) => dua(() => { const g = G(); f(g); daftar(n, g, w, 0.5, far); });
 // bak tanaman beton bermotif bata
 for (const [i, W] of [HIJAU, KUNING, MERAH].entries()) kecil('kdpbak' + i, 1.4, 260, (g) => { g.s('paving', 0xc4c2ba, 0.9).box(0, -0.1, 0, 1.3, 0.5, 0.46, 0.9, 'fblr'); g.s('concrete', 0x6c6a64, 0.85).box(0, 0.38, 0, 1.38, 0.06, 0.54, 1.5); g.s('tanah', 0x5a4636, 0.95).box(0, 0.4, 0, 1.2, 0.05, 0.38, 1, 't'); g.s('white', 0x3a9a62, 0.5).box(0, 0.15, 0.236, 0.34, 0.1, 0.006, 0, 'f'); g.s('white', 0xf2f4f0, 0.5).box(-0.06, 0.18, 0.24, 0.16, 0.04, 0.004, 0, 'f'); for (const [x, s, k] of i === 1 ? [[-0.36, 0.25, 0], [0.02, 0.3, 1], [0.4, 0.24, 0]] : [[-0.34, 0.3, 0], [0.3, 0.32, 0]]) perdu(g, x, 0, s, k ? HIJAU : W, 0.4, 64); });
 kecil('kdppandan', 1.4, 260, (g) => { g.s('paving', 0xc4c2ba, 0.9).box(0, -0.1, 0, 1.3, 0.5, 0.46, 0.9, 'fblr'); g.s('concrete', 0x6c6a64, 0.85).box(0, 0.38, 0, 1.38, 0.06, 0.54, 1.5); g.s('tanah', 0x5a4636, 0.95).box(0, 0.4, 0, 1.2, 0.05, 0.38, 1, 't'); for (const x of [-0.42, -0.14, 0.14, 0.42]) rumpun(g, x, 0.42, 0, RC ? 9 : 4, 0.46, 0.035, 0.5, [0xa8b848, 0x86a040, 0xc8c868]); });

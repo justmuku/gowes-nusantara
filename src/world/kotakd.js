@@ -11,6 +11,7 @@ import './kotakd3.js';
 import { pasangKetupat } from './kotakd4.js';
 import { isiUjungJembatan } from './kotakd5.js';
 import { isiPalidangan } from './palidangan.js';
+import { isiZauhidie } from './zauhidie.js';
 import { edges, nearestRoad, pointAt, terrainH } from './map.js';
 import { LEBAR } from './trotoar.js';
 import { ratakanKota } from './rata.js';
@@ -245,7 +246,7 @@ export function pasangKota(w, hapusBenda, hapusPadat) {
   }
   // muka lapangan di sepanjang Jl. A. Yani dibiarkan terbuka, tanpa rumah dan toko
   { const q = w.lahan.find((l) => l.t === 'alun'); if (q) { const c = Math.cos(q.yaw), s = Math.sin(q.yaw), B = hapusBenda(w, (o) => { const dx = o.x - q.x, dz = o.z - q.z, a = dx * c - dz * s, b = dx * s + dz * c; return a > 27 && a < 46 && Math.abs(b) < 43 && (P[o.t]?.w > 2 && P[o.t].d > 2 && !/^(kd(?!p\d)|papan)/.test(o.t) || /^(rtikung|pagar|tembok|tong)$/.test(o.t)); }); hapusPadat(w, (h) => h.kind === 'bangunan' && B.some((o) => Math.hypot(o.x - h.x, o.z - h.z) < 0.06)); const [x, z] = KE(q, q.hw - 0.4, 0); w.put('kdpagarlap', x, z, q.yaw, 1, W1, q.y ?? terrainH(x, z)); /* papan nama lapangan digeser supaya tidak menutup pintu masuknya */ const l = w.LM.find((k) => k[1] === 'Lapangan Lambung Mangkurat'), dekat = (o) => Math.hypot(o.x - l[2], o.z - l[3]) < 3.6, [ox, oz] = [l[2], l[3]], pn = hapusBenda(w, (o) => /^papanwisata/.test(o.t) && dekat(o)), hp = []; hapusPadat(w, (h) => { if (h.kind === 'tiang' || !dekat(h)) return false; if (!hp.includes(h)) hp.push(h); return true; }); const gx = s * 12.5, gz = c * 12.5; for (const o of pn) w.put(o.t, o.x + gx, o.z + gz, o.yaw, o.s, o.tint, o.y); for (const h of hp) w.hit(h.x + gx, h.z + gz, h.hw, h.hd, Math.atan2(h.s, h.c), h.h, h.kind); hapusBenda(w, (o) => /^kd(pot|panji|tong|bangku)$/.test(o.t) && Math.hypot(o.x - ox - gx, o.z - oz - gz) < 3.4); l[2] += gx; l[3] += gz; for (const s of [-1, 1]) { const [X, Z] = KE(q, q.hw - 0.4, s * 21.8); w.hit(X, Z, 0.25, 16.4, q.yaw, 1.4, 'bangunan'); } const [X, Z] = KE(q, q.hw - 4.2, -q.hd + 3.4); w.put('kdpilar', X, Z, q.yaw + PI / 2, 1, W1); w.hit(X, Z, 1.9, 1.9, q.yaw, 1, 'bangunan'); } }
-  pasangKetupat(w, tanam, hapusBenda, hapusPadat); isiUjungJembatan(w, tanam, hapusBenda, hapusPadat); isiPalidangan(w, LOT_KD.find((l) => l[0] === 'kdpalid'), rng(2016));
+  pasangKetupat(w, tanam, hapusBenda, hapusPadat); isiUjungJembatan(w, tanam, hapusBenda, hapusPadat); isiPalidangan(w, LOT_KD.find((l) => l[0] === 'kdpalid'), rng(2016)); isiZauhidie(w, tanam, rng(1984), hapusBenda, hapusPadat);
   w.adaMedan = 1;
   perabot(w, r, hapusBenda, hapusPadat);
 }

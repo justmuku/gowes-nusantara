@@ -21,7 +21,7 @@ export function jendela(g, x, y, z, w, h, o = {}) {
   const yb = boven ? y + h - boven : y + h - T; if (boven) g.box(x + w / 2, yb - T / 2, zk, w, T, D * 0.9, 0.7, 'ftu' + b2); for (let i = 1; i < n; i++) g.box(x + w * i / n, y, zk - 0.005, T * 0.8, h, D * 0.85, 0.7, 'frl' + b2);
   const pw = w / n, ds = 0.045; for (let i = 0; i < n; i++) { const a = x + i * pw + T * 0.5, b = a + pw - T, z1 = zk - 0.02; for (const q of [a + ds / 2, b - ds / 2]) g.box(q, y + T, z1, ds, yb - y - T * 1.5, 0.04, 0.7, 'frl' + b2); g.box((a + b) / 2, y + T, z1, b - a, ds, 0.04, 0.7, 'ft' + b2); g.box((a + b) / 2, yb - T * 0.5 - ds, z1, b - a, ds, 0.04, 0.7, 'fu' + b2); }
   if (ter) { g.s('white', ter === 2 ? 0xe8e6e0 : 0x24262a, 0.45, 0.5); const m = Math.round(w / 0.13), zt = zk + 0.012; for (let i = 1; i < m; i++) g.box(x + w * i / m, y + T, zt, 0.011, yb - y - T, 0.011, 0, 'frl'); for (const q of [0.12, 0.5, 0.88]) g.box(x + w / 2, y + T + (yb - y - T) * q, zt + 0.006, w - T, 0.022, 0.008, 0, 'ftu'); }
-  if (amb) { g.s('concrete', amb, 0.85).box(x + w / 2, y - 0.07, z + 0.045, w + 0.2, 0.07, 0.13, 1, F); if (o.topi !== 0) g.box(x + w / 2, y + h, z + 0.03, w + 0.16, 0.06, 0.08, 1, F); }
+  if (amb) { g.s('concrete', amb, 0.85).box(x + w / 2, y - 0.074, z + 0.045, w + 0.2, 0.07, 0.13, 1, F); if (o.topi !== 0) g.box(x + w / 2, y + h + 0.004, z + 0.03, w + 0.16, 0.06, 0.08, 1, F); } // tidak sebidang dengan tepi lubang jendelanya, supaya tidak berkedip
   g.set(st); g.c = c0;
 }
 export function pintu(g, x, y, z, w, h, o = {}) {

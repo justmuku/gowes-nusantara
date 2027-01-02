@@ -33,6 +33,8 @@ export const LOT_KD = [
   // sekitar Tugu Ketupat kecil dan besar
   ['kdtaman2', '', 655.7, -519, 1.186, 16.5, 9.5, 11.99, 1, 20], ['kdsudut', '', 707, -521.5, 0, 15.5, 17.5, 11.86, 0, 24], ['kdwarkop', '', 712.6, -491.3, -0.67, 8.5, 6, 11.9, 1, 14], ['kdkios', '', 661, -475.7, -2.5, 9.5, 5, 12.11, 1, 14],
   ['kdrumahpink', '', 644.8, -499.3, 0.62, 8.5, 6.2, 12.11, 1, 14], ['kdrumahkrem', '', 664.8, -545.6, 1.52, 8.5, 7, 11.96, 1, 14], ['kdrumahputih', '', -927.5, 2742, 1.263, 8, 7, 12.24, 1, 14], ['kdpagarjg', '', -914, 2874, -2.8, 12, 8, 12.26, 0, 20],
+  // dua rumah di seberang Tugu Adipura
+  ['kdrumahmerah', '', -241.5, -195.6, 2.093, 8.5, 8.5, 12.08, 1, 16, 1.7], ['kdrumahkuning', '', -227.4, -174.6, 2.185, 7, 8.5, 12.08, 1, 16, 1.7],
 ];
 export const NAIK_PL = 0.39;
 // letak rangka huruf di taman "I love Kandangan": [a, b]
@@ -48,3 +50,13 @@ export function tindih(ax, az, aw, ad, ay, bx, bz, bw, bd, by) {
 // tepi jalan berpaving di muka tapak: [x, z, yaw, setengah lebar, setengah dalam, tinggi]
 export const TEPI_KD = [['', '', -535, 1352, 1.25, 18, 26, 12.32, 1, 0, 4.9], ...LOT_KD].filter((l) => l[10]).map((l) => { const d = l[6] + l[10] / 2; return [l[2] + Math.sin(l[4]) * d, l[3] + Math.cos(l[4]) * d, l[4], l[5], l[10] / 2, l[7]]; });
 export const diTepiKota = (x, z) => TEPI_KD.some(([X, Z, yaw, a, b]) => { const dx = x - X, dz = z - Z; if (Math.abs(dx) > a + 3 || Math.abs(dz) > a + 3) return false; const c = Math.cos(yaw), s = Math.sin(yaw); return Math.abs(dx * c - dz * s) < a && Math.abs(dx * s + dz * c) < b; });
+
+// Tapak bersegi banyak di antara jalan: Tugu Adipura dan Taman Darmansyah Zauhidhie. Titiknya [a, b] dalam sumbu setempat: a searah Jl. A. Yani ke tenggara, b ke arah Jl. Rahmah Bahran.
+// S = [x, z, yaw] pangkal sumbunya; y = tinggi lantainya, yt = tanah di bawahnya (lebih rendah daripada aspal supaya tidak menyembul di tepi jalan); V = jalur hijau di luar pagar yang bebas bangunan
+export const POLI_KD = [
+  { t: 'kdadipura', nama: 'Tugu Adipura', S: [-260.3, -255.8, -0.7648], y: 12.13, yt: 12.0, m: 0.3, rapat: 1, pusat: [74.5, 12.3], rj: 20, P: [[45.3, 7.85], [66, 7.85], [72, 8.05], [80, 8.25], [87.2, 8.42], [88.15, 9.3], [88.6, 18.2], [87.7, 19.15], [84, 18.7], [76, 17.5], [70, 16.35], [45.3, 9.55]] },
+  { t: 'kdzauhidie', nama: 'Taman Darmansyah Zauhidhie', S: [-194.3, -191, -0.555], y: 12.27, yt: 12.02, m: 0.3, rapat: 1, pusat: [38, 24], rj: 46, P: [[7.6, 10.3], [46, 10.3], [70.5, 15.2], [70.5, 52.1], [38, 36.6], [3.2, 19.2], [4.3, 13]], V: [[3.2, 19.2], [38, 36.6], [70.5, 52.1], [70.5, 55.9], [38, 40.4], [1.9, 21.6]] },
+].map((q) => { const [x, z, w] = q.S, c = Math.cos(w), s = Math.sin(w), D = ([a, b]) => [x + c * a + s * b, z - s * a + c * b], W = q.P.map(D), X = W.map((p) => p[0]), Z = W.map((p) => p[1]); return { ...q, D, W, VW: q.V?.map(D), kt: [Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z)] }; });
+// jarak ke tepi tapak; negatif di dalamnya
+export const jarakPoli = (W, x, z) => { let d = 1e9, dalam = false; for (let i = 0, j = W.length - 1; i < W.length; j = i++) { const [ax, az] = W[j], [bx, bz] = W[i], ux = bx - ax, uz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz))); d = Math.min(d, Math.hypot(x - ax - ux * t, z - az - uz * t)); if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) dalam = !dalam; } return dalam ? -d : d; };
+export const diPoliKD = (x, z, m = 0) => POLI_KD.some((q) => x > q.kt[0] - m && x < q.kt[2] + m && z > q.kt[1] - m && z < q.kt[3] + m && jarakPoli(q.W, x, z) < m);

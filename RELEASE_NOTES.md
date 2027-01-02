@@ -1,5 +1,9 @@
 Yang baru di versi ini:
 
+- Taman Darmansyah Zauhidhie di Jl. A. Yani, Kandangan, dibangun mengikuti aslinya: huruf besar warna-warni di tepi jalan, jalan setapak di bawah lengkung pipa putih, Monumen Darmansyah Zauhidie di taman bundar, dinding batu hitam dengan dua lubang lengkung, taman bermain beralas karet, dan panggung terbuka
+- Tugu Adipura di ujung taman itu juga sudah ada: tugu hitam bertepi emas di atas cawan putih bersusun, daun besi hijau, pot putih besar berisi tanaman pangkas, tiang bendera, dan pagar baja. Malam harinya diterangi lampu
+- Jl. Rahmah Bahran sekarang ada di peta Kandangan, lengkap dengan kendaraan, rumah bergevel merah, dan ruko kuning di seberang tugu. Sepeda bisa masuk ke taman dan pelataran tugu lewat gerbangnya
+- Garis tipis yang berkedip di atas jendela rumah dan ruko hilang, di semua peta
 - Model semua warga dirapikan dari dekat, di semua peta: warna wajah, tangan, dan kaki satu orang sekarang sama, rambut tidak lagi belang di bawah matahari, celana dan sarung tidak menembus baju, kerah dan ujung lengan tidak tembus pandang, serta bercak kusam di kaus putih hilang
 - Anak SD sekarang benar-benar memegang tali tasnya saat berjalan, dan tali tas rebah di bahu
 - Pergantian ke kepala halus saat warga didekati terjadi lebih jauh dan tidak berkedip lagi saat kamera berpindah
@@ -199,6 +203,10 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Darmansyah Zauhidhie Park on Jalan A. Yani, Kandangan, is built after the real one: big colourful letters by the road, a path under white pipe arches, the Darmansyah Zauhidie Monument in a round garden, a black rock wall with two archways, a rubber-floored playground and an open stage
+- The Adipura Monument at the tip of the park is there too: a black, gold-edged column on stacked white bowls, green iron leaves, large white pots with clipped plants, flagpoles and a steel fence. It is lit up at night
+- Jalan Rahmah Bahran is now on the Kandangan map, with traffic, the red-gabled house and the yellow shophouse across from the monument. You can ride into the park and the monument plaza through their gates
+- The thin flickering line above the windows of houses and shophouses is gone, on every map
 - All residents look cleaner up close, on every map: one person's face, hands and legs now share the same skin tone, hair no longer shows pale patches in the sun, trousers and sarongs no longer poke through shirts, collars and sleeve ends are no longer see-through, and the dull spots on white shirts are gone
 - School children now really hold the straps of their backpacks while walking, and the straps lie flat on the shoulders
 - The switch to the detailed head when you get close to someone now happens further away and no longer flickers when the camera moves

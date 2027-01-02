@@ -272,6 +272,8 @@ if (KDG) { // glodokan tiang: tajuk sempit seperti kerucut, daunnya panjang terk
   // pohon taman tengah jalan: glodokan ramping selebar tanamnya, dan pohon pelindung yang tajuknya baru mulai di atas kepala orang
   const salin = (n, asal, f, h, w) => { const a = T[asal], u = (g) => { if (!g) return g; g = g.clone(); const A = g.attributes.position.array; for (let i = 0; i < A.length; i += 3) [A[i], A[i + 1], A[i + 2]] = f(A[i], A[i + 1], A[i + 2]); g.computeBoundingSphere(); g.boundingBox = null; return g; }; T[n] = { ...a, bark: u(a.bark), barkJ: u(a.barkJ), leaf: u(a.leaf), rapat: u(a.rapat), h, w }; };
   salin('glodokank', 'glodokan', (x, y, z) => [x * 0.28, y * 0.8, z * 0.28], 6.6, 1.1);
+  salin('cemara', 'mangga', (x, y, z) => { const t = Math.max(0, Math.min(1, (y - 1.6) / 5)), k = (y < 1.2 ? 0.6 : 0.52 * (1 - 0.62 * t) + 0.06 * Math.sin(y * 3.1)); return [x * k, y < 1.2 ? y : 1.2 + (y - 1.2) * 0.84, z * k]; }, 6, 2.7);
+  salin('pucuk', 'bugenvil', (x, y, z) => [x * 0.6, 0.72 + y * 0.58, z * 0.6], 2.2, 1.6); // semak berpucuk merah bertangkai tunggal
   salin('pelindung', 'mangga', (x, y, z) => { const k = y < 1 ? 0.55 : Math.max(0.3, 0.55 - (y - 1) * 0.25); return [x * k, y < 1 ? y * 2.15 : 2.15 + (y - 1) * 0.47, z * k]; }, 5.1, 2.5);
 }
 { // pinus: karangan dahan bertingkat, panjang tak seragam, ujungnya terangkat; tiap dahan punya dua-tiga lembar yang saling miring supaya tidak pipih

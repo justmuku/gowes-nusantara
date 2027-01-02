@@ -4532,6 +4532,8 @@ Lapangan Stadion Ganda|Ganda Stadium Field
 Lapangan GOR|Sports Hall Field
 Sungai Amandit|Amandit River
 Taman Palidangan Sehati|Palidangan Sehati Park
+Tugu Adipura|Adipura Monument
+Taman Darmansyah Zauhidhie|Darmansyah Zauhidhie Park
 Toko Sepeda Amandit|Amandit Bike Shop
 Warung Kopi Amandit|Amandit Coffee House
 Tepian Amandit Losbatu|Amandit Bank at Losbatu

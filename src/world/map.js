@@ -148,8 +148,10 @@ for (const n of Object.values(N)) { if (n.tetap) continue; let s = 0, c = 0; for
 // jari-jari aspal persimpangan dan letak tengah zebra cross, dihitung dari simpul
 export const simpangR = (n) => n.r * (n.edges.length > 2 ? 1.38 : 1) + 0.1, zebraS = (n) => simpangR(n) + 1.65;
 export const samples = []; // semua titik jalan {x,z,y,e,s}
-for (const e of E) {
-  const A = N[e.a], B = N[e.b]; A.edges.push(e); B.edges.push(e); A.r = Math.max(A.r, e.t.hw); B.r = Math.max(B.r, e.t.hw);
+const daftarkan = (e) => { const A = N[e.a], B = N[e.b]; A.edges.push(e); B.edges.push(e); A.r = Math.max(A.r, e.t.hw); B.r = Math.max(B.r, e.t.hw); };
+for (const e of E) { daftarkan(e); hitungRuas(e); }
+function hitungRuas(e) {
+  const A = N[e.a], B = N[e.b];
   const p = [[A.x, A.z], ...e.pts, [B.x, B.z]], fine = [], M = p.length * 60;
   for (let i = 0; i <= M; i++) fine.push(crom(p, i / M));
   let L = 0; const cum = [0]; for (let i = 1; i <= M; i++) { L += Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]); cum.push(L); }
@@ -178,13 +180,14 @@ for (const e of E) {
 // ---- hash spasial ruas jalan ----
 const CELL = 40, OX = 400 - BATAS.x0, OZ = 400 - BATAS.z0, GNX = Math.ceil((BATAS.x1 - BATAS.x0 + 800) / CELL), GN = Math.ceil((BATAS.z1 - BATAS.z0 + 800) / CELL), REACH = 48;
 const grid = new Array(GNX * GN);
-for (const e of E) for (let i = 0; i < e.n; i++) {
+for (const e of E) petakRuas(e);
+function petakRuas(e) { for (let i = 0; i < e.n; i++) {
   const x0 = Math.min(e.x[i], e.x[i + 1]) - REACH, x1 = Math.max(e.x[i], e.x[i + 1]) + REACH, z0 = Math.min(e.z[i], e.z[i + 1]) - REACH, z1 = Math.max(e.z[i], e.z[i + 1]) + REACH;
   for (let a = Math.floor((x0 + OX) / CELL); a <= Math.floor((x1 + OX) / CELL); a++) for (let b = Math.floor((z0 + OZ) / CELL); b <= Math.floor((z1 + OZ) / CELL); b++) { const k = a * GN + b; if (b >= 0 && b < GN && k >= 0 && k < grid.length) (grid[k] ||= []).push(e.i * 4096 + i); }
-}
+} }
 // jalan terdekat (jarak dari tepi) -> hasil dipakai ulang
 const R = { e: null, d: 1e9, edge: 1e9, s: 0, y: 0, side: 0 };
-const bestD = new Float32Array(E.length), bestY = new Float32Array(E.length), touched = [];
+let bestD = new Float32Array(E.length), bestY = new Float32Array(E.length); const touched = [];
 export function nearestRoad(x, z, out = R, collect = false) {
   out.e = null; out.d = 1e9; out.edge = 1e9; touched.length = 0;
   const gb = Math.floor((z + OZ) / CELL), c = gb < 0 || gb >= GN ? null : grid[Math.floor((x + OX) / CELL) * GN + gb]; if (!c) return out;
@@ -195,6 +198,13 @@ export function nearestRoad(x, z, out = R, collect = false) {
     if (g < out.edge) { out.edge = g; out.d = d; out.e = e; out.s = (i + t) * e.ds; out.y = e.y[i] + (e.y[i + 1] - e.y[i]) * t; out.side = Math.sign(bx * pz - bz * px); }
   }
   return out;
+}
+// jalan yang diubah setelah kota tersusun (lihat rahmah.js): f menerima simpul dan ruas, lalu hash, simpul, dan nomornya disusun ulang. Dikerjakan sebelum jalan dan trotoar digambar
+export function ubahJalan(f) {
+  const simpul = (id, x, z, y) => (N[id] = { id, x, z, y: y ?? rawH(x, z), tetap: true, edges: [], r: 0 }), ruasBaru = (a, b, type, pts, name, sifat) => { const e = { i: E.length, a, b, type, t: RT[type], pts, name, ...sifat }; E.push(e); hitungRuas(e); return e; };
+  // potongan ruas dari titik k0 sampai k1, letak dan tingginya persis sama dengan ruas asalnya
+  const potong = (e, k0, k1, a, b) => { const q = { i: e.i, a, b, type: e.type, t: e.t, pts: [], name: e.name, n: k1 - k0, ds: e.ds, len: (k1 - k0) * e.ds }; for (const k of ['x', 'z', 'y', 'tx', 'tz']) q[k] = e[k].slice(k0, k1 + 1); return q; };
+  f({ simpul, ruasBaru, potong }); E.forEach((e, i) => { e.i = i; }); for (const n of Object.values(N)) n.edges = []; for (const e of E) daftarkan(e); grid.fill(undefined); for (const e of E) petakRuas(e); bestD = new Float32Array(E.length); bestY = new Float32Array(E.length);
 }
 const R2 = { ...R };
 const kotaRuas = (e) => (e._kt ??= !e.t.layang && region(e.x[e.n >> 1], e.z[e.n >> 1]).kota >= 0.6);
