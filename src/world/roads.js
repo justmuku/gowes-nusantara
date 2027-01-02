@@ -5,6 +5,8 @@ import { U, L, terang, relief, MUTU, HJ } from '../gfx/material.js';
 import { pakaiPantul } from '../gfx/pantul.js';
 import { KB, KB_FN } from '../gfx/kubus.js';
 import { hash2 } from '../core/util.js';
+import { KDG } from './daerah.js';
+import { BUNDAR2 } from './kandangan.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { susunTrotoar, gambarTrotoar, jangkau } from './trotoar.js';
 export const ruas = []; // tiap potong badan jalan + letaknya, supaya yang jauh tidak ikut digambar
@@ -86,6 +88,8 @@ let matJalan; export function buildRoads(scene) {
   for (const n of Object.values(nodes)) { if (n.edges.length < 2) continue; const hard = n.edges.some((e) => e.t.id < 3 || e.t.id === 8), gang = n.edges.some((e) => e.t.id === 3), grav = n.edges.some((e) => e.t.id === 4), kbn = n.edges.some((e) => e.t.id === 6), k = hard ? 7 : gang ? 3 : grav ? 4 : kbn ? 6 : 5, R0 = simpangR(n), NS = 72, P = [n.x, n.y + 0.066, n.z], N = [0, 1, 0], R = [k === 4 || k === 5 || k === 6 ? 0.9 : 1, 1, 60, k], I = [];
     const ar = n.edges.map((e) => { const a = e.a === n.id, q = a ? Math.min(e.n, 3) : Math.max(0, e.n - 3); return [Math.atan2(e.z[q] - n.z, e.x[q] - n.x), e.t.hw + 0.05]; }), jr = Array.from({ length: NS }, (_, i) => { const a = i / NS * 6.2832; let b = 0.6; for (const [t, hw] of ar) { const c = Math.cos(a - t), s = Math.abs(Math.sin(a - t)); if (c > 0) b = Math.max(b, Math.min(R0, hw / Math.max(s, 1e-3))); else b = Math.max(b, Math.min(hw, R0)); } return b; }), W = 6;
     for (let i = 0; i <= NS; i++) { let q = 0; for (let j = -W; j <= W; j++) q += jr[(i + j + NS) % NS]; const a = i / NS * 6.2832, r = Math.max(jr[i % NS], q / (2 * W + 1)); P.push(n.x + Math.cos(a) * r, n.y + 0.056, n.z + Math.sin(a) * r); N.push(0, 1, 0); R.push(1, 1, 60, k); if (i) I.push(0, i + 1, i); } add(P, N, R, I); }
+  // bundaran kecil bertugu: celah di antara ketiga simpangnya ditutup satu lingkaran aspal yang rata
+  if (KDG) { const B = BUNDAR2, P = [B.x, B.y + 0.07, B.z], N = [0, 1, 0], R = [1, 1, 60, 7], I = []; for (let i = 0; i <= 48; i++) { const a = i / 48 * 6.2832; P.push(B.x + Math.cos(a) * 7.4, B.y + 0.058, B.z + Math.sin(a) * 7.4); N.push(0, 1, 0); R.push(1, 1, 60, 7); if (i) I.push(0, i + 1, i); } add(P, N, R, I); }
   // aspal di balik pojok trotoar yang membulat
   for (const o of susunTrotoar().pojok) { if (!o.tikung) continue; const n = o.n, P = [], N = [], R = [], I = [], l = Math.hypot(n.x - o.I[0], n.z - o.I[1]) || 1, put = (x, y, z) => { P.push(x, y, z); N.push(0, 1, 0); R.push(1, 1, 60, 7); }; put(o.I[0] + (n.x - o.I[0]) / l * 1.1, n.y + 0.06, o.I[1] + (n.z - o.I[1]) / l * 1.1); for (const q of o.K) { const m = Math.hypot(o.J[0] - q[0], o.J[2] - q[2]) || 1; put(q[0] + (o.J[0] - q[0]) / m * 0.12, q[1] + 0.05, q[2] + (o.J[2] - q[2]) / m * 0.12); } for (let i = 1; i < o.K.length; i++) { const ax = P[3 * i] - P[0], az = P[3 * i + 2] - P[2], bx = P[3 * i + 3] - P[0], bz = P[3 * i + 5] - P[2]; az * bx - ax * bz > 0 ? I.push(0, i, i + 1) : I.push(0, i + 1, i); } add(P, N, R, I); }
 }

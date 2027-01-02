@@ -1,5 +1,12 @@
 Yang baru di versi ini:
 
+- Kerb Bundaran Ketupat kecil yang tampak patah sudah rata: aspal tiga simpangnya sekarang menyatu di bawah kerb
+- Semua masjid dirapikan: tiang kanopi Masjid Agung Taqwa tidak lagi berdiri di badan jalan, atap masjid di Sumatera Barat tidak lagi tembus pandang, dan tiang ujung serambi Masjid Agung di kota Samudra utuh sampai ke alasnya
+- Papan tempat di Kandangan sekarang benar: Lapangan Lambung Mangkurat, Sungai Amandit, Taman Palidangan Sehati, dan Toko Sepeda Amandit
+- Rumput tidak lagi menembus lantai toko sepeda dan pelataran bangunan
+- Tangga rumah gadang, lantai teras, dan kaki tiangnya sekarang bertumpu di tanah; mercusuar, istana, candi, dan menara jam berdiri di tanah yang rata
+- Dermaga Pelabuhan Samudra tidak lagi tertimbun pasir
+- Puluhan rumah dan warung yang terpendam, menggantung, atau memakan badan jalan dihilangkan, dan dinding yang berkedip sudah dibetulkan
 - Tugu Ketupat di Bundaran Hamalau dibangun ulang mengikuti keadaannya sekarang: dua ketupat raksasa bermotif liku hijau, empat batang kelapa beratap biru bersusun, tombak dan parang di tiap penjuru, relief perunggu, papan HARI JADI, dan huruf besar HULU SUNGAI SELATAN
 - Bundaran Ketupat di Jl. H.M. Yusi juga disamakan dengan aslinya: tiga ketupat berekor janur panjang, lambang di puncak batang kelapa, tiang lampu putih-emas, kolam, tanaman merah, kerb hijau-putih, dan tulisan BUMI RAKAT MUFAKAT
 - Kedua bundaran terang malam hari, dan tulisannya sekarang tetap terlihat di semua mutu grafis
@@ -167,6 +174,13 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- The broken-looking kerb at the small Ketupat roundabout is now even: the asphalt of its three junctions joins smoothly under the kerb
+- Every mosque has been tidied up: the canopy posts of Masjid Agung Taqwa no longer stand on the road, the mosque roof in West Sumatra is no longer see-through, and the end pillars of the grand mosque in Samudra reach their bases
+- Place signs in Kandangan are now correct: Lapangan Lambung Mangkurat, Sungai Amandit, Taman Palidangan Sehati, and Toko Sepeda Amandit
+- Grass no longer grows through the bike shop floor and building terraces
+- Rumah gadang stairs, porch floors and posts now rest on the ground; the lighthouse, palace, temples and clock tower stand on level ground
+- The Samudra harbour pier is no longer buried in sand
+- Dozens of houses and stalls that were buried, floating or standing on the road have been removed, and flickering walls are fixed
 - The Ketupat Monument at the Hamalau roundabout is rebuilt to match how it looks today: two giant ketupat with green zigzag weave, four coconut trunks under a tiered blue roof, spears and machetes at each corner, bronze reliefs, the HARI JADI panel and the big HULU SUNGAI SELATAN letters
 - The Ketupat roundabout on Jl. H.M. Yusi matches the real one too: three ketupat with long trailing palm leaves, an emblem on top of the coconut trunk, white and gold lamp posts, a pond, red plants, green and white kerbs and the BUMI RAKAT MUFAKAT letters
 - Both roundabouts are lit at night, and their lettering now stays visible at every graphics quality

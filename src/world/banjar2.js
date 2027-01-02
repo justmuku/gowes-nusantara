@@ -28,8 +28,8 @@ dua(() => {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * (A - 2.2), z = sz * (B - 2.2); g.s('white', 0xffffff, 0.6).cyl([x, H, z], [x, H + 4.6, z], 1.15, 1.05, 8).cyl([x, H + 4.6, z], [x, H + 5, z], 1.5, 1.5, 8); g.s('white', 0xb9c6c8, 0.28, 0.55).ball(x, H + 5, z, 1.15, 1.5, 1.15, RC ? 12 : 7, RC ? 8 : 5); }
   // muka dan sisi: pintu serta jendela lengkung dua lantai
   for (const [a, D, W] of [[0, B, A - S], [PI, B, A - S], [PI / 2, A, B - S], [-PI / 2, A, B - S]]) { g.push(0, 0, 0, a); const n = 5; for (let i = 0; i < n; i++) { const x = (i - 2) * W * 0.39; lengkungP(g, x, 0.95, D + 0.03, 3.3, 4.2, 0xdfe4e0); lengkungP(g, x, 0.95, D + 0.06, 2.6, 3.8, a || Math.abs(i - 2) > 1 ? KACA : 0x6a4630); lengkungP(g, x, 6.3, D + 0.03, 2.8, 3.4, 0xdfe4e0); lengkungP(g, x, 6.45, D + 0.06, 2.2, 3.0, KACA); } g.pop(); }
-  // kanopi seng biru
-  g.s('seng', 0x3d7fc0, 0.45, 0.25); for (const [x, z, w, d, a] of [[0, B + 5.2, A * 2 - 4, 7.4, 0], [A + 4.2, 0, B * 2 - 4, 6, PI / 2]]) { g.push(x, 0, z, a); g.quad([-w / 2, 4.5, d / 2], [w / 2, 4.5, d / 2], [w / 2, 5.35, -d / 2], [-w / 2, 5.35, -d / 2], [0, 0, w / 3, d / 3]); g.quad([w / 2, 4.46, d / 2], [-w / 2, 4.46, d / 2], [-w / 2, 5.3, -d / 2], [w / 2, 5.3, -d / 2], [0, 0, w / 3, d / 3]); g.s('white', PT, 0.5); for (let i = 0; i <= 6; i++) g.cyl([(i / 6 - 0.5) * (w - 1), 0, d / 2 - 0.5], [(i / 6 - 0.5) * (w - 1), 4.6, d / 2 - 0.5], 0.11, 0.11, 7); g.s('seng', 0x3d7fc0, 0.45, 0.25); g.pop(); }
+  // kanopi seng biru: tiang depannya berdiri di depan tangga, tiang sampingnya di pelataran, semuanya di luar badan jalan
+  for (const [a, D, w, d, y0] of [[0, B, A * 2 - 4, 5.8, -0.4], [PI / 2, A, B * 2 - 9, 3.7, 0.88]]) { g.push(0, 0, 0, a); const z0 = D - 0.1, z1 = D + d, zt = z1 - 0.45; g.s('seng', 0x3d7fc0, 0.45, 0.25); g.quad([-w / 2, 4.5, z1], [w / 2, 4.5, z1], [w / 2, 5.35, z0], [-w / 2, 5.35, z0], [0, 0, w / 3, d / 3]); g.quad([w / 2, 4.44, z1], [-w / 2, 4.44, z1], [-w / 2, 5.29, z0], [w / 2, 5.29, z0], [0, 0, w / 3, d / 3]); g.s('white', PT, 0.5).box(0, 4.3, zt, w - 0.6, 0.14, 0.1); for (let i = 0; i <= 6; i++) { const x = (i / 6 - 0.5) * (w - 1); g.cyl([x, y0, zt], [x, 4.5, zt], 0.11, 0.11, 7).box(x, y0, zt, 0.36, y0 < 0 ? 0.62 : 0.14, 0.36); } g.pop(); }
   for (let i = 0; i < 3; i++) g.s('ubin', 0xf3f1ea, 0.4).box(0, -0.6, B + 4.4 - i * 0.45, 22, 0.9 + i * 0.3, 1.2, 1, 'ftlr'); daftar('kdtaqwa', g, 48, 52, 1300);
 });
 
@@ -119,3 +119,9 @@ const PADAT = {
 };
 export const ada2 = (t) => !!PADAT[t];
 export function pasang2(w, l, ke, W1) { const t = l[0], L = LAHAN_KD.find((q) => q.t === t), q = { x: l[2], z: l[3], yaw: l[4] }; const kt = t === 'kdketupat2'; w.put(t, q.x, q.z, q.yaw, 1, W1, kt ? nearestRoad(q.x + 9, q.z).y + 0.03 : L.y); if (kt) { const T = tamanKT2(); w.hit(T[0], T[1], 4.8, 1.1, T[2], 1.2, 'bangunan'); for (let k = 0; k < 4; k++) w.hit(q.x, q.z, 3.98, 1.6, k * PI / 4, k ? 1.4 : 8, 'bangunan'); w.lamps.push({ x: q.x, z: q.z, y: L.y + 7, k: 1, tr: 0.55, sinar: 0.01 }); for (let k = 0; k < 4; k++) { const [x, z] = ke(q, Math.sin(PI / 4 + k * PI / 2) * 3.3, Math.cos(PI / 4 + k * PI / 2) * 3.3); w.lamps.push({ x, z, y: L.y + 3.5, k: 1, tr: 0.12, sinar: 1 }); } } for (const [a, b, hw, hd, h] of PADAT[t]) { const [X, Z] = ke(q, a, b); w.hit(X, Z, hw, hd, q.yaw, h, 'bangunan'); } }
+// Masjid Agung Taqwa digeser sedikit menjauhi pertigaan supaya pelataran dan kanopinya tidak masuk badan jalan. Dilakukan setelah kota tersusun,
+// jadi letak rumah dan toko di peta tidak ikut berubah; badan padatnya mengikuti sudutnya yang serong
+export function geserTaqwa(w, hapusBenda, hapusPadat) {
+  const [o] = hapusBenda(w, (k) => k.t === 'kdtaqwa'); if (!o) return; hapusPadat(w, (h) => h.kind === 'bangunan' && h.x === o.x && h.z === o.z); const x = o.x - 2.7, z = o.z + 1.2; w.put('kdtaqwa', x, z, o.yaw, 1, o.tint, o.y); const l = w.LM.find((q) => q[0] === 'kdtaqwa'); l[2] = x; l[3] = z;
+  for (const [a, b, h] of [[19.1, 16.2, 16], [14.2, 21.1, 16], [16.8, 18.8, 16], [22.3, 18.2, 0.9], [16.2, 24.3, 0.9], [19.4, 21.4, 0.9]]) w.hit(x, z, a, b, o.yaw, h, 'bangunan');
+}

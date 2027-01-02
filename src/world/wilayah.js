@@ -13,7 +13,7 @@ export const DANAU = KDG ? [] : SUMBAR ? DANAU_SB : [{ x: TELAGA.x, z: TELAGA.z,
 const boxf = (x, z, x0, x1, z0, z1, f) => smooth(x0 - f, x0, x) * (1 - smooth(x1, x1 + f, x)) * smooth(z0 - f, z0, z) * (1 - smooth(z1, z1 + f, z));
 // bandara dan pelabuhan penumpang. +b lokal menghadap jalan; a0..a1 = ujung landasan, muka = jarak ke tepi jalan, b0..b1 = pangkal dan ujung dermaga
 export const LAPANGAN = SUMBAR ? { bandara: { x: -1778, z: -560, yaw: Math.PI / 2, muka: 56.5, a0: -370, a1: 430, lebar: 36 }, pelabuhan: { x: -2135, z: 2335, yaw: Math.PI / 2, muka: 58, b0: -118, b1: -214 } }
-  : { bandara: { x: 2960, z: 306, yaw: Math.PI, muka: 42, a0: -300, a1: 455, lebar: 36 }, pelabuhan: { x: 4300, z: 1662, yaw: Math.PI, muka: 97, b0: -112, b1: -196 } };
+  : { bandara: { x: 2960, z: 306, yaw: Math.PI, muka: 42, a0: -300, a1: 455, lebar: 36 }, pelabuhan: { x: 4300, z: 1662, yaw: Math.PI, muka: 97, b0: -147, b1: -196, bk: -112 } }; // bk = pangkal lama, acuan kamera keberangkatan
 // tanah bandara di wilayah pertama diratakan belakangan, setelah kota dan desa selesai disusun
 export const rataBandara = (x, z) => (KDG ? 0 : SUMBAR ? (x > -2010 && x < -1660 && z > -1050 && z < -130 ? boxf(x, z, -1945, -1716, -1000, -180, 30) : 0) : x > 2430 && x < 3330 && z > 220 && z < 520 ? boxf(x, z, 2495, 3268, 268, 462, 48) : 0);
 // permukaan laut atau danau di titik ini, -1e9 kalau tidak ada; dalamnya = angka ini dikurangi tinggi tanah

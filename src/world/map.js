@@ -1,6 +1,7 @@
 // Peta: graf jalan, ketinggian tanah, bioma, titik penting, dan pencarian rute.
 // Satuan meter. +x = timur, +z = selatan.
 import { clamp, smooth, lerp, fbm } from '../core/util.js';
+import { ratakan } from './rata.js';
 import { BATAS, SAMBUNG, SEA_Z, laut, mukaAir, rataBandara, jalanBaru, tinggiBaru, tinggiPulau, wilayahBaru } from './wilayah.js';
 import { SUMBAR, KDG } from './daerah.js';
 import { jalanKD, tinggiKD, sifatKD, sawahKD } from './kandangan.js';
@@ -195,7 +196,7 @@ export function nearestRoad(x, z, out = R, collect = false) {
 const R2 = { ...R };
 const kotaRuas = (e) => (e._kt ??= !e.t.layang && region(e.x[e.n >> 1], e.z[e.n >> 1]).kota >= 0.6);
 // tinggi tanah yang sudah menyesuaikan jalan
-export function terrainH(x, z) { return SUMBAR || KDG ? alurSB(x, z, tinggiJalan(x, z), R2.edge) : tinggiJalan(x, z); }
+export function terrainH(x, z) { const h = tinggiJalan(x, z), t = R2.e ? R2.edge : 99; return ratakan(x, z, SUMBAR || KDG ? alurSB(x, z, h, R2.edge) : h, t); }
 function tinggiJalan(x, z) {
   const h = rawH(x, z); nearestRoad(x, z, R2, true); if (!R2.e) return h;
   let sw = 0, sh = 0, m = 0;

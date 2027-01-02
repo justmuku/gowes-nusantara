@@ -96,7 +96,7 @@ export class Perjalanan {
     else if (this.mode === 'terbang' && b === 1) { const q = lk(lerp(26, 20, u / 5), 7.5, -34); c.position.copy(q); c.position.y = Math.max(c.position.y, G.terr.h(q.x, q.z) + 2.4); c.lookAt(P.x, P.y + 4, P.z); fov = pot ? 66 : 50; }
     else if (this.mode === 'terbang' || this.mode === 'tibaU' && b === 0) { const s = JENDELA.s, q = lk(s * 1.62, 4.2, 8.2).clone(), l = lk(s * 13, lerp(-3.0, -1.6, Math.sin(u * 0.25)), 5.4); c.position.copy(q); c.lookAt(l); fov = pot ? 76 : 58; }
     else if (this.mode === 'tibaU') { const B = G.world.angkutan.bandara, R = B.landasan, [x, z] = ke(B, -20, -98); void R; c.position.set(x, G.terr.h(x, z) + 1.7, z); c.lookAt(P.x, P.y + 3, P.z); fov = pot ? lerp(40, 58, smooth(1.5, 6, u)) : lerp(22, 44, smooth(1.5, 6, u)); }
-    else { const q = G.world.angkutan.pelabuhan, l = this.mode === 'layar', f = smooth(0, 9, u), B0 = LAPANGAN.pelabuhan, [x, z] = ke(q, l ? lerp(-34, -44, f) : lerp(-52, -40, f), B0.b0 - (l ? 6 : 14)); c.position.set(x, Math.max(G.terr.h(x, z), 0.4) + lerp(l ? 3.2 : 5.5, l ? 6 : 3.4, f), z); c.lookAt(P.x, 6.5, P.z); fov = pot ? 74 : 52; }
+    else { const q = G.world.angkutan.pelabuhan, l = this.mode === 'layar', f = smooth(0, 9, u), B0 = LAPANGAN.pelabuhan, [x, z] = ke(q, l ? lerp(-34, -44, f) : lerp(-52, -40, f), (B0.bk ?? B0.b0) - (l ? 6 : 14)); c.position.set(x, Math.max(G.terr.h(x, z), 0.4) + lerp(l ? 3.2 : 5.5, l ? 6 : 3.4, f), z); c.lookAt(P.x, 6.5, P.z); fov = pot ? 74 : 52; }
     c.fov = fov; c.near = 0.1; c.updateProjectionMatrix();
   }
   lewati() { if (!this.on || this.akh) return; if (this.mode === 'terbang') return this.selesai(); this.selesai(); }

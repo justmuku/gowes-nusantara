@@ -35,18 +35,18 @@ export function sifatKD(x, z) {
 export const sawahKD = (x, z, r) => r.kota < 0.05 && r.kampung < 0.12 && r.hutan < 0.08 && !(r.lapang > 0.02) && pohonKD(x, z) < 0.3 && padatKD(x, z) < 0.05;
 // dataran rendah 12 m di atas laut; makin ke timur tanah naik pelan ke arah Pegunungan Meratus
 export function tinggiKD(x, z) { let h = tinggi0(x, z); for (const q of LAHAN_KD) { if (Math.abs(x - q.x) > 190 || Math.abs(z - q.z) > 190) continue; const d = luarLahan(q, x, z); if (d < 26) h = lerp(q.y ??= tinggi0(q.x, q.z), h, smooth(4, 26, d)); } return h; }
+export const BUNDAR2 = { n: 299, x: 678, z: -510, r: 9, y: 11.96 }; // ketiga simpul cincinnya sama tinggi, supaya aspal di kaki tugunya rata
 function tinggi0(x, z) {
   let h = 12 + fbm(x / 520, z / 520, 3) * 1.5 + smooth(1500, 3600, x) * 5 + smooth(3180, 3760, x) * 22;
   const q = inti(x, z); if (q > 0) h = lerp(h, 12.2, q * 0.85);
-  { const d = Math.hypot(x - TUGU_KT.x, z - TUGU_KT.z); if (d < 120) h = lerp(12.3, h, smooth(60, 120, d)); } { const d = Math.hypot(x - MASJID_IC.x - 60, z - MASJID_IC.z - 22); if (d < 190) h = lerp(12.3, h, smooth(110, 190, d)); }
+  { const d = Math.hypot(x - TUGU_KT.x, z - TUGU_KT.z); if (d < 120) h = lerp(12.3, h, smooth(60, 120, d)); } { const d = Math.hypot(x - MASJID_IC.x - 60, z - MASJID_IC.z - 22); if (d < 190) h = lerp(12.3, h, smooth(110, 190, d)); } { const d = Math.hypot(x - BUNDAR2.x, z - BUNDAR2.z); if (d < 60) h = lerp(BUNDAR2.y, h, smooth(22, 60, d)); }
   return h;
 }
-export const BUNDAR2 = { n: 299, x: 678, z: -510, r: 9 };
 export function jalanKD(node, edge) {
   const jb = new Set(); for (const r of RS_KDG) if (r[2] > 3) { jb.add(r[0]); jb.add(r[1]); }
   SP_KDG.forEach(([x, z], i) => i !== BUNDAR2.n && node('h' + i, x, z, jb.has(i) ? 12.9 : 0));
   // Bundaran Tugu Ketupat II: simpang Jl. Brigjend H.M. Yusi, Jl. Melati, dan Jl. Al-Falah. Ujung ketiga jalannya dipotong di cincin kecil
-  const B = BUNDAR2, L = []; const ujung = (p, P) => { while (P.length > 1 && Math.hypot(P[0][0] - B.x, P[0][1] - B.z) < B.r + 9) P.shift(); const a = Math.atan2(P[0][1] - B.z, P[0][0] - B.x), id = 'hk' + L.length; L.push([id, a]); node(id, B.x + Math.cos(a) * B.r, B.z + Math.sin(a) * B.r, 0); return id; };
+  const B = BUNDAR2, L = []; const ujung = (p, P) => { while (P.length > 1 && Math.hypot(P[0][0] - B.x, P[0][1] - B.z) < B.r + 9) P.shift(); const a = Math.atan2(P[0][1] - B.z, P[0][0] - B.x), id = 'hk' + L.length; L.push([id, a]); node(id, B.x + Math.cos(a) * B.r, B.z + Math.sin(a) * B.r, B.y); return id; };
   for (const r of RS_KDG) { const p = []; for (let i = 4; i < r.length; i += 2) p.push([r[i], r[i + 1]]); let a = 'h' + r[0], b = 'h' + r[1]; if (r[0] === B.n) { const P = [...p, SP_KDG[r[1]]]; a = ujung(p, P); p.splice(0, p.length, ...P.slice(0, -1)); } else if (r[1] === B.n) { const P = [SP_KDG[r[0]], ...p].reverse(); b = ujung(p, P); p.splice(0, p.length, ...P.slice(0, -1).reverse()); } edge(a, b, TP_KDG[r[2]], p, NM_KDG[r[3]]); }
   L.sort((p, q) => p[1] - q[1]); L.forEach(([id, a], i) => { const [ke, c] = L[(i + 1) % L.length], d = (c - a + Math.PI * 2) % (Math.PI * 2), n = Math.max(3, Math.round(d * 4)), P = []; for (let k = 1; k < n; k++) P.push([B.x + Math.cos(a + d * k / n) * B.r, B.z + Math.sin(a + d * k / n) * B.r]); edge(id, ke, 'kota', P, 'Bundaran Ketupat II'); });
 }
