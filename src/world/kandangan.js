@@ -42,9 +42,15 @@ function tinggi0(x, z) {
   { const d = Math.hypot(x - TUGU_KT.x, z - TUGU_KT.z); if (d < 120) h = lerp(12.3, h, smooth(60, 120, d)); } { const d = Math.hypot(x - MASJID_IC.x - 60, z - MASJID_IC.z - 22); if (d < 190) h = lerp(12.3, h, smooth(110, 190, d)); } { const d = Math.hypot(x - BUNDAR2.x, z - BUNDAR2.z); if (d < 60) h = lerp(BUNDAR2.y, h, smooth(22, 60, d)); }
   return h;
 }
+// simpul jembatan yang letaknya jauh lebih tinggi daripada jalan di kedua sisinya: jalannya menanjak 72 m sebelum sampai ke sana
+const TINGGI_JBT = new Set(); export const TANJAK = { dasar: 12.45, jauh: 72 };
+// Jembatan Antaludin sepanjang aslinya: ujung baratnya digeser 24 m menyusuri jalan yang bersambung dengannya
+{ const J = RS_KDG.find((r) => r[2] === 4 && [0, 1].every((i) => Math.hypot(SP_KDG[r[i]][0] + 90, SP_KDG[r[i]][1] - 58) < 32)), u = SP_KDG[J[0]][0] < SP_KDG[J[1]][0] ? 0 : 1, k = J[u], R = RS_KDG.find((r) => r !== J && (r[0] === k || r[1] === k)), P = []; for (let i = 4; i < R.length; i += 2) P.push([R[i], R[i + 1]]);
+  const balik = R[0] === k; if (!balik) P.reverse(); const lalu = [SP_KDG[k]]; let sisa = 24, a = SP_KDG[k]; while (P.length) { const d = Math.hypot(P[0][0] - a[0], P[0][1] - a[1]); if (d > sisa) break; sisa -= d; a = P.shift(); lalu.push(a); } const b = P[0] || SP_KDG[R[balik ? 1 : 0]], d = Math.hypot(b[0] - a[0], b[1] - a[1]); SP_KDG[k] = [a[0] + (b[0] - a[0]) * sisa / d, a[1] + (b[1] - a[1]) * sisa / d];
+  TINGGI_JBT.add(J[0]).add(J[1]); if (!balik) P.reverse(); R.splice(4, R.length, ...P.flat()); const T = []; for (let i = 4; i < J.length; i += 2) T.push([J[i], J[i + 1]]); J.splice(4, J.length, ...(u ? [...T, ...lalu] : [...lalu.reverse(), ...T]).flat()); }
 export function jalanKD(node, edge) {
   const jb = new Set(); for (const r of RS_KDG) if (r[2] > 3) { jb.add(r[0]); jb.add(r[1]); }
-  SP_KDG.forEach(([x, z], i) => i !== BUNDAR2.n && node('h' + i, x, z, jb.has(i) ? 12.9 : 0));
+  SP_KDG.forEach(([x, z], i) => i !== BUNDAR2.n && node('h' + i, x, z, jb.has(i) ? (TINGGI_JBT.has(i) ? 16.1 : 12.9) : 0));
   // Bundaran Tugu Ketupat II: simpang Jl. Brigjend H.M. Yusi, Jl. Melati, dan Jl. Al-Falah. Ujung ketiga jalannya dipotong di cincin kecil
   const B = BUNDAR2, L = []; const ujung = (p, P) => { while (P.length > 1 && Math.hypot(P[0][0] - B.x, P[0][1] - B.z) < B.r + 9) P.shift(); const a = Math.atan2(P[0][1] - B.z, P[0][0] - B.x), id = 'hk' + L.length; L.push([id, a]); node(id, B.x + Math.cos(a) * B.r, B.z + Math.sin(a) * B.r, B.y); return id; };
   for (const r of RS_KDG) { const p = []; for (let i = 4; i < r.length; i += 2) p.push([r[i], r[i + 1]]); let a = 'h' + r[0], b = 'h' + r[1]; if (r[0] === B.n) { const P = [...p, SP_KDG[r[1]]]; a = ujung(p, P); p.splice(0, p.length, ...P.slice(0, -1)); } else if (r[1] === B.n) { const P = [SP_KDG[r[0]], ...p].reverse(); b = ujung(p, P); p.splice(0, p.length, ...P.slice(0, -1).reverse()); } edge(a, b, TP_KDG[r[2]], p, NM_KDG[r[3]]); }

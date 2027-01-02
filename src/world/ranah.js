@@ -5,6 +5,7 @@ import { P } from './props.js';
 import { edges, pointAt, terrainH, nearestRoad, region, laut } from './map.js';
 import { rng, clamp, lerp, hash2, smooth } from '../core/util.js';
 import { SUNGAI, KELOK, TALAGO, qT, airSB } from './sumbar.js';
+import { jembatanKD } from './jembatankd.js';
 import { KDG } from './daerah.js';
 import { ikutRuas } from './roads.js';
 import { bahanAir } from './air.js';
@@ -48,7 +49,7 @@ export function bangunRanah(scene, mat) {
     const g = new Geo(); KELOK.forEach(([x, z, ux, uz], k) => { let o = 4.6; while (o < 9 && nearestRoad(x + ux * o, z + uz * o).edge < 1.1) o += 0.4; const X = x + ux * o, Z = z + uz * o, y = terrainH(X, Z); g.push(X, y, Z, Math.atan2(-ux, -uz)); g.s('concrete', 0xe8e2d2, 0.9).box(0, -0.6, 0, 1.5, 1.0, 0.5, 1.5); g.s('white', 0xc02418, 0.6).box(0, 0.4, 0, 1.56, 0.12, 0.56); g.s('wood', 0x5a2e1c, 0.7).box(0, 0.52, 0, 1.36, 0.94, 0.12, 1); for (const r of [0, Math.PI]) { g.push(0, 0, 0, r); g.s('papansb5', 0xffffff, 0.55, 1.6); const u = (k % 4) / 4, v = 1 - Math.floor(k / 4) * 85 / 512; g.quad([-0.62, 0.57, 0.07], [0.62, 0.57, 0.07], [0.62, 1.41, 0.07], [-0.62, 1.41, 0.07], [u + 0.004, v - 83 / 512, u + 0.246, v - 0.002]); g.pop(); } g.pop(); const M = [X - uz * 2.2, Z + ux * 2.2], ym = terrainH(M[0], M[1]); g.push(M[0], ym, M[1], Math.atan2(-ux, -uz)); g.s('white', 0xe8641c, 0.5, 0.2).cyl([0, -0.3, 0], [0, 2.5, 0], 0.05, 0.05, 7); g.cyl([0, 2.75, -0.04], [0, 2.75, 0.02], 0.46, 0.46, 18); g.s('white', 0xc8d8e4, 0.03, 0.95).ball(0, 2.75, 0.0, 0.39, 0.39, 0.1, 16, 8); g.pop(); }); if (g.P.length) { const m = new THREE.Mesh(g.build(), mat); m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); ikutRuas(m); } }
   const pasang = (g) => { if (!g.P.length) return; const m = new THREE.Mesh(g.build(), mat); m.castShadow = MUTU.pantul; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); ikutRuas(m); };
   for (const e of edges) {
-    if (!e.t.layang) continue; const g = new Geo(), gang = e.t.id === 3, vd = e.t.layang === 3, hw = e.t.hw + (gang ? 0.15 : 0.9), n = e.n, Q = (i, o, y) => { const p = pointAt(e, clamp(i, 0, n) * e.ds, o, {}); return [p.x, p.y + y, p.z]; }, deret = (o, y, dari = 0, ke = n) => Array.from({ length: ke - dari + 1 }, (_, i) => Q(dari + i, o, y));
+    if (!e.t.layang) continue; if (KDG) { jembatanKD(scene, mat, e); continue; } const g = new Geo(), gang = e.t.id === 3, vd = e.t.layang === 3, hw = e.t.hw + (gang ? 0.15 : 0.9), n = e.n, Q = (i, o, y) => { const p = pointAt(e, clamp(i, 0, n) * e.ds, o, {}); return [p.x, p.y + y, p.z]; }, deret = (o, y, dari = 0, ke = n) => Array.from({ length: ke - dari + 1 }, (_, i) => Q(dari + i, o, y));
     if (gang) { // jembatan gantung kayu: papan, tali, dan tiang
       const m = Math.round(e.len / 0.42); for (let k = 0; k < m; k++) { const p = pointAt(e, (k + 0.5) * e.len / m, 0, {}); g.s('woodold', [0xb09070, 0xa08468, 0xc0a080][k % 3], 0.9); g.push(p.x, p.y + 0.035, p.z, Math.atan2(p.tx, p.tz)); g.box(0, 0, 0, hw * 2, 0.05, 0.34, 1); g.pop(); }
       for (const sd of [-1, 1]) { g.s('wood', 0x6a4a30, 0.8); for (const i of [0, n]) { const a = Q(i, sd * (hw + 0.1), -3), b = Q(i, sd * (hw + 0.1), 3.1); g.cyl(a, b, 0.14, 0.12, 8); } g.s('white', 0x4a3c2e, 0.9); const K = Array.from({ length: 21 }, (_, k) => { const t = k / 20, p = pointAt(e, t * e.len, sd * (hw + 0.1), {}); return [p.x, p.y + 1.05 + 1.9 * (2 * t - 1) ** 2, p.z]; }); g.path(K, 0.035, 5, false); g.path(deret(sd * (hw + 0.1), 0.62), 0.02, 4, false); for (let k = 1; k < 20; k++) { const p = pointAt(e, k / 20 * e.len, sd * hw, {}); g.cyl([p.x, p.y, p.z], K[k], 0.014, 0.014, 3, false); } } pasang(g); continue; }
@@ -69,7 +70,7 @@ export function bangunRanah(scene, mat) {
 const TERJUN = []; // dipakai suara: [x, z, tinggi]
 export const airTerjun = TERJUN;
 export function airRanah(scene) {
-  const m = bahanAir(0x2a6a66, 0.3, false); m.side = THREE.DoubleSide;
+  const m = bahanAir(KDG ? 0x6f5f3a : 0x2a6a66, 0.3, false); m.side = THREE.DoubleSide;
   for (const R of SUNGAI) { if (R.kering) continue; const P = R.P; let a = 0; while (a < P.length - 1) { let b = Math.min(P.length - 1, a + 26); const V = [], N = [], I = []; for (let i = a; i <= b; i++) { const p = P[i], q = P[Math.min(P.length - 1, i + 1)], o = P[Math.max(0, i - 1)], dx = q[0] - o[0], dz = q[1] - o[1], l = Math.hypot(dx, dz) || 1, w = p[3] + 7; for (const s of [-1, -0.4, 0.4, 1]) { V.push(p[0] - dz / l * w * s, Math.max(p[2], 0.36), p[1] + dx / l * w * s); N.push(0, 1, 0); } }
       for (let i = 0; i < b - a; i++) { const p = P[a + i], q = P[a + i + 1]; if ((p[2] < 0.4 && q[2] < 0.4) || (p[2] - q[2]) / Math.hypot(q[0] - p[0], q[1] - p[1]) > 1.2) continue; for (let k = 0; k < 3; k++) { const c = i * 4 + k; I.push(c, c + 4, c + 1, c + 1, c + 4, c + 5); } } if (I.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); const o = new THREE.Mesh(g, m); o.matrixAutoUpdate = false; scene.add(o); ikutRuas(o); } a = b; } }
   if (KDG) return { suara: () => 0, langkah() {} };

@@ -1,5 +1,8 @@
 Yang baru di versi ini:
 
+- Jembatan Antaludin di dekat Tugu Dodol, Kandangan, dibangun ulang mengikuti aslinya: gapura bertuliskan Arab-Melayu di kedua ujung, deret tiang lengkung keemasan yang menyala di malam hari, pagar hitam-emas, dan garis tengah kuning. Jalannya kini menanjak dari kedua sisi
+- Bangunan di kiri-kanan Jembatan Antaludin sudah ada: BNN Kabupaten, Palang Merah dengan Unit Donor Darahnya, Subdenzibang, Taman Sejiwa, taman bunga di tepi Lapangan Lambung Mangkurat, dan dinding nama Kantor Bupati di sudut Tugu Dodol
+- Enam jembatan lain di atas Sungai Amandit juga mengikuti aslinya: rangka baja rendah di Jl. 3 Desember, Loklua, dan Jl. Hasan Basri, serta rangka baja tinggi di Jl. Lingkar, Jl. Getek, dan Jl. Nomura. Airnya sekarang cokelat keruh seperti sungai aslinya
 - Angkot, mobil, taksi, travel, ambulans, bus, pikap, dan truk sekarang ada sopirnya, duduk di kursi kanan dengan kedua tangan menggenggam kemudi. Kaca kendaraan tembus pandang dari dekat, jadi jok, dasbor, dan orang di dalamnya kelihatan, di semua peta
 - Air mancur di depan Pendopo Kabupaten di Kandangan sudah mengalir: semburan di tengah, delapan lengkung air dari tepi kolam, tirai air dari mangkuknya, lengkap dengan percikan dan suaranya. Kolamnya tertutup rapat dan airnya beriak
 - Bendera merah putih di semua kantor dan sekolah di Kandangan sekarang berkibar mengikuti angin
@@ -190,6 +193,9 @@ Pasang APK di bawah menimpa versi lama. Uang, sepeda, dan progres tetap aman.
 
 English
 
+- Antaludin Bridge near the Dodol Monument in Kandangan is rebuilt after the real one: an arch with Arabic-Malay lettering at each end, rows of curved golden posts that glow at night, black and gold railings, and a yellow centre line. The road now climbs to it from both sides
+- The buildings beside Antaludin Bridge are in place: the district narcotics agency, the Red Cross with its blood donor unit, the army engineers' post, Sejiwa Park, the flower garden along Lambung Mangkurat Field, and the Regent's Office name wall at the Dodol Monument corner
+- Six other bridges over the Amandit River also follow the real ones: low steel trusses on 3 Desember, Loklua and Hasan Basri, and tall steel trusses on the Ring Road, Getek and Nomura. The water is now muddy brown like the real river
 - Minibuses, cars, taxis, shuttles, ambulances, buses, pickups and trucks now have a driver in the right-hand seat with both hands on the wheel. Vehicle glass is see-through up close, so you can see the seats, dashboard and people inside, on every map
 - The fountain in front of the Regent's Residence in Kandangan now runs: a tall centre jet, eight arcs of water from the edge, a curtain falling from the bowl, with spray and sound. The pool is fully closed and its water ripples
 - The red and white flags at every office and school in Kandangan now wave in the wind

@@ -1,4 +1,4 @@
-# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 56 baris di tekstur papankd4..10 (biasa dan HD).
+# Papan nama kantor, masjid, pasar, dan tenda acara di Kandangan: 64 baris di tekstur papankd4..11 (biasa dan HD).
 # Baris: (baris besar, baris kecil, latar, huruf, bingkai). Jalankan: python3 tools/papan_kd3.py
 import os, glob, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -18,7 +18,9 @@ L=[('MASJID AGUNG TAQWA','KANDANGAN 1906','#17644a','#ffffff',1),('KANTOR BUPATI
  ('PDAM HULU SUNGAI SELATAN','','#1f6ab0','#ffffff',1),('POLSEK KANDANGAN','','#2a2a2c','#f0c84a',1),('MAL PELAYANAN PUBLIK','HULU SUNGAI SELATAN','#1f8a52','#ffffff',0),('DINAS PENDIDIKAN','DAN KEBUDAYAAN','#f4f2e8','#1f4f90',1),
  ('KANTOR PERTANAHAN','HULU SUNGAI SELATAN','#7a5a1c','#fff4d0',1),('SMA NEGERI 3 KANDANGAN','','#3a4a8c','#ffffff',1),('SMK NEGERI 2 KANDANGAN','','#2a6a4a','#ffffff',1),('DINAS PEKERJAAN UMUM','DAN TATA RUANG','#f0c02c','#1c2a5a',1),
  ('LOKSADO  →','←  TERMINAL BUS KANDANGAN','#17644a','#ffffff',1),('BANJARMASIN  ↑','LOKSADO  ↑','#17644a','#ffffff',1),('DODOL KANDANGAN','OLEH-OLEH KHAS HULU SUNGAI SELATAN','#f0c02c','#8a1a1a',0),('AYO BERSEPEDA','SETIAP MINGGU PAGI KELILING KANDANGAN','#1f6fc0','#ffffff',0),
- ('WARUNG KOPI AL FALAH','','#5a2c1a','#ffe2a0',0),('KIOS PULSA MELATI','ISI ULANG DAN AKSESORI','#3a2a8a','#ffffff',0),('JAGA KEBERSIHAN KOTA','BUANG SAMPAH PADA TEMPATNYA','#1f8a52','#ffffff',1),('SELAMAT DATANG DI KANDANGAN','KOTA KETUPAT DAN DODOL','#c8302a','#ffe27a',1)]
+ ('WARUNG KOPI AL FALAH','','#5a2c1a','#ffe2a0',0),('KIOS PULSA MELATI','ISI ULANG DAN AKSESORI','#3a2a8a','#ffffff',0),('JAGA KEBERSIHAN KOTA','BUANG SAMPAH PADA TEMPATNYA','#1f8a52','#ffffff',1),('SELAMAT DATANG DI KANDANGAN','KOTA KETUPAT DAN DODOL','#c8302a','#ffe27a',1),
+ ('BADAN NARKOTIKA NASIONAL','KABUPATEN HULU SUNGAI SELATAN','#f4f4f0','#16181c',1),('PALANG MERAH INDONESIA','KABUPATEN HULU SUNGAI SELATAN','#f4f4f0','#b01c20',1),('UDD 24 JAM','UNIT DONOR DARAH','#f6f6f2','#c0242a',0),('SUBDENZIBANG KANDANGAN','','#35382f','#d8b048',1),
+ ('BNN KABUPATEN HULU SUNGAI SELATAN','','#7cc4e0','#14306a',0),('STOP NARKOBA','HIDUP SEHAT TANPA NARKOBA','#141a48','#ffd24a',0),('KANTOR BUPATI HULU SUNGAI SELATAN','JALAN PANGERAN ANTASARI KANDANGAN','#efe9da','#2c2c2c',0),('TAMAN SEJIWA KANDANGAN','','#17644a','#ffffff',1)]
 # huruf panah tidak ada di Poppins: digambar sebagai bentuk
 def teks(d,x,y,s,q,fg):
     if not any(c in s for c in '→←↑'): d.text((x,y),s,font=q,fill=fg,anchor='mm'); return

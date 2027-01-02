@@ -4,7 +4,7 @@ import { clamp, smooth, lerp, fbm } from '../core/util.js';
 import { ratakan } from './rata.js';
 import { BATAS, SAMBUNG, SEA_Z, laut, mukaAir, rataBandara, jalanBaru, tinggiBaru, tinggiPulau, wilayahBaru } from './wilayah.js';
 import { SUMBAR, KDG } from './daerah.js';
-import { jalanKD, tinggiKD, sifatKD, sawahKD } from './kandangan.js';
+import { jalanKD, tinggiKD, sifatKD, sawahKD, TANJAK } from './kandangan.js';
 import { jalanSB, tinggiSB, sifatSB, sawahSB, alurSB, terasDi } from './sumbar.js';
 
 export { BATAS, SEA_Z, laut, mukaAir };
@@ -160,14 +160,16 @@ for (const e of E) {
   if (SAMBUNG.some((q) => q[2] === e.b)) { const K = Math.min(n >> 1, Math.ceil(120 / e.ds)), P = []; for (let i = n - K; i <= n && Math.hypot(e.x[i] - B.x, e.z[i] - B.z) > 30; i++) P.push([e.x[i], e.z[i]]); if (P.length > 2) { const [x1, z1] = P[P.length - 1], [x0, z0] = P[P.length - 2], d = Math.hypot(B.x - x1, B.z - z1), l = Math.hypot(x1 - x0, z1 - z0) || 1, cx = x1 + (x1 - x0) / l * d * 0.4, cz = z1 + (z1 - z0) / l * d * 0.4; for (let i = 1; i <= 8; i++) { const t = i / 8, u = 1 - t; P.push([u * u * x1 + 2 * u * t * cx + t * t * B.x, u * u * z1 + 2 * u * t * cz + t * t * B.z]); } const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); for (let i = 0, k = 0; i <= K; i++) { const t = C[C.length - 1] * i / K; while (k < P.length - 2 && C[k + 1] < t) k++; const u = clamp((t - C[k]) / (C[k + 1] - C[k] || 1)); e.x[n - K + i] = lerp(P[k][0], P[k + 1][0], u); e.z[n - K + i] = lerp(P[k][1], P[k + 1][1], u); } } }
   // ketinggian: haluskan lalu batasi tanjakan
   let h = Array.from(e.x, (x, i) => rawH(x, e.z[i])); const pass = e.type === 'trail' ? 6 : 34;
-  h[0] = A.y; h[n] = B.y;
+  const yA = KDG && !e.t.layang && A.y > 15 ? TANJAK.dasar : A.y, yB = KDG && !e.t.layang && B.y > 15 ? TANJAK.dasar : B.y; // tanjakan ke jembatan yang tinggi ditambahkan belakangan
+  h[0] = yA; h[n] = yB;
   for (let q = 0; q < pass; q++) { const o = h.slice(); for (let i = 1; i < n; i++) h[i] = (o[i - 1] + o[i] * 2 + o[i + 1]) / 4; }
   const mg = (e.type === 'trail' ? 0.2 : e.type === 'gravel' ? 0.12 : 0.1) * e.ds, pin = Math.min(3, (n >> 1) - 1);
-  for (let i = 0; i <= pin; i++) { h[i] = A.y; h[n - i] = B.y; }
+  for (let i = 0; i <= pin; i++) { h[i] = yA; h[n - i] = yB; }
   // Sumatera Barat: tanjakannya panjang-panjang, jadi batasnya dihitung langsung (rata-rata selubung atas dan bawah yang selandai mg)
   if (SUMBAR && !e.t.layang) { const p0 = pin, p1 = n - pin, g = Math.max(mg * 0.86, Math.abs(B.y - A.y) / Math.max(1, p1 - p0) * 1.02), lo = new Float64Array(n + 1), hi = new Float64Array(n + 1); for (let i = p0; i <= p1; i++) lo[i] = hi[i] = Math.min(Math.max(h[i], A.y - g * (i - p0), B.y - g * (p1 - i)), A.y + g * (i - p0), B.y + g * (p1 - i)); for (let i = p0 + 1; i <= p1; i++) { lo[i] = Math.max(lo[i], lo[i - 1] - g); hi[i] = Math.min(hi[i], hi[i - 1] + g); } for (let i = p1 - 1; i >= p0; i--) { lo[i] = Math.max(lo[i], lo[i + 1] - g); hi[i] = Math.min(hi[i], hi[i + 1] + g); } for (let i = p0; i <= p1; i++) h[i] = (lo[i] + hi[i]) / 2; }
   for (let q = 0; q < 5000; q++) { let bad = 0; for (let j = 0; j < n; j++) { const i = q & 1 ? n - 1 - j : j, d = h[i + 1] - h[i], x = Math.abs(d) - mg; if (x > 1e-3) { bad = 1; const m = Math.sign(d) * x, l = i <= pin ? 0 : 1, r = i + 1 >= n - pin ? 0 : 1; if (l + r) { h[i] += m * l / (l + r); h[i + 1] -= m * r / (l + r); } } } if (!bad) break; }
   for (let q = 0; q < 6; q++) { const o = h.slice(); for (let i = 1; i < n; i++) h[i] = (o[i - 1] + o[i] * 2 + o[i + 1]) / 4; }
+  if (yA !== A.y || yB !== B.y) for (let i = 0; i <= n; i++) h[i] += (A.y - yA) * (1 - smooth(0, TANJAK.jauh, i * e.ds)) + (B.y - yB) * (1 - smooth(0, TANJAK.jauh, (n - i) * e.ds));
   if (!e.t.layang) for (let i = 0; i <= n; i++) h[i] = Math.max(h[i], 2.6); // jalan pantai tetap di atas air
   if (e.t.layang) for (let i = 0; i <= n; i++) { const u = i / n, s = Math.sin(u * Math.PI); h[i] = lerp(A.y, B.y, u) + (e.t.layang === 1 ? 26 * s * s * (3 - 2 * s) * 0.9 : e.t.layang === 2 ? 0.012 * e.len * s * s : 0); } // lengkung jembatan
   e.y.set(h);
@@ -197,11 +199,11 @@ export function nearestRoad(x, z, out = R, collect = false) {
 const R2 = { ...R };
 const kotaRuas = (e) => (e._kt ??= !e.t.layang && region(e.x[e.n >> 1], e.z[e.n >> 1]).kota >= 0.6);
 // tinggi tanah yang sudah menyesuaikan jalan
-export function terrainH(x, z) { const h = tinggiJalan(x, z), t = R2.e ? R2.edge : 99; return ratakan(x, z, SUMBAR || KDG ? alurSB(x, z, h, R2.edge) : h, t); }
+export function terrainH(x, z) { const h = tinggiJalan(x, z), t = R2.e ? R2.edge : 99; return ratakan(x, z, SUMBAR || KDG ? alurSB(x, z, h, t < 90 && R2.e.t.layang ? Math.max(t, Math.min(R2.s, R2.e.len - R2.s) * 0.8 - 0.4) : t) : h, t); } // di bawah jembatan sungainya tetap mengalir
 function tinggiJalan(x, z) {
   const h = rawH(x, z); nearestRoad(x, z, R2, true); if (!R2.e) return h;
   let sw = 0, sh = 0, m = 0;
-  for (const i of touched) { const t = E[i].t; if (t.layang) continue; const d = Math.max(0, bestD[i] - t.hw), f = 1 - smooth(t.flat, t.flat + 27, d); if (f <= 0) continue; const w = f / (1 + d * d * 0.35 + d * d * d * d * 0.03); sw += w; sh += w * (bestY[i] - (t.id > 3 ? 0.08 : 0.16) + (t.id < 2 && d > 0.8 && kotaRuas(E[i]) ? 0.285 * smooth(0.8, 2.5, d) : 0)); // halaman kota rata dengan trotoar
+  for (const i of touched) { const t = E[i].t; if (t.layang) continue; const d = Math.max(0, bestD[i] - t.hw), nk = KDG && bestY[i] > h + 1 ? smooth(1, 2.4, bestY[i] - h) : 0, f = 1 - smooth(t.flat + 1.6 * nk, t.flat + 27 - 17 * nk, d); /* tanjakan jembatan: tanggulnya lebih curam */ if (f <= 0) continue; const w = f / (1 + d * d * 0.35 + d * d * d * d * 0.03); sw += w; sh += w * (bestY[i] - (t.id > 3 ? 0.08 : 0.16) + (t.id < 2 && d > 0.8 && kotaRuas(E[i]) ? 0.285 * smooth(0.8, 2.5, d) : 0)); // halaman kota rata dengan trotoar
     if (f > m) m = f; }
   return sw ? lerp(h, sh / sw, m) : h;
 }
